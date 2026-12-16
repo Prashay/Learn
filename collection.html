@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<!-- Basic Page Needs
+	================================================== -->
+<meta charset="utf-8"/>
+<title>Learn</title>
+<!-- Mobile Specific Metas
+	================================================== -->
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Construction Html5 Template" name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- ** Plugins Needed for the Project ** -->
+<!-- Bootstrap -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<!-- slick slider -->
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<!-- themefy-icon -->
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<!-- animation css -->
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<!-- aos -->
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<!-- venobox popup -->
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+<!--Favicon-->
+
+
+
+
+
+
+<meta content="#da532c" name="msapplication-TileColor"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook
+        </a>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="t-topic-hero">
+<div class="t-container">
+<div class="t-topic-hero-card">
+<div class="t-breadcrumb">
+<a href="index.html">Home</a>
+<span>/</span>
+<a href="backend.html">Backend</a>
+<span>/</span>
+<span>Java Collections Framework</span>
+</div>
+<h1 class="t-topic-h1">Java Collections Framework<span class="t-hero-dot">.</span></h1>
+<p class="t-topic-sub">HashMap internals, ConcurrentHashMap, TreeMap, ArrayList vs LinkedList, and fail-fast iterators.</p>
+<div class="t-page-filter-bar">
+<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+</div>
+</div>
+</div>
+</section>
+<!-- /page title -->
+<!-- section -->
+<section class="section-sm">
+<div class="container">
+<!-- course info -->
+<div class="row align-items-center mb-5">
+<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
+<h2>Collection</h2>
+</div>
+<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
+<ul class="list-inline text-xl-center">
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-book text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">COURSES</h6>
+<p class="mb-0">04 Month</p>
+</div>
+</div>
+</li>
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">DURATION</h6>
+<p class="mb-0">01 Hours</p>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<!-- border -->
+<div class="col-12 mt-4 order-4">
+<div class="border-bottom border-primary"></div>
+</div>
+</div>
+<!-- course details -->
+<div class="row">
+<!-- SECTION 1: BASIC & CORE -->
+<div class="col-12 mb-4">
+<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
+<h2 class="level-heading">Java Collection Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
+<p class="text-secondary">List, Set, Map hierarchies, ArrayList vs LinkedList, HashMap vs Hashtable, and basic iterators.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<p>Collection is combination of different type of objects in a single entity.<br/>
+
+            Ex- group of different type of book in library</p>
+<h3>Difference between Collection and Collections in Java?</h3>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Collection</th>
+<th>Collections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collection is an interface</td>
+<td>Collections is utility class</td>
+</tr>
+<tr>
+<td>public interface Collection extends
+                    Iterable</td>
+<td>public class Collections extends Object</td>
+</tr>
+<tr>
+<td>The important methods of Collection
+                        interface are  <ul class="list-styled">
+<li>add()</li>
+<li>remove()</li>
+<li>size()</li>
+<li>clear()</li>
+</ul>
+</td>
+<td>Collections class contains only static 
+                        methods like  <ul class="list-styled">
+<li>sort()</li>
+<li>min()</li>
+<li> max()</li>
+<li>fill()</li>
+<li>copy()</li>
+<li>reverse()</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>It is used to store list of object in a single object </td>
+<td>It is used to operate on collection.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<br/>
+<div class="col-12 mb-4">
+<h3>Difference between List and Set?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>List</th>
+<th>Set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List is child interface of collection
+                        interface</td>
+<td>Set is also a child interface of
+                        Collection interface</td>
+</tr>
+<tr>
+<td>List allows duplicate</td>
+<td>Set does not allow duplicate</td>
+</tr>
+<tr>
+<td>List allows multiple null values</td>
+<td>Set allow only one null value</td>
+</tr>
+<tr>
+<td>List maintain the insertion order</td>
+<td>Set does not maintain the insertion
+                            order</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between Array and ArrayList?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Array</th>
+<th>ArrayList</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Array is fixed in size</td>
+<td>ArrayList is growable by nature.</td>
+</tr>
+<tr>
+<td>Array support only homogenous data</td>
+<td>ArrayList support both homogenous<br/>
+                                and heterogenous data</td>
+</tr>
+<tr>
+<td>Array is not good for memory
+                                management</td>
+<td>ArrayList save memory</td>
+</tr>
+<tr>
+<td>Array is faster in execution</td>
+<td>ArrayList is slower in execution</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>what are generics in java?</h3>
+<p>Generics is used to convert heterogenous datatype to homogenous datatype. generics force the java programmer to store a specific type of objects.
+            <br/>Generics is a part of collection interface, it used to specify the type of data either
+            string or integer and specific wrapper class is used for it
+        </p>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between ArrayList and LinkedList?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>ArrayList</th>
+<th>LinkedList</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ArrayList is implementation of
+                    dynamic array</td>
+<td>LinkedList is an implementation of
+                    doubly LinkedList</td>
+</tr>
+<tr>
+<td>ArrayList is list based structure.</td>
+<td>LinkedList is node-based structure</td>
+</tr>
+<tr>
+<td>ArrayList initial capacity is 10</td>
+<td>Linked List Constructs empty list</td>
+</tr>
+<tr>
+<td>ArrayList increases its size by 50%</td>
+<td>LinkedList increases its size by doubling its size</td>
+</tr>
+<tr>
+<td>ArrayList is good for data retrieval
+                        i.e. insertion and deletion</td>
+<td>LinkedList is good for data
+                        manipulation such as sorting and
+                        searching</td>
+</tr>
+<tr>
+<td>ArrayList provides random access of
+                        data</td>
+<td>LinkedList does not allowed random
+                        access of data</td>
+</tr>
+<tr>
+<td>ArrayList is slower</td>
+<td>LinkedList is faster in execution</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference Between ArrayList and Vector?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>ArrayList</th>
+<th>Vector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>part of JDK 1.2</td>
+<td>part of 1.0 JDK</td>
+</tr>
+<tr>
+<td>ArrayList does not belongs to Legacy</td>
+<td>Vector belongs to Legacy classes</td>
+</tr>
+<tr>
+<td>ArrayList is not synchronized and non
+                            threadsafe i.e. not good for threaded
+                            application</td>
+<td>vector is threadsafe and Synchronized
+                            i.e. good for threaded application</td>
+</tr>
+<tr>
+<td>ArrayList increases its size by 50%</td>
+<td>Vector increases its size by 100%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between HashSet and Linked HashSet?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>HashSet</th>
+<th>Linked HashSet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HashSet belongs to 1.2 JDK</td>
+<td>Linked HashSet belongs to 1.4 JDK</td>
+</tr>
+<tr>
+<td>HashSet require less memory</td>
+<td>It requires more memory than HashSet.</td>
+</tr>
+<tr>
+<td>It provides slightly faster performance
+                                than LinkedHashSet</td>
+<td>It provides low performance than HashSet</td>
+</tr>
+<tr>
+<td>HashSet does not maintain insertion
+                                order</td>
+<td>Linked HashSet maintain insertion
+                                order</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between HashSet and TreeSet?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>HashSet</th>
+<th>TreeSet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HashSet is implementation of
+                                HashTable</td>
+<td>TreeSet is implementation of Tree
+                                Structure</td>
+</tr>
+<tr>
+<td>HashSet has time complexity of O(n)	</td>
+<td>TreeSet has time complexity of O(log n)</td>
+</tr>
+<tr>
+<td>HashSet does not maintain any order</td>
+<td>TreeSet maintain ascending order</td>
+</tr>
+<tr>
+<td>HashSet is faster in execution</td>
+<td>TreeSet is slower in execution</td>
+</tr>
+<tr>
+<td>HashSet use hashcode and equal
+                                    method</td>
+<td>TreeSet use compare and CompareTo() method</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>HashMap</h3>
+<p>HashMap is part of map interface ,follow key and value pair
+                        </p>
+</div>
+<div class="col-12 mb-4">
+<h3>How HashMap works internally?</h3>
+<p>HashMap works internally on hashing principle. which internally generates the hashcode<br/>
+                            .when put method is called it will check the value of key if key value is null <br/> it will store at
+                            zero index. After that index value is calculated for hashcode<br/> by index= hashcode(key)&amp; (n-1) formula. Once the node value is calculated it followed LinkedList structure<br/> which compares the hashcode value and equal method check the key value if hashcode is same but different key.<br/>
+                             it will store in same bucket with same index value but different value,<br/> but in the case of collision if both values are same for key <br/>then value will be overridden by new value itself.
+                        </p>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between HashMap and HashTable?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>HashTable</th>
+<th>HashMap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implementation of dictionary classes</td>
+<td>Implementation of linked HashMap</td>
+</tr>
+<tr>
+<td>HashTable is synchronized and
+                                        threadsafe	</td>
+<td>HashMap is non synchronized and
+                                        non threadsafe</td>
+</tr>
+<tr>
+<td>Slow in the execution</td>
+<td>Faster in the execution</td>
+</tr>
+<tr>
+<td>HashTable does not allow null value
+                                        for key</td>
+<td>HashMap allow one null key</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between HashMap and Linked HashMap?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>HashMap</th>
+<th>Linked HashMap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HashMap is part of jdk 1.2</td>
+<td>Linked HashMap is part of jdk 1.4</td>
+</tr>
+<tr>
+<td>HashMap is implementation of map
+                                            interface</td>
+<td>Linked HashMap is an implementation of HashMap</td>
+</tr>
+<tr>
+<td>HashMap is allowed single null key</td>
+<td>Linked HashMap does not allow null
+                                            key</td>
+</tr>
+<tr>
+<td>HashMap is slower in terms of
+                                            execution</td>
+<td>Linked HashMap is faster in
+                                            execution</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between HashMap and Concurrent HashMap?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>HashMap</th>
+<th>Concurrent HashMap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HashMap is part of jdk 1.2</td>
+<td>Concurrent HashMap is part of
+                                            jdk 1.5</td>
+</tr>
+<tr>
+<td>Non synchronized and threadsafe</td>
+<td>It is thread safe and synchronized</td>
+</tr>
+<tr>
+<td>Not good for threaded application</td>
+<td>Good for threaded application</td>
+</tr>
+<tr>
+<td>Allow one null key</td>
+<td>Does not allow null key value</td>
+</tr>
+<tr>
+<td>Faster wrt concurrent HashMap</td>
+<td>Slower in terms of execution</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between HashMap and TreeMap?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>HashMap</th>
+<th>TreeMap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HashMap follow map structure</td>
+<td>TreeMap follow tree structure</td>
+</tr>
+<tr>
+<td>HashMap is unordered structure</td>
+<td>TreeMap follow ascending order</td>
+</tr>
+<tr>
+<td>HashMap have time complexity of O(n)</td>
+<td>TreeMap have a complexity of
+                                                    O(log n)</td>
+</tr>
+<tr>
+<td>Hash map allow one null key</td>
+<td>TreeMap does not allow null key</td>
+</tr>
+<tr>
+<td>HashMap is non synchronized and
+                                                    non threadsafe</td>
+<td>TreeMap is synchronized and
+                                                    threadsafe</td>
+</tr>
+<tr>
+<td>HashMap is faster in execution</td>
+<td>TreeMap is slower in execution</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between Comparable and Comparator?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Comparable</th>
+<th>Comparator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compare the value in default shorting
+                                                    order</td>
+<td>Compare the value in customized
+                                                    manner</td>
+</tr>
+<tr>
+<td>Part of java.lang package</td>
+<td>Part of java.util package</td>
+</tr>
+<tr>
+<td>Compare and equal are part of it</td>
+<td>compareTo method is used</td>
+</tr>
+<tr>
+<td>String and wrapper class using it</td>
+<td>used by collectors or rule-based
+                                                        collectors.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between Iterator and List Iterator?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Iterator</th>
+<th>List Iterator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allowed implementation in forward
+                                                        direction <br/> or Unidirectional</td>
+<td>Allowed implementation in both
+                                                        direction <br/>i.e. forward and backward
+                                                        or bidirectional.</td>
+</tr>
+<tr>
+<td>Used for list, set and Map</td>
+<td>Used for list only</td>
+</tr>
+<tr>
+<td>Single side implements at one time</td>
+<td>both side implementation possible at
+                                                            a same time</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between Queue and Stack?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Queue </th>
+<th>Stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Queues are based on the FIFO principle</td>
+<td>Stacks are based on the LIFO principle</td>
+</tr>
+<tr>
+<td>Insertion and deletion in queues takes place<br/>
+                                                                 from the opposite ends of the list. The insertion<br/>
+                                                                  takes place at the rear of the list and the deletion <br/>
+                                                                  takes place from the front of the list.</td>
+<td>Insertion and deletion in stacks takes place only<br/>
+                                                                 from one end of the list called the top.</td>
+</tr>
+<tr>
+<td>Insert operation is called enqueue
+                                                                operation</td>
+<td>Insert operation is called push
+                                                                operation.</td>
+</tr>
+<tr>
+<td>Delete operation is called dequeue
+                                                                operation.</td>
+<td>Delete operation is called pop
+                                                                operation.</td>
+</tr>
+<tr>
+<td>Queue is used in solving problems<br/>
+                                                                having sequential processing</td>
+<td>Stack is used in solving problems <br/>
+                                                                works on recursion.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- ========================================================================== -->
+<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
+<!-- ========================================================================== -->
+<div class="col-12 my-5 pt-4">
+<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
+<h2 class="level-heading">Advanced Collections, Concurrency &amp; Memory (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
+<p class="text-secondary">ConcurrentHashMap CAS internals, CopyOnWrite performance, Java 21 Sequenced Collections, hash-flooding DoS defenses, and modern Caffeine caching.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Concurrent Collections • Internals</span>
+<h3 class="text-dark font-weight-bold mb-3">1. ConcurrentHashMap Deep Dive: CAS, synchronizing on bucket head nodes, and concurrent resizing.</h3>
+<p><code>ConcurrentHashMap</code> in modern Java abandons the legacy Java 7 Segment locks (which had fixed concurrency level) in favor of fine-grained bucket-level concurrency:</p>
+<ul class="list-styled pl-4">
+<li><strong>Lock-Free CAS on Empty Buckets:</strong> When inserting into an empty bucket, it uses lock-free hardware <code>Compare-And-Swap</code> (<code>Unsafe / VarHandle.compareAndSetReference</code>). If multiple threads compete to insert into the same empty slot, only one CAS succeeds; the loser retries or acquires the bucket lock.</li>
+<li><strong>Bucket-Head Synchronization:</strong> When a bucket already contains nodes (linked list or Red-Black tree), <code>put()</code> synchronizes <em>only on the first node (head) of that specific bin</em> using <code>synchronized(firstNode)</code>. Reads (<code>get()</code>) remain 100% lock-free via volatile field reads.</li>
+<li><strong>Treeification Thresholds:</strong> When a single bin reaches 8 nodes and table capacity $ge 64$, the bucket is converted to a <code>TreeBin</code> (Red-Black tree) reducing worst-case search from $O(N)$ to $O(\log N)$.</li>
+<li><strong>Concurrent Resizing:</strong> Multiple threads assist in resizing simultaneously! When a resizing is underway, transferring threads insert special <code>ForwardingNode</code> markers into completed buckets so readers forward transparently to the new table.</li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Concurrency • Trade-offs</span>
+<h3 class="text-dark font-weight-bold mb-3">2. <code>CopyOnWriteArrayList</code> vs <code>Collections.synchronizedList()</code> vs <code>ConcurrentLinkedQueue</code>: Performance &amp; GC impact.</h3>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Collection</th>
+<th>Concurrency Mechanism</th>
+<th>Read Performance</th>
+<th>Write Performance</th>
+<th>Ideal Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>CopyOnWriteArrayList</code></strong></td>
+<td>Clones entire backing array on write; reads are lock-free on volatile snapshot</td>
+<td><strong>Extremely fast $O(1)$ lock-free</strong></td>
+<td>Very expensive $O(N)$ copy + high GC churn</td>
+<td>Read-heavy listener registries (e.g. 99% reads, 1% writes)</td>
+</tr>
+<tr>
+<td><strong><code>Collections.synchronizedList</code></strong></td>
+<td>Coarse-grained mutex lock on the entire collection object</td>
+<td>Slow under contention (readers block readers)</td>
+<td>Slow under contention</td>
+<td>Legacy collections; generally avoided in modern high-concurrency systems</td>
+</tr>
+<tr>
+<td><strong><code>ConcurrentLinkedQueue</code></strong></td>
+<td>Unbounded, lock-free queue using CAS (Michael-Scott algorithm)</td>
+<td>High throughput non-blocking</td>
+<td>High throughput non-blocking</td>
+<td>High-performance producer-consumer pipelines without backpressure blocking</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Java 21 Feature • JEP 431</span>
+<h3 class="text-dark font-weight-bold mb-3">3. Java 21 Sequenced Collections: Unifying encounter order across List, Set, and Map.</h3>
+<p>Prior to Java 21, collections with a defined encounter order lacked a common super-interface. Accessing the first or last element required inconsistent idioms (<code>list.get(list.size() - 1)</code> vs <code>deque.getLast()</code> vs <code>set.iterator().next()</code>). <strong>JEP 431</strong> introduced unified interfaces:</p>
+<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;"><span style="color: #38bdf8;">SequencedCollection&lt;String&gt;</span> seq = new ArrayList&lt;&gt;();
+seq.addFirst(<span style="color: #fde047;">"Alpha"</span>);
+seq.addLast(<span style="color: #fde047;">"Omega"</span>);
+String first = seq.getFirst(); // "Alpha"
+String last = seq.getLast();   // "Omega"
+
+// Reverse-order view without creating expensive copies or streams!
+SequencedCollection&lt;String&gt; reversed = seq.reversed();</pre>
+<p class="mt-2">This hierarchy spans <code>SequencedCollection</code>, <code>SequencedSet</code> (LinkedHashSet, SortedSet), and <code>SequencedMap</code> (LinkedHashMap, SortedMap) with <code>firstEntry()</code>, <code>lastEntry()</code>, and <code>reversed()</code>.</p>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Security • Hash Flooding DoS</span>
+<h3 class="text-dark font-weight-bold mb-3">4. How HashMap defends against Hash-Flooding Denial-of-Service attacks: Treeification &amp; Hysteresis.</h3>
+<p><strong>Hash Flooding Attack:</strong> Attackers crafted millions of malicious HTTP form parameter keys with identical hash codes. In Java 7, this collapsed <code>HashMap</code> into a single linked list, degrading lookup from $O(1)$ to $O(N)$ and causing 100% CPU lockup.</p>
+<h5 class="font-weight-bold text-dark mt-3">The Java 8+ Treeification Defense:</h5>
+<ul class="list-styled pl-4">
+<li><strong>Mathematical Probability:</strong> Under a well-distributed hash function, the probability of a single bin receiving 8 collisions follows a Poisson distribution and is less than 1 in 10 million ($P(8) &lt; 10^{-7}$).</li>
+<li><strong>Tree Conversion:</strong> If a bucket receives $ge 8$ entries, the bucket automatically transforms into a Red-Black tree (<code>TreeNode</code>), capping worst-case search at $O(\log N)$.</li>
+<li><strong>Hysteresis Gap:</strong> When entries are deleted, the tree reverts to a linked list only when the count drops to <strong>6</strong> (<code>UNTREEIFY_THRESHOLD</code>). This 2-node gap prevents rapid, expensive thrashing between list and tree structures during alternating add/remove operations.</li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">High-Throughput Queues • Hardware Cache</span>
+<h3 class="text-dark font-weight-bold mb-3">5. <code>ArrayBlockingQueue</code> vs <code>LinkedBlockingQueue</code>: False sharing, lock contention, and memory allocation.</h3>
+<p>Choosing between blocking queues in high-throughput microservices requires understanding CPU cache lines and memory allocation:</p>
+<ul class="list-styled pl-4">
+<li><strong><code>ArrayBlockingQueue</code>:</strong> Backed by a single contiguous array. Uses a <strong>single <code>ReentrantLock</code></strong> shared by both producers and consumers (put and take lock each other out). However, it pre-allocates memory upfront, creating <strong>zero GC allocation churn</strong> during runtime enqueue/dequeue operations.</li>
+<li><strong><code>LinkedBlockingQueue</code>:</strong> Uses <strong>two separate locks</strong> (<code>takeLock</code> and <code>putLock</code>), allowing producers and consumers to operate concurrently without blocking each other. However, every <code>put()</code> allocates a new <code>Node</code> object on the heap, generating massive Garbage Collection overhead and CPU cache-line misses under millions of operations/sec.</li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Caching • Modern Algorithms</span>
+<h3 class="text-dark font-weight-bold mb-3">6. Building high-performance In-Memory Caches: Why Caffeine Cache outperforms <code>LinkedHashMap(accessOrder=true)</code>.</h3>
+<p><code>LinkedHashMap</code> with <code>accessOrder=true</code> and <code>removeEldestEntry()</code> is the traditional textbook LRU cache. However, in concurrent production systems, it suffers from a fatal flaw:</p>
+<p><strong>The Mutex Bottleneck:</strong> Because LRU ordering updates the internal doubly-linked list on every cache hit, <em>reading from the cache requires mutating the list</em>. Wrapping it in <code>Collections.synchronizedMap()</code> means concurrent readers block each other completely, destroying throughput on multi-core servers.</p>
+<h5 class="font-weight-bold text-dark mt-3">Why Caffeine Cache Dominates in 2026:</h5>
+<ul class="list-styled pl-4">
+<li><strong>Window TinyLFU (W-TinyLFU):</strong> Achieves higher hit rates than plain LRU/LFU by combining a small admission window with a frequency sketch (CountMinSketch).</li>
+<li><strong>Lock-Free Reads:</strong> Reads execute lock-free using volatile memory reads and record cache access asynchronously into thread-local ring buffers.</li>
+<li><strong>Asynchronous Maintenance:</strong> Eviction and buffer draining occur on background worker threads without stalling client request threads.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="t-practice-section t-prep-qa-section">
+<div class="t-practice-header">
+<div>
+<h3 style="margin:0 0 4px;font-weight:800;">Java Collections Preparation Questions</h3>
+<p style="margin:0;font-size:0.9rem;">Internal data structures, concurrency, and complexity trade-offs.</p>
+</div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
+<span class="t-practice-badge">5 Prep Qs</span>
+</div>
+</div>
+<div class="t-practice-grid">
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">1. How does HashMap work internally in Java 8+?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">HashMap stores entries in a Node[] table (power-of-2 capacity, default 16, load factor 0.75). Keys are hashed and spread via (h ^ (h &gt;&gt;&gt; 16)). When a bucket exceeds TREEIFY_THRESHOLD (8) and table capacity &gt;= 64, the linked list converts into a balanced Red-Black Tree for O(log n) worst-case lookup.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">2. How does ConcurrentHashMap achieve thread safety without locking the whole map?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">In Java 8+, ConcurrentHashMap uses lock-free CAS (Compare-And-Swap) for empty bucket insertion and synchronized locking only on the head node of an individual bucket, while reads are volatile and mostly lock-free.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">3. Fail-Fast vs Fail-Safe iterators?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Fail-fast iterators (ArrayList, HashMap) track modCount and immediately throw ConcurrentModificationException on structural changes during iteration. Fail-safe/weakly-consistent iterators (CopyOnWriteArrayList, ConcurrentHashMap) iterate over a snapshot or live concurrent view without throwing.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">4. ArrayList vs LinkedList — when is LinkedList actually better?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">ArrayList wins almost everywhere due to CPU cache locality and O(1) random access. LinkedList is only preferable for frequent O(1) head/tail insertions/removals (using ArrayDeque is usually even faster for queues/stacks).</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">5. Comparable vs Comparator?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Comparable (java.lang) defines natural ordering inside the class via compareTo(T o). Comparator (java.util) defines external, multiple, or ad-hoc orderings via compare(T a, T b) or Comparator.comparing(...).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /section -->
+<!-- related course -->
+<section class="section pt-0">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title">Related Course</h2>
+</div>
+</div>
+<div class="row justify-content-center">
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">Basic Java</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">Basic Java</h4>
+</a>
+<p class="card-text mb-4"> All basic level question for java covered in this section</p>
+<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">OOP Concept</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">OOP Concept</h4>
+</a>
+<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
+<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">Exception handling</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">Exception handling</h4>
+</a>
+<p class="card-text mb-4">Exception handling ,it type ,error vs Exception </p>
+<a class="btn btn-primary btn-sm" href="exception.html">Visit</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /related course -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook &amp; Profile</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="about.html">About Prashant Kumar Jha</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<!-- /footer -->
+<!-- jQuery -->
+<script src="plugins/jQuery/jquery.min.js"></script>
+<!-- Bootstrap JS -->
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick slider -->
+<script src="plugins/slick/slick.min.js"></script>
+<!-- aos -->
+<script src="plugins/aos/aos.js"></script>
+<!-- venobox popup -->
+<script src="plugins/venobox/venobox.min.js"></script>
+<!-- filter -->
+<script src="plugins/filterizr/jquery.filterizr.min.js"></script>
+<!-- google map -->
+<!-- Main Script -->
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script></body>
+</html>

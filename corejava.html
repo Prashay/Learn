@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<!-- Basic Page Needs
+	================================================== -->
+<meta charset="utf-8"/>
+<title>Learn</title>
+<!-- Mobile Specific Metas
+	================================================== -->
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Construction Html5 Template" name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- ** Plugins Needed for the Project ** -->
+<!-- Bootstrap -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<!-- slick slider -->
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<!-- themefy-icon -->
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<!-- animation css -->
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<!-- aos -->
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<!-- venobox popup -->
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+<!--Favicon-->
+
+
+
+
+
+<link href="/site.webmanifest" rel="manifest"/>
+
+<meta content="#da532c" name="msapplication-TileColor"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook
+        </a>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="t-topic-hero">
+<div class="t-container">
+<div class="t-topic-hero-card">
+<div class="t-breadcrumb">
+<a href="index.html">Home</a>
+<span>/</span>
+<a href="backend.html">Backend</a>
+<span>/</span>
+<span>Core Java Interview Guide</span>
+</div>
+<h1 class="t-topic-h1">Core Java Interview Guide<span class="t-hero-dot">.</span></h1>
+<p class="t-topic-sub">JVM internals, memory model, immutability, strings, and core language mechanics.</p>
+<div class="t-page-filter-bar">
+<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+</div>
+</div>
+</div>
+</section>
+<!-- /page title -->
+<!-- section -->
+<section class="section-sm">
+<div class="container">
+
+<!-- course info -->
+<div class="row align-items-center mb-5">
+<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
+<h2>Core Java Interview</h2>
+</div>
+<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
+<ul class="list-inline text-xl-center">
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-book text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">COURSES</h6>
+<p class="mb-0">06 Month</p>
+</div>
+</div>
+</li>
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">DURATION</h6>
+<p class="mb-0">03 Hours</p>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<!-- border -->
+<div class="col-12 mt-4 order-4">
+<div class="border-bottom border-primary"></div>
+</div>
+</div>
+<!-- course details -->
+<div class="row">
+</div>
+
+<div class="t-practice-section t-prep-qa-section">
+<div class="t-practice-header">
+<div>
+<h3 style="margin:0 0 4px;font-weight:800;">Core Java Preparation Questions</h3>
+<p style="margin:0;font-size:0.9rem;">High-frequency JVM, memory model, and language internals questions.</p>
+</div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
+<span class="t-practice-badge">5 Prep Qs</span>
+</div>
+</div>
+<div class="t-practice-grid">
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">1. How does the Java Memory Model (Heap vs Metaspace vs Stack) work?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Each thread gets its own Stack (frames, local primitives, object references). Objects and class instances live on the shared Heap (Young Gen: Eden + S0/S1, Old Gen). Since Java 8, class metadata, method bytecode, and static metadata moved from PermGen to native-memory Metaspace, which auto-resizes up to OS limits unless capped via -XX:MaxMetaspaceSize.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">2. Why is String immutable in Java, and how does the String Pool help?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Immutability makes String thread-safe without synchronization, enables safe caching of its hashCode for HashMap keys, prevents security tampering (e.g., DB URLs, classloading), and allows the JVM to intern literals in the String Pool to deduplicate memory.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">3. What is the contract between equals() and hashCode()?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">If a.equals(b) is true, a.hashCode() == b.hashCode() MUST be true. The reverse is not required (hash collisions are valid). Overriding equals() without hashCode() breaks HashMap/HashSet lookups because equal objects land in different buckets.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">4. Difference between ==, equals(), and compareTo()?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">== compares primitives by value and objects by reference address. equals() checks logical equality (defaults to == unless overridden). compareTo() (from Comparable) defines natural ordering (&lt;0, 0, &gt;0) used by TreeSet/TreeMap and sorting.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">5. How do G1GC and ZGC differ in modern Java (17/21)?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">G1GC divides the heap into equal regions and balances throughput with predictable pause-time goals (~10-200ms). ZGC is a scalable low-latency collector using colored pointers and load barriers to keep pauses sub-millisecond even on multi-terabyte heaps.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /section -->
+<!-- related course -->
+<section class="section pt-0">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title">Related Course</h2>
+</div>
+</div>
+<div class="row justify-content-center">
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="basicjava.html">Basic Java</a></li>
+</ul>
+<a href="basicjava.html">
+<h4 class="card-title">Basic Java</h4>
+</a>
+<p class="card-text mb-4"> All basic level question for java covered in this section for any one either experienced or fresher</p>
+<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="oopsconcept.html">OOP Concept</a></li>
+</ul>
+<a href="oopsconcept.html">
+<h4 class="card-title">OOP Concept</h4>
+</a>
+<p class="card-text mb-4">All oops concept related topics inheritance,Polimorphism,Abstraction and Encapsulation</p>
+<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="multithreding.html">Multithreading</a></li>
+</ul>
+<a href="multithreding.html">
+<h4 class="card-title">Multithreading</h4>
+</a>
+<p class="card-text mb-4"> All multi-threading level questions such as thread ,process,synchronization ,join,thread priorities covered.</p>
+<a class="btn btn-primary btn-sm" href="multithreding.html">Visit</a>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="exception.html">Exception handling</a></li>
+</ul>
+<a href="exception.html">
+<h4 class="card-title">Exception handling</h4>
+</a>
+<p class="card-text mb-4">Exception handling ,it type ,error vs Exception </p>
+<a class="btn btn-primary btn-sm" href="exception.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="collection.html">Collection </a></li>
+</ul>
+<a href="collection.html">
+<h4 class="card-title">Collection Framework</h4>
+</a>
+<p class="card-text mb-4">All collection related topics are covered in this section</p>
+<a class="btn btn-primary btn-sm" href="collection.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-5.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="designp.html">Design Pattern</a></li>
+</ul>
+<a href="designp.html">
+<h4 class="card-title">Design Pattern</h4>
+</a>
+<p class="card-text mb-4">in this section we will cover design patterns</p>
+<a class="btn btn-primary btn-sm" href="designp.html">Visit</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /related course -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook &amp; Profile</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="about.html">About Prashant Kumar Jha</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<!-- /footer -->
+<!-- jQuery -->
+<script src="plugins/jQuery/jquery.min.js"></script>
+<!-- Bootstrap JS -->
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick slider -->
+<script src="plugins/slick/slick.min.js"></script>
+<!-- aos -->
+<script src="plugins/aos/aos.js"></script>
+<!-- venobox popup -->
+<script src="plugins/venobox/venobox.min.js"></script>
+<!-- filter -->
+<script src="plugins/filterizr/jquery.filterizr.min.js"></script>
+<!-- google map -->
+<!-- Main Script -->
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script></body>
+</html>

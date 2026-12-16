@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<!-- Basic Page Needs
+	================================================== -->
+<meta charset="utf-8"/>
+<title>Learn</title>
+<!-- Mobile Specific Metas
+	================================================== -->
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Construction Html5 Template" name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- ** Plugins Needed for the Project ** -->
+<!-- Bootstrap -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<!-- slick slider -->
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<!-- themefy-icon -->
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<!-- animation css -->
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<!-- aos -->
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<!-- venobox popup -->
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+<!--Favicon-->
+
+
+
+
+
+
+<meta content="#da532c" name="msapplication-TileColor"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook
+        </a>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="t-topic-hero">
+<div class="t-container">
+<div class="t-topic-hero-card">
+<div class="t-breadcrumb">
+<a href="index.html">Home</a>
+<span>/</span>
+<a href="backend.html">Backend</a>
+<span>/</span>
+<span>Java Exception Handling</span>
+</div>
+<h1 class="t-topic-h1">Java Exception Handling<span class="t-hero-dot">.</span></h1>
+<p class="t-topic-sub">Checked vs unchecked exceptions, try-with-resources, custom exceptions, and best practices.</p>
+<div class="t-page-filter-bar">
+<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+</div>
+</div>
+</div>
+</section>
+<!-- /page title -->
+<!-- section -->
+<section class="section-sm">
+<div class="container">
+<!-- course info -->
+<div class="row align-items-center mb-5">
+<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
+<h2>ExceptionHandling</h2>
+</div>
+<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
+<ul class="list-inline text-xl-center">
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-book text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">COURSES</h6>
+<p class="mb-0">04 Month</p>
+</div>
+</div>
+</li>
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">DURATION</h6>
+<p class="mb-0">01 Hours</p>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<!-- border -->
+<div class="col-12 mt-4 order-4">
+<div class="border-bottom border-primary"></div>
+</div>
+</div>
+<!-- course details -->
+<div class="row">
+<!-- SECTION 1: BASIC & CORE -->
+<div class="col-12 mb-4">
+<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
+<h2 class="level-heading">Exception Handling Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
+<p class="text-secondary">Try, catch, finally blocks, throw vs throws, Exception hierarchy, and Custom Exceptions.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<h3>Define different type of Exception and its example?</h3>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Checked Exception</th>
+<th>Unchecked Exception</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked Exception <br/>directly inherit <br/> the
+                    property of throwable class</td>
+<td>Unchecked Exception<br/> inherit the
+                    Runtime Exception</td>
+</tr>
+<tr>
+<td>Occurs at Compile time</td>
+<td>Occurs generally on run time</td>
+</tr>
+<tr>
+<td>throws can handle<br/> checked exception</td>
+<td>throws can handle both</td>
+</tr>
+<tr>
+<td>Sql exception , <br/>io exception and <br/>class
+                        notfound exception<br/> are  part of
+                        <br/>checked exception</td>
+<td>arrayIndex<br/>OuterbondException,
+                        arithmetic<br/> exception <br/> and null pointer
+                        exception<br/> are example of it.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<br/>
+<div class="col-12 mb-4">
+<h3>Difference between Error and Exception?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Exception</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error occurs due<br/> to lack of system
+                        resource</td>
+<td>Exception occurs <br/>due to code<br/> in
+                        program</td>
+</tr>
+<tr>
+<td>Error generally occurs <br/> on runtime</td>
+<td>Exception generally<br/> occurs on compile<br/> and runtime</td>
+</tr>
+<tr>
+<td>Once the error <br/>occurred program will<br/>
+                            terminated</td>
+<td>Program will<br/> not terminated <br/> if we
+                            handle it <br/>will follow</td>
+</tr>
+<!-- <tr>
+                        <td>Example: <br/>  ,<br/>
+                           ,<br/></td>
+                        <td>Example: <br/> NullPointer Exception,<br/>
+                            ArrayIndex<br/>OuterBondException,<br/>
+                            classNotfoundException</td>
+                      </tr> -->
+<tr>
+<td>
+<ul class="list-styled">
+<li>Outof<br/>MemoryError</li>
+<li>Virtual<br/>machineError</li>
+<li>NoClass<br/>DefError</li>
+</ul>
+</td>
+<td>
+<ul class="list-styled">
+<li> NullPointer<br/> Exception</li>
+<li>Array<br/>IndexOuter<br/>BondException</li>
+<li>classNot<br/>foundException</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between ClassNotFound Exception and NoClassDefine Error?</h3>
+<br/>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>ClassNotFound Exception</th>
+<th>NoClassDefine Error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ClassNotFound<br/>exception occurred <br/>
+                            when path of<br/> exception is not <br/> executed correctly</td>
+<td>NoClassDefine<br/> error occurred when <br/>
+                            class definition<br/> was present at <br/> compile time but missed <br/>at run time.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>what is Try, Catch and Finally block in Exception Handling in java?</h3>
+<p><b>Try: </b>try block is used to defined the exception ,it is definition block which must include with catch and finally .only try block will not executed ,either catch or finally block must be present in the code along with try block.</p>
+<p><b>Catch:</b> catch block is used to handled the exception .it must be included with try block and followed by finally block. for handling multiple exceptions, we may have multiple catch block.</p>
+<p>Try without catch block is possible but catch without try is not possible.<br/>
+            When multiple catch block is used then unchecked exception will be handled first and then exception class other wise unreachable catch lock exception occurred.</p>
+<p><b>Finally: </b>finally block is structure of block which execute to check whether exception is
+            handled properly or not.it is independent of the execution of try and catch block.
+            Try without catch but with finally will be possible.</p>
+<h6>Finally, will not execute only in two situations:</h6>
+<div class="col-12 px-0">
+<div class="row">
+<div class="col-md-6">
+<ul class="list-styled">
+<li>When system crashed.</li>
+<li>When system. exit () method is called.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between final, finally and finalize keyword in java?</h3>
+<div class="containertable">
+<table>
+<thead>
+<tr>
+<th>Final</th>
+<th>Finally</th>
+<th>Finalize</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Final is a keyword</td>
+<td>Finally is block</td>
+<td>Finalize is a method</td>
+</tr>
+<tr>
+<td>Final restricts the
+                        access of class,<br/> method and variable</td>
+<td>Finally will execute in
+                        exception handling <br/>
+                        to check whether
+                        exception is handled
+                        properly or not</td>
+<td>Finalize is used for
+                        garbage collection</td>
+</tr>
+<tr>
+<td>Final when used with
+                        class that cannot be
+                        extended further</td>
+<td>Finally will not
+                        executed when
+                        system crashed or
+                        system. exit()
+                        method called</td>
+<td>It will execute after
+                        system.gc() method
+                        called.</td>
+</tr>
+<tr>
+<td>Final when used with
+                            method, that cannot
+                            be overridden</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>When used with
+                            variable that cannot
+                            be reinitialized.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between Throw and Throws in Java?</h3>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Throw()</th>
+<th>Throws()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Throw is followed by instance</td>
+<td>Throws is followed by class</td>
+</tr>
+<tr>
+<td>Throw is not used to handle
+                        checked exception</td>
+<td>Throws is used to handle checked
+                        exception</td>
+</tr>
+<tr>
+<td>Throw is used to call exception
+                        explicitly</td>
+<td>Throws defined the exception</td>
+</tr>
+<tr>
+<td>Throw is present inside method</td>
+<td>Throws are present in method
+                        signature</td>
+</tr>
+<tr>
+<td>Throw handle only one exception at
+                        a time</td>
+<td>Throws can handle more than one
+                        exception at a same time</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>How to create custom Exception in java?</h3>
+<p>When we extend exception class then custom checked exception is created whereas when runtime exception class is extended hen custom unchecked exception is created.</p>
+<h6>Create custom exception :</h6>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Scanner;
+          <span style="font-weight:bold;color:#7B0052;">class</span> IlligalException <span style="font-weight:bold;color:#7B0052;">extends</span> Exception <span style="font-weight:bold;color:#D3171B">{</span>
+              <span style="font-weight:bold;color:#7B0052;">public</span> IlligalException(String s) <span style="font-weight:bold;color:#D3171B">{</span>
+                  <span style="font-weight:bold;color:#7B0052;">super</span>(s);
+              <span style="font-weight:bold;color:#D3171B">}</span>
+          <span style="font-weight:bold;color:#D3171B">}</span>
+          <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> CustomException <span style="font-weight:bold;color:#D3171B">{</span>
+              <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> validate(<span style="font-weight:bold;color:#7B0052;">int</span> age) <span style="font-weight:bold;color:#7B0052;">throws</span> IlligalException <span style="font-weight:bold;color:#D3171B">{</span>
+                  <span style="font-weight:bold;color:#7B0052;">if</span> (age &lt; 20) <span style="font-weight:bold;color:#D3171B">{</span>
+                      <span style="font-weight:bold;color:#7B0052;">throw</span> <span style="font-weight:bold;color:#7B0052;">new</span> IlligalException(<span style="color:#2A00FF">"Age is below 19"</span>);
+                  <span style="font-weight:bold;color:#D3171B">}</span> <span style="font-weight:bold;color:#7B0052;">else</span> <span style="font-weight:bold;color:#D3171B">{</span>
+                      <span style="font-weight:bold;color:#7B0052;">throw</span> <span style="font-weight:bold;color:#7B0052;">new</span> IlligalException(<span style="color:#2A00FF">"please ignore"</span>);
+                  <span style="font-weight:bold;color:#D3171B">}</span>
+              <span style="font-weight:bold;color:#D3171B">}</span>
+              <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                  Scanner sc = <span style="font-weight:bold;color:#7B0052;">new</span> Scanner(System.in);
+                  System.out.println(<span style="color:#2A00FF">"Enter the age"</span>);
+                  <span style="font-weight:bold;color:#7B0052;">int</span> age = sc.nextInt();
+                  <span style="font-weight:bold;color:#7B0052;">try</span> <span style="font-weight:bold;color:#D3171B">{</span>
+                      validate(age);
+                  <span style="font-weight:bold;color:#D3171B">}</span> <span style="font-weight:bold;color:#7B0052;">catch</span> (Exception e) <span style="font-weight:bold;color:#D3171B">{</span>
+                      System.out.println(e);
+                  <span style="font-weight:bold;color:#D3171B">}</span>
+              <span style="font-weight:bold;color:#D3171B">}</span>
+          <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>What happen if exception throws by main method ?</h3>
+<p>When exception I thrown by main () method it will terminate the program at runtime and print exception method at console. If file not founded filenotfoundexception thrown.</p>
+</div>
+<!-- ========================================================================== -->
+<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
+<!-- ========================================================================== -->
+<div class="col-12 my-5 pt-4">
+<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
+<h2 class="level-heading">Advanced Exception Handling &amp; Distributed Fault Contracts (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
+<p class="text-secondary">RFC 7807 Problem Details, asynchronous/reactive error handling, suppressed exceptions, retriable vs fatal failure classification, and distributed trace correlation.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">RFC 7807 • Modern API Standards</span>
+<h3 class="text-dark font-weight-bold mb-3">1. RFC 7807 Problem Details in Spring Boot 3 &amp; Modern Microservices Error Contracts.</h3>
+<p>In modern REST APIs, returning non-standard JSON error responses (e.g., <code>{"status": "error", "msg": "failed"}</code>) makes cross-service client error parsing brittle. <strong>RFC 7807 (Problem Details for HTTP APIs)</strong> standardizes error reporting across the industry and is supported natively in Spring Boot 3 via <code>ProblemDetail</code>:</p>
+<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;">{
+  "type": "https://api.technointerview.com/errors/insufficient-balance",
+  "title": "Insufficient Account Balance",
+  "status": 400,
+  "detail": "Account balance of $25.00 is insufficient for transaction of $50.00",
+  "instance": "/accounts/acc_12345/transactions",
+  "timestamp": "2026-10-12T10:30:00Z",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736"
+}</pre>
+<p class="mt-2">Spring Boot 3 enables this globally with <code>spring.mvc.problemdetails.enabled=true</code>, automatically mapping validation failures (<code>MethodArgumentNotValidException</code>) and framework exceptions to standardized Problem Details.</p>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Async Pipelines • Reactive</span>
+<h3 class="text-dark font-weight-bold mb-3">2. Exception Handling in Asynchronous &amp; Reactive Pipelines (CompletableFuture &amp; Project Reactor).</h3>
+<p>Standard <code>try-catch</code> blocks cannot catch exceptions in asynchronous or reactive code because execution occurs on worker threads outside the caller's call stack frame.</p>
+<h5 class="font-weight-bold text-dark mt-3">CompletableFuture Error Handling:</h5>
+<ul class="list-styled pl-4">
+<li><code>exceptionally(fn)</code>: Recovers from errors by returning a fallback value if the stage throws an exception.</li>
+<li><code>handle(BiFunction)</code>: Receives both the result and throwable, allowing unified handling whether the stage succeeded or failed.</li>
+<li><code>whenComplete(BiConsumer)</code>: Executes side-effects (e.g. logging/metrics) without altering the downstream result or exception.</li>
+</ul>
+<h5 class="font-weight-bold text-dark mt-3">Project Reactor / WebFlux:</h5>
+<ul class="list-styled pl-4">
+<li><code>onErrorResume(fallbackPublisher)</code>: Switches to a secondary reactive stream on error.</li>
+<li><code>retryWhen(Retry.backoff(3, Duration.ofSeconds(1)).jitter(0.5))</code>: Production-grade exponential backoff with randomized jitter to prevent thundering herd problems.</li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Language Mechanics • AutoCloseable</span>
+<h3 class="text-dark font-weight-bold mb-3">3. Suppressed Exceptions in Try-With-Resources: Preserving root cause diagnostic traces.</h3>
+<p>In legacy Java, if a <code>try</code> block threw an exception and the corresponding <code>finally</code> block's <code>close()</code> also threw an exception, the <code>finally</code> exception <strong>masked and erased</strong> the original business exception!</p>
+<h5 class="font-weight-bold text-dark mt-3">How Try-With-Resources Solves This:</h5>
+<p>The original exception thrown inside the <code>try</code> block is preserved as the primary exception. Any secondary exceptions thrown while closing <code>AutoCloseable</code> resources are attached to the primary exception as <strong>Suppressed Exceptions</strong>:</p>
+<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 12px; font-size: 13px; overflow: auto;">try (var connection = dataSource.getConnection()) {
+    throw new BusinessException("Payment failed");
+} catch (Exception ex) {
+    // Primary exception is BusinessException
+    for (Throwable suppressed : ex.getSuppressed()) {
+        log.error("Suppressed resource closure failure: ", suppressed);
+    }
+}</pre>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Resilience • Failure Classification</span>
+<h3 class="text-dark font-weight-bold mb-3">4. Exception Classification in Distributed Systems: Transient Retriable vs Fatal Domain Errors.</h3>
+<p>A major cause of cascading failure in microservices is retrying the wrong errors. Microservices must strictly classify exceptions into two categories:</p>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Examples</th>
+<th>Handling Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transient / Retriable</strong></td>
+<td><code>ConnectTimeoutException</code>, <code>SocketTimeoutException</code>, HTTP 503 Service Unavailable, database deadlock</td>
+<td><strong>Retry with Exponential Backoff + Jitter</strong>. Tripped in Circuit Breaker if failure rate persists.</td>
+</tr>
+<tr>
+<td><strong>Fatal / Non-Retriable</strong></td>
+<td><code>ConstraintViolationException</code>, <code>BadCredentialsException</code>, HTTP 400 Bad Request, HTTP 404 Not Found</td>
+<td><strong>Fail Immediately (Fast-fail)</strong>. Must be excluded from Circuit Breaker error counts using <code>ignoreExceptions</code>!</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Modern Consensus • Clean Architecture</span>
+<h3 class="text-dark font-weight-bold mb-3">5. Checked vs Unchecked Exceptions: Why modern Java frameworks abandoned Checked Exceptions.</h3>
+<p>Java is the only mainstream programming language with checked exceptions (C#, Kotlin, TypeScript, Go, and Python have none). In modern enterprise architecture, checked exceptions are widely considered an anti-pattern:</p>
+<ul class="list-styled pl-4">
+<li><strong>Violation of Open/Closed Principle:</strong> Declaring <code>throws SQLException</code> on a repository leaks storage details into business service interfaces. Changing an implementation to MongoDB forces signature changes across 10 layers.</li>
+<li><strong>Incompatibility with Functional Programming:</strong> Java 8+ functional interfaces (<code>Function&lt;T, R&gt;</code>, <code>Consumer&lt;T&gt;</code>, <code>Predicate&lt;T&gt;</code>) do not declare checked exceptions, requiring clumsy try-catch wrappers inside Lambdas.</li>
+<li><strong>Modern Best Practice:</strong> Use unchecked (runtime) exceptions for technical/infrastructure faults, and return explicit Result types or <code>Optional</code> for expected domain alternatives.</li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Observability • SRE Troubleshooting</span>
+<h3 class="text-dark font-weight-bold mb-3">6. Correlating Distributed Exceptions using OpenTelemetry, MDC, and Automated Alerts.</h3>
+<p>When an unhandled exception occurs in production across a chain of 6 microservices, finding the root cause manually through SSH logs is impossible. Senior engineering teams implement <strong>Unified Trace Correlation</strong>:</p>
+<ul class="list-styled pl-4">
+<li><strong>Automatic MDC Injection:</strong> Spring Boot 3 Observation extracts the OpenTelemetry <code>traceId</code> and injects it into SLF4J MDC before any controller or listener executes.</li>
+<li><strong>Global ControllerAdvice Capture:</strong> When an unhandled exception reaches the controller, the exception handler extracts <code>tracer.currentSpan().context().traceId()</code> and includes it in both the log entry and the RFC 7807 response body.</li>
+<li><strong>Instant Troubleshooting:</strong> On-call engineers copy the <code>traceId</code> from customer tickets directly into Grafana Tempo / Jaeger, displaying the exact microservice, class, method, and database query that failed in under 15 seconds.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="t-practice-section t-prep-qa-section">
+<div class="t-practice-header">
+<div>
+<h3 style="margin:0 0 4px;font-weight:800;">Exception Handling Preparation Questions</h3>
+<p style="margin:0;font-size:0.9rem;">Resource management, hierarchy, and lambda exception patterns.</p>
+</div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
+<span class="t-practice-badge">5 Prep Qs</span>
+</div>
+</div>
+<div class="t-practice-grid">
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">1. Checked vs Unchecked Exceptions — when to use each?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Checked exceptions (extend Exception) force callers to handle or declare recoverable conditions (IOException). Unchecked exceptions (extend RuntimeException) represent programming errors or unrecoverable states (NullPointerException, IllegalArgumentException).</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">2. How does try-with-resources handle suppressed exceptions?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Resources implementing AutoCloseable close in reverse declaration order. If both the try block and close() throw exceptions, the primary try exception is thrown and the close() exception is attached via getSuppressed().</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">3. What happens if both try and finally have a return statement?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">The finally block's return overrides the try block's return (and can even swallow exceptions thrown in try)—which is why returning inside finally is an anti-pattern.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">4. How do you handle checked exceptions inside Java 8 Streams/Lambdas?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Standard functional interfaces (Function, Consumer) don't declare checked exceptions. Wrap the call in a helper method that converts checked exceptions into a RuntimeException, or use a custom throwing functional interface wrapper.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">5. Why shouldn't you catch Throwable or generic Exception blindly?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Catching Throwable also catches fatal JVM Errors (OutOfMemoryError, StackOverflowError) that the application cannot safely recover from.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /section -->
+<!-- related course -->
+<section class="section pt-0">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title">Related Course</h2>
+</div>
+</div>
+<div class="row justify-content-center">
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">Basic Java</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">Basic Java</h4>
+</a>
+<p class="card-text mb-4"> All basic level question for java covered in this section</p>
+<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">OOP Concept</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">OOP Concept</h4>
+</a>
+<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
+<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">Multithreading</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">Multithreading</h4>
+</a>
+<p class="card-text mb-4"> All multi-threading level questions such as thread ,process,synchronization.</p>
+<a class="btn btn-primary btn-sm" href="multithreding.html">Visit</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /related course -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook &amp; Profile</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="about.html">About Prashant Kumar Jha</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<!-- /footer -->
+<!-- jQuery -->
+<script src="plugins/jQuery/jquery.min.js"></script>
+<!-- Bootstrap JS -->
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick slider -->
+<script src="plugins/slick/slick.min.js"></script>
+<!-- aos -->
+<script src="plugins/aos/aos.js"></script>
+<!-- venobox popup -->
+<script src="plugins/venobox/venobox.min.js"></script>
+<!-- filter -->
+<script src="plugins/filterizr/jquery.filterizr.min.js"></script>
+<!-- google map -->
+<!-- Main Script -->
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script></body>
+</html>

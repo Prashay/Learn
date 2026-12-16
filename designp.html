@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<!-- Basic Page Needs
+	================================================== -->
+<meta charset="utf-8"/>
+<title>Learn</title>
+<!-- Mobile Specific Metas
+	================================================== -->
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Construction Html5 Template" name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- ** Plugins Needed for the Project ** -->
+<!-- Bootstrap -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<!-- slick slider -->
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<!-- themefy-icon -->
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<!-- animation css -->
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<!-- aos -->
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<!-- venobox popup -->
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+<!--Favicon-->
+
+
+
+
+
+
+<meta content="#da532c" name="msapplication-TileColor"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook
+        </a>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="t-topic-hero">
+<div class="t-container">
+<div class="t-topic-hero-card">
+<div class="t-breadcrumb">
+<a href="index.html">Home</a>
+<span>/</span>
+<a href="backend.html">Backend</a>
+<span>/</span>
+<span>Design Patterns</span>
+</div>
+<h1 class="t-topic-h1">Design Patterns<span class="t-hero-dot">.</span></h1>
+<p class="t-topic-sub">Creational, structural, and behavioral patterns with real-world Java implementations.</p>
+<div class="t-page-filter-bar">
+<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+</div>
+</div>
+</div>
+</section>
+<!-- /page title -->
+<!-- section -->
+<section class="section-sm">
+<div class="container">
+<!-- course info -->
+<div class="row align-items-center mb-5">
+<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
+<h2>Design Pattern</h2>
+</div>
+<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
+<ul class="list-inline text-xl-center">
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-book text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">COURSES</h6>
+<p class="mb-0">03 Month</p>
+</div>
+</div>
+</li>
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">DURATION</h6>
+<p class="mb-0">01 Hours</p>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<!-- border -->
+<div class="col-12 mt-4 order-4">
+<div class="border-bottom border-primary"></div>
+</div>
+</div>
+<!-- course details -->
+<div class="row">
+<!-- SECTION 1: BASIC & CORE -->
+<div class="col-12 mb-4">
+<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
+<h2 class="level-heading">Design Pattern Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
+<p class="text-secondary">Creational, Structural, and Behavioral Gang of Four (GoF) patterns with Java code examples.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<h3>Different type of Design patterns :</h3>
+<div class="col-12 px-0">
+<div class="row">
+<div class="col-md-6">
+<ul class="list-styled">
+<li>Singleton design pattern</li>
+<li>Factory design pattern</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Singleton Design Pattern</h3>
+<p>The Singleton pattern is a design pattern that make sure Class has only one<br/>
+                 instance and provides a global point of access to that instance.</p>
+</div>
+<div class="col-12 mb-4">
+<h3>key Feature of Singleton pattern:</h3>
+<div class="col-12 px-0">
+<div class="row">
+<div class="col-md-6">
+<ul class="list-styled">
+<li>Singleton pattern uses a private constructor and
+                        <br/> a static method to ensure one single instance throughout the class</li>
+<li>it provide global access by get instance method</li>
+<li>Singleton pattern control access to share across the system such as db connection<br/>
+                         or object configuration</li>
+<li>it is used to implementation caching ,logging.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Singleton Class</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; overflow: auto;">Public <span style="font-weight:bold;color:#7B0052;">class</span> Singleton <span style="font-weight:bold;color:#D3171B">{</span>
+            <span style="font-weight:bold;color:#7B0052;">private</span> <span style="font-weight:bold;color:#7B0052;">static</span> Singleton instance;
+            <span style="color:#3F7F5F">//private constructor
+        </span>    <span style="font-weight:bold;color:#7B0052;">private</span> Singleton() <span style="font-weight:bold;color:#D3171B">{</span><span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> Singleton getInstance() <span style="font-weight:bold;color:#D3171B">{</span>
+                <span style="font-weight:bold;color:#7B0052;">if</span> (instance == <span style="font-weight:bold;color:#7B0052;">null</span>) <span style="font-weight:bold;color:#D3171B">{</span>
+                    instance = <span style="font-weight:bold;color:#7B0052;">new</span> Singleton();
+                <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#7B0052;">return</span> instance;
+            <span style="font-weight:bold;color:#D3171B">}</span>
+        
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">void</span> Show() <span style="font-weight:bold;color:#D3171B">{</span>
+                System.out.println(<span style="color:#2A00FF">"verify Singleton"</span>);
+            <span style="font-weight:bold;color:#D3171B">}</span>
+        <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Here are the main points of Above code :</h3>
+<div class="col-12 px-0">
+<div class="row">
+<div class="col-md-6">
+<ul class="list-styled">
+<li>Singleton class have private constructor ,which prevent it from being<br/>
+                     instantialized from outside the class</li>
+<li>The getInstance() method is public static method that return only one <br/> instance of Singleton class.</li>
+<li>the instance variable is private and static that means it is accessible <br/>with getInstance() method only.</li>
+<li>if instance is null it will create new instance of sinleton otherwise return the instance it self</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;">Public <span style="font-weight:bold;color:#7B0052;">class</span> Singleton main() <span style="font-weight:bold;color:#D3171B">{</span>
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                Singleton object = Singleton.getInstance();
+                object.show(); <span style="color:#3F7F5F">//it will print value of show method with single instance
+        </span>    <span style="font-weight:bold;color:#D3171B">}</span>
+        <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Factory Design Pattern</h3>
+<p>The factory pattern is design pattern that provides a way to create objects <br/>without 
+            specifying the exact class of object that will be created.</p>
+</div>
+<div class="col-12 mb-4">
+<h3>key Feature of Factory Pattern :</h3>
+<div class="col-12 px-0">
+<div class="row">
+<div class="col-md-6">
+<ul class="list-styled">
+<li>it is independent of exact class ,so code is more flexible and easier to change.</li>
+<li>it allows the encapsulation</li>
+<li>make the code reusable</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">package</span> factoryPattern;
+
+
+            <span style="font-weight:bold;color:#7B0052;">interface</span> Ivechile <span style="font-weight:bold;color:#D3171B">{</span>
+                <span style="font-weight:bold;color:#7B0052;">void</span> drive();
+            <span style="font-weight:bold;color:#D3171B">}</span>
+            
+            <span style="font-weight:bold;color:#7B0052;">class</span> Car <span style="font-weight:bold;color:#7B0052;">implements</span> Ivechile <span style="font-weight:bold;color:#D3171B">{</span>
+                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">void</span> drive() <span style="font-weight:bold;color:#D3171B">{</span>
+                    System.out.println(<span style="color:#2A00FF">"Driving a Car"</span>);
+                <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#7B0052;">class</span> Truck <span style="font-weight:bold;color:#7B0052;">implements</span> Ivechile <span style="font-weight:bold;color:#D3171B">{</span>
+                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">void</span> drive() <span style="font-weight:bold;color:#D3171B">{</span>
+                    System.out.println(<span style="color:#2A00FF">"Driving a Truck"</span>);
+                <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#7B0052;">class</span> Bus <span style="font-weight:bold;color:#7B0052;">implements</span> Ivechile <span style="font-weight:bold;color:#D3171B">{</span>
+                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">void</span> drive() <span style="font-weight:bold;color:#D3171B">{</span>
+                    System.out.println(<span style="color:#2A00FF">"Driving a Bus"</span>);
+                <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span>
+            
+            <span style="font-weight:bold;color:#7B0052;">class</span> VechileFactory <span style="font-weight:bold;color:#D3171B">{</span>
+                <span style="font-weight:bold;color:#7B0052;">public</span> Ivechile getIvechile(String vechileType) <span style="font-weight:bold;color:#D3171B">{</span>
+                    <span style="font-weight:bold;color:#7B0052;">if</span> (vechileType.equalsIgnoreCase(<span style="color:#2A00FF">"car"</span>)) <span style="font-weight:bold;color:#D3171B">{</span>
+                        <span style="font-weight:bold;color:#7B0052;">return</span> <span style="font-weight:bold;color:#7B0052;">new</span> Car();
+                    <span style="font-weight:bold;color:#D3171B">}</span> <span style="font-weight:bold;color:#7B0052;">else</span> <span style="font-weight:bold;color:#7B0052;">if</span> (vechileType.equalsIgnoreCase(<span style="color:#2A00FF">"bus"</span>)) <span style="font-weight:bold;color:#D3171B">{</span>
+                        <span style="font-weight:bold;color:#7B0052;">return</span> <span style="font-weight:bold;color:#7B0052;">new</span> Bus();
+                    <span style="font-weight:bold;color:#D3171B">}</span> <span style="font-weight:bold;color:#7B0052;">else</span> <span style="font-weight:bold;color:#7B0052;">if</span> (vechileType.equalsIgnoreCase(<span style="color:#2A00FF">"truck"</span>)) <span style="font-weight:bold;color:#D3171B">{</span>
+                        <span style="font-weight:bold;color:#7B0052;">return</span> <span style="font-weight:bold;color:#7B0052;">new</span> Bus();
+                    <span style="font-weight:bold;color:#D3171B">}</span> <span style="font-weight:bold;color:#7B0052;">else</span> <span style="font-weight:bold;color:#D3171B">{</span>
+                        <span style="font-weight:bold;color:#7B0052;">return</span> <span style="font-weight:bold;color:#7B0052;">null</span>;
+                    <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> VechileFactoryMain <span style="font-weight:bold;color:#D3171B">{</span>
+                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                    VechileFactory vc = <span style="font-weight:bold;color:#7B0052;">new</span> VechileFactory();
+                    Ivechile vci = vc.getIvechile(<span style="color:#2A00FF">"car"</span>);
+                    vci.drive();
+                    Ivechile vci1 = vc.getIvechile(<span style="color:#2A00FF">"bus"</span>);
+                    vci1.drive();
+                    Ivechile vci2 = vc.getIvechile(<span style="color:#2A00FF">"truck"</span>);
+                    vci2.drive();
+            
+                <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<!-- ========================================================================== -->
+<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
+<!-- ========================================================================== -->
+<div class="col-12 my-5 pt-4">
+<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
+<h2 class="level-heading">Advanced Design Patterns, Cloud-Native Architecture &amp; Enterprise Systems (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
+<p class="text-secondary">CQRS &amp; Event Sourcing, defense-in-depth resiliency, Spring dynamic Strategy factories, Kubernetes Sidecar/Ambassador patterns, and Strangler Fig migrations.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Cloud-Native • Event Sourcing</span>
+<h3 class="text-dark font-weight-bold mb-3">1. CQRS (Command Query Responsibility Segregation) &amp; Event Sourcing Architecture.</h3>
+<p>In high-scale enterprise systems, traditional CRUD models where the same relational schema handles both complex business writes and reporting queries suffer from contention, indexing trade-offs, and lock saturation.</p>
+<h5 class="font-weight-bold text-dark mt-3">CQRS + Event Sourcing Architecture:</h5>
+<ul class="list-styled pl-4">
+<li><strong>Command Model (Write Side):</strong> Optimized for business logic invariants. Validates domain rules and appends immutable events (e.g. <code>OrderCreatedEvent</code>, <code>ItemAddedEvent</code>) to an append-only <strong>Event Store</strong>. Current state is never overwritten; it is reconstructed by replaying events.</li>
+<li><strong>Query Model (Read Side):</strong> Asynchronous event projectors consume events from the Event Store and populate denormalized, purpose-built read databases (e.g., Elasticsearch for text search, Redis for key-value lookups, PostgreSQL for relational views).</li>
+<li><strong>Trade-offs:</strong> Introduces <em>Eventual Consistency</em> (read models reflect writes with slight millisecond replication lag), event schema evolution challenges (upcasting), and snapshotting requirements for entities with thousands of events.</li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Resiliency Patterns • Stability</span>
+<h3 class="text-dark font-weight-bold mb-3">2. Defense-in-Depth Resiliency: Circuit Breaker, Bulkhead, Rate Limiter, and Retry Patterns.</h3>
+<p>Cascading failures in distributed systems happen when a slow or failing downstream dependency causes upstream callers to wait, exhausting threads and toppling the entire platform. Senior architects combine 4 orthogonal patterns:</p>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Failure Mode Addressed</th>
+<th>Core Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Circuit Breaker</strong></td>
+<td>Persistent downstream outage or high error rate</td>
+<td>Fails fast immediately (State: OPEN) to protect downstream and preserve caller latency</td>
+</tr>
+<tr>
+<td><strong>Bulkhead</strong></td>
+<td>Slow downstream service consuming all server threads</td>
+<td>Isolates thread pools or semaphores so Service A failure cannot exhaust threads needed for Service B</td>
+</tr>
+<tr>
+<td><strong>Rate Limiter</strong></td>
+<td>Traffic spikes, noisy neighbors, and DDoS attacks</td>
+<td>Enforces maximum calls per time window, rejecting excess traffic with HTTP 429</td>
+</tr>
+<tr>
+<td><strong>Retry with Backoff</strong></td>
+<td>Transient network glitches and momentary blips</td>
+<td>Retries failed requests using exponential backoff with randomized jitter to prevent thundering herds</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Spring Boot Design • Clean Code</span>
+<h3 class="text-dark font-weight-bold mb-3">3. Modern Strategy &amp; Factory Patterns via Spring Boot Dynamic Dependency Injection.</h3>
+<p>Senior Java developers eliminate brittle <code>switch-case</code> statements and <code>if-else</code> chains by leveraging Spring's built-in container injection:</p>
+<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;">public interface PaymentStrategy {
+    PaymentType getType();
+    PaymentResponse pay(PaymentRequest request);
+}
+
+@Service
+public class PaymentFactory {
+    private final Map&lt;PaymentType, PaymentStrategy&gt; strategyMap;
+
+    // Spring automatically injects ALL beans implementing PaymentStrategy!
+    public PaymentFactory(List&lt;PaymentStrategy&gt; strategies) {
+        this.strategyMap = strategies.stream()
+            .collect(Collectors.toMap(PaymentStrategy::getType, Function.identity()));
+    }
+
+    public PaymentStrategy getStrategy(PaymentType type) {
+        return Optional.ofNullable(strategyMap.get(type))
+            .orElseThrow(() -&gt; new UnsupportedOperationException("No strategy for: " + type));
+    }
+}</pre>
+<p class="mt-2">Adding a new payment provider (e.g. ApplePay) requires creating a new <code>@Component</code> implementing <code>PaymentStrategy</code>. <strong>Zero modifications to existing classes (Pure Open/Closed Principle)</strong>.</p>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Kubernetes Patterns • Mesh</span>
+<h3 class="text-dark font-weight-bold mb-3">4. Cloud-Native Pod Patterns: Sidecar, Ambassador, and Adapter Patterns in Kubernetes.</h3>
+<p>In containerized Kubernetes environments, multi-container pods implement three classic structural patterns:</p>
+<ul class="list-styled pl-4">
+<li><strong>Sidecar Pattern:</strong> Extends or enhances the main application container without modifying application source code. Example: Envoy proxy sidecar in Istio injecting mutual TLS (mTLS), Prometheus metric scraping, and distributed tracing headers.</li>
+<li><strong>Ambassador Pattern:</strong> Acts as a local proxy that abstracts connections to external services. The application talks to <code>localhost:6379</code>; the ambassador proxy handles sharding, failover, and routing to remote Redis clusters.</li>
+<li><strong>Adapter Pattern:</strong> Standardizes heterogeneous application interfaces. Example: an adapter container that reads proprietary log formats or metrics from the primary application container and exposes them in Prometheus standard format.</li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Reliable Messaging • Kafka</span>
+<h3 class="text-dark font-weight-bold mb-3">5. Transactional Outbox Pattern &amp; Idempotent Consumer Pattern in Event-Driven Architecture.</h3>
+<p>Asynchronous microservice communication requires guaranteed delivery and processing without duplicates:</p>
+<ul class="list-styled pl-4">
+<li><strong>The Outbox Pattern:</strong> Eliminates the dual-write bug when saving to database and publishing to Apache Kafka. The event is persisted into an <code>outbox</code> database table inside the same local ACID transaction. A Debezium CDC pipeline tails the transaction log to stream messages to Kafka.</li>
+<li><strong>The Idempotent Consumer Pattern:</strong> Because network partitions cause brokers to deliver messages more than once (At-Least-Once delivery), consumers must be strictly idempotent:
+                <br/>1. Unique message ID check against an <code>idempotency_keys</code> table.
+                <br/>2. Conditional database updates (e.g. <code>UPDATE orders SET status = 'PAID' WHERE id = ? AND status = 'PENDING'</code>).
+                <br/>3. Natural idempotency: setting a state rather than incrementing a balance.
+              </li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Legacy Migration • Zero Downtime</span>
+<h3 class="text-dark font-weight-bold mb-3">6. The Strangler Fig Pattern: Incrementally Migrating Monoliths to Microservices Without Big-Bang Risk.</h3>
+<p>Big-Bang rewrites of multi-million-line legacy systems fail over 80% of the time. The <strong>Strangler Fig Pattern</strong> (inspired by the Australian strangler fig tree that envelops and replaces its host tree) migrates systems iteratively over 12-24 months:</p>
+<ol class="pl-4 text-secondary">
+<li><strong>Phase 1 (Interception):</strong> Place an API Gateway (Envoy/Kong) in front of the legacy monolith. All user traffic flows through the gateway to the monolith unchanged.</li>
+<li><strong>Phase 2 (Carve Out):</strong> Select a discrete business domain (e.g., Notification or Inventory). Build a modern microservice implementing this domain.</li>
+<li><strong>Phase 3 (Data Synchronization):</strong> Use CDC (Change Data Capture) or dual-writing to synchronize data bi-directionally between monolith and microservice databases.</li>
+<li><strong>Phase 4 (Traffic Shift):</strong> Route 5% → 50% → 100% of the target API path (e.g. <code>/api/notifications/*</code>) to the new microservice via the Gateway.</li>
+<li><strong>Phase 5 (Decommission):</strong> Once verified in production, delete the legacy code from the monolith. Repeat for the next domain until the monolith disappears.</li>
+</ol>
+</div>
+</div>
+</div>
+
+<div class="t-practice-section t-prep-qa-section">
+<div class="t-practice-header">
+<div>
+<h3 style="margin:0 0 4px;font-weight:800;">Design Patterns Preparation Questions</h3>
+<p style="margin:0;font-size:0.9rem;">Creational, structural, behavioral, and distributed system patterns.</p>
+</div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
+<span class="t-practice-badge">5 Prep Qs</span>
+</div>
+</div>
+<div class="t-practice-grid">
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">1. How do you implement a thread-safe, reflection-proof Singleton?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">An enum Singleton (enum Config { INSTANCE; }) is the cleanest approach—thread-safe, serialization-safe, and reflection-proof. Alternatively, use Double-Checked Locking with a volatile instance field.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">2. Factory Method vs Abstract Factory vs Builder?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Factory Method creates one product via a subclass/method. Abstract Factory creates families of related objects. Builder constructs complex objects step-by-step with readable fluent parameters and validation before build().</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">3. Strategy vs State pattern?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Both use composition and polymorphism. Strategy lets the client choose/swap an algorithm externally (e.g., PaymentStrategy). State allows an object to alter its behavior internally as its state transitions (e.g., OrderState).</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">4. Decorator vs Proxy pattern?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Decorator adds new responsibilities/behaviors dynamically by wrapping an object (e.g., BufferedInputStream). Proxy controls access to an object (e.g., Spring AOP transactional proxy, lazy loading, rate limiting).</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">5. Explain the Circuit Breaker pattern in microservices.</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Prevents cascading failures when a downstream service is unhealthy. It transitions between Closed (normal), Open (fail-fast after threshold), and Half-Open (probe a few requests to test recovery).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /section -->
+<!-- related course -->
+<section class="section pt-0">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title">Related Course</h2>
+</div>
+</div>
+<div class="row justify-content-center">
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">Basic Java</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">Basic Java</h4>
+</a>
+<p class="card-text mb-4"> All basic level question for java covered in this section</p>
+<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">OOP Concept</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">OOP Concept</h4>
+</a>
+<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
+<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">Multithreading</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">Multithreading</h4>
+</a>
+<p class="card-text mb-4"> All multi-threading level questions such as thread ,process,synchronization.</p>
+<a class="btn btn-primary btn-sm" href="multithreding.html">Visit</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /related course -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook &amp; Profile</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="about.html">About Prashant Kumar Jha</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<!-- /footer -->
+<!-- jQuery -->
+<script src="plugins/jQuery/jquery.min.js"></script>
+<!-- Bootstrap JS -->
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick slider -->
+<script src="plugins/slick/slick.min.js"></script>
+<!-- aos -->
+<script src="plugins/aos/aos.js"></script>
+<!-- venobox popup -->
+<script src="plugins/venobox/venobox.min.js"></script>
+<!-- filter -->
+<script src="plugins/filterizr/jquery.filterizr.min.js"></script>
+<!-- google map -->
+<!-- Main Script -->
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script></body>
+</html>

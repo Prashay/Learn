@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<!-- Basic Page Needs
+	================================================== -->
+<meta charset="utf-8"/>
+<title>Learn</title>
+<!-- Mobile Specific Metas
+	================================================== -->
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Construction Html5 Template" name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- ** Plugins Needed for the Project ** -->
+<!-- Bootstrap -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<!-- slick slider -->
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<!-- themefy-icon -->
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<!-- animation css -->
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<!-- aos -->
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<!-- venobox popup -->
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+<!--Favicon-->
+
+
+
+
+
+<link href="/site.webmanifest" rel="manifest"/>
+
+<meta content="#da532c" name="msapplication-TileColor"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook
+        </a>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="t-topic-hero">
+<div class="t-container">
+<div class="t-topic-hero-card">
+<div class="t-breadcrumb">
+<a href="index.html">Home</a>
+<span>/</span>
+<a href="index.html">Tracks</a>
+<span>/</span>
+<span>Databases &amp; Search Track</span>
+</div>
+<h1 class="t-topic-h1">Databases &amp; Search Track<span class="t-hero-dot">.</span></h1>
+<p class="t-topic-sub">Relational, NoSQL, and full-text search engines for scalable systems.</p>
+<div class="t-page-filter-bar">
+<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+</div>
+</div>
+</div>
+</section>
+<!-- /page title -->
+<!-- section -->
+<section class="section-sm">
+<div class="container">
+
+<!-- course info -->
+<div class="row align-items-center mb-5">
+<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
+<h2>Database Interview</h2>
+</div>
+<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
+<ul class="list-inline text-xl-center">
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-book text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">COURSES</h6>
+<p class="mb-0">06 Month</p>
+</div>
+</div>
+</li>
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">DURATION</h6>
+<p class="mb-0">03 Hours</p>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="col-12 mt-4 order-4">
+<div class="border-bottom border-primary"></div>
+</div>
+</div>
+<!-- course details -->
+<div class="row">
+<!-- SECTION 1: BASIC & CORE -->
+<div class="col-12 mb-4">
+<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
+<h2 class="level-heading">Database Systems Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
+<p class="text-secondary">Core relational principles, NoSQL models, ACID transactions, and indexing basics.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<h3>1. Relational (SQL) vs NoSQL: Architectural Decision Matrix</h3>
+<p><strong>Relational (PostgreSQL/MySQL):</strong> Best for structured data, multi-table transactions, strict foreign-key integrity, and financial ledgers.<br/>
+<strong>NoSQL (MongoDB/DynamoDB):</strong> Best for flexible unstructured document schemas, horizontal partition scaling, high-frequency IoT streaming, and rapid schema evolution.</p>
+</div>
+<div class="col-12 mb-4">
+<h3>2. The ACID Properties in Database Transactions</h3>
+<ul class="list-styled pl-4">
+<li><strong>Atomicity:</strong> All operations in a transaction succeed, or the entire transaction rolls back.</li>
+<li><strong>Consistency:</strong> The database transitions from one valid state to another, upholding all constraints.</li>
+<li><strong>Isolation:</strong> Concurrent transactions execute without interfering with each other (Read Committed, Repeatable Read, Serializable).</li>
+<li><strong>Durability:</strong> Once committed, updates persist permanently even during sudden power failure (via Write-Ahead Log).</li>
+</ul>
+</div>
+<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
+<div class="col-12 my-5 pt-4">
+<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
+<h2 class="level-heading">Advanced Database Architecture &amp; Distributed Systems <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
+<p class="text-secondary">Sharding, Read Replicas, CAP/PACELC theorems, Connection Pooling, and Zero-Downtime Schema Migrations.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Scalability • High Availability</span>
+<h3 class="text-dark font-weight-bold mb-3">1. Database Sharding vs Read Replication: Trade-offs &amp; Pitfalls.</h3>
+<ul class="list-styled pl-4">
+<li><strong>Read Replication:</strong> One master node handles writes and streams logs to multiple read replicas. <em>Pitfall:</em> Replication Lag causes dirty reads (user saves profile, refreshes immediately, and sees old data). Solution: Route writes and reads-after-write to the primary node for 5 seconds.</li>
+<li><strong>Sharding:</strong> Horizontally partitions data rows across multiple independent database servers based on a shard key. <em>Pitfall:</em> Cross-shard transactions and cross-shard queries become slow and complex.</li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Distributed Systems • Theory</span>
+<h3 class="text-dark font-weight-bold mb-3">2. CAP Theorem vs PACELC Theorem in Modern Distributed Data Stores.</h3>
+<p>The CAP Theorem (Consistency, Availability, Partition Tolerance) only describes behavior <em>during network partitions</em>. The <strong>PACELC Theorem</strong> extends it to describe normal operating latency:</p>
+<p class="font-italic text-secondary">"If there is a <strong>Partition (P)</strong>, trade off <strong>Availability (A)</strong> vs <strong>Consistency (C)</strong>; <strong>Else (E)</strong>, trade off <strong>Latency (L)</strong> vs <strong>Consistency (C)</strong>."</p>
+<p>Examples: MongoDB is <code>PC/EC</code> (prefers consistency in both partition and normal states); DynamoDB is <code>PA/EL</code> (prefers availability and low latency over strict consistency).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /section -->
+<!-- related course -->
+<section class="section pt-0">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title">Related Course</h2>
+</div>
+</div>
+<div class="row justify-content-center">
+<div class="col-lg-3 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="SQL" class="card-img-top rounded-0" src="images/courses/course-2.jpg"/>
+<div class="card-body">
+<h4 class="card-title">SQL</h4>
+<p class="card-text mb-4">Queries, Window Functions, Indexing, and EXPLAIN plans.</p>
+<a class="btn btn-primary btn-sm" href="sql.html">Visit Track</a>
+</div>
+</div>
+</div>
+<div class="col-lg-3 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="PostgreSQL" class="card-img-top rounded-0" src="images/courses/course-5.jpg"/>
+<div class="card-body">
+<h4 class="card-title">PostgreSQL</h4>
+<p class="card-text mb-4">MVCC, Vacuum, JSONB, GIN/BRIN indexes, and PgBouncer.</p>
+<a class="btn btn-primary btn-sm" href="postgresql.html">Visit Track</a>
+</div>
+</div>
+</div>
+<div class="col-lg-3 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="MongoDB" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
+<div class="card-body">
+<h4 class="card-title">MongoDB</h4>
+<p class="card-text mb-4">Replica sets, Sharding, WiredTiger, and Aggregations.</p>
+<a class="btn btn-primary btn-sm" href="mongodb.html">Visit Track</a>
+</div>
+</div>
+</div>
+<div class="col-lg-3 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="Elasticsearch" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
+<div class="card-body">
+<h4 class="card-title">Elasticsearch</h4>
+<p class="card-text mb-4">Inverted index, Lucene segments, ILM, and search_after.</p>
+<a class="btn btn-primary btn-sm" href="elasticsearch.html">Visit Track</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /related course -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook &amp; Profile</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="about.html">About Prashant Kumar Jha</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<!-- /footer -->
+<!-- jQuery -->
+<script src="plugins/jQuery/jquery.min.js"></script>
+<!-- Bootstrap JS -->
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick slider -->
+<script src="plugins/slick/slick.min.js"></script>
+<!-- aos -->
+<script src="plugins/aos/aos.js"></script>
+<!-- venobox popup -->
+<script src="plugins/venobox/venobox.min.js"></script>
+<!-- filter -->
+<script src="plugins/filterizr/jquery.filterizr.min.js"></script>
+<!-- google map -->
+<!-- Main Script -->
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script></body>
+</html>

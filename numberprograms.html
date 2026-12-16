@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>Number Programming Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Number Programming Interview Questions Interview Preparation" name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook
+        </a>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="t-topic-hero">
+<div class="t-container">
+<div class="t-topic-hero-card">
+<div class="t-breadcrumb">
+<a href="index.html">Home</a>
+<span>/</span>
+<a href="programmin.html">Programs</a>
+<span>/</span>
+<span>Number &amp; Bitwise Programs</span>
+</div>
+<h1 class="t-topic-h1">Number &amp; Bitwise Programs<span class="t-hero-dot">.</span></h1>
+<p class="t-topic-sub">Primes, Fibonacci, bit manipulation, and mathematical interview logic.</p>
+<div class="t-page-filter-bar">
+<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+</div>
+</div>
+</div>
+</section>
+<!-- /page title -->
+<!-- section -->
+<section class="section-sm">
+<div class="container">
+<!-- course info -->
+<div class="row align-items-center mb-5">
+<div class="col-xl-4 order-1 col-sm-6 mb-4 mb-xl-0">
+<h2>Number Programming Interview Questions</h2>
+</div>
+<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
+<ul class="list-inline text-xl-center">
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-book text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">TRACK</h6>
+<p class="mb-0">Interview Coding</p>
+</div>
+</div>
+</li>
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">TARGET</h6>
+<p class="mb-0">Developer • Lead 2026</p>
+</div>
+</div>
+</li>
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-pulse text-success icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">COMPILER</h6>
+<p class="mb-0">Interactive • Editable</p>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="col-12 mt-4 order-4">
+<div class="border-bottom border-primary"></div>
+</div>
+</div>
+<!-- course details -->
+<div class="row">
+<!-- SECTION 1: BASIC & CORE -->
+<div class="col-12 mb-4">
+<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL INTERVIEW PROGRAMS</div>
+<h2 class="level-heading">Core Number Theory &amp; Mathematical Algorithms <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
+<p class="text-secondary">Essential math, prime factorization, digit extraction, and 32-bit overflow guards.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Primality &amp; Factoring</span>
+<h3 class="text-dark font-weight-bold mb-3">Program 1: Prime Number Verification in O(sqrt(N))</h3>
+<div class="answer-content">
+<p>Skips multiples of 2 and 3 and iterates only $6k pm 1$ numbers up to $sqrt{N}$.</p>
+<pre><code class="language-java">public class PrimeChecker {
+    public static boolean isPrime(int n) {
+        if (n &lt;= 1) return false;
+        if (n &lt;= 3) return true;
+        if (n % 2 == 0 || n % 3 == 0) return false;
+        
+        for (int i = 5; i * i &lt;= n; i += 6) {
+            if (n % i == 0 || n % (i + 2) == 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        int[] numbers = {2, 17, 29, 49, 97, 100};
+        for (int n : numbers) {
+            System.out.println(n + " is prime? " + isPrime(n));
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Overflow Guard</span>
+<h3 class="text-dark font-weight-bold mb-3">Program 2: Reverse 32-bit Signed Integer with Overflow Guard (LeetCode 7)</h3>
+<div class="answer-content">
+<p>Prevents 32-bit signed overflow when reversing an integer.</p>
+<pre><code class="language-java">public class ReverseInteger {
+    public static int reverse(int x) {
+        int rev = 0;
+        while (x != 0) {
+            int pop = x % 10;
+            x /= 10;
+            if (rev &gt; Integer.MAX_VALUE / 10 || (rev == Integer.MAX_VALUE / 10 &amp;&amp; pop &gt; 7)) return 0;
+            if (rev &lt; Integer.MIN_VALUE / 10 || (rev == Integer.MIN_VALUE / 10 &amp;&amp; pop &lt; -8)) return 0;
+            rev = rev * 10 + pop;
+        }
+        return rev;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Reverse 12345: " + reverse(12345));
+        System.out.println("Reverse -9876: " + reverse(-9876));
+        System.out.println("Reverse overflow (1534236469): " + reverse(1534236469));
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> HashMap Complement</span>
+<h3 class="text-dark font-weight-bold mb-3">Program 3: Two Sum in O(N) using Single-Pass HashMap (LeetCode 1)</h3>
+<div class="answer-content">
+<p>The #1 most frequently asked interview question worldwide. Looks up complement in $O(1)$ time.</p>
+<pre><code class="language-java">import java.util.*;
+
+public class TwoSum {
+    public static int[] twoSum(int[] nums, int target) {
+        Map<integer, integer=""> map = new HashMap&lt;&gt;();
+        for (int i = 0; i &lt; nums.length; i++) {
+            int complement = target - nums[i];
+            if (map.containsKey(complement)) {
+                return new int[]{map.get(complement), i};
+            }
+            map.put(nums[i], i);
+        }
+        throw new IllegalArgumentException("No two sum solution found");
+    }
+
+    public static void main(String[] args) {
+        int[] nums = {2, 7, 11, 15};
+        int target = 9;
+        int[] res = twoSum(nums, target);
+        System.out.println("Indices for target " + target + ": [" + res[0] + ", " + res[1] + "]");
+    }
+}</integer,></code></pre>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Bitwise Logic</span>
+<h3 class="text-dark font-weight-bold mb-3">Program 4: Check if Number is Power of Two without Loops</h3>
+<div class="answer-content">
+<p>Uses the fundamental property that a power of two has exactly one set bit: <code>(n &gt; 0) &amp;&amp; ((n &amp; (n - 1)) == 0)</code>.</p>
+<pre><code class="language-java">public class PowerOfTwo {
+    public static boolean isPowerOfTwo(int n) {
+        return n &gt; 0 &amp;&amp; (n &amp; (n - 1)) == 0;
+    }
+
+    public static void main(String[] args) {
+        int[] testValues = {1, 2, 16, 18, 64, 100, 1024};
+        for (int v : testValues) {
+            System.out.println(v + " is power of 2? " + isPowerOfTwo(v));
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
+<div class="col-12 my-5 pt-4">
+<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; RECENTLY ASKED (2026 EDITION)</div>
+<h2 class="level-heading">Advanced Bitwise Manipulation &amp; Algorithmic Math (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
+<p class="text-secondary">Bit frequency masks, cycle detection in numbers, and factorial prime factor counting.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag"><i class="ti-star mr-1"></i> Bitwise Mastery</span>
+<h3 class="text-dark font-weight-bold mb-3">Advance Q1 (2026): Find Single Number where other elements appear 3 times (LeetCode 137)</h3>
+<div class="answer-content">
+<p>Tracks bit frequencies using two 32-bit registers (<code>ones</code> and <code>twos</code>) modulo 3 without additional array memory.</p>
+<pre><code class="language-java">public class SingleNumberII {
+    public static int singleNumber(int[] nums) {
+        int ones = 0, twos = 0;
+        for (int n : nums) {
+            ones = (ones ^ n) &amp; ~twos;
+            twos = (twos ^ n) &amp; ~ones;
+        }
+        return ones;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {2, 2, 3, 2};
+        System.out.println("Single unique number: " + singleNumber(arr));
+        int[] arr2 = {0, 1, 0, 1, 0, 1, 99};
+        System.out.println("Single unique number in arr2: " + singleNumber(arr2));
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag"><i class="ti-star mr-1"></i> Cycle Detection in Math</span>
+<h3 class="text-dark font-weight-bold mb-3">Advance Q2 (2026): Happy Number via Floyd's Tortoise &amp; Hare (LeetCode 202)</h3>
+<div class="answer-content">
+<p>Detects number cycles in $O(1)$ space without requiring a HashSet by applying fast &amp; slow pointer cycle detection.</p>
+<pre><code class="language-java">public class HappyNumber {
+    public static boolean isHappy(int n) {
+        int slow = n;
+        int fast = getNext(n);
+        while (fast != 1 &amp;&amp; slow != fast) {
+            slow = getNext(slow);
+            fast = getNext(getNext(fast));
+        }
+        return fast == 1;
+    }
+
+    private static int getNext(int n) {
+        int sum = 0;
+        while (n &gt; 0) {
+            int d = n % 10;
+            n /= 10;
+            sum += d * d;
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("19 is happy number? " + isHappy(19)); // true (19 -&gt; 82 -&gt; 68 -&gt; 100 -&gt; 1)
+        System.out.println("2 is happy number? " + isHappy(2));   // false (falls into cycle)
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag"><i class="ti-star mr-1"></i> Combinatorics &amp; Factors</span>
+<h3 class="text-dark font-weight-bold mb-3">Advance Q3 (2026): Count Trailing Zeroes in Factorial of N in O(log5(N)) (LeetCode 172)</h3>
+<div class="answer-content">
+<p>Avoids calculating the astronomically large factorial by counting the total factors of 5: $lfloor N/5 
+floor + lfloor N/25 
+floor + lfloor N/125 
+floor + dots$</p>
+<pre><code class="language-java">public class FactorialTrailingZeroes {
+    public static int trailingZeroes(int n) {
+        int count = 0;
+        while (n &gt;= 5) {
+            count += n / 5;
+            n /= 5;
+        }
+        return count;
+    }
+
+    public static void main(String[] args) {
+        int[] inputs = {5, 10, 25, 100, 1000};
+        for (int n : inputs) {
+            System.out.println("Trailing zeroes in " + n + "! = " + trailingZeroes(n));
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+
+<div class="t-practice-section t-prep-qa-section">
+<div class="t-practice-header">
+<div>
+<h3 style="margin:0 0 4px;font-weight:800;">Number &amp; Bitwise Preparation Questions</h3>
+<p style="margin:0;font-size:0.9rem;">Bit manipulation, math tricks, and complexity analysis.</p>
+</div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
+<span class="t-practice-badge">5 Prep Qs</span>
+</div>
+</div>
+<div class="t-practice-grid">
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">1. How do you check if a number is a power of 2 in O(1)?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">n &gt; 0 &amp;&amp; (n &amp; (n - 1)) == 0. A power of 2 has exactly one set bit, so n &amp; (n - 1) clears it to 0.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">2. How do you find the single non-duplicate element when all others appear twice?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">XOR all elements together. Since a ^ a = 0 and a ^ 0 = a, all pairs cancel out in O(n) time and O(1) space.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">3. Why does Sieve of Eratosthenes run in O(n log log n)?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Starting from p*p for each prime p &lt;= sqrt(n) and marking multiples avoids redundant work over composite factors.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">4. How do you count trailing zeros in n! without computing the factorial?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Count factors of 5: sum(n / 5 + n / 25 + n / 125 + ...), because factors of 2 always outnumber factors of 5.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">5. How do you swap two numbers without a temp variable?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Using XOR: a = a ^ b; b = a ^ b; a = a ^ b; (note: check a != b if operating on array indices).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /section -->
+<!-- related course -->
+<section class="section pt-0">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title">Related Programming Tracks</h2>
+</div>
+</div>
+<div class="row justify-content-center">
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="String Programs" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="Stringprograms.html">String</a></li>
+</ul>
+<a href="Stringprograms.html"><h4 class="card-title">String Programs</h4></a>
+<p class="card-text mb-4">Anagrams, Sliding Window, Palindromic substrings, and compression.</p>
+<a class="btn btn-primary btn-sm" href="Stringprograms.html">Practice</a>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="Number Programs" class="card-img-top rounded-0" src="images/courses/course-5.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="numberprograms.html">Number</a></li>
+</ul>
+<a href="numberprograms.html"><h4 class="card-title">Number Programs</h4></a>
+<p class="card-text mb-4">Two Sum, Bit Manipulation, Primes, Reversals, and Math algorithms.</p>
+<a class="btn btn-primary btn-sm" href="numberprograms.html">Practice</a>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="Java8 Programs" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="java8programs.html">Java 8</a></li>
+</ul>
+<a href="java8programs.html"><h4 class="card-title">Java 8 Streams</h4></a>
+<p class="card-text mb-4">Stream API, Collectors, Lambdas, GroupingBy, and Virtual Threads.</p>
+<a class="btn btn-primary btn-sm" href="java8programs.html">Practice</a>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="Topicwise Programs" class="card-img-top rounded-0" src="images/courses/course-7.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="topicwiseprogram.html">DSA</a></li>
+</ul>
+<a href="topicwiseprogram.html"><h4 class="card-title">Topicwise Programs</h4></a>
+<p class="card-text mb-4">LinkedList, Trees BFS/DFS, LRU Cache, Heap, and Dynamic Programming.</p>
+<a class="btn btn-primary btn-sm" href="topicwiseprogram.html">Practice</a>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="Spring Boot" class="card-img-top rounded-0" src="images/courses/course-2.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="springboot.html">SpringBoot</a></li>
+</ul>
+<a href="springboot.html"><h4 class="card-title">Spring Boot Coding</h4></a>
+<p class="card-text mb-4">Custom Validators, Global Exception Handlers, Rate Limiters, REST.</p>
+<a class="btn btn-primary btn-sm" href="springboot.html">Practice</a>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="Array Programs" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="ArrayPrograms.html">Array</a></li>
+</ul>
+<a href="ArrayPrograms.html"><h4 class="card-title">Array Programs</h4></a>
+<p class="card-text mb-4">Rotations, Subarray Sums, Sorting, and Two-pointer array algorithms.</p>
+<a class="btn btn-primary btn-sm" href="ArrayPrograms.html">Practice</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /related course -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook &amp; Profile</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="about.html">About Prashant Kumar Jha</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script></body>
+</html>

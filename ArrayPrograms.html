@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<!-- Basic Page Needs
+	================================================== -->
+<meta charset="utf-8"/>
+<title>Learn</title>
+<!-- Mobile Specific Metas
+	================================================== -->
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Construction Html5 Template" name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- ** Plugins Needed for the Project ** -->
+<!-- Bootstrap -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<!-- slick slider -->
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<!-- themefy-icon -->
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<!-- animation css -->
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<!-- aos -->
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<!-- venobox popup -->
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+<!--Favicon-->
+
+
+
+
+
+
+<meta content="#da532c" name="msapplication-TileColor"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook
+        </a>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="t-topic-hero">
+<div class="t-container">
+<div class="t-topic-hero-card">
+<div class="t-breadcrumb">
+<a href="index.html">Home</a>
+<span>/</span>
+<a href="programmin.html">Programs</a>
+<span>/</span>
+<span>Array Coding Programs</span>
+</div>
+<h1 class="t-topic-h1">Array Coding Programs<span class="t-hero-dot">.</span></h1>
+<p class="t-topic-sub">Two pointers, sliding window, prefix sums, and in-place array transformations.</p>
+<div class="t-page-filter-bar">
+<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+</div>
+</div>
+</div>
+</section>
+<!-- /page title -->
+<!-- section -->
+<section class="section-sm">
+<div class="container">
+<!-- course info -->
+<div class="row align-items-center mb-5">
+<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
+<h2>Array Programs</h2>
+</div>
+<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
+<ul class="list-inline text-xl-center">
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-book text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">COURSES</h6>
+<p class="mb-0">03 Month</p>
+</div>
+</div>
+</li>
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">DURATION</h6>
+<p class="mb-0">03 Hours</p>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<!-- border -->
+<div class="col-12 mt-4 order-4">
+<div class="border-bottom border-primary"></div>
+</div>
+</div>
+<!-- course details -->
+<div class="row">
+<div class="col-12 mb-4">
+<h3>Integer Array Sorting using loop</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> ArraySorting <span style="font-weight:bold;color:#D3171B">{</span>
+              <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                <span style="font-weight:bold;color:#7B0052;">int</span> array[] = <span style="font-weight:bold;color:#D3171B">{</span>10,8,14,23,18<span style="font-weight:bold;color:#D3171B">}</span>;
+                <span style="font-weight:bold;color:#7B0052;">int</span> length = array.length;
+                <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; array.length; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                  <span style="font-weight:bold;color:#7B0052;">int</span> temp = 0;
+                  <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> j = i + 1; j &lt; array.length; j++) <span style="font-weight:bold;color:#D3171B">{</span>
+                    <span style="font-weight:bold;color:#7B0052;">if</span> (array[i] &gt; array[j]) <span style="font-weight:bold;color:#D3171B">{</span>
+                      temp = array[i];
+                      array[i] = array[j];
+                      array[j] = temp;
+                    <span style="font-weight:bold;color:#D3171B">}</span>
+                  <span style="font-weight:bold;color:#D3171B">}</span>
+                  System.out.print(array[i] + <span style="color:#2A00FF">" "</span>);
+                <span style="font-weight:bold;color:#D3171B">}</span>
+              <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Integer Array Sorting and duplicate removal without
+            loop(Collection)</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
+                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
+                   <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                      <span style="font-weight:bold;color:#7B0052;">int</span> arr[]= <span style="font-weight:bold;color:#D3171B">{</span>10,30,20,40,50,10,40,50,60,68<span style="font-weight:bold;color:#D3171B">}</span>;
+                      Set st = <span style="font-weight:bold;color:#7B0052;">new</span> TreeSet();
+                      <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; arr.length; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                         st.add(arr[i]);
+                      <span style="font-weight:bold;color:#D3171B">}</span>
+                      System.out.println(st);
+                   <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Program to print alternate shorting Array</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> AlternateSort <span style="font-weight:bold;color:#D3171B">{</span>
+              <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                 <span style="font-weight:bold;color:#7B0052;">int</span> arr[] = <span style="font-weight:bold;color:#D3171B">{</span>3, 7, 5, 9, 10,54,30<span style="font-weight:bold;color:#D3171B">}</span>;
+                <span style="font-weight:bold;color:#7B0052;">int</span> n = arr.length;
+                alternateSortmethod(arr, n);
+              <span style="font-weight:bold;color:#D3171B">}</span>
+              <span style="font-weight:bold;color:#7B0052;">private</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> alternateSortmethod(<span style="font-weight:bold;color:#7B0052;">int</span> ar[], <span style="font-weight:bold;color:#7B0052;">int</span> n) <span style="font-weight:bold;color:#D3171B">{</span>
+                Arrays.sort(ar);
+                <span style="font-weight:bold;color:#7B0052;">int</span> i = 0;
+                <span style="font-weight:bold;color:#7B0052;">int</span> j = n - 1;
+                <span style="font-weight:bold;color:#7B0052;">while</span> (i &lt; j) <span style="font-weight:bold;color:#D3171B">{</span>
+                  System.out.print(ar[i++] + <span style="color:#2A00FF">" "</span>);
+                  System.out.print(ar[j--] + <span style="color:#2A00FF">" "</span>);
+                <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#7B0052;">if</span> (n % 2 != 0) <span style="font-weight:bold;color:#D3171B">{</span>
+                  System.out.print(ar[i]);
+                <span style="font-weight:bold;color:#D3171B">}</span>
+              <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Program to print 2nd highest element from array</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
+              <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                <span style="font-weight:bold;color:#7B0052;">int</span> arr []= <span style="font-weight:bold;color:#D3171B">{</span>12,1,3,11,5,7,8<span style="font-weight:bold;color:#D3171B">}</span>;
+                <span style="font-weight:bold;color:#7B0052;">int</span> length = arr.length;
+                <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; length; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                  <span style="font-weight:bold;color:#7B0052;">int</span> temp = 0;
+                  <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> j = i + 1; j &lt; length; j++) <span style="font-weight:bold;color:#D3171B">{</span>
+                    <span style="font-weight:bold;color:#7B0052;">if</span> (arr[i] &gt; arr[j]) <span style="font-weight:bold;color:#D3171B">{</span>
+                      temp = arr[i];
+                      arr[i] = arr[j];
+                      arr[j] = temp;
+                    <span style="font-weight:bold;color:#D3171B">}</span>
+                  <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#D3171B">}</span>
+                System.out.println(<span style="color:#2A00FF">"2nd highest element = "</span> +
+                  arr[length - 2]);
+              <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>print the pairs from array having sum n</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
+              <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                Scanner sc = <span style="font-weight:bold;color:#7B0052;">new</span> Scanner(System.in);
+                System.out.println(<span style="color:#2A00FF">" Enter the sum "</span>);
+                <span style="font-weight:bold;color:#7B0052;">int</span> sum = sc.nextInt();
+                <span style="font-weight:bold;color:#7B0052;">int</span> arr []= <span style="font-weight:bold;color:#D3171B">{</span>12,1,2,11,6,7,8,5<span style="font-weight:bold;color:#D3171B">}</span>;
+                LinkedHashSet &lt; Integer &gt; st =
+                  <span style="font-weight:bold;color:#7B0052;">new</span> LinkedHashSet &lt; Integer &gt; ();
+                <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; arr.length; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                  <span style="font-weight:bold;color:#7B0052;">int</span> temp = sum - arr[i];
+                  <span style="font-weight:bold;color:#7B0052;">if</span> (st.contains(temp)) <span style="font-weight:bold;color:#D3171B">{</span>
+                    System.out.println(<span style="color:#2A00FF">" the pairs are "</span> + <span style="color:#2A00FF">"["</span> + arr[i] +
+                      <span style="color:#2A00FF">" , "</span> + temp + <span style="color:#2A00FF">"]"</span>);
+                  <span style="font-weight:bold;color:#D3171B">}</span>
+                  st.add(arr[i]);
+                <span style="font-weight:bold;color:#D3171B">}</span>
+              <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Reverse Array using Loop </h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> RevArr <span style="font-weight:bold;color:#D3171B">{</span>
+              <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                 <span style="font-weight:bold;color:#7B0052;">int</span> arr[ ]=<span style="font-weight:bold;color:#D3171B">{</span>10,30,20,40,50<span style="font-weight:bold;color:#D3171B">}</span>;
+                <span style="font-weight:bold;color:#7B0052;">int</span> length = arr.length();
+                <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = length - 1; i &gt;= 0; i--) <span style="font-weight:bold;color:#D3171B">{</span>
+                  System.out.println(arr[i] + <span style="color:#2A00FF">" "</span>);
+                <span style="font-weight:bold;color:#D3171B">}</span>
+              <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Program to merge two array ,sort it and remove duplicate from
+            it without sort method</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
+                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
+                   <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                      <span style="font-weight:bold;color:#7B0052;">int</span> a[]= <span style="font-weight:bold;color:#D3171B">{</span>4,5,7,8,13,22<span style="font-weight:bold;color:#D3171B">}</span>;
+                      <span style="font-weight:bold;color:#7B0052;">int</span> b[]= <span style="font-weight:bold;color:#D3171B">{</span>24,13,28,30,29<span style="font-weight:bold;color:#D3171B">}</span>;
+                
+                      <span style="color:#3F7F5F">//merge array
+                </span>      <span style="font-weight:bold;color:#7B0052;">int</span> arr[] = mergeArr(a, b);
+                      <span style="color:#3F7F5F">//short array
+                </span>      <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; arr.length; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                         <span style="font-weight:bold;color:#7B0052;">int</span> temp = 0;
+                         <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> j = i + 1; j &lt; arr.length; j++) <span style="font-weight:bold;color:#D3171B">{</span>
+                            <span style="font-weight:bold;color:#7B0052;">if</span> (arr[i] &gt; arr[j]) <span style="font-weight:bold;color:#D3171B">{</span>
+                               temp = arr[i];
+                               arr[i] = arr[j];
+                               arr[j] = temp;
+                            <span style="font-weight:bold;color:#D3171B">}</span>
+                         <span style="font-weight:bold;color:#D3171B">}</span>
+                      <span style="font-weight:bold;color:#D3171B">}</span>
+                      <span style="color:#3F7F5F">//remove duplicate
+                </span>      <span style="font-weight:bold;color:#7B0052;">int</span> len = arr.length;
+                      <span style="font-weight:bold;color:#7B0052;">int</span> j = 0;
+                      <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; len - 1; i++)
+                         <span style="font-weight:bold;color:#7B0052;">if</span> (arr[i] != arr[i + 1]) <span style="font-weight:bold;color:#D3171B">{</span>
+                            arr[j++] = arr[i];
+                         <span style="font-weight:bold;color:#D3171B">}</span>
+                   <span style="font-weight:bold;color:#D3171B">}</span>
+                   arr[j++] = arr[len - 1];
+                   <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> k = 0; k &lt; j; k++) <span style="font-weight:bold;color:#D3171B">{</span>
+                      System.out.print(arr[k] + <span style="color:#2A00FF">" "</span>);
+                   <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#7B0052;">static</span> int[] mergeArr(int[] a, int[] b) <span style="font-weight:bold;color:#D3171B">{</span>
+                   <span style="font-weight:bold;color:#7B0052;">int</span> m = a.length;
+                   <span style="font-weight:bold;color:#7B0052;">int</span> n = b.length;
+                   <span style="font-weight:bold;color:#7B0052;">int</span> total[] = <span style="font-weight:bold;color:#7B0052;">new</span> int[m + n];
+                
+                   <span style="font-weight:bold;color:#7B0052;">int</span> i = 0;
+                   <span style="font-weight:bold;color:#7B0052;">int</span> j = 0;
+                   <span style="font-weight:bold;color:#7B0052;">int</span> k = 0;
+                   <span style="font-weight:bold;color:#7B0052;">while</span> (i &lt; m) <span style="font-weight:bold;color:#D3171B">{</span>
+                      total[k] = a[i];
+                      i++;
+                      k++;
+                   <span style="font-weight:bold;color:#D3171B">}</span>
+                   <span style="font-weight:bold;color:#7B0052;">while</span> (j &lt; n) <span style="font-weight:bold;color:#D3171B">{</span>
+                      total[k] = b[j];
+                      j++;
+                      k++;
+                   <span style="font-weight:bold;color:#D3171B">}</span>
+                   <span style="font-weight:bold;color:#7B0052;">return</span> total;
+                  <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Write a program to sort an array of strings based on their
+            lengths. If multiple words are of equal lengths then resolve the
+            tie based on alphabetical order.</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Arrays;
+                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> StringShortBasedLength <span style="font-weight:bold;color:#D3171B">{</span>
+                   <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                      String []arr = <span style="font-weight:bold;color:#D3171B">{</span><span style="color:#2A00FF">"Goodboyhere"</span>, <span style="color:#2A00FF">"I"</span>, <span style="color:#2A00FF">"from"</span>, <span style="color:#2A00FF">"am"</span>,<span style="color:#2A00FF">"to"</span>, <span style="color:#2A00FF">"fight"</span><span style="font-weight:bold;color:#D3171B">}</span>;
+                      <span style="font-weight:bold;color:#7B0052;">int</span> n = arr.length;
+                      Arrays.sort(arr);
+                      SortString(arr, n);
+                      <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; n; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                         System.out.print(arr[i] + <span style="color:#2A00FF">" "</span>);
+                      <span style="font-weight:bold;color:#D3171B">}</span>
+                   <span style="font-weight:bold;color:#D3171B">}</span>
+                   <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> SortString(String[] arr, <span style="font-weight:bold;color:#7B0052;">int</span> n) <span style="font-weight:bold;color:#D3171B">{</span>
+                      <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 1; i &lt; n; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                         String temp = arr[i];
+                         <span style="font-weight:bold;color:#7B0052;">int</span> j = i - 1;
+                         <span style="font-weight:bold;color:#7B0052;">while</span> (j &gt;= 0 &amp;&amp; temp.length() &lt; arr[j].length()) <span style="font-weight:bold;color:#D3171B">{</span>
+                            arr[j + 1] = arr[j];
+                            j--;
+                         <span style="font-weight:bold;color:#D3171B">}</span>
+                         arr[j + 1] = temp;
+                      <span style="font-weight:bold;color:#D3171B">}</span>
+                   <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Print non duplicate elements from array from loop.</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+               <span style="font-weight:bold;color:#7B0052;">int</span> arr []= <span style="font-weight:bold;color:#D3171B">{</span>12,1,2,11,6,7,8,5,2,11<span style="font-weight:bold;color:#D3171B">}</span>;
+               <span style="font-weight:bold;color:#7B0052;">int</span> length = arr.length;
+               <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; length; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                  <span style="font-weight:bold;color:#7B0052;">int</span> count = 0;
+                  <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> j = 0; j &lt; length; j++) <span style="font-weight:bold;color:#D3171B">{</span>
+                     <span style="font-weight:bold;color:#7B0052;">if</span> (arr[i] == arr[j] &amp;&amp; i != j) <span style="font-weight:bold;color:#D3171B">{</span>
+                        count++;
+                     <span style="font-weight:bold;color:#D3171B">}</span>
+                  <span style="font-weight:bold;color:#D3171B">}</span>
+                  <span style="font-weight:bold;color:#7B0052;">if</span> (count == 0) <span style="font-weight:bold;color:#D3171B">{</span>
+                     System.out.print(arr[i] + <span style="color:#2A00FF">" "</span>);
+                  <span style="font-weight:bold;color:#D3171B">}</span>
+               <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span>
+         <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Java program forGiven an unsorted array A of size N, find a
+            continuous sub-array which sums up to S. For example if the
+            input array is [ 12,7,29,6, 2, 11,4,8] and the expected sum is 8, then
+            there are two possibilities [6,2] and [8] if the expected sum is 19
+            there are two possibilities [12,7] and [6,2,11]. [11,8] is not a
+            possibility since its not continuous.(All Possible pairs of array)</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Arrays;
+                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> PairSum <span style="font-weight:bold;color:#D3171B">{</span>
+                   <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                     int[] nums = <span style="font-weight:bold;color:#D3171B">{</span>12,7,29,6, 2, 11,4,8<span style="font-weight:bold;color:#D3171B">}</span>;
+                      <span style="font-weight:bold;color:#7B0052;">int</span> target = 19;
+                      <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; nums.length; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                         <span style="font-weight:bold;color:#7B0052;">int</span> sum = 0;
+                         <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> j = i; j &lt; nums.length; j++) <span style="font-weight:bold;color:#D3171B">{</span>
+                            sum = sum + nums[j];
+                            <span style="font-weight:bold;color:#7B0052;">if</span> (sum == target) <span style="font-weight:bold;color:#D3171B">{</span>
+                               System.out.println(IntStream.range(i, j + 1)
+                                  .mapToObj(k -&gt; nums[k]).collect(Collectors.toList()));
+                            <span style="font-weight:bold;color:#D3171B">}</span>
+                         <span style="font-weight:bold;color:#D3171B">}</span>
+                      <span style="font-weight:bold;color:#D3171B">}</span>
+                   <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>print only non duplicate elements from array from set</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
+               <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                   <span style="font-weight:bold;color:#7B0052;">int</span> arr []= <span style="font-weight:bold;color:#D3171B">{</span>12,1,2,11,6,7,8,5,2,11<span style="font-weight:bold;color:#D3171B">}</span>;
+                  <span style="font-weight:bold;color:#7B0052;">int</span> length = arr.length;
+                  Set st = <span style="font-weight:bold;color:#7B0052;">new</span> HashSet();
+                  <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; arr.length; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                     st.add(arr[i]);
+                  <span style="font-weight:bold;color:#D3171B">}</span>
+               <span style="font-weight:bold;color:#D3171B">}</span>
+               System.out.print(st);
+              <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Given an integer array nums and an integer k, return the kth largest element in
+            the array.<br/>
+            Note:that it is the kth largest element in the sorted order, not the kth distinct
+            element.<br/>
+            Input: nums = [3,2,1,5,6,4], k = 2<br/>
+            Output: 5<br/>
+            Input: nums = [3,2,3,1,2,4,5,5,6], k = 4<br/>
+            Output: 4</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Arrays;
+                <span style="font-weight:bold;color:#7B0052;">import</span> java.util.Scanner;
+                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
+                   <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                      Integer [] arr1 = <span style="font-weight:bold;color:#7B0052;">new</span> Integer [] <span style="font-weight:bold;color:#D3171B">{</span>3,2,3,1,2,4,5,5,6<span style="font-weight:bold;color:#D3171B">}</span>;
+                Integer [] arr2 = <span style="font-weight:bold;color:#7B0052;">new</span> Integer [] <span style="font-weight:bold;color:#D3171B">{</span>3,2,1,5,6,4<span style="font-weight:bold;color:#D3171B">}</span>;
+                      Scanner sc = <span style="font-weight:bold;color:#7B0052;">new</span> Scanner(System.in);
+                      System.out.println(<span style="color:#2A00FF">"Enter the K1 value"</span>);
+                      <span style="font-weight:bold;color:#7B0052;">int</span> K1 = sc.nextInt();
+                      System.out.println(<span style="color:#2A00FF">"Enter the K2 value"</span>);
+                      <span style="font-weight:bold;color:#7B0052;">int</span> K2 = sc.nextInt();
+                      Arrays.sort(arr1);
+                      Arrays.sort(arr2);
+                      <span style="color:#3F7F5F">// for first array kth largest element in the sorted order
+                </span>      System.out.println(<span style="color:#2A00FF">"kth largest element in the sorted order = "</span> + (arr1.length - K1));
+                      <span style="color:#3F7F5F">//for second array kth largest element in the sorted order
+                </span>      System.out.println(<span style="color:#2A00FF">"kth largest element in the sorted order = "</span> + (arr2.length - K2));
+                      sc.close();
+                   <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Equilibrium index of an array is an index such that the sum of elements at lower
+            indexes is equal to the sum of elements at higher indexes.<br/>
+            For example, in an array A:<br/>
+            Example :<br/>
+            Input: A[] = {-7, 1, 5, 2, -4, 3, 0}<br/>
+            Output: 3<br/>
+            3 is an equilibrium index, because:<br/>
+            A[0] + A[1] + A[2] = A[4] + A[5] + A[6];<br/>
+            Input: A[] = {1, 2, 3}<br/>
+            Output: -1;<br/>
+            Write a function int equilibrium(int[] arr, int n); that given a sequence arr[] of<br/>
+            size n, returns an equilibrium index (if any) or -1 if no equilibrium indexes exist.</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> EquilibrimNo <span style="font-weight:bold;color:#D3171B">{</span>
+                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                   <span style="font-weight:bold;color:#7B0052;">int</span> arr[] = <span style="font-weight:bold;color:#D3171B">{</span> -7, 1, 5, 2, -4, 3, 0 <span style="font-weight:bold;color:#D3171B">}</span>;
+                   <span style="font-weight:bold;color:#7B0052;">int</span> arr_size = arr.length;
+                   System.out.println(
+                      <span style="color:#2A00FF">"First equilibrium index is "</span> +
+                      equilibrium(arr, arr_size));
+                <span style="font-weight:bold;color:#D3171B">}</span>
+                <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">int</span> equilibrium(int[] arr, <span style="font-weight:bold;color:#7B0052;">int</span> n) <span style="font-weight:bold;color:#D3171B">{</span>
+                   <span style="font-weight:bold;color:#7B0052;">int</span> sum = 0;
+                   <span style="font-weight:bold;color:#7B0052;">int</span> leftSum = 0;
+                   <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; n; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                      sum += arr[i];
+                   <span style="font-weight:bold;color:#D3171B">}</span>
+                   <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; n; ++i) <span style="font-weight:bold;color:#D3171B">{</span>
+                      sum -= arr[i];
+                      <span style="font-weight:bold;color:#7B0052;">if</span> (leftSum == sum) <span style="font-weight:bold;color:#D3171B">{</span>
+                         <span style="font-weight:bold;color:#7B0052;">return</span> i;
+                      <span style="font-weight:bold;color:#D3171B">}</span>
+                      leftSum += arr[i];
+                   <span style="font-weight:bold;color:#D3171B">}</span>
+                   <span style="font-weight:bold;color:#7B0052;">return</span> -1;
+                <span style="font-weight:bold;color:#D3171B">}</span>
+             <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Program to find the no of occurence each no in integer array</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Arrays;
+            <span style="font-weight:bold;color:#7B0052;">import</span> java.util.List;
+            <span style="font-weight:bold;color:#7B0052;">import</span> java.util.Map;
+            <span style="font-weight:bold;color:#7B0052;">import</span> java.util.stream.Collectors;
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> MainClass <span style="font-weight:bold;color:#D3171B">{</span>
+               <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                  List &lt; Integer &gt; numsList = Arrays.asList(10, 20, 30, 35, 25, 29, 30, 45, 38, 10, 20, 30);
+                  Map &lt; Integer, Long &gt;
+                     map = numsList.stream().collect(Collectors.groupingBy(Integer::intValue, Collectors.countin g()));
+                  map.forEach((k, v) -&gt; <span style="font-weight:bold;color:#D3171B">{</span>
+                     System.out.println(k + <span style="color:#2A00FF">" = "</span> + v);
+                  <span style="font-weight:bold;color:#D3171B">}</span>);
+               <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Program to find total count of no of pair whose difference is 2</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> ArrayRemoveDuplicate <span style="font-weight:bold;color:#D3171B">{</span>
+               <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+                  <span style="font-weight:bold;color:#7B0052;">int</span> arr[] = <span style="font-weight:bold;color:#D3171B">{</span>10,2,13,5,17,9,6,19<span style="font-weight:bold;color:#D3171B">}</span>;
+                  <span style="font-weight:bold;color:#7B0052;">int</span> def = 8;
+                  <span style="font-weight:bold;color:#7B0052;">int</span> length = arr.length;
+                  HashSet &lt; Integer &gt; hs = <span style="font-weight:bold;color:#7B0052;">new</span> LinkedHashSet &lt; Integer &gt; ();
+                  <span style="font-weight:bold;color:#7B0052;">int</span> count = 0;
+                  <span style="font-weight:bold;color:#7B0052;">for</span> (<span style="font-weight:bold;color:#7B0052;">int</span> i = 0; i &lt; length; i++) <span style="font-weight:bold;color:#D3171B">{</span>
+                     <span style="font-weight:bold;color:#7B0052;">int</span> temp = arr[i] + def;
+                     <span style="font-weight:bold;color:#7B0052;">if</span> (hs.contains(temp)) <span style="font-weight:bold;color:#D3171B">{</span>
+                        count++;
+                     <span style="font-weight:bold;color:#D3171B">}</span>
+                     hs.add(arr[i]);
+                  <span style="font-weight:bold;color:#D3171B">}</span>
+                  System.out.println(count);
+               <span style="font-weight:bold;color:#D3171B">}</span>
+            <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+</div>
+
+<div class="t-practice-section" id="java-practice-28">
+<div class="t-practice-header">
+<div>
+<h3 style="margin:0 0 4px;font-weight:800;">Java Practice 28 — Core Array Problems (1–16)</h3>
+<p style="margin:0;font-size:0.9rem;">Try solving each problem first, then click Show Solution to reveal the code.</p>
+</div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn" type="button">Show All Solutions</button>
+<span class="t-practice-badge">16 Array Problems</span>
+</div>
+</div>
+<div class="t-practice-table-wrap">
+<table class="t-practice-table">
+<thead><tr><th>#</th><th>Problem</th><th>Signature</th><th>Practice</th></tr></thead>
+<tbody><tr><td>1</td><td><strong>Merge two sorted arrays</strong></td><td><code>int[] merge(int[] a, int[] b)</code></td><td>LC 88</td></tr>
+<tr><td>2</td><td><strong>Intersection of two arrays</strong></td><td><code>int[] intersection(int[] arr1, int[] arr2)</code></td><td>LC 349</td></tr>
+<tr><td>3</td><td><strong>Second largest</strong></td><td><code>int secondLargest(int[] arr)</code></td><td>GFG; LC 414</td></tr>
+<tr><td>4</td><td><strong>Missing number 1 to n</strong></td><td><code>int missingNumber(int[] arr)</code></td><td>LC 268</td></tr>
+<tr><td>5</td><td><strong>Maximum subarray sum (Kadane)</strong></td><td><code>int maxSubarraySum(int[] arr)</code></td><td>LC 53</td></tr>
+<tr><td>6</td><td><strong>Two sum</strong></td><td><code>int[] twoSum(int[] nums, int target)</code></td><td>LC 1</td></tr>
+<tr><td>7</td><td><strong>Move zeros to the end</strong></td><td><code>void moveZerosInPlace(int[] arr)</code></td><td>LC 283</td></tr>
+<tr><td>8</td><td><strong>Rotate array by k</strong></td><td><code>int[] rotate(int[] arr, int k)</code></td><td>LC 189</td></tr>
+<tr><td>9</td><td><strong>Reverse array</strong></td><td><code>int[] reverse(int[] arr)</code></td><td>GFG</td></tr>
+<tr><td>10</td><td><strong>Remove duplicates (unsorted)</strong></td><td><code>int[] removeDuplicates(int[] arr)</code></td><td>GFG</td></tr>
+<tr><td>11</td><td><strong>Largest and smallest</strong></td><td><code>int[] findMinMax(int[] arr)</code></td><td>GFG</td></tr>
+<tr><td>12</td><td><strong>Most frequent element</strong></td><td><code>int mostFrequent(int[] arr)</code></td><td>LC 347 (k = 1)</td></tr>
+<tr><td>13</td><td><strong>Best time to buy and sell stock 🔵</strong></td><td><code>int maxProfit(int[] prices)</code></td><td>LC 121</td></tr>
+<tr><td>14</td><td><strong>Remove duplicates from sorted array 🔵</strong></td><td><code>int removeDuplicatesSorted(int[] arr)</code></td><td>LC 26</td></tr>
+<tr><td>15</td><td><strong>Closest numbers 🔵</strong></td><td><code>void closestNumbers(List&lt;Integer&gt; numbers)</code></td><td>HackerRank</td></tr>
+<tr><td>16</td><td><strong>Longest run 🔵</strong></td><td><code>int longestRun(List&lt;Integer&gt; counts)</code></td><td>—</td></tr></tbody>
+</table>
+</div>
+<div class="t-practice-grid">
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">1. Merge two sorted arrays — three pointers, then copy leftovers. O(n + m)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 1. Merge two sorted arrays — three pointers, then copy leftovers. O(n + m)
+static int[] merge(int[] a, int[] b) {
+    int[] result = new int[a.length + b.length];
+    int i = 0, j = 0, k = 0;
+    while (i &lt; a.length &amp;&amp; j &lt; b.length) {
+        if (a[i] &lt;= b[j]) result[k++] = a[i++];
+        else result[k++] = b[j++];
+    }
+    while (i &lt; a.length) result[k++] = a[i++];
+    while (j &lt; b.length) result[k++] = b[j++];
+    return result;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">2. Intersection — set of a, then keep b's numbers that are in it. O(n + m)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 2. Intersection — set of a, then keep b's numbers that are in it. O(n + m)
+static int[] intersection(int[] arr1, int[] arr2) {
+    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+    for (int num : arr1) seen.add(num);
+    Set&lt;Integer&gt; output = new LinkedHashSet&lt;&gt;();
+    for (int num : arr2) {
+        if (seen.contains(num)) output.add(num);
+    }
+    int k = 0;
+    int[] result = new int[output.size()];
+    for (int num : output) result[k++] = num;
+    return result;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">3. Second largest — single pass, num &lt; highest skips duplicates. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 3. Second largest — single pass, num &lt; highest skips duplicates. O(n)
+static int secondLargest(int[] arr) {
+    int highest = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
+    for (int num : arr) {
+        if (num &gt; highest) {
+            second = highest;
+            highest = num;
+        } else if (num &gt; second &amp;&amp; num &lt; highest) {
+            second = num;
+        }
+    }
+    return second == Integer.MIN_VALUE ? -1 : second;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">4. Missing number 1 to n — expected sum minus actual sum. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 4. Missing number 1 to n — expected sum minus actual sum. O(n)
+static int missingNumber(int[] arr) {
+    int n = arr.length + 1;
+    int expectedSum = n * (n + 1) / 2;
+    int sum = 0;
+    for (int num : arr) sum += num;
+    return expectedSum - sum;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">5. Kadane — extend or restart, keep the best. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 5. Kadane — extend or restart, keep the best. O(n)
+static int maxSubarraySum(int[] arr) {
+    int current = 0, top = arr[0];
+    for (int num : arr) {
+        current = Math.max(num, current + num);
+        top = Math.max(top, current);
+    }
+    return top;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">6. Two sum — map of number -&gt; index; check before put. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 6. Two sum — map of number -&gt; index; check before put. O(n)
+static int[] twoSum(int[] nums, int target) {
+    Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
+    for (int i = 0; i &lt; nums.length; i++) {
+        int partner = target - nums[i];
+        if (seen.containsKey(partner)) {
+            return new int[] {seen.get(partner), i};
+        }
+        seen.put(nums[i], i);
+    }
+    return new int[] {};
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">7. Move zeros (in place) — keep pointer k, then fill zeros. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 7. Move zeros (in place) — keep pointer k, then fill zeros. O(n)
+static void moveZerosInPlace(int[] arr) {
+    int k = 0;
+    for (int num : arr) {
+        if (num != 0) arr[k++] = num;
+    }
+    for (int i = k; i &lt; arr.length; i++) arr[i] = 0;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">8. Rotate right by k — result[(i + k) % n] = arr[i]. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 8. Rotate right by k — result[(i + k) % n] = arr[i]. O(n)
+static int[] rotate(int[] arr, int k) {
+    int n = arr.length;
+    if (n == 0) return arr;
+    k = k % n;
+    int[] result = new int[n];
+    for (int i = 0; i &lt; n; i++) result[(i + k) % n] = arr[i];
+    return result;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">9a. Reverse array — two pointers, in place. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 9a. Reverse array — two pointers, in place. O(n)
+static int[] reverse(int[] arr) {
+    int left = 0, right = arr.length - 1;
+    while (left &lt; right) {
+        int temp = arr[left];
+        arr[left] = arr[right];
+        arr[right] = temp;
+        left++;
+        right--;
+    }
+    return arr;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">9b. Reverse array — new array with j--. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 9b. Reverse array — new array with j--. O(n)
+static int[] reverseNewArray(int[] arr) {
+    int j = arr.length - 1;
+    int[] result = new int[arr.length];
+    for (int num : arr) result[j--] = num;
+    return result;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">10. Remove duplicates (unsorted) — LinkedHashSet keeps order. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 10. Remove duplicates (unsorted) — LinkedHashSet keeps order. O(n)
+static int[] removeDuplicates(int[] arr) {
+    Set&lt;Integer&gt; seen = new LinkedHashSet&lt;&gt;();
+    for (int num : arr) seen.add(num);
+    int k = 0;
+    int[] result = new int[seen.size()];
+    for (int num : seen) result[k++] = num;
+    return result;
+}
+// List version (Wipro): return new ArrayList&lt;&gt;(new LinkedHashSet&lt;&gt;(list));</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">11. Largest and smallest — two separate ifs. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 11. Largest and smallest — two separate ifs. O(n)
+static int[] findMinMax(int[] arr) {
+    int highest = Integer.MIN_VALUE, lowest = Integer.MAX_VALUE;
+    for (int num : arr) {
+        if (num &gt; highest) highest = num;
+        if (num &lt; lowest) lowest = num;
+    }
+    return new int[] {lowest, highest};
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">12. Most frequent — frequency map, then count on the left. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 12. Most frequent — frequency map, then count on the left. O(n)
+static int mostFrequent(int[] arr) {
+    Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
+    for (int num : arr) {
+        if (seen.containsKey(num)) {
+            int index = seen.get(num);
+            seen.put(num, index + 1);
+        } else {
+            seen.put(num, 1);
+        }
+    }
+    int maxCount = 0, result = arr[0];
+    for (int num : arr) {
+        if (seen.get(num) &gt; maxCount) {
+            maxCount = seen.get(num);
+            result = num;
+        }
+    }
+    return result;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">13. Best time to buy and sell stock — lowest so far + best profit. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 13. Best time to buy and sell stock — lowest so far + best profit. O(n)
+static int maxProfit(int[] prices) {
+    int lowest = Integer.MAX_VALUE, maxProfit = 0;
+    for (int num : prices) {
+        if (num &lt; lowest) lowest = num;
+        maxProfit = Math.max(maxProfit, num - lowest);
+    }
+    return maxProfit;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">14. Remove duplicates from sorted array — returns count k. O(n), O(1) space</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 14. Remove duplicates from sorted array — returns count k. O(n), O(1) space
+static int removeDuplicatesSorted(int[] arr) {
+    if (arr.length == 0) return 0;
+    int k = 1;
+    for (int num : arr) {
+        if (num != arr[k - 1]) {
+            arr[k] = num;
+            k++;
+        }
+    }
+    return k;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">15. Closest numbers — sort, min neighbour gap, print pairs. O(n log n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 15. Closest numbers — sort, min neighbour gap, print pairs. O(n log n)
+static void closestNumbers(List&lt;Integer&gt; numbers) {
+    List&lt;Integer&gt; sorted = new ArrayList&lt;&gt;(numbers);
+    Collections.sort(sorted);
+    int minDiff = Integer.MAX_VALUE;
+    for (int i = 1; i &lt; sorted.size(); i++) {
+        int diff = sorted.get(i) - sorted.get(i - 1);
+        if (diff &lt; minDiff) minDiff = diff;
+    }
+    for (int i = 1; i &lt; sorted.size(); i++) {
+        if (sorted.get(i) - sorted.get(i - 1) == minDiff) {
+            System.out.println(sorted.get(i - 1) + " " + sorted.get(i));
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">16. Longest run of the same number — counter resets on change. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 16. Longest run of the same number — counter resets on change. O(n)
+static int longestRun(List&lt;Integer&gt; counts) {
+    if (counts.isEmpty()) return 0;
+    int current = 0, longest = 0;
+    int prev = counts.get(0);
+    for (int num : counts) {
+        if (num == prev) current++;
+        else current = 1;
+        longest = Math.max(longest, current);
+        prev = num;
+    }
+    return longest;
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /section -->
+<!-- related course -->
+<section class="section pt-0">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title">Related Course</h2>
+</div>
+</div>
+<div class="row justify-content-center">
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="oopsconcept.html">OOP Concept</a></li>
+</ul>
+<a href="oopsconcept.html">
+<h4 class="card-title">OOP Concept</h4>
+</a>
+<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
+<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="exception.html">Exception handling</a></li>
+</ul>
+<a href="exception.html">
+<h4 class="card-title">Exception handling</h4>
+</a>
+<p class="card-text mb-4">Exception handling ,it type ,error vs Exception </p>
+<a class="btn btn-primary btn-sm" href="exception.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-8.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="topicwiseprogram.html">All Topics Questions</a></li>
+</ul>
+<a href="topicwiseprogram.html">
+<h4 class="card-title">All Topics Questions</h4>
+</a>
+<p class="card-text mb-4">This section we will cover all topic wise java question</p>
+<a class="btn btn-primary btn-sm" href="topicwiseprogram.html">Visit</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /related course -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook &amp; Profile</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="about.html">About Prashant Kumar Jha</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<!-- /footer -->
+<!-- jQuery -->
+<script src="plugins/jQuery/jquery.min.js"></script>
+<!-- Bootstrap JS -->
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick slider -->
+<script src="plugins/slick/slick.min.js"></script>
+<!-- aos -->
+<script src="plugins/aos/aos.js"></script>
+<!-- venobox popup -->
+<script src="plugins/venobox/venobox.min.js"></script>
+<!-- filter -->
+<script src="plugins/filterizr/jquery.filterizr.min.js"></script>
+<!-- google map -->
+<!-- Main Script -->
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script></body>
+</html>

@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<!-- Basic Page Needs
+	================================================== -->
+<meta charset="utf-8"/>
+<title>Learn</title>
+<!-- Mobile Specific Metas
+	================================================== -->
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Construction Html5 Template" name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- ** Plugins Needed for the Project ** -->
+<!-- Bootstrap -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<!-- slick slider -->
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<!-- themefy-icon -->
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<!-- animation css -->
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<!-- aos -->
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<!-- venobox popup -->
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+<!--Favicon-->
+
+
+
+
+
+
+<meta content="#da532c" name="msapplication-TileColor"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook
+        </a>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="t-topic-hero">
+<div class="t-container">
+<div class="t-topic-hero-card">
+<div class="t-breadcrumb">
+<a href="index.html">Home</a>
+<span>/</span>
+<a href="backend.html">Backend</a>
+<span>/</span>
+<span>Multithreading &amp; Concurrency</span>
+</div>
+<h1 class="t-topic-h1">Multithreading &amp; Concurrency<span class="t-hero-dot">.</span></h1>
+<p class="t-topic-sub">Threads, ExecutorService, CompletableFuture, volatile, synchronized, and lock-free patterns.</p>
+<div class="t-page-filter-bar">
+<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+</div>
+</div>
+</div>
+</section>
+<!-- /page title -->
+<!-- section -->
+<section class="section-sm">
+<div class="container">
+<!-- course info -->
+<div class="row align-items-center mb-5">
+<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
+<h2>Multithreading</h2>
+</div>
+<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
+<ul class="list-inline text-xl-center">
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-book text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">COURSES</h6>
+<p class="mb-0">04 Month</p>
+</div>
+</div>
+</li>
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">DURATION</h6>
+<p class="mb-0">03 Hours</p>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<!-- border -->
+<div class="col-12 mt-4 order-4">
+<div class="border-bottom border-primary"></div>
+</div>
+</div>
+<!-- course details -->
+<div class="row">
+<!-- SECTION 1: BASIC & CORE -->
+<div class="col-12 mb-4">
+<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
+<h2 class="level-heading">Multithreading Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
+<p class="text-secondary">Thread life cycle, Runnable vs Thread, synchronization, wait/notify, join, and thread priorities.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<p>Multi Threading is a process of running multiple thread at a same time consuming less memory and high performance.</p>
+<h3 class="mb-3">what do you mean by Thread?</h3>
+<p>Thread is subset of process or lightweight sub-process
+            <br/>
+            or
+            <br/>
+            Threads can be used to perform complicated tasks in the background without interrupting the main program.</p>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between Thread and Process?</h3>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Process </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thread is small subset of process</td>
+<td>Process is execution of program</td>
+</tr>
+<tr>
+<td>Thread does not requires system
+                    resources</td>
+<td>Process requires system resources</td>
+</tr>
+<tr>
+<td>Inter Thread communication is faster as
+                        they are dependent upon eachother</td>
+<td>Inter process communication is slow as they are independent</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>How to create Thread in application? Define different way of creating it?</h3>
+<p>Thread can be created in to two ways:</p>
+<div class="col-12 px-0">
+<div class="row">
+<div class="col-md-6">
+<ul class="list-styled">
+<li>extends Thread class</li>
+<li>implements Runnable interface </li>
+</ul>
+</div>
+</div>
+</div>
+<h4>Extends Thread class</h4>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> CreatingThread <span style="font-weight:bold;color:#7B0052;">extends</span> Thread<span style="font-weight:bold;color:#D3171B">{</span>
+            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">void</span> run() <span style="font-weight:bold;color:#D3171B">{</span>
+              System.out.println(<span style="color:#2A00FF">"Run Method using Thread class"</span>);
+            <span style="font-weight:bold;color:#D3171B">}</span>
+           
+           <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+             CreatingThread thread = <span style="font-weight:bold;color:#7B0052;">new</span> CreatingThread();
+             thread.start();
+           <span style="font-weight:bold;color:#D3171B">}</span>
+         <span style="font-weight:bold;color:#D3171B">}</span></pre>
+<h4>Implements Runnable interface</h4>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> CreatingThread <span style="font-weight:bold;color:#7B0052;">implements</span> Runnable <span style="font-weight:bold;color:#D3171B">{</span>
+          <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">void</span> run() <span style="font-weight:bold;color:#D3171B">{</span>
+              System.out.println(<span style="color:#2A00FF">"Run Method implements Runnable"</span>);
+          <span style="font-weight:bold;color:#D3171B">}</span>
+          <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+              CreatingThread thread = <span style="font-weight:bold;color:#7B0052;">new</span> CreatingThread();
+              Thread th = <span style="font-weight:bold;color:#7B0052;">new</span> Thread(thread);
+              th.start();
+          <span style="font-weight:bold;color:#D3171B">}</span>
+      <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>How extend thread and implements Runnable are difference from each other?</h3>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Extends Thread</th>
+<th>implements Runnable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>further extends not possible</td>
+<td>further extends is possible</td>
+</tr>
+<tr>
+<td>Tightly coupled</td>
+<td>Loosely coupled</td>
+</tr>
+<tr>
+<td>Code Reusability is not possible</td>
+<td>Code Reusability is possible</td>
+</tr>
+<tr>
+<td>execution will be slow</td>
+<td>execution is fast</td>
+</tr>
+<tr>
+<td>Multiple inheritance is not support</td>
+<td>Multiple inheritance is support</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between User thread and Demon thread?</h3>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>User Thread</th>
+<th>Demon Thread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Created by the application</td>
+<td>Created by the JVM</td>
+</tr>
+<tr>
+<td>JVM waits</td>
+<td>JVM does not wait as created by JVM</td>
+</tr>
+<tr>
+<td>Have high priority</td>
+<td>Have lowest priority</td>
+</tr>
+<tr>
+<td>designed for specific task</td>
+<td>designed for support other thread</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>How to create Demon thread?</h3>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> DemonNew <span style="font-weight:bold;color:#7B0052;">extends</span> Thread <span style="font-weight:bold;color:#D3171B">{</span>
+          <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">void</span> run() <span style="font-weight:bold;color:#D3171B">{</span>
+              <span style="font-weight:bold;color:#7B0052;">if</span> (Thread.currentThread().isDaemon() == <span style="font-weight:bold;color:#7B0052;">true</span>) <span style="font-weight:bold;color:#D3171B">{</span>
+                  System.out.println(<span style="color:#2A00FF">"Demon Thread"</span>);
+              <span style="font-weight:bold;color:#D3171B">}</span> <span style="font-weight:bold;color:#7B0052;">else</span> <span style="font-weight:bold;color:#D3171B">{</span>
+                  System.out.println(<span style="color:#2A00FF">"User Thread"</span>);
+              <span style="font-weight:bold;color:#D3171B">}</span>
+          <span style="font-weight:bold;color:#D3171B">}</span>
+          <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+              DemonNew t1 = <span style="font-weight:bold;color:#7B0052;">new</span> DemonNew();
+              DemonNew t2 = <span style="font-weight:bold;color:#7B0052;">new</span> DemonNew();
+              t1.setDaemon(<span style="font-weight:bold;color:#7B0052;">true</span>);
+              t1.start();
+              t2.start();
+          <span style="font-weight:bold;color:#D3171B">}</span>
+      <span style="font-weight:bold;color:#D3171B">}</span></pre>
+</div>
+<div class="col-12 mb-4">
+<h3>Define Thread Scheduler?</h3>
+<p>Thread Scheduler is a component of Java that decides which thread to run or execute and which thread to wait.
+
+            Every thread have priority of its own ,if there is more than one thread in the runnable state, it is up to the thread scheduler to pick one of the threads and ignore the other ones.
+            
+            There are two factors for scheduling a thread i.e. Priority and Time of arrival.<br/>
+            Priority: Priority of each thread lies between 1 to 10. Default priority of the thread is 5
+
+            If a thread has a higher priority, it means that thread has got a better chance of getting picked up by the thread scheduler.</p>
+<div class="col-12 px-0">
+<div class="row">
+<div class="col-md-6">
+<ul class="list-styled">
+<li><b>public static int MIN_PRIORITY: </b>It is the maximum priority of a thread. value of it is 1.</li>
+<li><b>public static int NORM_PRIORITY: </b>It is the normal priority of a thread. value of it is 5.</li>
+<li><b>public static int MAX_PRIORITY: </b>It is the minimum priority of a thread. value of it is 10</li>
+</ul>
+</div>
+</div>
+</div>
+<p>it can be changed any time after creation.
+
+            We can check it by getPriority() method or setPriority() method for getting and setting the priority.
+            <br/>
+<b>Time of Arrival:</b> Suppose two threads of the same priority enter the runnable state, then priority cannot be the factor to pick a thread from these two threads. In such a case, arrival time of thread is considered by the thread scheduler. A thread that arrived first gets the preference over the other threads.</p>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between Preemptive scheduling and Time Slicing?</h3>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Preemptive scheduling</th>
+<th>Time Slicing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> Under Preemptive scheduling high
+                    priority task executes until it enters the wait or dead states</td>
+<td>Under Time Slicing mechanism to
+                    divide the time into slice until re enter
+                    to ready task.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference Stage of Thread life Cycle?</h3>
+<p>Thread life Cycle have different Stage :</p>
+<div class="col-12 px-0">
+<div class="row">
+<div class="col-md-6">
+<ul class="list-styled">
+<li>New</li>
+<li>Runnable</li>
+<li>Running</li>
+<li>Waiting/Block</li>
+<li>Sleep</li>
+<li>Dead/Terminate</li>
+</ul>
+</div>
+</div>
+</div>
+<p><b>New:</b> when thread is created ,it is in new state until thread call start() method.
+            <br/>
+<b>Runnable :</b> After starting thread will be in Runnable state until thread scheduler assign priority.
+            <br/>
+<b>Running: </b>After thread scheduler select thread for running i.e thread is selected for the execution by thread scheduler
+            <br/>
+<b>Waiting/Block : </b> State of thread is in waiting or block stage for monitor lock .Thread will be in this stage till notify() or notifyAll() method is called
+            <br/>
+<b> Sleep : </b>In this state thread is waiting at specific time allocated until timeout completed.
+            <br/>
+<b>Terminated/Dead : </b>  Thread after execution completed will be moved to this state.</p>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between Start() and Run() method?</h3>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Run()</th>
+<th>Start()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>run() is a method of Runnable <br/> interface and also define <br/>in java.lang package</td>
+<td>start() method is defined<br/> in thread class and <br/>its package is java.lang.</td>
+</tr>
+<tr>
+<td>run() method do not
+                      throws  <br/>any type of exception called <br/>more than once</td>
+<td>start() method can’t be invoked<br/> 
+                      more than once on same object</td>
+</tr>
+<tr>
+<td>multiple call is possible in case <br/>of run method.</td>
+<td>otherwise it will <br/>  throw java. <br/>lang run<br/>IllegalThread<br/>StateException</td>
+</tr>
+<tr>
+<td>On other hand run method<br/> executed by start method or<br/> get called directly if we implement<br/> Runnable interface and call run method.</td>
+<td>As thread class implements Runnable<br/>
+                        interface ,start method <br/>internally
+                        called run method<br/> after creating a new thread.</td>
+</tr>
+<tr>
+<td>Defined in java.lang.Runnable interface<br/> and must be overridden in <br/>the implementing class.</td>
+<td>Defined in java.lang.Thread class.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Difference between Wait() and Sleep() method?</h3>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Wait()</th>
+<th>Sleep()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Wait() method is related to the
+                        Object class.</td>
+<td>The Sleep () method is related to the
+                        Thread class.</td>
+</tr>
+<tr>
+<td>It is not a static method.</td>
+<td>	It is a static method.</td>
+</tr>
+<tr>
+<td>The Wait () method release the lock on the object during Synchronization</td>
+<td>The Sleep () method does not release the lock on the object during Synchronization.</td>
+</tr>
+<tr>
+<td>The Wait() method has three
+                            overloaded methods </td>
+<td>The Sleep() method has two overloaded methods</td>
+</tr>
+<tr>
+<td>
+<ul class="list-styled">
+<li>Wait()</li>
+<li>wait(long timeout, int nanoseconds)</li>
+<li>wait(long timeout)</li>
+</ul>
+</td>
+<td>
+<ul class="list-styled">
+<li> sleep(long milliseconds, int nanoseconds)</li>
+<li>sleep(long milliseconds)</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Can a thread called twice?</h3>
+<p>Thread can not be started twice once started can be executed till dead state. If called twice compiler produces runtime exception i.e. IlligalThreadStateException .</p>
+</div>
+<div class="col-12 mb-4">
+<h3>Define Join() method ?</h3>
+<p>Join() method is part of java.lang package.
+                        <br/>
+                        Java allows one thread to wait until another thread completes its execution. In simpler words, it means it waits for the other thread to die. It has a void type and throws InterruptedException.
+                        <br/>
+                        Joining threads in Java has three functions namely,</p>
+<div class="col-12 px-0">
+<div class="row">
+<div class="col-md-6">
+<ul class="list-styled">
+<li>join()</li>
+<li>join(long millis)</li>
+<li>join(long millis, int nanos)</li>
+</ul>
+<h6>Syntax:</h6>
+<ul class="list-styled">
+<li> public final void join()</li>
+<li>public final void join(long millis, int nanos)</li>
+<li>public final void join(long millis)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Define Synchronization in Multithreading?</h3>
+<p>Synchronization is capability of control the access of multiple thread to any shared object resource in order to avoid data inconsistency.
+             <br/>
+                Java Synchronization is better option where we want to allow only one thread to access the shared resource</p>
+</div>
+<div class="col-12 mb-4">
+<h3>Why use Synchronization?</h3>
+<p>The synchronization is mainly used to</p>
+<div class="col-12 px-0">
+<div class="row">
+<div class="col-md-6">
+<ul class="list-styled">
+<li>To prevent thread interference.</li>
+<li>To prevent consistency problem.</li>
+</ul>
+<h3>Types of Synchronization</h3>
+<ul class="list-styled">
+<li> Process Synchronization</li>
+<li>Thread Synchronization</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Define Deadlock in multithreading?</h3>
+<p>Deadlock is a situation in which all thread in waiting state are waiting for resource object but non of them get executed .Create universal waiting state and break the code at runtime.</p>
+<div class="col-12 px-0">
+<div class="row">
+<div class="col-md-6">
+<h5>To Avoid Deadlock:</h5>
+<ul class="list-styled">
+<li>use Join() method</li>
+<li>Avoid the nested lock ()</li>
+<li>Avoid the circular dependency</li>
+<li>use Synchronization</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Define between notify() and notifyAll()?</h3>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>notify()</th>
+<th>notifyAll()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>notify only one thread at a time</td>
+<td>notify multiple thread at a time</td>
+</tr>
+<tr>
+<td>faster in execution since only one
+                    thread release at a time</td>
+<td>Slower in execution since multiple thread release at a time</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-12 mb-4">
+<h3>Why Wait() ,notify() and notifyAll() present in Object class?</h3>
+<p>If wait() and notify() were on the Thread instead then each thread would have to know the status of every other thread and there is no way to know thread1 that thread2 was waiting for any resource to access. Hence, notify, wait, notifyAll methods are defined in object class in Java</p>
+</div>
+<div class="col-12 mb-4">
+<h3>why Sleep() and Yeild() method are static by nature ?</h3>
+<p>Sleep() and Yeild() method are static because it work on currently executing thread, rather than any specific thread – you don’t have to specify which thread is currently running to free up the processor.</p>
+</div>
+<!-- ========================================================================== -->
+<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
+<!-- ========================================================================== -->
+<div class="col-12 my-5 pt-4">
+<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
+<h2 class="level-heading">Advanced Concurrency, Threading Models &amp; Hardware (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
+<p class="text-secondary">Structured Concurrency (Loom), Scoped Values, StampedLock optimistic reads, AQS internal mechanics, False Sharing, and production thread pool tuning.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Java 21 Loom • Concurrency</span>
+<h3 class="text-dark font-weight-bold mb-3">1. Structured Concurrency (JEP 453): Eliminating orphan thread leaks and resource hazards.</h3>
+<p>In traditional unstructured concurrency (using <code>ExecutorService</code> or <code>CompletableFuture</code>), tasks run as independent, disconnected units. If Task A fails or times out, Task B continues running aimlessly in the background, consuming CPU, memory, and database connections.</p>
+<h5 class="font-weight-bold text-dark mt-3">Structured Concurrency with <code>StructuredTaskScope</code>:</h5>
+<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;">try (var scope = new StructuredTaskScope.ShutdownOnFailure()) {
+    Supplier&lt;User&gt; userSubtask = scope.fork(() -&gt; fetchUser(userId));
+    Supplier&lt;Orders&gt; orderSubtask = scope.fork(() -&gt; fetchOrders(userId));
+
+    scope.join();           // Wait for both subtasks concurrently
+    scope.throwIfFailed();  // If ANY subtask fails, cancel siblings and rethrow!
+
+    return new DashboardResponse(userSubtask.get(), orderSubtask.get());
+}</pre>
+<p class="mt-2"><strong>Tech Lead Advantage:</strong> The lexical code block enforces thread lifetime boundaries. If <code>fetchUser()</code> throws an exception, <code>fetchOrders()</code> is immediately cancelled via thread interruption. Stack traces preserve the complete hierarchical parent-child context.</p>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Java 21 Feature • Memory Optimization</span>
+<h3 class="text-dark font-weight-bold mb-3">2. Scoped Values (JEP 446) vs <code>ThreadLocal</code>: Eliminating memory leaks in Virtual Thread architectures.</h3>
+<p><code>ThreadLocal</code> was designed for a world with hundreds of long-lived platform threads. In modern architectures with <strong>millions of Virtual Threads</strong>, <code>ThreadLocal</code> introduces severe architectural problems:</p>
+<ul class="list-styled pl-4">
+<li><strong>Unbounded Mutability:</strong> Any method in a call chain can mutate <code>ThreadLocal.set()</code>, making data flow unpredictable and hard to test.</li>
+<li><strong>Memory Retention &amp; Leaks:</strong> Failing to call <code>remove()</code> keeps references alive indefinitely in thread pool carrier threads.</li>
+<li><strong>Inheritance Overhead:</strong> <code>InheritableThreadLocal</code> copies the entire hash map on thread creation, creating massive memory overhead when spawning 50,000 virtual threads.</li>
+</ul>
+<p class="mt-2"><strong>Scoped Values Solution:</strong> Scoped Values are <em>immutable</em> and strictly bounded to a lexical scope. Child threads inherit scoped values via direct shared pointer references without map copying:</p>
+<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 12px; font-size: 13px; overflow: auto;">private static final ScopedValue&lt;SecurityContext&gt; CONTEXT = ScopedValue.newInstance();
+
+ScopedValue.where(CONTEXT, userSecurityContext).run(() -&gt; {
+    paymentService.process(); // Safely reads CONTEXT.get()
+}); // Automatically cleaned up when block exits!</pre>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Locking Internals • High Performance</span>
+<h3 class="text-dark font-weight-bold mb-3">3. <code>StampedLock</code> vs <code>ReentrantReadWriteLock</code>: Optimistic Read Locks &amp; Writer Starvation.</h3>
+<p><code>ReentrantReadWriteLock</code> (RRWL) allows multiple concurrent readers, but has two performance drawbacks under heavy load: 1) readers write to a shared internal state counter, causing CPU cache-line bouncing; 2) continuous read traffic can starve writers indefinitely.</p>
+<h5 class="font-weight-bold text-dark mt-3">The StampedLock Optimistic Read Pattern:</h5>
+<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;">private final StampedLock lock = new StampedLock();
+private double x, y;
+
+public double distanceFromOrigin() {
+    long stamp = lock.tryOptimisticRead(); // Non-blocking! Acquires NO lock!
+    double currentX = x, currentY = y;
+    if (!lock.validate(stamp)) { // Check if a writer intervened during read
+        stamp = lock.readLock(); // Fallback to pessimistic read lock
+        try {
+            currentX = x; currentY = y;
+        } finally {
+            lock.unlockRead(stamp);
+        }
+    }
+    return Math.sqrt(currentX * currentX + currentY * currentY);
+}</pre>
+<p class="mt-2"><strong>Trade-off:</strong> <code>StampedLock</code> is <em>not reentrant</em> (acquiring the same lock on the same thread causes deadlock) and does not support <code>Condition</code> objects.</p>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">AQS • Core Synchronization</span>
+<h3 class="text-dark font-weight-bold mb-3">4. AQS (AbstractQueuedSynchronizer) Deep Dive: State variable, CLH queue, and LockSupport.</h3>
+<p><strong>AQS</strong> is the backbone of Java's <code>java.util.concurrent</code> synchronizers (<code>ReentrantLock</code>, <code>Semaphore</code>, <code>CountDownLatch</code>, <code>CyclicBarrier</code>):</p>
+<ul class="list-styled pl-4">
+<li><strong>Volatile State:</strong> An atomic 32-bit integer (<code>state</code>) manipulated via CAS (<code>compareAndSetState</code>). In <code>ReentrantLock</code>, <code>state = 0</code> is unlocked; <code>state &gt; 0</code> represents the reentrancy hold count. In <code>Semaphore</code>, it represents available permits.</li>
+<li><strong>CLH Waiting Queue:</strong> A doubly linked FIFO queue of <code>Node</code> objects. Threads that fail to acquire the lock are enqueued at the tail using CAS.</li>
+<li><strong>LockSupport.park() &amp; unpark():</strong> Threads wait inside <code>LockSupport.park()</code> (a native OS thread suspension call). When the owner unlocks, it unparks the head node's thread, transferring execution smoothly without busy-waiting CPU spins.</li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Hardware Concurrency • Low Latency</span>
+<h3 class="text-dark font-weight-bold mb-3">5. False Sharing and CPU Cache Line Padding: How <code>@Contended</code> prevents cache ping-pong.</h3>
+<p>Modern CPUs transfer data between main memory and CPU caches in <strong>64-byte chunks called Cache Lines</strong>:</p>
+<ul class="list-styled pl-4">
+<li><strong>The Problem:</strong> If Thread 1 on Core A modifies variable <code>x</code> and Thread 2 on Core B modifies independent variable <code>y</code>, but both variables happen to reside within the <em>same 64-byte cache line</em>, modifying <code>x</code> invalidates the entire cache line on Core B. The cores waste hundreds of cycles invalidating and reloading data over the interconnect bus (Cache Line Bouncing / False Sharing).</li>
+<li><strong>The Solution (<code>@Contended</code>):</strong> Introduced in JEP 142 and used by <code>LongAdder</code> and the LMAX Disruptor. Injects 128 bytes of padding before and after critical volatile fields, guaranteeing that independent variables occupy distinct hardware cache lines.</li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Thread Pool Tuning • Production</span>
+<h3 class="text-dark font-weight-bold mb-3">6. ThreadPoolExecutor Sizing Formula, Queue Sizing, and Rejection Policy Selection.</h3>
+<p>Sizing thread pools blindly in production leads to either thread starvation or memory exhaustion:</p>
+<h5 class="font-weight-bold text-dark mt-3">The Goetz Formula:</h5>
+<p>$N_{\text{threads}} = N_{\text{CPU}} \times U_{\text{CPU}} \times \left(1 + \frac{W}{C}\right)$</p>
+<p>where $N_{\text{CPU}}$ is CPU cores, $U_{\text{CPU}}$ is target CPU utilization (0.0 to 1.0), and $\frac{W}{C}$ is the ratio of Wait time (I/O) to Compute time (CPU). For CPU-bound tasks, $N_{\text{threads}} = N_{\text{CPU}} + 1$. For I/O-bound tasks with 90% wait time, sizing is substantially higher.</p>
+<h5 class="font-weight-bold text-dark mt-3">Rejection Policies:</h5>
+<ul class="list-styled pl-4">
+<li><strong><code>AbortPolicy</code> (Default):</strong> Throws <code>RejectedExecutionException</code>. Good for fail-fast APIs.</li>
+<li><strong><code>CallerRunsPolicy</code>:</strong> Forces the submitting thread (e.g. Tomcat worker) to execute the task directly. <strong>Provides automatic backpressure</strong> by slowing down incoming request intake!</li>
+<li><strong><code>DiscardOldestPolicy</code>:</strong> Drops the oldest queued task to make room for newer requests. Useful in real-time telemetry tracking.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="t-practice-section t-prep-qa-section">
+<div class="t-practice-header">
+<div>
+<h3 style="margin:0 0 4px;font-weight:800;">Multithreading &amp; Concurrency Preparation Questions</h3>
+<p style="margin:0;font-size:0.9rem;">Synchronization, CompletableFuture, executors, and Java 21 Virtual Threads.</p>
+</div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
+<span class="t-practice-badge">5 Prep Qs</span>
+</div>
+</div>
+<div class="t-practice-grid">
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">1. volatile vs synchronized vs AtomicInteger?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">volatile guarantees visibility across threads and prevents instruction reordering, but NOT atomicity for compound operations (count++). synchronized provides both mutual exclusion and visibility. AtomicInteger uses lock-free hardware CAS for atomic single-variable updates.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">2. How does CompletableFuture improve over Future?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Future.get() blocks the calling thread and cannot be chained. CompletableFuture supports non-blocking callbacks (thenApply, thenCompose, thenCombine), exception recovery (exceptionally, handle), and custom Executor pools.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">3. What causes a Deadlock and how do you prevent it?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Deadlock occurs when 4 Coffman conditions hold: Mutual Exclusion, Hold &amp; Wait, No Preemption, and Circular Wait. Prevent it by enforcing a global lock acquisition order, using tryLock(timeout) with ReentrantLock, or avoiding nested locks.</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">4. Explain ThreadPoolExecutor core parameters.</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">corePoolSize (minimum kept alive), maximumPoolSize (max threads when queue is full), keepAliveTime (idle timeout for extra threads), workQueue (e.g., LinkedBlockingQueue, SynchronousQueue), and RejectedExecutionHandler (AbortPolicy, CallerRunsPolicy).</p>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">5. What are Virtual Threads (Project Loom, Java 21)?</h4>
+<div class="t-practice-item-controls">
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<p style="margin:0;line-height:1.65;">Lightweight JVM-managed threads mounted onto OS carrier threads. When a virtual thread performs blocking I/O, it unmounts without blocking the OS thread, allowing millions of concurrent I/O-bound tasks with simple synchronous code.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /section -->
+<!-- related course -->
+<section class="section pt-0">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title">Related Course</h2>
+</div>
+</div>
+<div class="row justify-content-center">
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">Basic Java</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">Basic Java</h4>
+</a>
+<p class="card-text mb-4"> All basic level question for java covered in this section for any one either experienced or fresher</p>
+<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">OOP Concept</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">OOP Concept</h4>
+</a>
+<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
+<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
+</div>
+</div>
+</div>
+<!-- course item -->
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="#">Exception handling</a></li>
+</ul>
+<a href="#">
+<h4 class="card-title">Exception handling</h4>
+</a>
+<p class="card-text mb-4">Exception handling ,it type ,error vs Exception </p>
+<a class="btn btn-primary btn-sm" href="exception.html">Visit</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /related course -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook &amp; Profile</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="about.html">About Prashant Kumar Jha</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<!-- /footer -->
+<!-- jQuery -->
+<script src="plugins/jQuery/jquery.min.js"></script>
+<!-- Bootstrap JS -->
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick slider -->
+<script src="plugins/slick/slick.min.js"></script>
+<!-- aos -->
+<script src="plugins/aos/aos.js"></script>
+<!-- venobox popup -->
+<script src="plugins/venobox/venobox.min.js"></script>
+<!-- filter -->
+<script src="plugins/filterizr/jquery.filterizr.min.js"></script>
+<!-- google map -->
+<!-- Main Script -->
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script></body>
+</html>

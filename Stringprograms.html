@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>String Programming Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="String Programming Interview Questions Interview Preparation" name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook
+        </a>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="t-topic-hero">
+<div class="t-container">
+<div class="t-topic-hero-card">
+<div class="t-breadcrumb">
+<a href="index.html">Home</a>
+<span>/</span>
+<a href="programmin.html">Programs</a>
+<span>/</span>
+<span>String Coding Programs</span>
+</div>
+<h1 class="t-topic-h1">String Coding Programs<span class="t-hero-dot">.</span></h1>
+<p class="t-topic-sub">Anagrams, palindromes, frequency maps, and pattern matching.</p>
+<div class="t-page-filter-bar">
+<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+</div>
+</div>
+</div>
+</section>
+<!-- /page title -->
+<!-- section -->
+<section class="section-sm">
+<div class="container">
+<!-- course info -->
+<div class="row align-items-center mb-5">
+<div class="col-xl-4 order-1 col-sm-6 mb-4 mb-xl-0">
+<h2>String Programming Interview Questions</h2>
+</div>
+<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
+<ul class="list-inline text-xl-center">
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-book text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">TRACK</h6>
+<p class="mb-0">Interview Coding</p>
+</div>
+</div>
+</li>
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">TARGET</h6>
+<p class="mb-0">Developer • Lead 2026</p>
+</div>
+</div>
+</li>
+<li class="list-inline-item mr-4 mb-3 mb-sm-0">
+<div class="d-flex align-items-center">
+<i class="ti-pulse text-success icon-md mr-2"></i>
+<div class="text-left">
+<h6 class="mb-0">COMPILER</h6>
+<p class="mb-0">Interactive • Editable</p>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="col-12 mt-4 order-4">
+<div class="border-bottom border-primary"></div>
+</div>
+</div>
+<!-- course details -->
+<div class="row">
+<!-- SECTION 1: BASIC & CORE -->
+<div class="col-12 mb-4">
+<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL INTERVIEW PROGRAMS</div>
+<h2 class="level-heading">Core String Algorithms Asked in Tech Interviews <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
+<p class="text-secondary">Foundational string manipulation, frequency mapping, and two-pointer interview programs.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Anagrams &amp; Frequency</span>
+<h3 class="text-dark font-weight-bold mb-3">Program 1: Group Anagrams using Hash Frequency Map (LeetCode 49)</h3>
+<div class="answer-content">
+<p>A high-frequency interview question across Amazon, Microsoft, and Google. Groups words that are anagrams of each other.</p>
+<pre><code class="language-java">import java.util.*;
+
+public class GroupAnagrams {
+    public static List<list<string>&gt; groupAnagrams(String[] strs) {
+        if (strs == null || strs.length == 0) return new ArrayList&lt;&gt;();
+        Map<string, list<string="">&gt; map = new HashMap&lt;&gt;();
+        
+        for (String s : strs) {
+            char[] chars = s.toCharArray();
+            Arrays.sort(chars);
+            String key = String.valueOf(chars);
+            map.computeIfAbsent(key, k -&gt; new ArrayList&lt;&gt;()).add(s);
+        }
+        return new ArrayList&lt;&gt;(map.values());
+    }
+
+    public static void main(String[] args) {
+        String[] words = {"eat", "tea", "tan", "ate", "nat", "bat"};
+        System.out.println("Grouped Anagrams: " + groupAnagrams(words));
+    }
+}</string,></list<string></code></pre>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Two-Pointer &amp; Palindrome</span>
+<h3 class="text-dark font-weight-bold mb-3">Program 2: Valid Palindrome with Alphanumeric Filtering (LeetCode 125)</h3>
+<div class="answer-content">
+<p>Verifies if a phrase is a palindrome considering only alphanumeric characters and ignoring cases in O(N) time and O(1) space.</p>
+<pre><code class="language-java">public class ValidPalindrome {
+    public static boolean isPalindrome(String s) {
+        if (s == null) return false;
+        int left = 0, right = s.length() - 1;
+        
+        while (left &lt; right) {
+            while (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(left))) left++;
+            while (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(right))) right--;
+            
+            if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        String s1 = "A man, a plan, a canal: Panama";
+        String s2 = "race a car";
+        System.out.println("'" + s1 + "' is palindrome? " + isPalindrome(s1));
+        System.out.println("'" + s2 + "' is palindrome? " + isPalindrome(s2));
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Common Prefix</span>
+<h3 class="text-dark font-weight-bold mb-3">Program 3: Longest Common Prefix across Array of Strings (LeetCode 14)</h3>
+<div class="answer-content">
+<p>Horizontal scanning reducing prefix length in O(S) where S is the sum of characters across all strings.</p>
+<pre><code class="language-java">public class LongestCommonPrefix {
+    public static String longestCommonPrefix(String[] strs) {
+        if (strs == null || strs.length == 0) return "";
+        String prefix = strs[0];
+        
+        for (int i = 1; i &lt; strs.length; i++) {
+            while (strs[i].indexOf(prefix) != 0) {
+                prefix = prefix.substring(0, prefix.length() - 1);
+                if (prefix.isEmpty()) return "";
+            }
+        }
+        return prefix;
+    }
+
+    public static void main(String[] args) {
+        String[] arr1 = {"flower", "flow", "flight"};
+        String[] arr2 = {"dog", "racecar", "car"};
+        System.out.println("LCP of arr1: " + longestCommonPrefix(arr1));
+        System.out.println("LCP of arr2: " + longestCommonPrefix(arr2));
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> In-Place Modification</span>
+<h3 class="text-dark font-weight-bold mb-3">Program 4: String Compression in O(1) Auxiliary Space (LeetCode 443)</h3>
+<div class="answer-content">
+<p>Compresses consecutive repeated characters in-place inside a char array, returning new compressed length.</p>
+<pre><code class="language-java">import java.util.Arrays;
+
+public class StringCompression {
+    public static int compress(char[] chars) {
+        int write = 0, anchor = 0;
+        for (int read = 0; read &lt; chars.length; read++) {
+            if (read + 1 == chars.length || chars[read + 1] != chars[read]) {
+                chars[write++] = chars[anchor];
+                int count = read - anchor + 1;
+                if (count &gt; 1) {
+                    for (char c : Integer.toString(count).toCharArray()) {
+                        chars[write++] = c;
+                    }
+                }
+                anchor = read + 1;
+            }
+        }
+        return write;
+    }
+
+    public static void main(String[] args) {
+        char[] chars = {'a', 'a', 'b', 'b', 'c', 'c', 'c'};
+        int newLength = compress(chars);
+        System.out.println("Compressed length: " + newLength);
+        System.out.print("Compressed array: ");
+        for (int i = 0; i &lt; newLength; i++) System.out.print(chars[i] + " ");
+        System.out.println();
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
+<div class="col-12 my-5 pt-4">
+<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; RECENTLY ASKED (2026 EDITION)</div>
+<h2 class="level-heading">Advanced String Algorithms &amp; Complex Optimizations (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
+<p class="text-secondary">Sliding window string matching, in-place compression, and expand-around-center algorithms.</p>
+<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag"><i class="ti-star mr-1"></i> Sliding Window</span>
+<h3 class="text-dark font-weight-bold mb-3">Advance Q1 (2026): Longest Substring Without Repeating Characters (LeetCode 3)</h3>
+<div class="answer-content">
+<p>Optimal sliding window using character index map achieving strict O(N) runtime and O(min(m, n)) space.</p>
+<pre><code class="language-java">import java.util.*;
+
+public class LongestUniqueSubstring {
+    public static int lengthOfLongestSubstring(String s) {
+        int maxLen = 0;
+        Map<character, integer=""> lastSeen = new HashMap&lt;&gt;();
+        
+        for (int left = 0, right = 0; right &lt; s.length(); right++) {
+            char c = s.charAt(right);
+            if (lastSeen.containsKey(c)) {
+                left = Math.max(left, lastSeen.get(c) + 1);
+            }
+            lastSeen.put(c, right);
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+        return maxLen;
+    }
+
+    public static void main(String[] args) {
+        String[] tests = {"abcabcbb", "bbbbb", "pwwkew"};
+        for (String t : tests) {
+            System.out.println("Longest unique in '" + t + "': " + lengthOfLongestSubstring(t));
+        }
+    }
+}</character,></code></pre>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag"><i class="ti-star mr-1"></i> Dynamic Programming &amp; Centers</span>
+<h3 class="text-dark font-weight-bold mb-3">Advance Q2 (2026): Longest Palindromic Substring via Expand Around Center (LeetCode 5)</h3>
+<div class="answer-content">
+<p>Expands around $2N - 1$ centers in $O(N^2)$ time with zero additional dynamic programming matrix allocation ($O(1)$ space).</p>
+<pre><code class="language-java">public class LongestPalindrome {
+    public static String longestPalindrome(String s) {
+        if (s == null || s.length() &lt; 1) return "";
+        int start = 0, end = 0;
+        
+        for (int i = 0; i &lt; s.length(); i++) {
+            int len1 = expand(s, i, i);     // Odd length centers (e.g. "aba")
+            int len2 = expand(s, i, i + 1); // Even length centers (e.g. "abba")
+            int len = Math.max(len1, len2);
+            if (len &gt; end - start) {
+                start = i - (len - 1) / 2;
+                end = i + len / 2;
+            }
+        }
+        return s.substring(start, end + 1);
+    }
+
+    private static int expand(String s, int left, int right) {
+        while (left &gt;= 0 &amp;&amp; right &lt; s.length() &amp;&amp; s.charAt(left) == s.charAt(right)) {
+            left--;
+            right++;
+        }
+        return right - left - 1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("LPS of 'babad': " + longestPalindrome("babad"));
+        System.out.println("LPS of 'cbbd': " + longestPalindrome("cbbd"));
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag"><i class="ti-star mr-1"></i> Two-Pointer Greed</span>
+<h3 class="text-dark font-weight-bold mb-3">Advance Q3 (2026): Valid Palindrome II with at most One Deletion (LeetCode 680)</h3>
+<div class="answer-content">
+<p>Frequently asked in Meta and Uber interviews. Checks whether string can be a palindrome after deleting at most one character.</p>
+<pre><code class="language-java">public class ValidPalindromeII {
+    public static boolean validPalindrome(String s) {
+        int left = 0, right = s.length() - 1;
+        while (left &lt; right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return isSubPalindrome(s, left + 1, right) || isSubPalindrome(s, left, right - 1);
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+
+    private static boolean isSubPalindrome(String s, int i, int j) {
+        while (i &lt; j) {
+            if (s.charAt(i++) != s.charAt(j--)) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("'aba' valid? " + validPalindrome("aba"));
+        System.out.println("'abca' valid? " + validPalindrome("abca")); // delete 'c' -&gt; "aba"
+        System.out.println("'abc' valid? " + validPalindrome("abc"));
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+
+<div class="t-practice-section" id="java-practice-28">
+<div class="t-practice-header">
+<div>
+<h3 style="margin:0 0 4px;font-weight:800;">Java Practice 28 — Core String Problems (17–28)</h3>
+<p style="margin:0;font-size:0.9rem;">Try solving each problem first, then click Show Solution to reveal the code.</p>
+</div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn" type="button">Show All Solutions</button>
+<span class="t-practice-badge">12 String Problems</span>
+</div>
+</div>
+<div class="t-practice-table-wrap">
+<table class="t-practice-table">
+<thead><tr><th>#</th><th>Problem</th><th>Signature</th><th>Practice</th></tr></thead>
+<tbody><tr><td>17</td><td><strong>First non-repeating character</strong></td><td><code>Character firstNonRepeating(String str)</code></td><td>LC 387</td></tr>
+<tr><td>18</td><td><strong>Anagram check</strong></td><td><code>boolean isAnagram(String s1, String s2)</code></td><td>LC 242</td></tr>
+<tr><td>19</td><td><strong>Palindrome check</strong></td><td><code>boolean isPalindrome(String str)</code></td><td>LC 125</td></tr>
+<tr><td>20</td><td><strong>Reverse words</strong></td><td><code>String reverseWords(String str)</code></td><td>LC 151</td></tr>
+<tr><td>21</td><td><strong>Find duplicate characters</strong></td><td><code>Set&lt;Character&gt; findDuplicates(String str)</code></td><td>GFG</td></tr>
+<tr><td>22</td><td><strong>Remove duplicates from string</strong></td><td><code>String removeDuplicates(String str)</code></td><td>GFG</td></tr>
+<tr><td>23</td><td><strong>Vowels and consonants</strong></td><td><code>int[] countVowelsAndConsonants(String str)</code></td><td>GFG</td></tr>
+<tr><td>24</td><td><strong>Character frequency</strong></td><td><code>Map&lt;Character, Integer&gt; charFrequency(String str)</code></td><td>GFG</td></tr>
+<tr><td>25</td><td><strong>Reverse string</strong></td><td><code>String reverseString(String str)</code></td><td>LC 344</td></tr>
+<tr><td>26</td><td><strong>Maximum occurring character 🔵</strong></td><td><code>char maxOccurring(String str)</code></td><td>GFG</td></tr>
+<tr><td>27</td><td><strong>Remove white spaces</strong></td><td><code>String removeSpaces(String str)</code></td><td>GFG</td></tr>
+<tr><td>28</td><td><strong>Group by first letter</strong></td><td><code>Map&lt;Character, List&lt;String&gt;&gt; groupByFirstLetter(List&lt;String&gt; names)</code></td><td>—</td></tr></tbody>
+</table>
+</div>
+<div class="t-practice-grid">
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">17. First non-repeating — count, then first with count 1. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 17. First non-repeating — count, then first with count 1. O(n)
+static Character firstNonRepeating(String str) {
+    char[] chr = str.toCharArray();
+    Map&lt;Character, Integer&gt; seen = new HashMap&lt;&gt;();
+    for (char ch : chr) {
+        if (seen.containsKey(ch)) {
+            int index = seen.get(ch);
+            seen.put(ch, index + 1);
+        } else {
+            seen.put(ch, 1);
+        }
+    }
+    for (char ch : chr) {
+        if (seen.get(ch) == 1) return ch;
+    }
+    return null;
+}
+// No-map version: int[] count = new int[256]; count[ch]++; then count[ch] == 1</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">18. Anagram — lowercase, sort both, compare. O(n log n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 18. Anagram — lowercase, sort both, compare. O(n log n)
+static boolean isAnagram(String str1, String str2) {
+    char[] ch1 = str1.toLowerCase().toCharArray();
+    char[] ch2 = str2.toLowerCase().toCharArray();
+    Arrays.sort(ch1);
+    Arrays.sort(ch2);
+    return Arrays.equals(ch1, ch2);
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">19. Palindrome — two pointers. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 19. Palindrome — two pointers. O(n)
+// (LC 125: first str = str.toLowerCase().replaceAll("[^a-z0-9]", ""))
+static boolean isPalindrome(String str) {
+    char[] chr = str.toLowerCase().toCharArray();
+    int left = 0, right = chr.length - 1;
+    while (left &lt; right) {
+        if (chr[left] != chr[right]) return false;
+        left++;
+        right--;
+    }
+    return true;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">20. Reverse words — trim, split on \\s+, swap, join. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 20. Reverse words — trim, split on \\s+, swap, join. O(n)
+static String reverseWords(String str) {
+    String[] words = str.trim().split("\\s+");
+    int left = 0, right = words.length - 1;
+    while (left &lt; right) {
+        String temp = words[left];
+        words[left] = words[right];
+        words[right] = temp;
+        left++;
+        right--;
+    }
+    return String.join(" ", words);
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">21. Find duplicate characters — add() returns false if already seen. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 21. Find duplicate characters — add() returns false if already seen. O(n)
+static Set&lt;Character&gt; findDuplicates(String str) {
+    Set&lt;Character&gt; seen = new HashSet&lt;&gt;();
+    Set&lt;Character&gt; dups = new LinkedHashSet&lt;&gt;();
+    for (char ch : str.toCharArray()) {
+        if (!seen.add(ch)) dups.add(ch);
+    }
+    return dups;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">22. Remove duplicates from string — LinkedHashSet, loop over seen. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 22. Remove duplicates from string — LinkedHashSet, loop over seen. O(n)
+static String removeDuplicates(String str) {
+    Set&lt;Character&gt; seen = new LinkedHashSet&lt;&gt;();
+    for (char ch : str.toCharArray()) seen.add(ch);
+    int k = 0;
+    char[] result = new char[seen.size()];
+    for (char ch : seen) result[k++] = ch;
+    return new String(result);
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">23. Vowels and consonants — lowercase first, isLetter skips spaces. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 23. Vowels and consonants — lowercase first, isLetter skips spaces. O(n)
+static int[] countVowelsAndConsonants(String str) {
+    int vowel = 0, consonant = 0;
+    for (char ch : str.toLowerCase().toCharArray()) {
+        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') vowel++;
+        else if (Character.isLetter(ch)) consonant++;
+    }
+    return new int[] {vowel, consonant};
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">24. Character frequency — containsKey if/else. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 24. Character frequency — containsKey if/else. O(n)
+// HashMap: no order | LinkedHashMap: insertion order | TreeMap: sorted keys
+static Map&lt;Character, Integer&gt; charFrequency(String str) {
+    Map&lt;Character, Integer&gt; seen = new LinkedHashMap&lt;&gt;();
+    for (char ch : str.toCharArray()) {
+        if (seen.containsKey(ch)) {
+            int index = seen.get(ch);
+            seen.put(ch, index + 1);
+        } else {
+            seen.put(ch, 1);
+        }
+    }
+    return seen;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">25. Reverse string — two pointers, keep case. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 25. Reverse string — two pointers, keep case. O(n)
+static String reverseString(String str) {
+    char[] chr = str.toCharArray();
+    int left = 0, right = chr.length - 1;
+    while (left &lt; right) {
+        char temp = chr[left];
+        chr[left] = chr[right];
+        chr[right] = temp;
+        left++;
+        right--;
+    }
+    return new String(chr);
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">26. Maximum occurring character — tie goes to the smaller letter. O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 26. Maximum occurring character — tie goes to the smaller letter. O(n)
+static char maxOccurring(String str) {
+    char[] chr = str.toCharArray();
+    Map&lt;Character, Integer&gt; seen = new HashMap&lt;&gt;();
+    for (char ch : chr) {
+        if (seen.containsKey(ch)) {
+            int index = seen.get(ch);
+            seen.put(ch, index + 1);
+        } else {
+            seen.put(ch, 1);
+        }
+    }
+    int maxCount = 0;
+    char result = chr[0];
+    for (char ch : chr) {
+        if (seen.get(ch) &gt; maxCount || (seen.get(ch) == maxCount &amp;&amp; ch &lt; result)) {
+            maxCount = seen.get(ch);
+            result = ch;
+        }
+    }
+    return result;
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">27. Remove white spaces — keep pointer, new String(chr, 0, k). O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 27. Remove white spaces — keep pointer, new String(chr, 0, k). O(n)
+static String removeSpaces(String str) {
+    char[] chr = str.toCharArray();
+    int k = 0;
+    for (char ch : chr) {
+        if (ch != ' ') {
+            chr[k] = ch;
+            k++;
+        }
+    }
+    return new String(chr, 0, k);
+}</code></pre>
+</div>
+</div>
+<div class="t-practice-item">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">28. Group by first letter — put an empty list once, then get().add(). O(n)</h4>
+<div class="t-practice-item-controls">
+<span class="t-practice-item-tag">Java</span>
+<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre class="compiler-enhanced"><code class="language-java">// 28. Group by first letter — put an empty list once, then get().add(). O(n)
+static Map&lt;Character, List&lt;String&gt;&gt; groupByFirstLetter(List&lt;String&gt; names) {
+    Map&lt;Character, List&lt;String&gt;&gt; seen = new HashMap&lt;&gt;();
+    for (String name : names) {
+        char ch = name.charAt(0);
+        if (!seen.containsKey(ch)) {
+            seen.put(ch, new ArrayList&lt;&gt;());
+        }
+        seen.get(ch).add(name);
+    }
+    return seen;
+}
+// Streams: names.stream().collect(Collectors.groupingBy(n -&gt; n.charAt(0)));</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /section -->
+<!-- related course -->
+<section class="section pt-0">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title">Related Programming Tracks</h2>
+</div>
+</div>
+<div class="row justify-content-center">
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="String Programs" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="Stringprograms.html">String</a></li>
+</ul>
+<a href="Stringprograms.html"><h4 class="card-title">String Programs</h4></a>
+<p class="card-text mb-4">Anagrams, Sliding Window, Palindromic substrings, and compression.</p>
+<a class="btn btn-primary btn-sm" href="Stringprograms.html">Practice</a>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="Number Programs" class="card-img-top rounded-0" src="images/courses/course-5.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="numberprograms.html">Number</a></li>
+</ul>
+<a href="numberprograms.html"><h4 class="card-title">Number Programs</h4></a>
+<p class="card-text mb-4">Two Sum, Bit Manipulation, Primes, Reversals, and Math algorithms.</p>
+<a class="btn btn-primary btn-sm" href="numberprograms.html">Practice</a>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="Java8 Programs" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="java8programs.html">Java 8</a></li>
+</ul>
+<a href="java8programs.html"><h4 class="card-title">Java 8 Streams</h4></a>
+<p class="card-text mb-4">Stream API, Collectors, Lambdas, GroupingBy, and Virtual Threads.</p>
+<a class="btn btn-primary btn-sm" href="java8programs.html">Practice</a>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="Topicwise Programs" class="card-img-top rounded-0" src="images/courses/course-7.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="topicwiseprogram.html">DSA</a></li>
+</ul>
+<a href="topicwiseprogram.html"><h4 class="card-title">Topicwise Programs</h4></a>
+<p class="card-text mb-4">LinkedList, Trees BFS/DFS, LRU Cache, Heap, and Dynamic Programming.</p>
+<a class="btn btn-primary btn-sm" href="topicwiseprogram.html">Practice</a>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="Spring Boot" class="card-img-top rounded-0" src="images/courses/course-2.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="springboot.html">SpringBoot</a></li>
+</ul>
+<a href="springboot.html"><h4 class="card-title">Spring Boot Coding</h4></a>
+<p class="card-text mb-4">Custom Validators, Global Exception Handlers, Rate Limiters, REST.</p>
+<a class="btn btn-primary btn-sm" href="springboot.html">Practice</a>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-sm-6 mb-5">
+<div class="card p-0 border-primary rounded-0 hover-shadow">
+<img alt="Array Programs" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
+<div class="card-body">
+<ul class="list-inline mb-2">
+<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
+<li class="list-inline-item"><a class="text-color" href="ArrayPrograms.html">Array</a></li>
+</ul>
+<a href="ArrayPrograms.html"><h4 class="card-title">Array Programs</h4></a>
+<p class="card-text mb-4">Rotations, Subarray Sums, Sorting, and Two-pointer array algorithms.</p>
+<a class="btn btn-primary btn-sm" href="ArrayPrograms.html">Practice</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /related course -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook &amp; Profile</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="about.html">About Prashant Kumar Jha</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script></body>
+</html>

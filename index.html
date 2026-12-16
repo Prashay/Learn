@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>Learn — Tech Interview &amp; Architecture Hub</title>
+<meta content="width=device-width, initial-scale=1, maximum-scale=5" name="viewport"/>
+<meta content="Master Java, Spring Boot, Microservices, Kafka, Cloud, Databases, DSA, and Generative AI with a clean editorial dark &amp; light interface." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="css/widgets.css" rel="stylesheet"/>
+<link href="css/redesign.css" rel="stylesheet"/>
+
+</head>
+<body>
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link active" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook
+        </a>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<main>
+<section class="t-hero">
+<div class="t-container">
+<div class="t-hero-grid">
+<div>
+<div class="t-hero-kicker">2026 Engineering Interview &amp; Architecture Hub</div>
+<h1 class="t-hero-title">
+            Master Senior Java,<br/>
+            Spring Boot &amp; AI<span class="t-hero-dot">.</span>
+</h1>
+<p class="t-hero-desc">
+            36 curated deep-dive guides across Core Java, Spring Boot, Microservices, Apache Kafka, Cloud, Databases, 28 Java Practice Problems, and Generative AI — paired with a built-in Online IDE and Jarvis AI Copilot.
+          </p>
+<div class="t-hero-ctas">
+<a class="t-btn-primary t-framer-cta" href="backend.html">Explore Learning Tracks →</a>
+<a class="t-btn-ghost" href="personal-interview.html">Open 60-Q Playbook</a>
+</div>
+<div class="t-quick-chips">
+<a class="t-chip" href="corejava.html">Core Java</a>
+<a class="t-chip" href="springboot.html">Spring Boot</a>
+<a class="t-chip" href="microservice.html">Microservices</a>
+<a class="t-chip" href="kafka.html">Kafka</a>
+<a class="t-chip" href="ArrayPrograms.html">Java Practice 28</a>
+<a class="t-chip" href="ai.html">✦ GenAI &amp; MCP</a>
+</div>
+</div>
+<div class="t-framer-frame">
+<div class="t-code-window" style="padding: 22px;">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+<span style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--t-secondary-accent);">Interactive Study Hub</span>
+<span style="font-size:11.5px;padding:3px 10px;border-radius:999px;background:var(--t-accent-soft);color:var(--t-text);font-weight:600;">36 Guides Ready</span>
+</div>
+<div style="display:grid;gap:10px;">
+<a href="springboot.html" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--t-bg-elevated);border:1px solid var(--t-border);text-decoration:none;color:var(--t-text);">
+<div>
+<div style="font-weight:700;font-size:14px;">Spring Boot 3.3 &amp; Virtual Threads</div>
+<div style="font-size:12px;color:var(--t-text-muted);">Auto-Config, JPA, RestClient &amp; 28-Problem Index</div>
+</div>
+<span style="font-weight:700;color:var(--t-secondary-accent);">→</span>
+</a>
+<a href="ArrayPrograms.html" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--t-bg-elevated);border:1px solid var(--t-border);text-decoration:none;color:var(--t-text);">
+<div>
+<div style="font-weight:700;font-size:14px;">Java Practice 28 (Arrays &amp; Strings)</div>
+<div style="font-size:12px;color:var(--t-text-muted);">Show/Hide Solutions, Zoom A-/A+ &amp; Copy Code</div>
+</div>
+<span style="font-weight:700;color:var(--t-secondary-accent);">→</span>
+</a>
+<a href="ai.html" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--t-bg-elevated);border:1px solid var(--t-border);text-decoration:none;color:var(--t-text);">
+<div>
+<div style="font-weight:700;font-size:14px;">AI Masterclass: RAG, Agents &amp; MCP</div>
+<div style="font-size:12px;color:var(--t-text-muted);">Spring AI ChatClient, pgvector &amp; Tool Calling</div>
+</div>
+<span style="font-weight:700;color:var(--t-secondary-accent);">→</span>
+</a>
+<a href="personal-interview.html" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--t-bg-elevated);border:1px solid var(--t-border);text-decoration:none;color:var(--t-text);">
+<div>
+<div style="font-weight:700;font-size:14px;">60-Q Senior Interview Playbook</div>
+<div style="font-size:12px;color:var(--t-text-muted);">Spoken Scripts, Production Incidents &amp; Offer Prep</div>
+</div>
+<span style="font-weight:700;color:var(--t-secondary-accent);">→</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="t-kpi-row">
+<a class="t-kpi-card" href="#tracks">
+<div class="t-kpi-val">36+</div>
+<div class="t-kpi-lbl">Curated Technical Guides</div>
+</a>
+<a class="t-kpi-card" href="ArrayPrograms.html">
+<div class="t-kpi-val">28</div>
+<div class="t-kpi-lbl">Java Practice Coding Challenges</div>
+</a>
+<a class="t-kpi-card" href="personal-interview.html">
+<div class="t-kpi-val">60 Qs</div>
+<div class="t-kpi-lbl">Senior HR &amp; Production Playbook</div>
+</a>
+<a class="t-kpi-card" href="ai.html">
+<div class="t-kpi-val">2026</div>
+<div class="t-kpi-lbl">Spring AI, RAG &amp; MCP Track</div>
+</a>
+</div>
+</div>
+</section>
+<nav aria-label="Section navigation" class="t-subnav-strip">
+<div class="t-container">
+<div class="t-subnav-links">
+<a href="#tracks">Learning Tracks</a>
+<a href="#showcase">Featured Prep</a>
+<a href="#modules">All Modules</a>
+<a href="ArrayPrograms.html">Java Practice 28</a>
+<a href="#playbook">Playbook &amp; About</a>
+</div>
+</div>
+</nav>
+<section class="t-section" id="tracks">
+<div class="t-container">
+<div class="t-sec-head">
+<div class="t-sec-eyebrow">Curriculum</div>
+<h2 class="t-sec-title">Six Engineering Tracks<span class="t-hero-dot">.</span></h2>
+<p class="t-sec-sub">Structured from fundamentals to senior system architecture, with collapsible Q&amp;As and live runnable code.</p>
+</div>
+<div class="t-bento-grid">
+<a class="t-card" href="backend.html">
+<div class="t-card-icon"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><rect height="8" rx="2" ry="2" width="20" x="2" y="2"></rect><rect height="8" rx="2" ry="2" width="20" x="2" y="14"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg></div>
+<h3 class="t-card-title">Backend Engineering</h3>
+<p class="t-card-desc">Core Java, OOPs, Collections, Multithreading, Java 8, Spring Boot, Hibernate, Microservices &amp; Kafka.</p>
+<div class="t-card-meta"><span>13 Modules</span><span>Explore →</span></div>
+</a>
+<a class="t-card" href="frontend.html">
+<div class="t-card-icon"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><line x1="3" x2="21" y1="9" y2="9"></line><line x1="9" x2="9" y1="21" y2="9"></line></svg></div>
+<h3 class="t-card-title">Frontend Architecture</h3>
+<p class="t-card-desc">Modern React.js hooks &amp; state management, Angular RxJS &amp; change detection, performance &amp; TypeScript.</p>
+<div class="t-card-meta"><span>Angular &amp; React.js</span><span>Explore →</span></div>
+</a>
+<a class="t-card" href="cloud.html">
+<div class="t-card-icon"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg></div>
+<h3 class="t-card-title">Cloud &amp; DevOps</h3>
+<p class="t-card-desc">AWS architecture, Google Cloud (GCP), Docker containerization, CI/CD pipelines &amp; production scaling.</p>
+<div class="t-card-meta"><span>AWS, GCP &amp; Docker</span><span>Explore →</span></div>
+</a>
+<a class="t-card" href="database.html">
+<div class="t-card-icon"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg></div>
+<h3 class="t-card-title">Databases &amp; Search</h3>
+<p class="t-card-desc">SQL query optimization, PostgreSQL internals, MongoDB document modeling &amp; Elasticsearch indexing.</p>
+<div class="t-card-meta"><span>4 Data Engines</span><span>Explore →</span></div>
+</a>
+<a class="t-card" href="ai.html">
+<div class="t-card-icon"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+<h3 class="t-card-title">Generative AI &amp; LLMs</h3>
+<p class="t-card-desc">RAG pipelines, vector databases, prompt engineering, Spring AI, agents &amp; Model Context Protocol (MCP).</p>
+<div class="t-card-meta"><span>AI Masterclass</span><span>Explore →</span></div>
+</a>
+<a class="t-card" href="programmin.html">
+<div class="t-card-icon"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+<h3 class="t-card-title">Coding &amp; DSA Programs</h3>
+<p class="t-card-desc">Arrays, Strings, Number logic, Java 8 Stream challenges, and topicwise LeetCode-style DSA patterns.</p>
+<div class="t-card-meta"><span>5 Program Sets</span><span>Explore →</span></div>
+</a>
+</div>
+</div>
+</section>
+<section class="t-section" id="showcase">
+<div class="t-container">
+<div class="t-framer-showcase">
+<div>
+<span class="t-showcase-pill">Featured Practice</span>
+<h2>Java Practice 28 &amp; Spring AI Masterclass</h2>
+<p>
+            Solve 16 Array and 12 String interview problems with Show/Hide solutions, font zoom controls, and zero horizontal scrolling — plus 20+ senior Generative AI &amp; Spring AI Q&amp;As.
+          </p>
+</div>
+<div class="t-showcase-actions">
+<a class="t-showcase-btn-solid" href="ArrayPrograms.html">Array Problems (1–16) →</a>
+<a class="t-showcase-btn-outline" href="Stringprograms.html">String Problems (17–28)</a>
+<a class="t-showcase-btn-outline" href="ai.html">AI Masterclass</a>
+</div>
+</div>
+</div>
+</section>
+<section class="t-section-alt" id="modules">
+<div class="t-container">
+<div class="t-sec-head">
+<div class="t-sec-eyebrow">Quick Jump</div>
+<h2 class="t-sec-title">Popular Interview Modules<span class="t-hero-dot">.</span></h2>
+</div>
+<div class="t-tabs">
+<button class="t-tab-btn active" data-filter="all" type="button">All Modules</button>
+<button class="t-tab-btn" data-filter="java" type="button">Java &amp; Spring</button>
+<button class="t-tab-btn" data-filter="system" type="button">System &amp; Cloud</button>
+<button class="t-tab-btn" data-filter="coding" type="button">Coding Programs</button>
+<button class="t-tab-btn" data-filter="data" type="button">Databases</button>
+</div>
+<div class="t-modules-grid">
+<a class="t-module-card" data-cat="java" href="corejava.html"><span class="t-module-badge">JAVA</span><span class="t-module-name">Core Java</span><span class="t-module-sub">JVM, Memory, Immutability</span></a>
+<a class="t-module-card" data-cat="java" href="springboot.html"><span class="t-module-badge">SPRING</span><span class="t-module-name">Spring Boot</span><span class="t-module-sub">Auto-Config, Security, JPA</span></a>
+<a class="t-module-card" data-cat="java system" href="microservice.html"><span class="t-module-badge">ARCH</span><span class="t-module-name">Microservices</span><span class="t-module-sub">Sagas, Circuit Breakers, API GW</span></a>
+<a class="t-module-card" data-cat="system" href="kafka.html"><span class="t-module-badge">EVENT</span><span class="t-module-name">Apache Kafka</span><span class="t-module-sub">Partitions, Consumer Groups</span></a>
+<a class="t-module-card" data-cat="java" href="multithreding.html"><span class="t-module-badge">CONC</span><span class="t-module-name">Multithreading</span><span class="t-module-sub">CompletableFuture, Locks, Executors</span></a>
+<a class="t-module-card" data-cat="java" href="collection.html"><span class="t-module-badge">DSA</span><span class="t-module-name">Collections</span><span class="t-module-sub">HashMap, ConcurrentHashMap</span></a>
+<a class="t-module-card" data-cat="java system" href="designp.html"><span class="t-module-badge">GOF</span><span class="t-module-name">Design Patterns</span><span class="t-module-sub">Singleton, Factory, Strategy</span></a>
+<a class="t-module-card" data-cat="java coding" href="java8programs.html"><span class="t-module-badge">STREAMS</span><span class="t-module-name">Java 8 Programs</span><span class="t-module-sub">GroupingBy, FlatMap, Collectors</span></a>
+<a class="t-module-card" data-cat="coding" href="ArrayPrograms.html"><span class="t-module-badge">ARRAY</span><span class="t-module-name">Array Programs</span><span class="t-module-sub">Two Pointers, Sliding Window</span></a>
+<a class="t-module-card" data-cat="system" href="docker.html"><span class="t-module-badge">DEVOPS</span><span class="t-module-name">Docker</span><span class="t-module-sub">Multi-stage Builds, Compose</span></a>
+<a class="t-module-card" data-cat="system" href="aws.html"><span class="t-module-badge">CLOUD</span><span class="t-module-name">AWS Cloud</span><span class="t-module-sub">ECS, Lambda, S3, RDS</span></a>
+<a class="t-module-card" data-cat="data" href="postgresql.html"><span class="t-module-badge">SQL</span><span class="t-module-name">PostgreSQL</span><span class="t-module-sub">MVCC, Indexing, Query Plans</span></a>
+</div>
+</div>
+</section>
+<section class="t-section" id="playbook">
+<div class="t-container">
+<div class="t-split-2">
+<div class="t-spotlight-card">
+<div>
+<div class="t-sec-eyebrow">Playbook</div>
+<h3 style="font-size:1.45rem;font-weight:800;margin:0 0 10px;color:var(--t-text);">Personal Interview &amp; HR Playbook</h3>
+<p style="color:var(--t-text-muted);margin:0;">
+              60 battle-tested questions covering career transitions, leadership, salary negotiation scripts, competing offers, and 15 real-world production incident scenarios.
+            </p>
+</div>
+<div>
+<a class="t-btn-primary t-framer-cta" href="personal-interview.html">Open 60-Q Playbook</a>
+</div>
+</div>
+<div class="t-spotlight-card">
+<div>
+<div class="t-sec-eyebrow">Creator</div>
+<h3 style="font-size:1.45rem;font-weight:800;margin:0 0 10px;color:var(--t-text);">Prashant Kumar Jha</h3>
+<p style="color:var(--t-text-muted);margin:0;">
+              Senior Full-Stack Engineer specializing in Java, Spring Boot, Microservices, Cloud, and modern web platforms. Built Learn to share structured, practical interview preparation.
+            </p>
+</div>
+<div>
+<a class="t-btn-ghost" href="about.html">View Profile &amp; Resume →</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook &amp; Profile</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="about.html">About Prashant Kumar Jha</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="js/redesign-ui.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+</body>
+</html>
