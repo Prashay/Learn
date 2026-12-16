@@ -852,6 +852,10 @@ simulateMicroservices().then(res => console.log("Cluster Report:", JSON.stringif
   // Expose global API
   window.TechnoIDE = {
     open: openFullscreenIDE,
+    run: executeCode,
+    templates: TEMPLATES,
+    labels: LANG_LABELS,
+    getFilename: getFilenameForLang,
     refreshCodeBlocks: enhanceCodeBlocks,
     setTheme: function (theme) {
       saveTheme(theme);

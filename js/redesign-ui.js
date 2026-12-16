@@ -52,7 +52,8 @@
     { title: "Java 8 Stream Programs", url: "java8programs.html", cat: "Coding" },
     { title: "Topicwise DSA", url: "topicwiseprogram.html", cat: "Coding" },
     { title: "Personal Interview Playbook (60 Qs)", url: "personal-interview.html", cat: "Playbook" },
-    { title: "About Prashant Kumar Jha", url: "about.html", cat: "About" }
+    { title: "About Prashant Kumar Jha", url: "about.html", cat: "About" },
+    { title: "Online Compiler & IDE", url: "compiler.html", cat: "Compiler" }
   ];
 
   document.addEventListener("DOMContentLoaded", function () {
