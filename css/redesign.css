@@ -2402,3 +2402,269 @@ html[data-theme="light"] .interactive-compiler-widget button[class*="run"] * {
   color: var(--t-accent, #3b82f6);
   margin: 14px 0 6px;
 }
+
+
+/* ============================================================
+   Responsive Table Fix (Mobile & Tablet — Zero Horizontal Sync Issues)
+   ============================================================ */
+.modern-compare-wrap,
+.poly,
+.containertable,
+.t-practice-table-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modern-compare-table,
+.poly > table,
+.containertable > table,
+.t-practice-table {
+  width: 100% !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.modern-compare-table th,
+.modern-compare-table td,
+.poly > table th,
+.poly > table td,
+.containertable > table th,
+.containertable > table td,
+.t-practice-table th,
+.t-practice-table td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  .modern-compare-wrap,
+  .poly,
+  .containertable,
+  .t-practice-table-wrap {
+    margin: 14px 0 18px !important;
+    border-radius: 10px !important;
+  }
+
+  .modern-compare-table,
+  .poly > table,
+  .containertable > table,
+  .t-practice-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .modern-compare-table thead th,
+  .poly > table thead th,
+  .containertable > table thead th,
+  .t-practice-table thead th {
+    padding: 10px 10px !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.03em !important;
+    white-space: normal !important;
+    width: auto !important;
+  }
+
+  .modern-compare-table.has-aspect-col thead th:first-child {
+    width: 28% !important;
+  }
+
+  .modern-compare-table tbody td,
+  .poly > table tbody td,
+  .containertable > table tbody td,
+  .t-practice-table tbody td {
+    padding: 9px 10px !important;
+    font-size: 0.8rem !important;
+    white-space: normal !important;
+  }
+
+  .modern-compare-table td.aspect-col,
+  .poly > table td.aspect-col,
+  .containertable > table td.aspect-col {
+    white-space: normal !important;
+  }
+
+  .modern-compare-table code,
+  .poly > table code,
+  .containertable > table code,
+  .t-practice-table code {
+    font-size: 0.76rem !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  .compare-pill {
+    display: inline-block !important;
+    margin: 4px 0 0 0 !important;
+    font-size: 0.62rem !important;
+    padding: 1px 6px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .modern-compare-table,
+  .poly > table,
+  .containertable > table,
+  .t-practice-table {
+    font-size: 0.76rem !important;
+  }
+
+  .modern-compare-table thead th,
+  .poly > table thead th,
+  .containertable > table thead th,
+  .t-practice-table thead th {
+    padding: 8px 7px !important;
+    font-size: 0.68rem !important;
+  }
+
+  .modern-compare-table tbody td,
+  .poly > table tbody td,
+  .containertable > table tbody td,
+  .t-practice-table tbody td {
+    padding: 8px 7px !important;
+    font-size: 0.75rem !important;
+  }
+}
+
+
+/* ============================================================
+   Responsive Code Examples & Inline Compiler Widgets (Mobile & Tablet)
+   Prevents horizontal page overflow and keeps toolbars/code readable.
+   ============================================================ */
+pre,
+.t-pre-wrap,
+.interactive-compiler-widget,
+.compiler-editor-container,
+.compiler-editable-pre,
+.compiler-terminal,
+.compiler-terminal-body {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+pre,
+.compiler-editable-pre,
+.compiler-terminal-body {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.interactive-compiler-widget {
+  width: 100% !important;
+}
+
+.code-example-label {
+  flex-wrap: wrap;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  .interactive-compiler-widget {
+    margin: 14px 0 20px !important;
+    border-radius: 10px !important;
+  }
+
+  .interactive-compiler-widget .compiler-mac-header,
+  .interactive-compiler-widget .compiler-toolbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+    height: auto !important;
+    align-items: center !important;
+  }
+
+  .interactive-compiler-widget .compiler-mac-header > *,
+  .interactive-compiler-widget .compiler-toolbar > * {
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+
+  .interactive-compiler-widget .compiler-file-tab {
+    font-size: 0.74rem !important;
+    padding: 3px 8px !important;
+    max-width: 100% !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .interactive-compiler-widget .compiler-lang-dropdown {
+    font-size: 0.76rem !important;
+    padding: 4px 8px !important;
+    max-width: 145px !important;
+  }
+
+  .interactive-compiler-widget .compiler-run-btn,
+  .interactive-compiler-widget .compiler-btn-run,
+  .interactive-compiler-widget button[class*="run"] {
+    padding: 5px 10px !important;
+    font-size: 0.76rem !important;
+  }
+
+  .interactive-compiler-widget .compiler-icon-btn {
+    padding: 4px 7px !important;
+    font-size: 0.75rem !important;
+  }
+
+  pre,
+  .compiler-editable-pre {
+    padding: 12px 14px !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+    white-space: pre !important;
+    overflow-x: auto !important;
+    word-wrap: normal !important;
+  }
+
+  pre code,
+  .compiler-editable-pre code {
+    font-size: 12px !important;
+    white-space: inherit !important;
+  }
+
+  .compiler-terminal-header {
+    padding: 6px 12px !important;
+    font-size: 11px !important;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .compiler-terminal-body {
+    padding: 10px 12px !important;
+    font-size: 11.5px !important;
+    line-height: 1.5 !important;
+    max-height: 200px !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  .code-example-label {
+    font-size: 0.72rem !important;
+    margin: 12px 0 6px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  pre,
+  .compiler-editable-pre {
+    padding: 10px 12px !important;
+    font-size: 11.5px !important;
+  }
+
+  pre code,
+  .compiler-editable-pre code {
+    font-size: 11.5px !important;
+  }
+
+  .interactive-compiler-widget .compiler-mac-header,
+  .interactive-compiler-widget .compiler-toolbar {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+}
