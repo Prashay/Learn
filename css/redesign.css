@@ -2668,3 +2668,42 @@ pre,
     gap: 6px !important;
   }
 }
+
+
+/* ============================================================
+   Mobile No-Scroll Wrapping Fix (Code Blocks & Long Headings)
+   Wraps code lines & long signatures (e.g. CloneNotSupportedException)
+   cleanly inside mobile screens without horizontal scrollbars.
+   ============================================================ */
+@media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  p, li, code {
+    max-width: 100%;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  pre,
+  .compiler-editable-pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    overflow-x: hidden !important;
+    tab-size: 2 !important;
+  }
+
+  pre code,
+  pre span,
+  .compiler-editable-pre code,
+  .compiler-editable-pre span {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+}
