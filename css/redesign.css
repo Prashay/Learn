@@ -2277,3 +2277,128 @@ html[data-theme="light"] .ide-btn-run *,
 html[data-theme="light"] .interactive-compiler-widget button[class*="run"] * {
   color: #ffffff !important;
 }
+
+
+/* ============================================================
+   Modern Comparison Table Format (Global — Dark & Light Theme)
+   Matches oopsconcept.html Polymorphism comparison table style.
+   ============================================================ */
+.modern-compare-wrap,
+.poly,
+.containertable {
+  margin: 18px 0 22px;
+  border-radius: 14px;
+  border: 1px solid var(--t-border-strong, rgba(148, 163, 184, 0.25)) !important;
+  background: var(--t-surface, #111827) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modern-compare-table,
+.poly > table,
+.containertable > table {
+  width: 100% !important;
+  min-width: 560px;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin: 0 !important;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  background: transparent !important;
+  border: none !important;
+}
+
+.modern-compare-table thead th,
+.poly > table thead th,
+.containertable > table thead th {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(14, 165, 233, 0.08)) !important;
+  color: var(--t-text, #f8fafc) !important;
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 14px 18px !important;
+  text-align: left !important;
+  border: none !important;
+  border-bottom: 1px solid var(--t-border-strong, rgba(148, 163, 184, 0.25)) !important;
+  vertical-align: middle;
+}
+
+.modern-compare-table.has-aspect-col thead th:first-child {
+  width: 22%;
+}
+
+.modern-compare-table tbody td,
+.poly > table tbody td,
+.containertable > table tbody td {
+  padding: 13px 18px !important;
+  color: var(--t-text-muted, #cbd5e1) !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--t-border, rgba(148, 163, 184, 0.14)) !important;
+  vertical-align: top;
+}
+
+.modern-compare-table tbody tr:last-child td,
+.poly > table tbody tr:last-child td,
+.containertable > table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.modern-compare-table tbody tr:nth-child(even) td,
+.poly > table tbody tr:nth-child(even) td,
+.containertable > table tbody tr:nth-child(even) td {
+  background: rgba(148, 163, 184, 0.045) !important;
+}
+
+.modern-compare-table tbody tr:hover td,
+.poly > table tbody tr:hover td,
+.containertable > table tbody tr:hover td {
+  background: rgba(37, 99, 235, 0.07) !important;
+  transition: background 0.15s ease;
+}
+
+.modern-compare-table td.aspect-col,
+.poly > table td.aspect-col,
+.containertable > table td.aspect-col {
+  font-weight: 700 !important;
+  color: var(--t-text, #f8fafc) !important;
+  white-space: nowrap;
+}
+
+.compare-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(37, 99, 235, 0.16);
+  color: var(--t-accent, #3b82f6);
+  vertical-align: middle;
+}
+
+.compare-pill.pill-strong {
+  background: rgba(16, 185, 129, 0.16);
+  color: #10b981;
+}
+
+.compare-pill.pill-warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #d97706;
+}
+
+.code-example-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--t-accent, #3b82f6);
+  margin: 14px 0 6px;
+}

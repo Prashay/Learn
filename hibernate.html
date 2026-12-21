@@ -93,6 +93,7 @@
 <a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
 <a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
 <a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
 </div>
 </li>
 <li class="t-nav-item">
@@ -194,8 +195,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between Hibernate and JPA</h3>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>JPA</th>
@@ -241,8 +242,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between JDBC and Hibernate</h3>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>JDBC</th>
@@ -302,8 +303,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between Session and Session factory</h3>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>Session</th>
@@ -408,8 +409,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between Get() vs Load()</h3>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>Get()</th>
@@ -443,8 +444,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between OpenSession() vs GetCurrentSession()</h3>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>OpenSession()</th>
@@ -487,8 +488,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between save() vs saveupdate() vs persist() </h3>
-<div class="containertable">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>save()</th>
@@ -828,7 +829,39 @@
 </div>
 </div>
 <div class="t-sol-body">
-<p style="margin:0;line-height:1.65;">find() hits the DB immediately (or L1/L2 cache) and returns null if missing. getReference() returns a lazy proxy without hitting the DB until a non-ID property is accessed, throwing EntityNotFoundException if missing.</p>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table has-aspect-col">
+<thead>
+<tr>
+<th>Feature</th>
+<th><code>find()</code> / <code>get()</code></th>
+<th><code>getReference()</code> / <code>load()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="aspect-col"><strong>DB Hit Timing</strong></td>
+<td>Hits the DB immediately (if not in L1/L2 cache)</td>
+<td>Lazy — does not hit the DB until a non-ID property is accessed</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>Return Value</strong></td>
+<td>Actual initialized entity object</td>
+<td>Lazy proxy object containing only the ID</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>If Record Not Found</strong></td>
+<td>Returns <code>null</code></td>
+<td>Throws <code>EntityNotFoundException</code> (or <code>ObjectNotFoundException</code>)</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>Best Use Case</strong></td>
+<td>When you need to check existence or read fields immediately</td>
+<td>When setting a foreign-key association without loading the full entity</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 </div>

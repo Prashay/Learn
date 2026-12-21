@@ -93,6 +93,7 @@
 <a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
 <a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
 <a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
 </div>
 </li>
 <li class="t-nav-item">
@@ -204,8 +205,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between JDK,JRE and JVM?</h3>
-<div class="containertable">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>JDK</th>
@@ -341,8 +342,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between String ,StringBuilder and StringBuffer?</h3>
-<div class="containertable">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>String</th>
@@ -382,7 +383,44 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between “==” and .equals method?</h3>
-<p>.equals method compare the value or content of String and “==” compare the the object reference of the string object.</p>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table has-aspect-col">
+<thead>
+<tr>
+<th>Basis</th>
+<th><code>==</code> Operator</th>
+<th><code>.equals()</code> Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="aspect-col"><strong>Type</strong></td>
+<td>Operator in Java</td>
+<td>Method defined in <code>Object</code> class</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>What it compares</strong></td>
+<td>Compares primitive values, or memory address (object reference) for objects</td>
+<td>Compares actual content/value (when overridden, e.g., in <code>String</code>, <code>Integer</code>)</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>Overriding</strong></td>
+<td>Cannot be overridden</td>
+<td>Can be overridden in custom classes for logical equality</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>Null safety</strong></td>
+<td>Safe with <code>null</code> (<code>null == s</code> returns <code>false</code>)</td>
+<td>Throws <code>NullPointerException</code> if called on a <code>null</code> reference</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>Example</strong></td>
+<td><code>s1 == s3</code> is <code>false</code> (different heap references)</td>
+<td><code>s1.equals(s3)</code> is <code>true</code> (same content <code>"abc"</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 10px; font-size: 13px; overflow: auto;">String s1 = <span style="color:#2A00FF">"abc"</span>;
           String s2 = <span style="color:#2A00FF">"abc"</span>;
           String s3 = <span style="font-weight:bold;color:#7B0052;">new</span> String(<span style="color:#2A00FF">"abc"</span>);
@@ -398,8 +436,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between Method and Constructor</h3>
-<div class="containertable">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>Constructor</th>

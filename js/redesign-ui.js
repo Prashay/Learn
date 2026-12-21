@@ -51,6 +51,7 @@
     { title: "Number & Bitwise Programs", url: "numberprograms.html", cat: "Coding" },
     { title: "Java 8 Stream Programs", url: "java8programs.html", cat: "Coding" },
     { title: "Topicwise DSA", url: "topicwiseprogram.html", cat: "Coding" },
+    { title: "SQL Interview Queries (56 Classic SQL)", url: "sqlqueries.html", cat: "Coding" },
     { title: "Personal Interview Playbook (60 Qs)", url: "personal-interview.html", cat: "Playbook" },
     { title: "About Prashant Kumar Jha", url: "about.html", cat: "About" },
     { title: "Online Compiler & IDE", url: "compiler.html", cat: "Compiler" }

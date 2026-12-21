@@ -40,7 +40,108 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/><style>
+  /* Modern Comparison Table Format (Dark & Light Theme Ready) */
+  .modern-compare-wrap {
+    margin: 18px 0 22px;
+    border-radius: 14px;
+    border: 1px solid var(--t-border-strong, rgba(148, 163, 184, 0.25));
+    background: var(--t-surface, #111827);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modern-compare-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .modern-compare-table thead th {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(14, 165, 233, 0.08));
+    color: var(--t-text, #f8fafc);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--t-border-strong, rgba(148, 163, 184, 0.25));
+    vertical-align: middle;
+  }
+
+  .modern-compare-table thead th:first-child {
+    width: 22%;
+  }
+
+  .modern-compare-table tbody td {
+    padding: 13px 18px;
+    color: var(--t-text, #e2e8f0);
+    border-bottom: 1px solid var(--t-border, rgba(148, 163, 184, 0.14));
+    vertical-align: top;
+  }
+
+  .modern-compare-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .modern-compare-table tbody tr:nth-child(even) td {
+    background: rgba(148, 163, 184, 0.045);
+  }
+
+  .modern-compare-table tbody tr:hover td {
+    background: rgba(37, 99, 235, 0.07);
+    transition: background 0.15s ease;
+  }
+
+  .modern-compare-table td.aspect-col {
+    font-weight: 700;
+    color: var(--t-accent, #3b82f6);
+    white-space: nowrap;
+  }
+
+  .compare-pill {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: rgba(37, 99, 235, 0.16);
+    color: var(--t-accent, #3b82f6);
+    vertical-align: middle;
+  }
+
+  .compare-pill.pill-strong {
+    background: rgba(16, 185, 129, 0.16);
+    color: #10b981;
+  }
+
+  .compare-pill.pill-warn {
+    background: rgba(245, 158, 11, 0.16);
+    color: #d97706;
+  }
+
+  .code-example-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--t-accent, #3b82f6);
+    margin: 14px 0 6px;
+  }
+</style>
+</head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -93,6 +194,7 @@
 <a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
 <a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
 <a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
 </div>
 </li>
 <li class="t-nav-item">
@@ -255,9 +357,11 @@
 <p class="text-secondary">Inheritance, Polymorphism, Abstraction, Encapsulation, Classes, and Objects.</p>
 <div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
+
+<!-- 1. Explain OOPs -->
 <div class="col-12 mb-4">
 <h3 class="mb-3">Explain OOPs concept in java?</h3>
-<p>Object Oriented Programming is concept of handling object in different ways ,<br/>There are four pillars of OOPS concept:</p>
+<p>Object-Oriented Programming (OOP) organizes software around <strong>objects</strong> that bundle state (fields) and behavior (methods).<br/>There are four core pillars of OOP along with Classes and Objects:</p>
 <div class="col-12 px-0">
 <div class="row">
 <div class="col-md-6">
@@ -272,259 +376,541 @@
 </div>
 </div>
 </div>
+<div class="code-example-label">Java Code Example — Class &amp; Object</div>
+<pre><code>class Employee {
+    private String name;
+    private String role;
+
+    public Employee(String name, String role) {
+        this.name = name;
+        this.role = role;
+    }
+
+    public void introduce() {
+        System.out.println(name + " works as a " + role);
+    }
+}
+
+public class OopDemo {
+    public static void main(String[] args) {
+        Employee emp = new Employee("Aarav", "Backend Engineer");
+        emp.introduce(); // Aarav works as a Backend Engineer
+    }
+}</code></pre>
 </div>
+
+<!-- 2. Inheritance -->
 <div class="col-12 mb-4">
 <h3>Inheritance</h3>
-<p>Inheritance is mechanism to acquire property and behaviour of parent object to its child .
-           <br/> “extends” keyword is used for implementation of inheritance.<br/>
-            Inheritance represents the IS-A relationship which is also known as a parent-child relationship.
-        </p>
-</div>
-<div class="col-12 mb-4">
-<h5>Need of Inheritance</h5>
+<p>Inheritance is a mechanism where a child class acquires the properties and behavior of a parent class.<br/>The <code>extends</code> keyword is used to implement inheritance in Java.<br/>Inheritance represents an <strong>IS-A</strong> relationship (parent–child relationship).</p>
+<h5 class="mt-3">Need of Inheritance</h5>
 <div class="col-12 px-0">
 <div class="row">
 <div class="col-md-6">
 <ul class="list-styled">
-<li>for code reusability</li>
-<li>For method overriding</li>
+<li>For code reusability</li>
+<li>For method overriding (runtime polymorphism)</li>
 </ul>
 </div>
 </div>
 </div>
+<div class="code-example-label">Java Code Example — Inheritance (IS-A)</div>
+<pre><code>class Vehicle {
+    String brand = "Tata";
+
+    void start() {
+        System.out.println(brand + " vehicle is starting...");
+    }
+}
+
+class ElectricCar extends Vehicle {
+    int batteryPercent = 92;
+
+    void showStatus() {
+        System.out.println(brand + " EV battery: " + batteryPercent + "%");
+    }
+}
+
+public class InheritanceDemo {
+    public static void main(String[] args) {
+        ElectricCar car = new ElectricCar();
+        car.start();      // Inherited from Vehicle
+        car.showStatus(); // Defined in ElectricCar
+    }
+}</code></pre>
 </div>
+
+<!-- 3. Why multiple inheritance is not supported -->
 <div class="col-12 mb-4">
 <h3>Why multiple inheritance is not supported in java?</h3>
-<p>To avoid method ambiguity java does not support multiple inheritance. Since, Every child class extend parent property when JVM call parent property ,but it will confused which parent property will be acquired .</p>
+<p>To avoid the <strong>Diamond Problem</strong> (method ambiguity), Java does not support multiple inheritance with classes. If a child class extended two parent classes having the same method signature, the JVM would not know which parent's implementation to execute. Instead, Java achieves multiple inheritance cleanly through <strong>interfaces</strong>.</p>
+<div class="code-example-label">Java Code Example — Resolving Multiple Inheritance via Interfaces</div>
+<pre><code>interface Camera {
+    default void click() {
+        System.out.println("Capturing photo...");
+    }
+}
+
+interface MusicPlayer {
+    default void play() {
+        System.out.println("Playing music...");
+    }
+}
+
+// A class cannot extend two classes, but CAN implement multiple interfaces
+class Smartphone implements Camera, MusicPlayer {
+    public static void main(String[] args) {
+        Smartphone phone = new Smartphone();
+        phone.click();
+        phone.play();
+    }
+}</code></pre>
 </div>
-<div class="col-12 mb-1">
+
+<!-- 4. Polymorphism -->
+<div class="col-12 mb-4">
 <h3>Polymorphism</h3>
-<p>“Poly” means many and “Morphs” means forms .<br/>When a Object achieve multiple property or forms according to its requirement , it is known as Polymorphism
-        <br/>ex: Myself on home behaves as part of family where as Myself in office as senior software engineer behaves as part of Organisation
-        </p>
-<h6>There are two types of Polymorphism</h6>
+<p>“Poly” means many and “Morphs” means forms.<br/>When an object exhibits multiple behaviors depending on context, it is known as Polymorphism.<br/>Example: The same person behaves as a family member at home and as a senior software engineer at the office.</p>
+<h6>There are two types of Polymorphism:</h6>
 <div class="col-12 px-0">
 <div class="row">
 <div class="col-md-6">
 <ul class="list-styled">
-<li>Compiletime Polymorphism</li>
+<li>Compile-time Polymorphism</li>
 <li>Runtime Polymorphism</li>
 </ul>
 </div>
 </div>
 </div>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
-<th>Compiletime Polymorphism</th>
-<th>Runtime Polymorphism</th>
+<th>Aspect</th>
+<th>Compile-Time Polymorphism <span class="compare-pill">Static</span></th>
+<th>Runtime Polymorphism <span class="compare-pill pill-strong">Dynamic</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>when object is binded at compile time with functionality ,it is known as
-                    Compiletime Polymorphism</td>
-<td>whenever object is binded at runtime
-                    with functionality , it is known as
-                    Runtime Polymorphism</td>
+<td class="aspect-col">Binding Time</td>
+<td>Method call is resolved by the compiler at compile time.</td>
+<td>Method call is resolved by the JVM at runtime based on the actual object.</td>
 </tr>
 <tr>
-<td>it is also known as Early binding or
-                    Static binding</td>
-<td>it is also known as late binding or
-                    dynamic binding</td>
+<td class="aspect-col">Also Known As</td>
+<td>Early Binding or Static Binding.</td>
+<td>Late Binding or Dynamic Binding (Dynamic Method Dispatch).</td>
 </tr>
 <tr>
-<td>it can be achieved through Method
-                    Overloading</td>
-<td>it can be achieved through Method
-                    Overriding</td>
+<td class="aspect-col">Achieved By</td>
+<td>Method Overloading.</td>
+<td>Method Overriding.</td>
 </tr>
 <tr>
-<td>it does not require inheritance</td>
-<td>it require inheritance</td>
+<td class="aspect-col">Inheritance</td>
+<td>Not required (happens within the same class).</td>
+<td>Required (between parent and child classes).</td>
 </tr>
 </tbody>
 </table>
 </div>
+<div class="code-example-label">Java Code Example — Compile-Time &amp; Runtime Polymorphism</div>
+<pre><code>class Notification {
+    // Runtime polymorphism target
+    void send(String msg) {
+        System.out.println("Generic Notification: " + msg);
+    }
+}
+
+class EmailNotification extends Notification {
+    @Override
+    void send(String msg) {
+        System.out.println("Email sent: " + msg);
+    }
+
+    // Compile-time polymorphism (Overloading)
+    void send(String msg, String recipient) {
+        System.out.println("Email to " + recipient + ": " + msg);
+    }
+}
+
+public class PolymorphismDemo {
+    public static void main(String[] args) {
+        Notification n = new EmailNotification(); // Upcasting
+        n.send("Order Confirmed");                // Runtime binding
+
+        EmailNotification email = new EmailNotification();
+        email.send("Invoice Ready", "dev@learn.io"); // Compile-time binding
+    }
+}</code></pre>
 </div>
-<div class="col-12 mb-4">
-<h3></h3>
-<p></p>
-</div>
-<div class="col-12 mb-4">
-<h3></h3>
-<p></p>
-</div>
+
+<!-- 5. Difference between Method Overloading vs Method Overriding -->
 <div class="col-12 mb-4">
 <h3>Difference between Method Overloading vs Method Overriding</h3>
-<div class="col-12 px-0">
-<div class="row">
-<div class="col-md-6">
-<ul class="list-styled">
-<li>Method Overloading</li>
-<li>Method Overriding</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table has-aspect-col">
 <thead>
 <tr>
-<th>Method Overloading</th>
-<th>Method Overriding</th>
+<th>Criteria</th>
+<th>Method Overloading <span class="compare-pill">Same Class</span></th>
+<th>Method Overriding <span class="compare-pill pill-strong">Subclass</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>in method Overloading method name
-                            must be same and signature or Parameter must be different either no of
-                            parameter or name of parameter</td>
-<td>Method Overriding method name,
-                            parameter and return type must be
-                            same only implementation will be
-                            changed</td>
+<td class="aspect-col">Method Signature</td>
+<td>Method name must be the same, but parameter list (count, type, or order) must be different.</td>
+<td>Method name and parameter list must be identical; only implementation changes.</td>
 </tr>
 <tr>
-<td>Inheritance is not required</td>
-<td>Inheritance is required</td>
+<td class="aspect-col">Inheritance</td>
+<td>Not required.</td>
+<td>Required (IS-A relationship between superclass and subclass).</td>
 </tr>
 <tr>
-<td>return type may be same or different</td>
-<td>return type must be same</td>
+<td class="aspect-col">Return Type</td>
+<td>Can be the same or different (cannot overload by return type alone).</td>
+<td>Must be the same or a covariant subtype.</td>
 </tr>
 <tr>
-<td>perform at compiletime only</td>
-<td>perform at runtime only</td>
+<td class="aspect-col">Resolution Time</td>
+<td>Resolved at compile time (Static Binding).</td>
+<td>Resolved at runtime (Dynamic Binding).</td>
+</tr>
+<tr>
+<td class="aspect-col">private / static / final</td>
+<td>Can be overloaded.</td>
+<td>Cannot be overridden.</td>
 </tr>
 </tbody>
 </table>
 </div>
+<div class="code-example-label">Java Code Example — Overloading vs Overriding</div>
+<pre><code>class Calculator {
+    // Method Overloading
+    int add(int a, int b) { return a + b; }
+    int add(int a, int b, int c) { return a + b + c; }
+}
+
+class ScientificCalculator extends Calculator {
+    // Method Overriding
+    @Override
+    int add(int a, int b) {
+        System.out.println("Logging sum in ScientificCalculator");
+        return super.add(a, b);
+    }
+}
+
+public class OverloadOverrideDemo {
+    public static void main(String[] args) {
+        Calculator calc = new ScientificCalculator();
+        System.out.println("Overridden add(2,3): " + calc.add(2, 3));
+        System.out.println("Overloaded add(2,3,4): " + calc.add(2, 3, 4));
+    }
+}</code></pre>
 </div>
+
+<!-- 6. Can main method be overloaded or overridden? -->
 <div class="col-12 mb-4">
 <h3>Can main method can be overloaded or overridden?</h3>
-<p>The main method can be overloaded but cannot be overridden in Java.
-                    when we overload main method , JVM still run original method ,it will never call our overloaded main method.<br/>
-                    overriding is not happening in the case of main method as it is static method which is independent of object creation and overriding is binding of object only</p>
+<p>The <code>main</code> method <strong>can be overloaded</strong>, but <strong>cannot be overridden</strong> in Java.<br/>
+When you overload <code>main</code>, the JVM always invokes the standard entry point <code>public static void main(String[] args)</code>; overloaded versions must be called explicitly.<br/>
+Overriding is not possible because <code>main</code> is a <code>static</code> method (bound at class level rather than object level).</p>
+<div class="code-example-label">Java Code Example — Overloading main()</div>
+<pre><code>public class MainOverloadDemo {
+    // Standard JVM entry point
+    public static void main(String[] args) {
+        System.out.println("JVM called main(String[] args)");
+        main("Custom Message");
+        main(42);
+    }
+
+    public static void main(String msg) {
+        System.out.println("Overloaded main(String): " + msg);
+    }
+
+    public static void main(int num) {
+        System.out.println("Overloaded main(int): " + num);
+    }
+}</code></pre>
 </div>
+
+<!-- 7. Can we Override private or Static method? -->
 <div class="col-12 mb-4">
 <h3>Can we Override private or Static method?</h3>
-<p>
-                    No, we can not override any static method as it belong to class level initialization rather then object level.
-                </p>
+<p><strong>No.</strong> You cannot override <code>static</code> methods because they belong to the class rather than an object instance (re-declaring a static method in a subclass is called <strong>Method Hiding</strong>). Similarly, <code>private</code> methods are not visible to subclasses, so they cannot be overridden.</p>
+<div class="code-example-label">Java Code Example — Static Method Hiding vs Instance Overriding</div>
+<pre><code>class Parent {
+    static void staticMethod() {
+        System.out.println("Parent static method");
+    }
+    private void secret() {
+        System.out.println("Parent private method");
+    }
+    void callSecret() { secret(); }
+}
+
+class Child extends Parent {
+    // Method hiding (NOT overriding)
+    static void staticMethod() {
+        System.out.println("Child static method");
+    }
+}
+
+public class StaticPrivateDemo {
+    public static void main(String[] args) {
+        Parent ref = new Child();
+        ref.staticMethod(); // Calls Parent static method (resolved by reference type)
+        ref.callSecret();   // Calls Parent private method
+    }
+}</code></pre>
 </div>
+
+<!-- 8. Abstraction -->
 <div class="col-12 mb-4">
 <h3>Abstraction</h3>
-<p>Hiding the implementation showing only the functionality to the user is known as Abstraction.
-
-                    Abstraction solve problem at design level.
-                    
-                   <br/> ex: Television
-                    <br/>
-                    it can be achieved by interface and abstract class.</p>
-<table>
+<p>Hiding internal implementation details and exposing only essential functionality to the user is known as <strong>Abstraction</strong>. Abstraction solves problems at the <em>design level</em> (for example, using a TV remote without knowing its internal circuitry). It is achieved in Java using <code>abstract</code> classes and <code>interface</code>s.</p>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
-<th>Abstract class</th>
-<th>Interface</th>
+<th>Feature</th>
+<th>Abstract Class <span class="compare-pill">Partial Abstraction</span></th>
+<th>Interface <span class="compare-pill pill-strong">Full Contract</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Abstract class can have both abstract
-                        and non-abstract method</td>
-<td>Interface can have only abstract
-                        method</td>
+<td class="aspect-col">Methods</td>
+<td>Can have both abstract and concrete (non-abstract) methods.</td>
+<td>Abstract methods by default; supports <code>default</code>, <code>static</code>, and <code>private</code> methods (Java 8/9+).</td>
 </tr>
 <tr>
-<td>Non static and Non final variable are
-                        also allowed</td>
-<td>Only Static and Final variable are
-                        allowed</td>
+<td class="aspect-col">Variables</td>
+<td>Can have instance (non-static, non-final) variables and constructors.</td>
+<td>Only <code>public static final</code> constants are allowed; no constructors.</td>
 </tr>
 <tr>
-<td>does not support multiple inheritance</td>
-<td>support multiple inheritance</td>
+<td class="aspect-col">Multiple Inheritance</td>
+<td>Does not support multiple inheritance (single <code>extends</code>).</td>
+<td>Supports multiple inheritance (a class can <code>implements</code> many interfaces).</td>
 </tr>
 <tr>
-<td>Abstract class can be extended</td>
-<td>interface can be implemented</td>
+<td class="aspect-col">Keyword</td>
+<td>Extended using <code>extends</code>.</td>
+<td>Implemented using <code>implements</code>.</td>
 </tr>
 <tr>
-<td>Data member are private and protected</td>
-<td>Data member are public only</td>
+<td class="aspect-col">Access Modifiers</td>
+<td>Members can be <code>private</code>, <code>protected</code>, package-private, or <code>public</code>.</td>
+<td>Abstract methods and constants are implicitly <code>public</code>.</td>
 </tr>
 </tbody>
 </table>
 </div>
+<div class="code-example-label">Java Code Example — Abstract Class &amp; Interface</div>
+<pre><code>interface Refundable {
+    void refund(double amount);
+}
+
+abstract class Payment {
+    abstract void pay(double amount);
+
+    void printReceipt(double amount) {
+        System.out.println("Receipt generated for ₹" + amount);
+    }
+}
+
+class UpiPayment extends Payment implements Refundable {
+    @Override
+    void pay(double amount) {
+        System.out.println("Paid ₹" + amount + " via UPI");
+    }
+
+    @Override
+    public void refund(double amount) {
+        System.out.println("Refunded ₹" + amount + " to UPI ID");
+    }
+}
+
+public class AbstractionDemo {
+    public static void main(String[] args) {
+        UpiPayment upi = new UpiPayment();
+        upi.pay(1499.0);
+        upi.printReceipt(1499.0);
+        upi.refund(200.0);
+    }
+}</code></pre>
+</div>
+
+<!-- 9. Encapsulation -->
 <div class="col-12 mb-4">
 <h3>Encapsulation</h3>
-<p>
-                    Encapsulation is wrapping data and code together in a single unit .it is used for data hiding purposes .
+<p>Encapsulation is wrapping data (fields) and code (methods) together into a single unit while restricting direct access to internal state (data hiding). It is achieved by making fields <code>private</code> and exposing controlled <code>public</code> getters and setters. A Java Bean class is a classic example. Encapsulation solves problems at the <em>implementation level</em>.</p>
+<div class="code-example-label">Java Code Example — Encapsulation with Validation</div>
+<pre><code>class BankAccount {
+    private String accountHolder;
+    private double balance;
 
-                    it can be achieved through getter an setter method
-                    
-                    Java Bean Class is best example of it.
-                    
-                    it solve the problem on implementation level. </p>
+    public BankAccount(String accountHolder, double initialBalance) {
+        this.accountHolder = accountHolder;
+        this.balance = Math.max(0, initialBalance);
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount &lt;= 0) {
+            throw new IllegalArgumentException("Deposit must be positive");
+        }
+        balance += amount;
+    }
+}
+
+public class EncapsulationDemo {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount("Priya", 5000);
+        acc.deposit(2500);
+        System.out.println("Updated Balance: ₹" + acc.getBalance());
+    }
+}</code></pre>
 </div>
+
+<!-- 10. Association -->
 <div class="col-12 mb-4">
 <h3>Define Association in java</h3>
-<p>Association is connection between two classes that are set up through their objects .
-
-                       <br/> There are different types of association</p>
+<p>Association represents a relationship or connection between two separate classes established through their objects. Association can be one-to-one, one-to-many, many-to-one, or many-to-many.<br/>Two common relationship forms in OOP are:</p>
 <div class="col-12 px-0">
 <div class="row">
 <div class="col-md-6">
 <ul class="list-styled">
-<li>IS- A association</li>
-<li>HAS-A association</li>
+<li>IS-A relationship (Inheritance)</li>
+<li>HAS-A relationship (Association → Aggregation &amp; Composition)</li>
 </ul>
 </div>
 </div>
 </div>
+<div class="code-example-label">Java Code Example — Association (HAS-A)</div>
+<pre><code>class Bank {
+    private String name;
+    Bank(String name) { this.name = name; }
+    String getName() { return name; }
+}
+
+class AccountHolder {
+    private String holderName;
+    AccountHolder(String holderName) { this.holderName = holderName; }
+    String getHolderName() { return holderName; }
+}
+
+public class AssociationDemo {
+    public static void main(String[] args) {
+        Bank bank = new Bank("HDFC Bank");
+        AccountHolder customer = new AccountHolder("Rohan");
+        System.out.println(customer.getHolderName() + " is associated with " + bank.getName());
+    }
+}</code></pre>
 </div>
+
+<!-- 11. Define Aggregation and Composition -->
 <div class="col-12 mb-4">
 <h3>Define Aggregation and Composition</h3>
-<div class="poly">
-<table>
+<p>Both <strong>Aggregation</strong> and <strong>Composition</strong> are specialized forms of <strong>HAS-A</strong> association, differing primarily in object lifecycle ownership and coupling strength:</p>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
-<th>Aggregation</th>
-<th>Composition</th>
+<th>Aspect</th>
+<th>Aggregation <span class="compare-pill">Weak HAS-A</span></th>
+<th>Composition <span class="compare-pill pill-strong">Strong HAS-A</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Linked objects are independent of each other</td>
-<td>Linked objects are tightly coupled or
-                            dependent on each other</td>
+<td class="aspect-col">Coupling</td>
+<td>Loose coupling — linked objects are independent of each other.</td>
+<td>Tight coupling — child object is strictly dependent on the parent object.</td>
 </tr>
 <tr>
-<td>if we delete the parent object, the child object will still exist in the system.</td>
-<td>if delete the parent object the child
-                            object also gets delete .</td>
+<td class="aspect-col">Lifecycle</td>
+<td>If the parent object is deleted, the child object still exists independently.</td>
+<td>If the parent object is deleted, the child object is also destroyed.</td>
 </tr>
 <tr>
-<td>ex: car and tyres are aggregation
-                            relationship if we remove tyre also car will function.</td>
-<td>ex: folders and files are composition
-                            if we delete folder files also get deleted.</td>
+<td class="aspect-col">Ownership</td>
+<td>Child object is created outside and passed in (e.g., via constructor/setter).</td>
+<td>Parent creates and exclusively owns the child object internally.</td>
 </tr>
 <tr>
-<td>denoted as empty diamond</td>
-<td>denotes as filled diamond</td>
+<td class="aspect-col">Real-World Example</td>
+<td><strong>Department &amp; Professor</strong> (or Car &amp; Tyres): removing the department does not delete the professor.</td>
+<td><strong>House &amp; Room</strong> (or Folder &amp; Files): deleting the house destroys its rooms.</td>
 </tr>
 <tr>
-<td>weak type of association</td>
-<td>Strong type of association</td>
+<td class="aspect-col">UML Notation</td>
+<td>Empty / hollow diamond (<code>◇──</code>).</td>
+<td>Filled / solid diamond (<code>◆──</code>).</td>
+</tr>
+<tr>
+<td class="aspect-col">Association Strength</td>
+<td>Weak form of association.</td>
+<td>Strong form of association (part-of relationship).</td>
 </tr>
 </tbody>
 </table>
 </div>
+<div class="code-example-label">Java Code Example — Aggregation vs Composition</div>
+<pre><code>import java.util.*;
+
+// Aggregation: Professor exists independently of Department
+class Professor {
+    String name;
+    Professor(String name) { this.name = name; }
+}
+
+class Department {
+    String deptName;
+    List&lt;Professor&gt; professors; // Passed from outside (Weak HAS-A)
+
+    Department(String deptName, List&lt;Professor&gt; professors) {
+        this.deptName = deptName;
+        this.professors = professors;
+    }
+}
+
+// Composition: Room cannot exist without House
+class Room {
+    String type;
+    Room(String type) { this.type = type; }
+}
+
+class House {
+    private final List&lt;Room&gt; rooms = new ArrayList&lt;&gt;(); // Created &amp; owned internally (Strong HAS-A)
+
+    House() {
+        rooms.add(new Room("Living Room"));
+        rooms.add(new Room("Bedroom"));
+    }
+
+    int getRoomCount() { return rooms.size(); }
+}
+
+public class AggregationCompositionDemo {
+    public static void main(String[] args) {
+        Professor p1 = new Professor("Dr. Mehta");
+        Department cs = new Department("Computer Science", List.of(p1));
+        System.out.println("Aggregation -> " + cs.deptName + " has " + cs.professors.get(0).name);
+
+        House house = new House();
+        System.out.println("Composition -> House owns " + house.getRoomCount() + " rooms");
+    }
+}</code></pre>
 </div>
+
 <!-- ========================================================================== -->
 <!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
 <!-- ========================================================================== -->
@@ -534,6 +920,8 @@
 <p class="text-secondary">Composition over inheritance, SOLID in microservices, Diamond problem resolution, synthetic bridge methods, and DDD Value Objects.</p>
 <div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
+
+<!-- Advanced 1 -->
 <div class="col-12 mb-4">
 <div class="interview-section-card advance-card">
 <span class="advance-tag">Design Principles • Architecture</span>
@@ -542,8 +930,41 @@
 <h5 class="font-weight-bold text-dark mt-3">The Fragile Base Class Problem:</h5>
 <p>Consider a subclass <code>CustomCountingSet</code> inheriting from <code>HashSet</code> that overrides <code>add()</code> and <code>addAll()</code> to count inserted items. If the superclass's <code>addAll()</code> internally calls <code>add()</code>, every item gets counted twice! A benign internal refactor in the parent library silently breaks subclass invariants.</p>
 <p><strong>The Composition Solution:</strong> Use composition and interface forwarding (Delegator/Decorator pattern). Wrap the instance in a private field and delegate calls cleanly. This allows replacing behavior at runtime, enforces clear boundaries, and prevents unwanted methods from leaking into the public API.</p>
+<div class="code-example-label">Java Code Example — Safe CountingSet via Composition</div>
+<pre><code>import java.util.*;
+
+class SafeCountingSet&lt;E&gt; {
+    private final Set&lt;E&gt; delegate; // Composition instead of extends HashSet
+    private int addCount = 0;
+
+    public SafeCountingSet(Set&lt;E&gt; delegate) {
+        this.delegate = delegate;
+    }
+
+    public boolean add(E element) {
+        addCount++;
+        return delegate.add(element);
+    }
+
+    public boolean addAll(Collection&lt;? extends E&gt; items) {
+        addCount += items.size(); // No double-counting!
+        return delegate.addAll(items);
+    }
+
+    public int getAddCount() { return addCount; }
+}
+
+public class CompositionOverInheritanceDemo {
+    public static void main(String[] args) {
+        SafeCountingSet&lt;String&gt; set = new SafeCountingSet&lt;&gt;(new HashSet&lt;&gt;());
+        set.addAll(List.of("Java", "Spring", "Kafka"));
+        System.out.println("Accurate addCount: " + set.getAddCount()); // 3
+    }
+}</code></pre>
 </div>
 </div>
+
+<!-- Advanced 2 -->
 <div class="col-12 mb-4">
 <div class="interview-section-card advance-card">
 <span class="advance-tag">SOLID in Distributed Systems</span>
@@ -555,93 +976,186 @@
 <li><strong>Interface Segregation Principle (ISP):</strong> Instead of giant monolithic REST endpoints returning 50-field JSON payloads, provide granular, client-specific BFF endpoints or GraphQL schemas tailored strictly to client needs.</li>
 <li><strong>Dependency Inversion Principle (DIP):</strong> Hexagonal Architecture (Ports and Adapters). Core business domain logic must never depend directly on databases, Kafka, or third-party SDKs; it defines interfaces (Ports) that infrastructure adapters implement.</li>
 </ul>
+<div class="code-example-label">Java Code Example — DIP &amp; OCP (Hexagonal Port &amp; Adapter)</div>
+<pre><code>// Port (Abstraction owned by Domain)
+interface AlertPort {
+    void publish(String event);
+}
+
+// Adapters (Infrastructure implementations)
+class KafkaAlertAdapter implements AlertPort {
+    public void publish(String event) {
+        System.out.println("[Kafka Topic] Published: " + event);
+    }
+}
+
+class OrderDomainService {
+    private final AlertPort alertPort; // Depends on abstraction (DIP)
+
+    OrderDomainService(AlertPort alertPort) {
+        this.alertPort = alertPort;
+    }
+
+    void placeOrder(String orderId) {
+        alertPort.publish("ORDER_CREATED:" + orderId);
+    }
+}
+
+public class SolidHexagonalDemo {
+    public static void main(String[] args) {
+        OrderDomainService service = new OrderDomainService(new KafkaAlertAdapter());
+        service.placeOrder("ORD-2026-99");
+    }
+}</code></pre>
 </div>
 </div>
+
+<!-- Advanced 3 -->
 <div class="col-12 mb-4">
 <div class="interview-section-card advance-card">
 <span class="advance-tag">Language Internals • Diamond Problem</span>
 <h3 class="text-dark font-weight-bold mb-3">3. How does Java resolve the Diamond Problem with multiple interface default methods?</h3>
 <p>Since Java 8 introduced <code>default</code> methods in interfaces, a class can inherit conflicting method implementations from multiple interfaces. The Java compiler resolves conflicts using 3 strict rules:</p>
 <ol class="pl-4 text-secondary">
-<li><strong>1. Classes beat Interfaces:</strong> A method declaration in a superclass or abstract class always takes precedence over any default method in an interface.</li>
-<li><strong>2. Sub-interfaces beat Super-interfaces:</strong> If interface B extends interface A and both provide a default method, B's method takes precedence (most specific wins).</li>
-<li><strong>3. Explicit Disambiguation:</strong> If two unrelated interfaces (e.g. <code>InterfaceA</code> and <code>InterfaceB</code>) declare identical default method signatures, the compiler throws a compile-time error: <em>"class inherits unrelated defaults"</em>. The developer must override the method explicitly:
-                <pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 12px; font-size: 13px; overflow: auto;">public void print() {
-    InterfaceA.super.print(); // Explicit disambiguation
-}</pre>
-</li>
+<li><strong>Classes beat Interfaces:</strong> A method declaration in a superclass or abstract class always takes precedence over any default method in an interface.</li>
+<li><strong>Sub-interfaces beat Super-interfaces:</strong> If interface B extends interface A and both provide a default method, B's method takes precedence (most specific wins).</li>
+<li><strong>Explicit Disambiguation:</strong> If two unrelated interfaces (e.g. <code>InterfaceA</code> and <code>InterfaceB</code>) declare identical default method signatures, the compiler throws a compile-time error: <em>"class inherits unrelated defaults"</em>. The developer must override the method explicitly.</li>
 </ol>
+<div class="code-example-label">Java Code Example — Diamond Problem Resolution</div>
+<pre><code>interface InterfaceA {
+    default void print() {
+        System.out.println("Default print from InterfaceA");
+    }
+}
+
+interface InterfaceB {
+    default void print() {
+        System.out.println("Default print from InterfaceB");
+    }
+}
+
+public class DiamondResolutionDemo implements InterfaceA, InterfaceB {
+    @Override
+    public void print() {
+        InterfaceA.super.print(); // Explicit disambiguation
+    }
+
+    public static void main(String[] args) {
+        new DiamondResolutionDemo().print();
+    }
+}</code></pre>
 </div>
 </div>
+
+<!-- Advanced 4 -->
 <div class="col-12 mb-4">
 <div class="interview-section-card advance-card">
 <span class="advance-tag">JVM Bytecode • Covariant Returns</span>
 <h3 class="text-dark font-weight-bold mb-3">4. What are Covariant Return Types, and why does the JVM compiler generate synthetic Bridge Methods?</h3>
-<p><strong>Covariant Return:</strong> When an overriding method in a child class returns a narrower subtype of the type declared in the parent class:</p>
-<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 12px; font-size: 13px; overflow: auto;">class Producer { public Number get() { return 1; } }
-class IntegerProducer extends Producer { @Override public Integer get() { return 1; } }</pre>
-<p><strong>Synthetic Bridge Methods:</strong> In Java bytecode, method descriptors include the return type (<code>()Ljava/lang/Number;</code> vs <code>()Ljava/lang/Integer;</code>). To maintain polymorphic binary compatibility with callers compiled against the superclass, the Java compiler automatically synthesizes a hidden <strong>bridge method</strong> with the superclass signature that delegates to the specialized child method:</p>
-<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 12px; font-size: 13px; overflow: auto;">// Generated by compiler:
-public synthetic bridge Number get() {
-    return this.get(); // calls Integer get()
-}</pre>
+<p><strong>Covariant Return:</strong> When an overriding method in a child class returns a narrower subtype of the type declared in the parent class.</p>
+<p><strong>Synthetic Bridge Methods:</strong> In Java bytecode, method descriptors include the return type (<code>()Ljava/lang/Number;</code> vs <code>()Ljava/lang/Integer;</code>). To maintain polymorphic binary compatibility with callers compiled against the superclass, the Java compiler automatically synthesizes a hidden <strong>bridge method</strong> with the superclass signature that delegates to the specialized child method.</p>
+<div class="code-example-label">Java Code Example — Covariant Return Type</div>
+<pre><code>class Producer {
+    public Number get() { return 1; }
+}
+
+class IntegerProducer extends Producer {
+    @Override
+    public Integer get() { return 42; } // Covariant subtype of Number
+    // Compiler also generates a synthetic bridge method:
+    // public synthetic bridge Number get() { return this.get(); }
+}
+
+public class CovariantDemo {
+    public static void main(String[] args) {
+        Producer p = new IntegerProducer();
+        System.out.println("Polymorphic call result: " + p.get());
+    }
+}</code></pre>
 </div>
 </div>
+
+<!-- Advanced 5 -->
 <div class="col-12 mb-4">
 <div class="interview-section-card advance-card">
 <span class="advance-tag">Domain-Driven Design • Value Objects</span>
 <h3 class="text-dark font-weight-bold mb-3">5. Entities vs Value Objects in DDD: Designing immutable Domain Value Objects with Java Records.</h3>
 <p>In Domain-Driven Design (DDD), clean domain separation between Entities and Value Objects prevents bugs and race conditions:</p>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>Characteristic</th>
-<th>Domain Entity</th>
-<th>Domain Value Object</th>
+<th>Domain Entity <span class="compare-pill">Identity-Based</span></th>
+<th>Domain Value Object <span class="compare-pill pill-strong">Immutable</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Identity</strong></td>
-<td>Has unique identity (UUID / ID) that persists across state mutations</td>
-<td><strong>No identity</strong>; defined entirely by the combination of its attributes</td>
+<td class="aspect-col">Identity</td>
+<td>Has unique identity (UUID / ID) that persists across state mutations.</td>
+<td><strong>No identity</strong>; defined entirely by the combination of its attributes.</td>
 </tr>
 <tr>
-<td><strong>Mutability</strong></td>
-<td>State transitions over time (e.g. Order: PENDING → SHIPPED)</td>
-<td><strong>Strictly Immutable</strong>; replacing a value means creating a new instance</td>
+<td class="aspect-col">Mutability</td>
+<td>State transitions over time (e.g. Order: <code>PENDING → SHIPPED</code>).</td>
+<td><strong>Strictly Immutable</strong>; changing a value means creating a new instance.</td>
 </tr>
 <tr>
-<td><strong>Equality</strong></td>
-<td>Based on ID equality (<code>e1.id == e2.id</code>)</td>
-<td>Based on structural attribute equality (<code>Money(10, "USD") == Money(10, "USD")</code>)</td>
+<td class="aspect-col">Equality</td>
+<td>Based on ID equality (<code>e1.id.equals(e2.id)</code>).</td>
+<td>Based on structural attribute equality (<code>Money(10, "INR").equals(Money(10, "INR"))</code>).</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p class="mt-3"><strong>Implementation with Java Records:</strong> Use compact constructors to enforce invariant validation upfront:</p>
-<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 12px; font-size: 13px; overflow: auto;">public record Money(BigDecimal amount, Currency currency) {
-    public Money { // Compact constructor
+<div class="code-example-label">Java Code Example — Immutable Value Object with Java Record</div>
+<pre><code>import java.math.BigDecimal;
+import java.util.*;
+
+record Money(BigDecimal amount, Currency currency) {
+    public Money { // Compact constructor enforces invariants
         Objects.requireNonNull(currency, "Currency cannot be null");
         if (amount == null || amount.compareTo(BigDecimal.ZERO) &lt; 0) {
             throw new IllegalArgumentException("Amount cannot be negative");
         }
     }
-}</pre>
+}
+
+public class ValueObjectDemo {
+    public static void main(String[] args) {
+        Money m1 = new Money(new BigDecimal("500.00"), Currency.getInstance("INR"));
+        Money m2 = new Money(new BigDecimal("500.00"), Currency.getInstance("INR"));
+        System.out.println("Structural equality: " + m1.equals(m2)); // true
+    }
+}</code></pre>
 </div>
 </div>
+
+<!-- Advanced 6 -->
 <div class="col-12 mb-4">
 <div class="interview-section-card advance-card">
 <span class="advance-tag">Architecture Metrics • Coupling</span>
 <h3 class="text-dark font-weight-bold mb-3">6. As a Tech Lead, how do you measure and govern Loose Coupling and High Cohesion? (Afferent vs Efferent Metrics).</h3>
 <p>Architectural modularity is measured mathematically using Robert C. Martin's Package Coupling Metrics:</p>
 <ul class="list-styled pl-4">
-<li><strong>Afferent Coupling ($C_a$):</strong> Number of classes/modules outside this package that depend on classes inside it (incoming dependencies / responsibility).</li>
-<li><strong>Efferent Coupling ($C_e$):</strong> Number of classes inside this package that depend on classes outside it (outgoing dependencies).</li>
-<li><strong>Instability ($I$):</strong> Calculated as $I = \frac{C_e}{C_a + C_e}$. A value of $I = 0$ means maximally stable (core domain / shared libraries); $I = 1$ means maximally volatile (UI / controllers).</li>
-<li><strong>Stable Abstractions Principle:</strong> Highly stable packages ($I \approx 0$) must be abstract (interfaces), so they can be extended without requiring frequent re-compilations. Tools like ArchUnit automate these architecture rules in CI/CD pipelines.</li>
+<li><strong>Afferent Coupling (C<sub>a</sub>):</strong> Number of classes/modules outside this package that depend on classes inside it (incoming dependencies / responsibility).</li>
+<li><strong>Efferent Coupling (C<sub>e</sub>):</strong> Number of classes inside this package that depend on classes outside it (outgoing dependencies).</li>
+<li><strong>Instability (I):</strong> Calculated as <code>I = C<sub>e</sub> / (C<sub>a</sub> + C<sub>e</sub>)</code>. A value of <code>I = 0</code> means maximally stable (core domain / shared libraries); <code>I = 1</code> means maximally volatile (UI / controllers).</li>
+<li><strong>Stable Abstractions Principle:</strong> Highly stable packages (<code>I ≈ 0</code>) must be abstract (interfaces), so they can be extended without requiring frequent re-compilations. Tools like ArchUnit automate these architecture rules in CI/CD pipelines.</li>
 </ul>
+<div class="code-example-label">Java Code Example — Instability Metric Calculator</div>
+<pre><code>public class CouplingMetricDemo {
+    static double instability(int afferentCa, int efferentCe) {
+        if (afferentCa + efferentCe == 0) return 0.0;
+        return (double) efferentCe / (afferentCa + efferentCe);
+    }
+
+    public static void main(String[] args) {
+        System.out.printf("Core Domain (Ca=12, Ce=1) -> Instability I = %.2f (Stable)%n", instability(12, 1));
+        System.out.printf("REST Controller (Ca=0, Ce=8) -> Instability I = %.2f (Volatile)%n", instability(0, 8));
+    }
+}</code></pre>
 </div>
 </div>
 </div>

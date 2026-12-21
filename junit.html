@@ -76,6 +76,7 @@
 <a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
 <a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
 <a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
 </div>
 </li>
 <li class="t-nav-item">
@@ -189,15 +190,17 @@
 <h3 class="text-dark font-weight-bold mb-3">Q1: Key differences between JUnit 4 and JUnit 5 (Jupiter)</h3>
 <div class="answer-content">
 <p>JUnit 5 is composed of three sub-projects: <code>JUnit Platform</code> (engine execution), <code>JUnit Jupiter</code> (programming model), and <code>JUnit Vintage</code> (backward compatibility).</p>
-<table class="table table-bordered">
+<div class="modern-compare-wrap">
+<table class="modern-compare-table has-aspect-col">
 <thead><tr><th>Feature</th><th>JUnit 4</th><th>JUnit 5 (Jupiter)</th></tr></thead>
 <tbody>
-<tr><td>Lifecycle</td><td>@Before, @After, @BeforeClass</td><td>@BeforeEach, @AfterEach, @BeforeAll</td></tr>
-<tr><td>Extensions</td><td>@RunWith, @Rule, @ClassRule</td><td>Unified @ExtendWith(MockitoExtension.class)</td></tr>
-<tr><td>Assertions</td><td>Assert.assertEquals</td><td>Assertions.assertAll(), assertThrows()</td></tr>
-<tr><td>Tagging</td><td>@Category</td><td>@Tag("integration"), @Tag("smoke")</td></tr>
+<tr><td class="aspect-col">Lifecycle</td><td>@Before, @After, @BeforeClass</td><td>@BeforeEach, @AfterEach, @BeforeAll</td></tr>
+<tr><td class="aspect-col">Extensions</td><td>@RunWith, @Rule, @ClassRule</td><td>Unified @ExtendWith(MockitoExtension.class)</td></tr>
+<tr><td class="aspect-col">Assertions</td><td>Assert.assertEquals</td><td>Assertions.assertAll(), assertThrows()</td></tr>
+<tr><td class="aspect-col">Tagging</td><td>@Category</td><td>@Tag("integration"), @Tag("smoke")</td></tr>
 </tbody>
 </table>
+</div>
 </div>
 </div>
 </div>
@@ -206,9 +209,44 @@
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> JUnit 5 &amp; Mockito Core</span>
 <h3 class="text-dark font-weight-bold mb-3">Q2: Difference between @Mock, @Spy, and @InjectMocks in Mockito</h3>
 <div class="answer-content">
-<p><strong>@Mock:</strong> Creates a dummy stub implementation where all non-stubbed methods return default values (null, 0, false).</p>
-<p><strong>@Spy:</strong> Wraps a real object instance. Non-stubbed methods invoke the actual production code logic, while allowing specific methods to be mocked.</p>
-<p><strong>@InjectMocks:</strong> Automatically creates an instance of the class under test and injects mocks and spies created via <code>@Mock</code> or <code>@Spy</code> into its constructor or fields.</p>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table has-aspect-col">
+<thead>
+<tr>
+<th>Feature</th>
+<th><code>@Mock</code></th>
+<th><code>@Spy</code></th>
+<th><code>@InjectMocks</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="aspect-col"><strong>Object Created</strong></td>
+<td>Dummy mock/stub implementation</td>
+<td>Wraps a real object instance</td>
+<td>Real instance of the class under test</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>Non-Stubbed Methods</strong></td>
+<td>Return default values (<code>null</code>, <code>0</code>, <code>false</code>)</td>
+<td>Execute actual production code</td>
+<td>Execute actual production code using injected mocks/spies</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>Partial Mocking</strong></td>
+<td>No (full mock by default)</td>
+<td>Yes (stub only selected methods)</td>
+<td>Not a mock itself; receives <code>@Mock</code> and <code>@Spy</code> dependencies</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>Use Case</strong></td>
+<td>Isolate external dependencies (DB, HTTP clients)</td>
+<td>Test real behavior while overriding one helper method</td>
+<td>Instantiate the target service with mocked constructor/fields</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 </div>
@@ -270,7 +308,44 @@ class OrderServiceIntegrationTest {
 </div>
 </div>
 <div class="t-sol-body">
-<p style="margin:0;line-height:1.65;">@Mock creates a pure Mockito dummy where all methods return defaults unless stubbed. @Spy wraps a real object so real methods run unless stubbed. @MockBean (Spring Boot Test) replaces a bean inside the Spring ApplicationContext.</p>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table has-aspect-col">
+<thead>
+<tr>
+<th>Feature</th>
+<th><code>@Mock</code></th>
+<th><code>@Spy</code></th>
+<th><code>@MockBean</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="aspect-col"><strong>Library</strong></td>
+<td>Mockito</td>
+<td>Mockito</td>
+<td>Spring Boot Test</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>Spring Context</strong></td>
+<td>Not registered in Spring context</td>
+<td>Not registered in Spring context</td>
+<td>Adds or replaces a bean inside Spring <code>ApplicationContext</code></td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>Default Behavior</strong></td>
+<td>Returns defaults (<code>null</code>, <code>0</code>, <code>false</code>) unless stubbed</td>
+<td>Calls real methods unless explicitly stubbed</td>
+<td>Behaves like a Mockito mock injected into Spring beans</td>
+</tr>
+<tr>
+<td class="aspect-col"><strong>Test Type</strong></td>
+<td>Fast pure unit tests</td>
+<td>Unit tests needing partial real behavior</td>
+<td>Integration / slice tests (<code>@WebMvcTest</code>, <code>@SpringBootTest</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="t-practice-item">

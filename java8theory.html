@@ -93,6 +93,7 @@
 <a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
 <a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
 <a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
 </div>
 </li>
 <li class="t-nav-item">
@@ -223,8 +224,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between Predicate and function </h3>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>Predicate</th>
@@ -257,8 +258,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between Static and Default </h3>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>Static method</th>
@@ -372,8 +373,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between Intermediate and Terminal </h3>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>Intermediate</th>
@@ -433,8 +434,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between map vs Flatmap</h3>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>Map</th>
@@ -481,8 +482,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between Collection and Steam</h3>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>Collection</th>
@@ -526,8 +527,8 @@
 </div>
 <div class="col-12 mb-4">
 <h3>Difference between Iterator vs Splitor</h3>
-<div class="poly">
-<table>
+<div class="modern-compare-wrap">
+<table class="modern-compare-table">
 <thead>
 <tr>
 <th>Iterator</th>
@@ -819,7 +820,39 @@
 </div>
 </div>
 <div class="t-sol-body">
-<p style="margin:0;line-height:1.65;">Intermediate operations (filter, map, flatMap, sorted) are lazy and return a new Stream. Nothing executes until a terminal operation (collect, forEach, reduce, count, findFirst) triggers pipeline traversal.</p>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Intermediate Operations</th>
+<th>Terminal Operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Execution</strong></td>
+<td>Lazy — do not execute until a terminal operation is invoked</td>
+<td>Eager — trigger traversal of the entire stream pipeline</td>
+</tr>
+<tr>
+<td><strong>Return Type</strong></td>
+<td>Always return a new <code>Stream&lt;T&gt;</code> (chainable)</td>
+<td>Return a non-stream result (value, <code>List</code>, <code>Optional</code>, or <code>void</code>)</td>
+</tr>
+<tr>
+<td><strong>Stream Reuse</strong></td>
+<td>Can be chained multiple times in one pipeline</td>
+<td>Closes/consumes the stream (cannot be reused afterward)</td>
+</tr>
+<tr>
+<td><strong>Examples</strong></td>
+<td><code>filter()</code>, <code>map()</code>, <code>flatMap()</code>, <code>sorted()</code>, <code>distinct()</code></td>
+<td><code>collect()</code>, <code>forEach()</code>, <code>reduce()</code>, <code>count()</code>, <code>findFirst()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="t-practice-item">
@@ -830,7 +863,39 @@
 </div>
 </div>
 <div class="t-sol-body">
-<p style="margin:0;line-height:1.65;">map() transforms each element 1-to-1 (Stream&lt;T&gt; -&gt; Stream&lt;R&gt;). flatMap() transforms each element into a Stream and flattens all resulting streams into a single Stream (Stream&lt;List&lt;T&gt;&gt; -&gt; Stream&lt;T&gt;).</p>
+<div class="poly">
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th><code>map()</code></th>
+<th><code>flatMap()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mapping Ratio</strong></td>
+<td>One-to-One (each input element produces 1 output element)</td>
+<td>One-to-Many (each input element produces a <code>Stream</code> of 0..N elements)</td>
+</tr>
+<tr>
+<td><strong>Flattening</strong></td>
+<td>No flattening — nested collections stay nested</td>
+<td>Flattens all produced streams into a single flat <code>Stream</code></td>
+</tr>
+<tr>
+<td><strong>Signature</strong></td>
+<td><code>Stream&lt;T&gt; → Stream&lt;R&gt;</code></td>
+<td><code>Stream&lt;List&lt;T&gt;&gt; → Stream&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td><strong>Use Case</strong></td>
+<td>Extracting a field (e.g., <code>Employee::getName</code>)</td>
+<td>Flattening orders → items, or sentences → words</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="t-practice-item">
