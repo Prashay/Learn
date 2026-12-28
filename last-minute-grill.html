@@ -24,7 +24,10 @@
     background: transparent; color: var(--t-text); font-size: 0.9rem; }
   .lmg-btn { padding: 7px 13px; border-radius: 10px; border: 1px solid var(--t-border); background: transparent; color: var(--t-text);
     font-size: 0.84rem; font-weight: 600; cursor: pointer; }
-  .lmg-btn:hover, .lmg-btn.on { background: var(--t-accent-soft); border-color: var(--t-accent); }
+  /* hover only on real mouse devices, so a tap on a phone doesn't leave the button looking "on" */
+  @media (hover: hover) { .lmg-btn:hover { border-color: var(--t-text-muted); } }
+  .lmg-btn:focus { outline: none; box-shadow: none; }
+  .lmg-btn:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 2px; }
   .lmg-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
   .lmg-section { margin-bottom: 40px; scroll-margin-top: 140px; }
   .lmg-section > h2 { font-weight: 800; font-size: 1.45rem; margin-bottom: 4px; }
@@ -42,10 +45,7 @@
   .lmg-table-wrap { overflow-x: auto; }
   .lmg-tag { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;
     background: var(--t-accent-soft); color: var(--t-text-muted); }
-  .lmg-tag.weak { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
-  .t-practice-item.weak { border-left: 3px solid #ef4444; }
   .t-practice-item.lmg-flash { outline: 2px solid var(--t-accent); outline-offset: 2px; }
-  body.lmg-weak-only .t-practice-item:not(.weak) { display: none !important; }
   .lmg-trap { border-left: 3px solid #f59e0b; }
   .lmg-code-title { font-weight: 800; margin: 18px 0 6px; }
   .lmg-say { font-size: 0.9rem; color: var(--t-text-muted); margin-top: 6px; }
@@ -156,7 +156,6 @@
 <!-- sticky toolbar -->
 <div class="lmg-toolbar">
 <input id="lmg-filter" placeholder="Filter questions, e.g. Kafka, 401, Saga, Wipro..." type="search"/>
-<button class="lmg-btn" id="lmg-weak" type="button">⚠ Weak only</button>
 <button class="lmg-btn" id="lmg-random" type="button">🎲 Grill me</button>
 <button class="lmg-btn" id="lmg-all" type="button">Show all answers</button>
 <span class="lmg-count" id="lmg-count"></span>
@@ -257,7 +256,7 @@
 <!-- 8. PAST INTERVIEW QUESTIONS -->
 <div class="lmg-section" id="past" data-label="Past interview Qs">
 <h2>8. Every question from past interviews, with answers</h2>
-<p class="lmg-sub">ZoomInfo · NineLeap · Prodpt · KPMG · Wipro R1/R2 · Sage Intacct · N-able · Outcomes. <span class="lmg-tag weak">⚠ weak</span> = missed or weak last time.</p>
+<p class="lmg-sub">ZoomInfo · NineLeap · Prodpt · KPMG · Wipro R1/R2 · Sage Intacct · N-able · Outcomes.</p>
 <div id="grill-past"></div>
 </div>
 
@@ -335,7 +334,7 @@ Minimalist engineering interview &amp; architecture preparation hub covering Jav
 
 <!-- ================= DATA ================= -->
 <script>
-/* Each grill item: [question, answerHtml, tags]  — tags: "weak" and/or company names, comma-separated */
+/* Each grill item: [question, answerHtml, tags]  — tags: optional company names, comma-separated */
 var LMG = {};
 
 LMG.db = [
@@ -356,7 +355,7 @@ LMG.groups = {
       ["What if a chat server dies?", "The client reconnects to another server, Redis presence is updated, and undelivered messages are redelivered from storage."],
       ["How do you avoid duplicate messages?", "A client message ID, with idempotent writes."],
       ["How do you shard?", "By conversation ID or user ID with consistent hashing, so related data stays together."],
-      ["Can PostgreSQL hold GBs of media?", "No. Media goes in S3 (+ CDN); the database keeps only the URL.", "weak,Outcomes"]
+      ["Can PostgreSQL hold GBs of media?", "No. Media goes in S3 (+ CDN); the database keeps only the URL.", "Outcomes"]
     ]
   }],
 
@@ -372,7 +371,7 @@ LMG.groups = {
       ["Optimistic vs pessimistic locking", "Optimistic: a version column checked on update; good when conflicts are rare. Pessimistic: lock the row first; good when conflicts are frequent."],
       ["CAP", "During a network partition, choose consistency or availability. Banking picks consistency; chat picks availability."],
       ["PUT vs PATCH", "PUT replaces the whole resource. PATCH updates only some fields."],
-      ["401 vs 403", "401: not authenticated (who are you?). 403: authenticated but not allowed.", "weak"],
+      ["401 vs 403", "401: not authenticated (who are you?). 403: authenticated but not allowed."],
       ["RAG vs fine-tuning", "RAG fetches fresh documents at query time: cheap and easy to update. Fine-tuning changes the model's behaviour, but it's costly and the knowledge goes stale."]
     ]},
     { title: "Core Java", items: [
@@ -381,14 +380,14 @@ LMG.groups = {
       ["HashMap vs LinkedHashMap vs TreeMap", "HashMap: no order. LinkedHashMap: insertion order. TreeMap: keys sorted, O(log n)."],
       ["HashSet vs LinkedHashSet vs TreeSet", "The same three orders: none, insertion, sorted."],
       ["ArrayList vs LinkedList", "ArrayList: fast random access, O(1) get. LinkedList: fast insert/delete at the ends, but O(n) get. Use ArrayList by default."],
-      ["== vs equals()", "== checks the same object (reference). equals() compares content. Always override hashCode together with equals.", "weak"],
+      ["== vs equals()", "== checks the same object (reference). equals() compares content. Always override hashCode together with equals."],
       ["String vs StringBuilder vs StringBuffer", "String is immutable. StringBuilder is mutable and fast, not thread safe. StringBuffer is mutable and synchronized (slower)."],
       ["Comparable vs Comparator", "Comparable: natural order inside the class (compareTo). Comparator: a separate custom order (compare); you can have many."],
       ["Abstract class vs interface", "Extend one abstract class, implement many interfaces. Since Java 8 interfaces have default and static methods. The difference left is state: only an abstract class has fields and constructors."],
-      ["Overloading vs overriding", "Overloading: same class, different parameters, compile time. Overriding: child class, same signature, runtime.", "weak"],
-      ["Checked vs unchecked exceptions", "Checked: the compiler forces you to handle them (IOException). Unchecked: extend RuntimeException, not enforced (NullPointerException).", "weak"],
+      ["Overloading vs overriding", "Overloading: same class, different parameters, compile time. Overriding: child class, same signature, runtime."],
+      ["Checked vs unchecked exceptions", "Checked: the compiler forces you to handle them (IOException). Unchecked: extend RuntimeException, not enforced (NullPointerException)."],
       ["final vs finally vs finalize", "final: can't change, override or extend. finally: always runs after try. finalize: deprecated GC hook; don't use it."],
-      ["map vs flatMap", "map: one to one. flatMap: one to many, then flattened.", "weak"],
+      ["map vs flatMap", "map: one to one. flatMap: one to many, then flattened."],
       ["Process vs thread", "A process has its own memory. Threads share their process's memory: lighter, but need synchronization."],
       ["Platform vs virtual threads (Java 21)", "Platform threads map to OS threads and are heavy. Virtual threads are JVM-managed and cheap: millions of them for blocking I/O."]
     ]},
@@ -418,7 +417,7 @@ LMG.groups = {
       ["Introduce yourself / walk me through your background", "Use the intro above: 8+ years, team of 8, 1,621 stores, AI platform (20% → est. 5%), Redis (p99 600–800 → 170–180 ms; k6 p99 95 ms), LOCI (4–5 min → 40–50 s).", "All"],
       ["This is an IC role. Are you comfortable with that?", "\"Yes. I code every day as well as lead.\"", "ZoomInfo"],
       ["Why was that API slow? What does it return?", "Store details (time zone, latitude and longitude) for the multi-store lookup, read from Elasticsearch on every call.", "Prodpt"],
-      ["Are you assuming those numbers?", "\"The 600–800 ms before figure is an estimate from Grafana. The after numbers are measured: 170–180 ms, and the k6 p99 of 95 ms.\"", "weak,Prodpt"],
+      ["Are you assuming those numbers?", "\"The 600–800 ms before figure is an estimate from Grafana. The after numbers are measured: 170–180 ms, and the k6 p99 of 95 ms.\"", "Prodpt"],
       ["How does the Redis layer work? Stale or duplicate data?", "Cache-aside on a Redis Cluster with ES fallback. Staleness: a TTL, a nightly per-store refresh, and a refresh endpoint for on-demand updates.", "Prodpt"],
       ["How many VUs, RPS, pods? Cloud or on-prem?", "50 VUs, 5 minutes, 10 APIs, 27,286 requests, about 91 req/s, 4 pods, 0 failures.", "Prodpt"],
       ["Kafka: how many events per second? Walk me through an event flow.", "Give the real figure only if you know it. Otherwise: \"I don't have the exact number to hand.\" Flow: store number as key → one partition per store → consumer → retry with backoff → DLT.", "Prodpt"],
@@ -431,46 +430,46 @@ LMG.groups = {
     ]},
     { title: "APIs and security", items: [
       ["Authentication vs authorization?", "Who you are vs what you're allowed to do.", "ZoomInfo"],
-      ["Status code when authentication fails / authorization fails? When do you get 429?", "401 not authenticated · 403 authenticated but not allowed · 429 too many requests (rate limited).", "weak,ZoomInfo"],
+      ["Status code when authentication fails / authorization fails? When do you get 429?", "401 not authenticated · 403 authenticated but not allowed · 429 too many requests (rate limited).", "ZoomInfo"],
       ["What is an API gateway, and why use one?", "A single entry point that handles routing, authentication, rate limiting and logging.", "ZoomInfo"],
       ["Design the API for a to-do app. Do you delete completely?", "GET /todos, GET /todos/{id}, POST (201), PATCH (200), DELETE (204). Soft delete with a deleted flag, not a hard delete.", "ZoomInfo"],
       ["REST API design: HTTP methods and status codes", "Nouns not verbs, /v1 versioning, pagination, and the right codes: 200, 201, 204, 400, 401, 403, 404, 409, 500.", "Wipro R1"],
-      ["OAuth 2.0 in Spring Boot: which grant types?", "Resource server with Okta/Keycloak, JWT validated, @PreAuthorize on roles. Client credentials for service-to-service, authorization code with PKCE for users, refresh tokens to renew.", "weak,Wipro R1"],
-      ["CORS error: how do you fix it?", "Allow the frontend's origin on the backend with @CrossOrigin or a global CORS config. It's configuration, not an exception.", "weak,Wipro R2"],
-      ["Refreshing a React page gives 404", "Client-side routes exist only in the browser. Configure the server to fall back to index.html for unknown paths (e.g. Nginx try_files $uri /index.html), or use HashRouter.", "weak,Wipro R2"],
+      ["OAuth 2.0 in Spring Boot: which grant types?", "Resource server with Okta/Keycloak, JWT validated, @PreAuthorize on roles. Client credentials for service-to-service, authorization code with PKCE for users, refresh tokens to renew.", "Wipro R1"],
+      ["CORS error: how do you fix it?", "Allow the frontend's origin on the backend with @CrossOrigin or a global CORS config. It's configuration, not an exception.", "Wipro R2"],
+      ["Refreshing a React page gives 404", "Client-side routes exist only in the browser. Configure the server to fall back to index.html for unknown paths (e.g. Nginx try_files $uri /index.html), or use HashRouter.", "Wipro R2"],
       ["How do you protect sensitive (patient) data?", "HTTPS in transit; AES-256 at rest with keys in KMS; OAuth2/JWT with roles; data masked in logs; audit logs."]
     ]},
     { title: "Core Java", items: [
       ["Explain public static void main(String[] args)", "public so the JVM can call it, static so no object is needed, void because it returns nothing, args holds the command-line arguments.", "Prodpt"],
-      ["If main is void, how does the program return a result?", "Print it, write it to a file or database, or use System.exit(code) for an exit status.", "weak,Prodpt"],
-      ["Four OOP pillars", "Encapsulation, abstraction, inheritance, polymorphism.", "weak,N-able"],
+      ["If main is void, how does the program return a result?", "Print it, write it to a file or database, or use System.exit(code) for an exit status.", "Prodpt"],
+      ["Four OOP pillars", "Encapsulation, abstraction, inheritance, polymorphism.", "N-able"],
       ["What is an abstract class?", "Can't be instantiated; has abstract and normal methods, fields and constructors. You extend one class but implement many interfaces; Java 8 added default and static methods to interfaces.", "KPMG"],
       ["HashMap vs ConcurrentHashMap", "Not thread safe with one null key, vs thread safe with no nulls, lock-free reads and a lock only on the bucket being written.", "KPMG"],
-      ["ConcurrentHashMap internals", "An array of buckets; reads use volatile with no lock; a write to an empty bucket uses CAS; a write to a busy bucket locks only that bucket's first node; a bucket with more than 8 entries becomes a tree.", "weak,Wipro R2"],
-      ["CompletableFuture", "supplyAsync to start, thenCombine to merge, exceptionally for a fallback, join to wait. Runs calls in parallel.", "weak,Wipro R2"],
-      ["How does garbage collection work?", "Frees objects that can't be reached from GC roots. Generational: Eden → survivor → old generation. G1 is the default; ZGC for low pauses.", "weak,Wipro R2"],
-      ["How to create an immutable class", "Final class, private final fields, no setters, set in the constructor, copy mutable fields in and out. (Code in section 9.)", "weak,Wipro R2"],
-      ["Factory pattern. Write a singleton.", "Factory: one method returns the right implementation of an interface, so callers never use new. Singleton: private constructor, private static instance, public getInstance(). (Code in section 9.)", "weak,Wipro R2"],
-      ["Add a Company only if it's new (then with streams)", "Override equals and hashCode, then if (!list.contains(c)) list.add(c). With streams: noneMatch / anyMatch. For a large list, use a Set.", "weak,Wipro R2"]
+      ["ConcurrentHashMap internals", "An array of buckets; reads use volatile with no lock; a write to an empty bucket uses CAS; a write to a busy bucket locks only that bucket's first node; a bucket with more than 8 entries becomes a tree.", "Wipro R2"],
+      ["CompletableFuture", "supplyAsync to start, thenCombine to merge, exceptionally for a fallback, join to wait. Runs calls in parallel.", "Wipro R2"],
+      ["How does garbage collection work?", "Frees objects that can't be reached from GC roots. Generational: Eden → survivor → old generation. G1 is the default; ZGC for low pauses.", "Wipro R2"],
+      ["How to create an immutable class", "Final class, private final fields, no setters, set in the constructor, copy mutable fields in and out. (Code in section 9.)", "Wipro R2"],
+      ["Factory pattern. Write a singleton.", "Factory: one method returns the right implementation of an interface, so callers never use new. Singleton: private constructor, private static instance, public getInstance(). (Code in section 9.)", "Wipro R2"],
+      ["Add a Company only if it's new (then with streams)", "Override equals and hashCode, then if (!list.contains(c)) list.add(c). With streams: noneMatch / anyMatch. For a large list, use a Set.", "Wipro R2"]
     ]},
     { title: "Spring", items: [
-      ["What is dependency injection? Types? Loose vs tight coupling?", "The container creates beans and injects them: loose coupling (depend on interfaces, swap implementations) and easy mocking. Tight coupling = calling new on concrete classes. Types: constructor (preferred), setter, field.", "weak,KPMG,N-able,Wipro R2"],
+      ["What is dependency injection? Types? Loose vs tight coupling?", "The container creates beans and injects them: loose coupling (depend on interfaces, swap implementations) and easy mocking. Tight coupling = calling new on concrete classes. Types: constructor (preferred), setter, field.", "KPMG,N-able,Wipro R2"],
       ["Spring Boot annotations you've used", "@SpringBootApplication, @RestController, @GetMapping/@PostMapping, @Service, @Repository, @Configuration/@Bean, @Value, @Cacheable, @KafkaListener, @Transactional.", "N-able"],
       ["@ControllerAdvice vs exception handling", "@ExceptionHandler alone covers one controller; @RestControllerAdvice is global, with one JSON error shape.", "Wipro R2"],
-      ["Spring Boot Actuator", "/actuator/health, /metrics, /prometheus — used by Kubernetes probes and Grafana.", "weak,Wipro R2"],
-      ["@Autowired into a static field?", "No. Spring injects into instances, not classes.", "weak,Wipro R2"],
+      ["Spring Boot Actuator", "/actuator/health, /metrics, /prometheus — used by Kubernetes probes and Grafana.", "Wipro R2"],
+      ["@Autowired into a static field?", "No. Spring injects into instances, not classes.", "Wipro R2"],
       ["Call another microservice: write the code", "RestTemplate, WebClient or Feign, with the base URL from yml, plus a timeout and a circuit breaker.", "Wipro R2"],
       ["Spring Cache usage", "@Cacheable with a TTL for small, read-heavy store data. Move to Redis when it must be shared across pods.", "N-able"],
-      ["Quarkus vs Spring Boot", "Quarkus: fast startup and low memory (native images, serverless). Spring Boot: bigger ecosystem and team familiarity. Default to Spring Boot.", "weak,Wipro R1,Wipro R2"]
+      ["Quarkus vs Spring Boot", "Quarkus: fast startup and low memory (native images, serverless). Spring Boot: bigger ecosystem and team familiarity. Default to Spring Boot.", "Wipro R1,Wipro R2"]
     ]},
     { title: "Microservices, Kafka, resilience", items: [
       ["Kafka ordering; retries, dead letter topics, idempotency", "Store number is the key, so a store's events go to one partition and stay in order. Retry with backoff, then a DLT; the consumer skips event IDs it has already seen.", "Wipro R1"],
-      ["Transactions across microservices", "Saga: each service does its own step and emits an event; on failure the earlier steps run compensating actions. Use the outbox pattern; consumers are idempotent.", "weak,Wipro R1"],
-      ["A slow downstream service: how do you handle it?", "Timeout, retry with backoff (only for safe calls), a Resilience4j circuit breaker, a fallback (cached data), then investigate with Grafana and tracing.", "weak,N-able"],
+      ["Transactions across microservices", "Saga: each service does its own step and emits an event; on failure the earlier steps run compensating actions. Use the outbox pattern; consumers are idempotent.", "Wipro R1"],
+      ["A slow downstream service: how do you handle it?", "Timeout, retry with backoff (only for safe calls), a Resilience4j circuit breaker, a fallback (cached data), then investigate with Grafana and tracing.", "N-able"],
       ["One microservice is down: protect the app", "Circuit breaker with a fallback, bulkheads, async through Kafka, and multiple replicas with health checks.", "Wipro R2"],
       ["A REST API takes 10 seconds: troubleshoot", "Find where the time goes with tracing; fix the slow query (EXPLAIN, index, N+1), the slow downstream call (timeout, cache) or the data volume (paginate); verify with k6.", "Wipro R2"],
-      ["Double submit creates duplicates: fix it", "An idempotency key in Redis with a TTL, plus a unique constraint in the database.", "weak,Wipro R2"],
-      ["5,000 concurrent requests: scale it", "Stateless pods with HPA, Redis cache, connection pool tuning, read replicas, Kafka for heavy work, rate limiting, virtual threads; prove it with k6.", "weak,Wipro R2"],
+      ["Double submit creates duplicates: fix it", "An idempotency key in Redis with a TTL, plus a unique constraint in the database.", "Wipro R2"],
+      ["5,000 concurrent requests: scale it", "Stateless pods with HPA, Redis cache, connection pool tuning, read replicas, Kafka for heavy work, rate limiting, virtual threads; prove it with k6.", "Wipro R2"],
       ["How did you split the system into microservices? Challenges?", "By business capability: central secrets/config (Nimbus), customer-facing store APIs, async events over Kafka, store-side over MQTT.", "Sage,Wipro R1"],
       ["Should you build a Docker image per branch?", "No. Feature branches only build and test; images come from master or release.", "Sage"],
       ["CI/CD stages; Maven/Git in pipelines", "Checkout → Maven build → unit tests → Sonar and Snyk → Docker image → push to registry → deploy dev/stage/prod → notify.", "Wipro R1,N-able"],
@@ -478,21 +477,21 @@ LMG.groups = {
     ]},
     { title: "MQTT, AI, cloud, tools", items: [
       ["MQTT: what did you do with it? Payload?", "Lightweight pub-sub for stores on unreliable networks; per-store topics; Kafka between backend services. Payload is JSON.", "N-able"],
-      ["AI agents and MCP: what did you build?", "AI vulnerability-fix platform (RAG for coding standards, Confluence MCP client, human in the loop) and your own IDE (Devin CLI, store-info MCP, Kafka/MQTT UI).", "weak,N-able"],
-      ["Database for RAG? Chunking strategy?", "Say only what's true. If unsure: \"split by section, a few hundred tokens with overlap, embeddings stored with metadata\" (pgvector or a vector DB).", "weak,N-able"],
+      ["AI agents and MCP: what did you build?", "AI vulnerability-fix platform (RAG for coding standards, Confluence MCP client, human in the loop) and your own IDE (Devin CLI, store-info MCP, Kafka/MQTT UI).", "N-able"],
+      ["Database for RAG? Chunking strategy?", "Say only what's true. If unsure: \"split by section, a few hundred tokens with overlap, embeddings stored with metadata\" (pgvector or a vector DB).", "N-able"],
       ["Elasticsearch: for what purpose exactly?", "Store-details lookup for the multi-store APIs; Redis cache-aside in front, ES as the fallback.", "NineLeap"],
-      ["Cloud services used? Certification?", "\"S3 at HCLTech and short IBM exposure. Most of my delivery has been on Kubernetes. I'm preparing for AWS Developer Associate.\" Never say certified.", "weak,NineLeap,Outcomes"],
+      ["Cloud services used? Certification?", "\"S3 at HCLTech and short IBM exposure. Most of my delivery has been on Kubernetes. I'm preparing for AWS Developer Associate.\" Never say certified.", "NineLeap,Outcomes"],
       ["Your IDE, and how you use AI in it", "IntelliJ, plus the Devin CLI (your own IDE with store-info MCP).", "N-able"],
       ["Monitoring tools", "Grafana for metrics, Kibana for logs, Prometheus alerts, tracing.", "Outcomes"]
     ]},
     { title: "Design and SQL", items: [
-      ["HLD: WhatsApp-style messaging for millions of users", "WebSockets → Redis presence → Kafka partitioned by conversation → Cassandra for messages → S3 + CDN for media → push notifications → end-to-end encryption.", "weak,Outcomes"],
+      ["HLD: WhatsApp-style messaging for millions of users", "WebSockets → Redis presence → Kafka partitioned by conversation → Cassandra for messages → S3 + CDN for media → push notifications → end-to-end encryption.", "Outcomes"],
       ["Latency after release: causes from the database side?", "Missing index, N+1 queries, locks, connection pool exhaustion, no pagination.", "Outcomes"],
       ["PostgreSQL vs MySQL", "Richer features (JSONB, complex queries) vs simpler and fast for read-heavy apps.", "Wipro R1"],
       ["How do you speed up slow SQL queries?", "EXPLAIN, indexes, no SELECT *, fix N+1, paginate.", "KPMG"],
-      ["Employees with ID 3, 5, 7, then only ID 3", "WHERE EMP_ID IN (3, 5, 7); for one ID, WHERE EMP_ID = 3.", "weak,N-able"],
+      ["Employees with ID 3, 5, 7, then only ID 3", "WHERE EMP_ID IN (3, 5, 7); for one ID, WHERE EMP_ID = 3.", "N-able"],
       ["Student count per department, including empty ones, sorted", "FROM DEPARTMENT d LEFT JOIN STUDENT s ON s.DEPT_ID = d.ID GROUP BY d.NAME ORDER BY count DESC, with COUNT(s.ID) (not COUNT(*), which counts empty departments as 1).", "Sage"],
-      ["Joins", "INNER keeps matches; LEFT keeps all of the left table; RIGHT keeps all of the right; FULL keeps both.", "weak,N-able"]
+      ["Joins", "INNER keeps matches; LEFT keeps all of the left table; RIGHT keeps all of the right; FULL keeps both.", "N-able"]
     ]}
   ]
 };
@@ -551,7 +550,7 @@ LMG.annotations = [
 ];
 
 LMG.code = [
-  { title: "Immutable class", tags: "weak,Wipro R2",
+  { title: "Immutable class", tags: "Wipro R2",
     say: "Say: \"Final class, private final fields, no setters, set everything in the constructor, and copy mutable fields in and out. It's thread safe without locks. String and records are examples.\"",
     code: `import java.util.*;
 
@@ -580,7 +579,7 @@ public class Main {
         System.out.println(p.getMedicines());   // [A, B]: unchanged
     }
 }` },
-  { title: "Singleton — simplest (eager)", tags: "weak,Wipro R2",
+  { title: "Singleton — simplest (eager)", tags: "Wipro R2",
     say: "Explain: only one object exists · private constructor · private static final instance · public static getInstance() · thread safe because the JVM creates it once at class load · trade-off: created even if unused · in Spring every bean is a singleton by default.",
     code: `class Config {
     private static final Config INSTANCE = new Config();   // created once, when the class loads
@@ -644,7 +643,7 @@ List<Integer> dups = Arrays.stream(arr)
     code: `List<Integer> list = Arrays.asList(3, 1, 3, 2, 1);
 List<Integer> unique = list.stream().distinct().collect(Collectors.toList());   // [3, 1, 2]
 // or: new ArrayList<>(new LinkedHashSet<>(list));` },
-  { title: "Char frequency map — and why the order changed", tags: "weak,N-able",
+  { title: "Char frequency map — and why the order changed", tags: "N-able",
     say: "HashMap has no order, so output order looks random. Use LinkedHashMap for insertion order or TreeMap for sorted keys.",
     code: `String s = "banana";
 Map<Character, Integer> freq = new LinkedHashMap<>();       // HashMap → no order
@@ -685,7 +684,7 @@ System.out.println(freq);                                   // {b=1, a=3, n=2}` 
     if (!tags) return "";
     return tags.split(",").map(function (t) {
       t = t.trim();
-      return t === "weak" ? '<span class="lmg-tag weak">⚠ weak</span>' : '<span class="lmg-tag">' + t + "</span>";
+      return '<span class="lmg-tag">' + t + "</span>";
     }).join("");
   }
 
@@ -707,7 +706,7 @@ System.out.println(freq);                                   // {b=1, a=3, n=2}` 
       group.items.forEach(function (it) {
         n++;
         var tags = it[2] || "";
-        var item = el("div", "t-practice-item" + (tags.indexOf("weak") > -1 ? " weak" : ""));
+        var item = el("div", "t-practice-item");
         item.innerHTML =
           '<div class="t-practice-item-head">' +
           '<h4 class="t-practice-item-title">' + n + ". " + it[0] + "</h4>" +
@@ -773,7 +772,7 @@ System.out.println(freq);                                   // {b=1, a=3, n=2}` 
     jump.appendChild(a);
   });
 
-  // Toolbar: filter, weak only, random grill, show all
+  // Toolbar: filter, random grill, show all
   var items = Array.prototype.slice.call(document.querySelectorAll(".t-practice-item"));
   var rows = Array.prototype.slice.call(document.querySelectorAll(".lmg-row"));
   var count = document.getElementById("lmg-count");
@@ -790,11 +789,6 @@ System.out.println(freq);                                   // {b=1, a=3, n=2}` 
     updateCount();
   });
 
-  document.getElementById("lmg-weak").addEventListener("click", function () {
-    var on = document.body.classList.toggle("lmg-weak-only");
-    this.classList.toggle("on", on);
-    updateCount();
-  });
 
   document.getElementById("lmg-all").addEventListener("click", function () {
     var bodies = document.querySelectorAll(".t-sol-body");
