@@ -50,6 +50,25 @@
   .lmg-code-title { font-weight: 800; margin: 18px 0 6px; }
   .lmg-say { font-size: 0.9rem; color: var(--t-text-muted); margin-top: 6px; }
   .lmg-count { font-size: 0.8rem; color: var(--t-text-muted); margin-left: auto; }
+  .lmg-table td { overflow-wrap: anywhere; }
+  /* clip (not hidden) still blocks sideways scroll but keeps the toolbar sticky */
+  html, body { overflow-x: clip !important; overflow-y: visible !important; }
+
+  /* Phones and small tablets: stack each table row, no sideways scroll */
+  @media (max-width: 640px) {
+    .lmg-toolbar { top: 56px; padding: 8px; }
+    .lmg-toolbar input { flex-basis: 100%; min-width: 0; }
+    .lmg-btn { flex: 1 1 auto; padding: 7px 8px; }
+    .lmg-count { flex-basis: 100%; margin-left: 0; text-align: right; }
+    .lmg-card { padding: 14px; }
+    .lmg-table-wrap { overflow-x: visible; }
+    .lmg-table, .lmg-table tbody, .lmg-table tr, .lmg-table td { display: block; width: 100%; }
+    .lmg-table thead { display: none; }
+    .lmg-table tr { padding: 10px 0; border-bottom: 1px solid var(--t-border); }
+    .lmg-table td { padding: 2px 0; border: 0; white-space: normal !important; }
+    .lmg-table td:first-child { font-size: 0.86rem; }
+    #lmg-db-table td:nth-child(2) { color: var(--t-accent); }
+  }
 </style>
 </head>
 <body>
