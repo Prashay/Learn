@@ -40,7 +40,8 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -106,7 +107,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -134,80 +134,72 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="multithreding">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="backend.html">Backend</a>
-<span>/</span>
-<span>Multithreading &amp; Concurrency</span>
+<div class="tk-hero" style="--g:#D85A30">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="backend.html">Backend</a><span>/</span><a href="corejava.html">Core Java</a><span>/</span><span aria-current="page">Multithreading</span></nav>
+<span class="tk-tag">TOPIC 4 OF 6 · CORE JAVA</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Multithreading &amp; Concurrency<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Threads, ExecutorService, CompletableFuture, volatile, synchronized, and lock-free patterns.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Threads, ExecutorService, CompletableFuture, volatile, synchronized, and lock-free patterns.</p>
+<div class="tk-stats">
+<div><b>31</b><span>questions</span></div>
+<div><b>20 · 6 · 5</b><span>core · advanced · quick prep</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 31</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Multithreading</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>31</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>20</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>6</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COURSES</h6>
-<p class="mb-0">04 Month</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 31 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">DURATION</h6>
-<p class="mb-0">03 Hours</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Multithreading Fundamentals</h2><p>Basic • Developer — Thread life cycle, Runnable vs Thread, synchronization, wait/notify, join, and thread priorities.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-</ul>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">what do you mean by Thread?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
-<!-- border -->
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
 </div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
-<h2 class="level-heading">Multithreading Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">Thread life cycle, Runnable vs Thread, synchronization, wait/notify, join, and thread priorities.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
+<div class="t-sol-body">
 <p>Multi Threading is a process of running multiple thread at a same time consuming less memory and high performance.</p>
-<h3 class="mb-3">what do you mean by Thread?</h3>
+
 <p>Thread is subset of process or lightweight sub-process
             <br/>
             or
             <br/>
             Threads can be used to perform complicated tasks in the background without interrupting the main program.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Thread and Process?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Thread and Process?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -235,8 +227,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>How to create Thread in application? Define different way of creating it?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">How to create Thread in application? Define different way of creating it?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Thread can be created in to two ways:</p>
 <div class="col-12 px-0">
 <div class="row">
@@ -271,8 +269,14 @@
           <span style="font-weight:bold;color:#D3171B">}</span>
       <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>How extend thread and implements Runnable are difference from each other?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">How extend thread and implements Runnable are difference from each other?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="poly">
 <table>
 <thead>
@@ -306,8 +310,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between User thread and Demon thread?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between User thread and Demon thread?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -337,8 +347,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>How to create Demon thread?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">How to create Demon thread?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> DemonNew <span style="font-weight:bold;color:#7B0052;">extends</span> Thread <span style="font-weight:bold;color:#D3171B">{</span>
           <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">void</span> run() <span style="font-weight:bold;color:#D3171B">{</span>
               <span style="font-weight:bold;color:#7B0052;">if</span> (Thread.currentThread().isDaemon() == <span style="font-weight:bold;color:#7B0052;">true</span>) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -356,8 +372,14 @@
           <span style="font-weight:bold;color:#D3171B">}</span>
       <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Define Thread Scheduler?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Define Thread Scheduler?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Thread Scheduler is a component of Java that decides which thread to run or execute and which thread to wait.
 
             Every thread have priority of its own ,if there is more than one thread in the runnable state, it is up to the thread scheduler to pick one of the threads and ignore the other ones.
@@ -383,8 +405,14 @@
             <br/>
 <b>Time of Arrival:</b> Suppose two threads of the same priority enter the runnable state, then priority cannot be the factor to pick a thread from these two threads. In such a case, arrival time of thread is considered by the thread scheduler. A thread that arrived first gets the preference over the other threads.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Preemptive scheduling and Time Slicing?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Preemptive scheduling and Time Slicing?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -405,8 +433,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference Stage of Thread life Cycle?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference Stage of Thread life Cycle?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Thread life Cycle have different Stage :</p>
 <div class="col-12 px-0">
 <div class="row">
@@ -434,8 +468,14 @@
             <br/>
 <b>Terminated/Dead : </b>  Thread after execution completed will be moved to this state.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Start() and Run() method?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Start() and Run() method?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -473,8 +513,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Wait() and Sleep() method?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Wait() and Sleep() method?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -522,12 +568,24 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Can a thread called twice?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Can a thread called twice?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Thread can not be started twice once started can be executed till dead state. If called twice compiler produces runtime exception i.e. IlligalThreadStateException .</p>
 </div>
-<div class="col-12 mb-4">
-<h3>Define Join() method ?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Define Join() method ?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Join() method is part of java.lang package.
                         <br/>
                         Java allows one thread to wait until another thread completes its execution. In simpler words, it means it waits for the other thread to die. It has a void type and throws InterruptedException.
@@ -551,23 +609,43 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Define Synchronization in Multithreading?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Define Synchronization in Multithreading?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Synchronization is capability of control the access of multiple thread to any shared object resource in order to avoid data inconsistency.
              <br/>
                 Java Synchronization is better option where we want to allow only one thread to access the shared resource</p>
 </div>
-<div class="col-12 mb-4">
-<h3>Why use Synchronization?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Why use Synchronization?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>The synchronization is mainly used to</p>
-<div class="col-12 px-0">
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Types of Synchronization</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="row">
 <div class="col-md-6">
 <ul class="list-styled">
 <li>To prevent thread interference.</li>
 <li>To prevent consistency problem.</li>
 </ul>
-<h3>Types of Synchronization</h3>
+
 <ul class="list-styled">
 <li> Process Synchronization</li>
 <li>Thread Synchronization</li>
@@ -576,8 +654,13 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Define Deadlock in multithreading?</h3>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Define Deadlock in multithreading?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Deadlock is a situation in which all thread in waiting state are waiting for resource object but non of them get executed .Create universal waiting state and break the code at runtime.</p>
 <div class="col-12 px-0">
 <div class="row">
@@ -593,8 +676,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Define between notify() and notifyAll()?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Define between notify() and notifyAll()?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="poly">
 <table>
 <thead>
@@ -617,27 +706,45 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Why Wait() ,notify() and notifyAll() present in Object class?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Why Wait() ,notify() and notifyAll() present in Object class?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>If wait() and notify() were on the Thread instead then each thread would have to know the status of every other thread and there is no way to know thread1 that thread2 was waiting for any resource to access. Hence, notify, wait, notifyAll methods are defined in object class in Java</p>
 </div>
-<div class="col-12 mb-4">
-<h3>why Sleep() and Yeild() method are static by nature ?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">why Sleep() and Yeild() method are static by nature ?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Sleep() and Yeild() method are static because it work on currently executing thread, rather than any specific thread – you don’t have to specify which thread is currently running to free up the processor.</p>
 </div>
-<!-- ========================================================================== -->
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<!-- ========================================================================== -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
-<h2 class="level-heading">Advanced Concurrency, Threading Models &amp; Hardware (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">Structured Concurrency (Loom), Scoped Values, StampedLock optimistic reads, AQS internal mechanics, False Sharing, and production thread pool tuning.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Java 21 Loom • Concurrency</span>
-<h3 class="text-dark font-weight-bold mb-3">1. Structured Concurrency (JEP 453): Eliminating orphan thread leaks and resource hazards.</h3>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced Concurrency, Threading Models &amp; Hardware (2026)</h2><p>Senior • Tech Lead • 2026 — Structured Concurrency (Loom), Scoped Values, StampedLock optimistic reads, AQS internal mechanics, False Sharing, and production thread pool tuning.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Structured Concurrency (JEP 453): Eliminating orphan thread leaks and resource hazards.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Concurrency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>In traditional unstructured concurrency (using <code>ExecutorService</code> or <code>CompletableFuture</code>), tasks run as independent, disconnected units. If Task A fails or times out, Task B continues running aimlessly in the background, consuming CPU, memory, and database connections.</p>
 <h5 class="font-weight-bold text-dark mt-3">Structured Concurrency with <code>StructuredTaskScope</code>:</h5>
 <pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;">try (var scope = new StructuredTaskScope.ShutdownOnFailure()) {
@@ -652,10 +759,14 @@
 <p class="mt-2"><strong>Tech Lead Advantage:</strong> The lexical code block enforces thread lifetime boundaries. If <code>fetchUser()</code> throws an exception, <code>fetchOrders()</code> is immediately cancelled via thread interruption. Stack traces preserve the complete hierarchical parent-child context.</p>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Java 21 Feature • Memory Optimization</span>
-<h3 class="text-dark font-weight-bold mb-3">2. Scoped Values (JEP 446) vs <code>ThreadLocal</code>: Eliminating memory leaks in Virtual Thread architectures.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Scoped Values (JEP 446) vs <code>ThreadLocal</code>: Eliminating memory leaks in Virtual Thread architectures.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory Optimization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><code>ThreadLocal</code> was designed for a world with hundreds of long-lived platform threads. In modern architectures with <strong>millions of Virtual Threads</strong>, <code>ThreadLocal</code> introduces severe architectural problems:</p>
 <ul class="list-styled pl-4">
 <li><strong>Unbounded Mutability:</strong> Any method in a call chain can mutate <code>ThreadLocal.set()</code>, making data flow unpredictable and hard to test.</li>
@@ -670,10 +781,14 @@ ScopedValue.where(CONTEXT, userSecurityContext).run(() -&gt; {
 }); // Automatically cleaned up when block exits!</pre>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Locking Internals • High Performance</span>
-<h3 class="text-dark font-weight-bold mb-3">3. <code>StampedLock</code> vs <code>ReentrantReadWriteLock</code>: Optimistic Read Locks &amp; Writer Starvation.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span><code>StampedLock</code> vs <code>ReentrantReadWriteLock</code>: Optimistic Read Locks &amp; Writer Starvation.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">High Performance</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><code>ReentrantReadWriteLock</code> (RRWL) allows multiple concurrent readers, but has two performance drawbacks under heavy load: 1) readers write to a shared internal state counter, causing CPU cache-line bouncing; 2) continuous read traffic can starve writers indefinitely.</p>
 <h5 class="font-weight-bold text-dark mt-3">The StampedLock Optimistic Read Pattern:</h5>
 <pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;">private final StampedLock lock = new StampedLock();
@@ -695,10 +810,14 @@ public double distanceFromOrigin() {
 <p class="mt-2"><strong>Trade-off:</strong> <code>StampedLock</code> is <em>not reentrant</em> (acquiring the same lock on the same thread causes deadlock) and does not support <code>Condition</code> objects.</p>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">AQS • Core Synchronization</span>
-<h3 class="text-dark font-weight-bold mb-3">4. AQS (AbstractQueuedSynchronizer) Deep Dive: State variable, CLH queue, and LockSupport.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>AQS (AbstractQueuedSynchronizer) Deep Dive: State variable, CLH queue, and LockSupport.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Core Synchronization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><strong>AQS</strong> is the backbone of Java's <code>java.util.concurrent</code> synchronizers (<code>ReentrantLock</code>, <code>Semaphore</code>, <code>CountDownLatch</code>, <code>CyclicBarrier</code>):</p>
 <ul class="list-styled pl-4">
 <li><strong>Volatile State:</strong> An atomic 32-bit integer (<code>state</code>) manipulated via CAS (<code>compareAndSetState</code>). In <code>ReentrantLock</code>, <code>state = 0</code> is unlocked; <code>state &gt; 0</code> represents the reentrancy hold count. In <code>Semaphore</code>, it represents available permits.</li>
@@ -707,10 +826,14 @@ public double distanceFromOrigin() {
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Hardware Concurrency • Low Latency</span>
-<h3 class="text-dark font-weight-bold mb-3">5. False Sharing and CPU Cache Line Padding: How <code>@Contended</code> prevents cache ping-pong.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>False Sharing and CPU Cache Line Padding: How <code>@Contended</code> prevents cache ping-pong.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Low Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Modern CPUs transfer data between main memory and CPU caches in <strong>64-byte chunks called Cache Lines</strong>:</p>
 <ul class="list-styled pl-4">
 <li><strong>The Problem:</strong> If Thread 1 on Core A modifies variable <code>x</code> and Thread 2 on Core B modifies independent variable <code>y</code>, but both variables happen to reside within the <em>same 64-byte cache line</em>, modifying <code>x</code> invalidates the entire cache line on Core B. The cores waste hundreds of cycles invalidating and reloading data over the interconnect bus (Cache Line Bouncing / False Sharing).</li>
@@ -718,10 +841,14 @@ public double distanceFromOrigin() {
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Thread Pool Tuning • Production</span>
-<h3 class="text-dark font-weight-bold mb-3">6. ThreadPoolExecutor Sizing Formula, Queue Sizing, and Rejection Policy Selection.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>ThreadPoolExecutor Sizing Formula, Queue Sizing, and Rejection Policy Selection.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Production</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Sizing thread pools blindly in production leads to either thread starvation or memory exhaustion:</p>
 <h5 class="font-weight-bold text-dark mt-3">The Goetz Formula:</h5>
 <p>$N_{\text{threads}} = N_{\text{CPU}} \times U_{\text{CPU}} \times \left(1 + \frac{W}{C}\right)$</p>
@@ -735,143 +862,125 @@ public double distanceFromOrigin() {
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Multithreading &amp; Concurrency Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">Synchronization, CompletableFuture, executors, and Java 21 Virtual Threads.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>Multithreading &amp; Concurrency Preparation Questions</h2><p>Synchronization, CompletableFuture, executors, and Java 21 Virtual Threads.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='#tq-quick .tk-qi'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. volatile vs synchronized vs AtomicInteger?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>volatile vs synchronized vs AtomicInteger?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">volatile guarantees visibility across threads and prevents instruction reordering, but NOT atomicity for compound operations (count++). synchronized provides both mutual exclusion and visibility. AtomicInteger uses lock-free hardware CAS for atomic single-variable updates.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. How does CompletableFuture improve over Future?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>How does CompletableFuture improve over Future?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Future.get() blocks the calling thread and cannot be chained. CompletableFuture supports non-blocking callbacks (thenApply, thenCompose, thenCombine), exception recovery (exceptionally, handle), and custom Executor pools.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. What causes a Deadlock and how do you prevent it?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>What causes a Deadlock and how do you prevent it?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Deadlock occurs when 4 Coffman conditions hold: Mutual Exclusion, Hold &amp; Wait, No Preemption, and Circular Wait. Prevent it by enforcing a global lock acquisition order, using tryLock(timeout) with ReentrantLock, or avoiding nested locks.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. Explain ThreadPoolExecutor core parameters.</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Explain ThreadPoolExecutor core parameters.</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">corePoolSize (minimum kept alive), maximumPoolSize (max threads when queue is full), keepAliveTime (idle timeout for extra threads), workQueue (e.g., LinkedBlockingQueue, SynchronousQueue), and RejectedExecutionHandler (AbortPolicy, CallerRunsPolicy).</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. What are Virtual Threads (Project Loom, Java 21)?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>What are Virtual Threads (Project Loom, Java 21)?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Lightweight JVM-managed threads mounted onto OS carrier threads. When a virtual thread performs blocking I/O, it unmounts without blocking the OS thread, allowing millions of concurrent I/O-bound tasks with simple synchronous code.</p>
+
 </div>
 </div>
 </div>
 </div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Core Java · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="basicjava.html" data-pages="basicjava.html" data-img="images/courses/course-9.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">TOPIC 1</span></span>
+<span class="tk-cb"><span class="tk-h">Basic Java</span><span class="tk-d">Fundamentals for freshers and experienced: types, keywords, static and final.</span>
+<span class="tk-chips"><span>Keywords</span><span>Static</span><span>Final</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="oopsconcept.html" data-pages="oopsconcept.html" data-img="images/courses/course-10.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg></span><span class="tk-q">22 Qs</span><span class="tk-n">TOPIC 2</span></span>
+<span class="tk-cb"><span class="tk-h">OOP Concepts</span><span class="tk-d">Inheritance, polymorphism, abstraction and encapsulation.</span>
+<span class="tk-chips"><span>Inheritance</span><span>Polymorphism</span><span>Abstraction</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>22 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="collection.html" data-pages="collection.html" data-img="images/courses/course-3.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="tk-q">28 Qs</span><span class="tk-n">TOPIC 3</span></span>
+<span class="tk-cb"><span class="tk-h">Collections</span><span class="tk-d">List, Set and Map internals, HashMap and ConcurrentHashMap.</span>
+<span class="tk-chips"><span>HashMap</span><span>ConcurrentHashMap</span><span>Fail-fast</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>28 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="exception.html" data-pages="exception.html" data-img="images/courses/course-4.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><span class="tk-q">19 Qs</span><span class="tk-n">TOPIC 5</span></span>
+<span class="tk-cb"><span class="tk-h">Exception handling</span><span class="tk-d">Checked vs unchecked, Error vs Exception, custom exceptions and try-with-resources.</span>
+<span class="tk-chips"><span>Checked</span><span>Error vs Exception</span><span>Custom</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>19 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="designp.html" data-pages="designp.html" data-img="images/courses/course-5.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span class="tk-q">18 Qs</span><span class="tk-n">TOPIC 6</span></span>
+<span class="tk-cb"><span class="tk-h">Design Patterns</span><span class="tk-d">Singleton, Factory, Builder, Strategy and Observer in Java.</span>
+<span class="tk-chips"><span>Singleton</span><span>Factory</span><span>Strategy</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>18 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="collection.html" style="--c:#1D9E75"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous topic</small><b>Collections</b></span></a>
+<a class="tk-nx tk-nx-r" href="exception.html" style="--c:#E24B4A"><span><small>Next topic · 19 Qs</small><b>Exception handling</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Course</h2>
-</div>
-</div>
-<div class="row justify-content-center">
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Basic Java</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Basic Java</h4>
-</a>
-<p class="card-text mb-4"> All basic level question for java covered in this section for any one either experienced or fresher</p>
-<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">OOP Concept</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">OOP Concept</h4>
-</a>
-<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
-<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Exception handling</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Exception handling</h4>
-</a>
-<p class="card-text mb-4">Exception handling ,it type ,error vs Exception </p>
-<a class="btn btn-primary btn-sm" href="exception.html">Visit</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -906,10 +1015,10 @@ public double distanceFromOrigin() {
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -938,5 +1047,7 @@ public double distanceFromOrigin() {
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

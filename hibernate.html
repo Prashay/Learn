@@ -40,7 +40,8 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -106,7 +107,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -134,71 +134,56 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="hibernate">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="backend.html">Backend</a>
-<span>/</span>
-<span>Hibernate &amp; JPA</span>
+<div class="tk-hero" style="--g:#D85A30">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="backend.html">Backend</a><span>/</span><span aria-current="page">Hibernate</span></nav>
+<span class="tk-tag">COURSE · STEP 4 OF BACKEND</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Hibernate &amp; JPA<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Entity lifecycle, caching (L1/L2), N+1 problem, lazy vs eager loading, and transactions.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Entity lifecycle, caching (L1/L2), N+1 problem, lazy vs eager loading, and transactions.</p>
+<div class="tk-stats">
+<div><b>24</b><span>questions</span></div>
+<div><b>13 · 6 · 5</b><span>core · advanced · quick prep</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 24</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Hibernate</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>24</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>13</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>6</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COURSES</h6>
-<p class="mb-0">04 Month</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 24 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">DURATION</h6>
-<p class="mb-0">01 Hours</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Hibernate &amp; JPA Fundamentals</h2><p>Basic • Developer — ORM architecture, Hibernate Configuration, Session &amp; SessionFactory, Entity lifecycle, and HQL basics.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-</ul>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Hibernate and JPA</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
-<!-- border -->
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
 </div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
-<h2 class="level-heading">Hibernate &amp; JPA Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">ORM architecture, Hibernate Configuration, Session &amp; SessionFactory, Entity lifecycle, and HQL basics.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
-<h3>Difference between Hibernate and JPA</h3>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -244,8 +229,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between JDBC and Hibernate</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between JDBC and Hibernate</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -289,8 +280,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>what are the interfaces of Hibernate</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">what are the interfaces of Hibernate</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="col-12 px-0">
 <div class="row">
 <div class="col-md-6">
@@ -305,8 +302,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Session and Session factory</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Session and Session factory</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -346,8 +349,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Hibernate config file and mapping files</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Hibernate config file and mapping files</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;">&lt;?xml version=”1.0″ encoding=”UTF-8″?&gt;
             &lt;!DOCTYPE hibernate-configuration PUBLIC
             “-<span style="color:#3F7F5F">//Hibernate/Hibernate Configuration DTD 5.3//EN”
@@ -365,8 +374,14 @@
                 &lt;/session-factory&gt;
             &lt;/hibernate-configuration&gt;</pre>
 </div>
-<div class="col-12 mb-4">
-<h3>What are the hibernate annotations present?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">What are the hibernate annotations present?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="col-12 px-0">
 <div class="row">
 <div class="col-md-6">
@@ -411,8 +426,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Get() vs Load()</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Get() vs Load()</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -446,8 +467,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between OpenSession() vs GetCurrentSession()</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between OpenSession() vs GetCurrentSession()</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -490,8 +517,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between save() vs saveupdate() vs persist() </h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between save() vs saveupdate() vs persist()</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -553,8 +586,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>How to make any class immutable in hibernate</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">How to make any class immutable in hibernate</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>To make any class immutable in hibernate, we can perform two ways:</p>
 <div class="col-12 px-0">
 <div class="row">
@@ -567,8 +606,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Cache in hibernate ? what are its type?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Cache in hibernate ? what are its type?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>it acts as a layer between application and database<br/>, which reduce the loading time of<br/>
       application as it fetches memory instead of loading <br/>the data from db and used for the
       load<br/> similar type of data on multiple calls</p>
@@ -615,8 +660,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>What are different stages of object in HIbernate?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">What are different stages of object in HIbernate?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>There are three stage of object: </p>
 <div class="col-12 px-0">
 <div class="row">
@@ -632,8 +683,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Lazy loading in hibernate  </h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Lazy loading in hibernate</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Lazy loading improves the performance<br/> loading child class object along <br/>with parent
     class object</p>
 <div class="col-12 px-0">
@@ -649,19 +706,25 @@
 </div>
 </div>
 </div>
-<!-- ========================================================================== -->
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<!-- ========================================================================== -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
-<h2 class="level-heading">Advanced Hibernate, Caching &amp; Performance Engineering (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">N+1 query solutions, Second-Level caching with Redis, Optimistic vs Pessimistic locking, Hibernate 6 SQM architecture, batching, and @Transactional pitfalls.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Performance • Query Optimization</span>
-<h3 class="text-dark font-weight-bold mb-3">1. Solving the N+1 Select Problem: JOIN FETCH vs JPA EntityGraph vs <code>@BatchSize</code>.</h3>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced Hibernate, Caching &amp; Performance Engineering (2026)</h2><p>Senior • Tech Lead • 2026 — N+1 query solutions, Second-Level caching with Redis, Optimistic vs Pessimistic locking, Hibernate 6 SQM architecture, batching, and @Transactional pitfalls.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Solving the N+1 Select Problem: JOIN FETCH vs JPA EntityGraph vs <code>@BatchSize</code>.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Query Optimization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>The <strong>N+1 Query Problem</strong> occurs when loading 1 parent entity query triggers $N$ additional sub-queries to fetch lazy child associations (e.g., 100 orders trigger 100 separate queries for customer details).</p>
 <div class="poly">
 <table>
@@ -697,10 +760,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Caching Architecture • Second-Level</span>
-<h3 class="text-dark font-weight-bold mb-3">2. Hibernate Multi-Level Caching: First-Level, Second-Level (Redis/Hazelcast), and Query Cache.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Hibernate Multi-Level Caching: First-Level, Second-Level (Redis/Hazelcast), and Query Cache.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Second-Level</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <ul class="list-styled pl-4">
 <li><strong>First-Level Cache (Session Cache):</strong> Mandatory and tied to the lifecycle of the current <code>EntityManager</code> / <code>Session</code>. Acts as an Identity Map and dirty-checking buffer. Automatically discarded when transaction ends.</li>
 <li><strong>Second-Level Cache (SessionFactory Cache):</strong> Shared across all sessions and application nodes (using Redis via Redisson, or Hazelcast). Stores <em>dehydrated entity state</em> (arrays of primitive values, not managed entity objects).</li>
@@ -708,10 +775,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Concurrency • Data Integrity</span>
-<h3 class="text-dark font-weight-bold mb-3">3. Optimistic Locking (<code>@Version</code>) vs Pessimistic Locking (<code>PESSIMISTIC_WRITE</code>) in Financial Workflows.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Optimistic Locking (<code>@Version</code>) vs Pessimistic Locking (<code>PESSIMISTIC_WRITE</code>) in Financial Workflows.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Data Integrity</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>When multiple concurrent transactions update the same entity (e.g. deducting account balance or purchasing warehouse stock), concurrency control is mandatory:</p>
 <ul class="list-styled pl-4">
 <li><strong>Optimistic Locking (<code>@Version</code>):</strong> Adds an integer/timestamp column. Updates execute: <code>UPDATE account SET balance = ?, version = version + 1 WHERE id = ? AND version = ?</code>. If another transaction updated the row first, 0 rows are affected and Hibernate throws <code>OptimisticLockException</code>.
@@ -723,10 +794,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Spring Boot 3 • Hibernate 6.x</span>
-<h3 class="text-dark font-weight-bold mb-3">4. Hibernate 6.x Architectural Evolution: Semantic Query Model (SQM) &amp; Performance Boosts.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Hibernate 6.x Architectural Evolution: Semantic Query Model (SQM) &amp; Performance Boosts.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Hibernate 6.x</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Hibernate 6 (the foundation of Spring Boot 3 / Spring Data JPA 3) represents the biggest internal rewrite in Hibernate history:</p>
 <ul class="list-styled pl-4">
 <li><strong>Semantic Query Model (SQM):</strong> Completely replaced the ancient ANTLR 2 HQL parser. HQL and Criteria queries now compile to a single unified semantic tree (SQM), allowing identical optimizations and native SQL tree translation.</li>
@@ -735,10 +810,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">High Volume • Batch Processing</span>
-<h3 class="text-dark font-weight-bold mb-3">5. Processing 500,000 Records Without OutOfMemoryError: JDBC Batching vs <code>StatelessSession</code>.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Processing 500,000 Records Without OutOfMemoryError: JDBC Batching vs <code>StatelessSession</code>.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Batch Processing</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Inserting or updating 500,000 records using standard <code>repository.save()</code> crashes the JVM with <code>OutOfMemoryError</code> because Hibernate's First-Level Cache retains every entity in memory for dirty checking.</p>
 <h5 class="font-weight-bold text-dark mt-3">Production Strategies:</h5>
 <ul class="list-styled pl-4">
@@ -756,10 +835,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Transactions • Common Traps</span>
-<h3 class="text-dark font-weight-bold mb-3">6. Subtle Traps of <code>@Transactional</code>: Self-invocation, Checked Exception rollbacks, and Connection Pool exhaustion.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Subtle Traps of <code>@Transactional</code>: Self-invocation, Checked Exception rollbacks, and Connection Pool exhaustion.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Common Traps</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <ul class="list-styled pl-4">
 <li><strong>Self-Invocation Proxy Bypass:</strong> Spring manages <code>@Transactional</code> via CGLIB dynamic proxies. Calling a <code>@Transactional</code> method from another method <em>within the same class</em> calls <code>this.method()</code> directly, bypassing the Spring proxy! Transaction boundaries are ignored and no transaction is opened.</li>
 <li><strong>Checked Exception Rollback Defaults:</strong> By default, Spring rolls back transactions <em>only on <code>RuntimeException</code> and <code>Error</code></em>! If a method throws a checked exception (e.g. <code>IOException</code>, <code>SQLException</code>), Spring commits the transaction! Fix: always specify <code>@Transactional(rollbackFor = Exception.class)</code>.</li>
@@ -768,71 +851,72 @@
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Hibernate &amp; JPA Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">Persistence context, caching, locking, and query tuning.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>Hibernate &amp; JPA Preparation Questions</h2><p>Persistence context, caching, locking, and query tuning.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='#tq-quick .tk-qi'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. What is the N+1 query problem and how do you fix it?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>What is the N+1 query problem and how do you fix it?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Fetching N parent entities triggers 1 query, then accessing a lazy collection on each parent triggers N additional queries. Fix using JOIN FETCH in JPQL, @EntityGraph, or @BatchSize.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. Explain the 4 JPA Entity Lifecycle states.</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Explain the 4 JPA Entity Lifecycle states.</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Transient (new object, not tracked), Managed/Persistent (tracked by EntityManager, dirty-checked on flush), Detached (session closed or evicted), and Removed (scheduled for DELETE on commit).</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. L1 Cache vs L2 Cache in Hibernate?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>L1 Cache vs L2 Cache in Hibernate?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">L1 Cache is mandatory and scoped to a single Session/EntityManager. L2 Cache (e.g., Ehcache, Redis) is optional and shared across sessions within the SessionFactory.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. Optimistic vs Pessimistic Locking?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Optimistic vs Pessimistic Locking?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Optimistic locking (@Version) assumes rare conflicts and checks the version column at UPDATE time, throwing OptimisticLockException on mismatch. Pessimistic locking (SELECT ... FOR UPDATE) locks rows in the DB during the transaction.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. Difference between getReference() (load) and find() (get)?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Difference between getReference() (load) and find() (get)?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <div class="modern-compare-wrap">
 <table class="modern-compare-table has-aspect-col">
 <thead>
@@ -866,77 +950,72 @@
 </tbody>
 </table>
 </div>
+
 </div>
 </div>
 </div>
 </div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Backend · 7</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="corejava.html" data-pages="corejava.html basicjava.html oopsconcept.html collection.html multithreding.html exception.html designp.html" data-img="images/courses/course-9.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17c4 1.5 8 0 8 0M7 13c5 1.5 10 0 10 0M12 3c2 2-2 3 0 6M15 5c1.5 1.5-1.5 2.5 0 4.5"/><path d="M6 21h12"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17c4 1.5 8 0 8 0M7 13c5 1.5 10 0 10 0M12 3c2 2-2 3 0 6M15 5c1.5 1.5-1.5 2.5 0 4.5"/><path d="M6 21h12"/></svg></span><span class="tk-q">155 Qs</span><span class="tk-n">STEP 1</span></span>
+<span class="tk-cb"><span class="tk-h">Core Java</span><span class="tk-d">OOP, Collections, Multithreading and Exception handling, with JVM and memory basics.</span>
+<span class="tk-chips"><span>OOP</span><span>Collections</span><span>Multithreading</span><span>Exceptions</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>155 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="java8theory.html" data-pages="java8theory.html" data-img="images/courses/course-10.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h3l9 16"/><path d="M12 11L6 20"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h3l9 16"/><path d="M12 11L6 20"/></svg></span><span class="tk-q">25 Qs</span><span class="tk-n">STEP 2</span></span>
+<span class="tk-cb"><span class="tk-h">Java 8</span><span class="tk-d">Lambdas, Streams, Optional, functional interfaces and the other Java 8 features.</span>
+<span class="tk-chips"><span>Streams</span><span>Optional</span><span>Lambdas</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>25 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="springboot.html" data-pages="springboot.html" data-img="images/courses/course-6.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></span><span class="tk-q">37 Qs</span><span class="tk-n">STEP 3</span></span>
+<span class="tk-cb"><span class="tk-h">Spring Boot</span><span class="tk-d">Auto-configuration, Security, JPA and REST structure, with database connection programs.</span>
+<span class="tk-chips"><span>Auto-config</span><span>Security</span><span>JPA</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>37 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="microservice.html" data-pages="microservice.html" data-img="images/courses/course-3.jpg" style="--c:#A86BE0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg></span><span class="tk-q">21 Qs</span><span class="tk-n">STEP 5</span></span>
+<span class="tk-cb"><span class="tk-h">Microservices</span><span class="tk-d">Sagas, circuit breakers, API gateway, service discovery and resilience patterns.</span>
+<span class="tk-chips"><span>Saga</span><span>Circuit breaker</span><span>Gateway</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>21 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="kafka.html" data-pages="kafka.html" data-img="images/courses/course-7.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span><span class="tk-q">9 Qs</span><span class="tk-n">STEP 6</span></span>
+<span class="tk-cb"><span class="tk-h">Apache Kafka</span><span class="tk-d">Partitions, consumer groups, ordering, retries and DLQs, exactly-once delivery.</span>
+<span class="tk-chips"><span>Partitions</span><span>Consumer groups</span><span>DLQ</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>9 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c5" href="docker.html" data-pages="docker.html" data-img="images/courses/course-5.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span class="tk-q">10 Qs</span><span class="tk-n">STEP 7</span></span>
+<span class="tk-cb"><span class="tk-h">Docker</span><span class="tk-d">Images, layers, multi-stage builds, Compose and running containers in production.</span>
+<span class="tk-chips"><span>Images</span><span>Compose</span><span>Networking</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>10 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c6" href="junit.html" data-pages="junit.html" data-img="images/courses/course-8.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="tk-q">8 Qs</span><span class="tk-n">STEP 8</span></span>
+<span class="tk-cb"><span class="tk-h">JUnit &amp; Mockito</span><span class="tk-d">JUnit 5, Mockito, test slices and writing reliable tests for Spring services.</span>
+<span class="tk-chips"><span>JUnit 5</span><span>Mockito</span><span>Test slices</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>8 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="springboot.html" style="--c:#1D9E75"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>Spring Boot</b></span></a>
+<a class="tk-nx tk-nx-r" href="microservice.html" style="--c:#A86BE0"><span><small>Next course · 21 Qs</small><b>Microservices</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Course</h2>
-</div>
-</div>
-<div class="row justify-content-center">
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Basic Java</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Basic Java</h4>
-</a>
-<p class="card-text mb-4"> All basic level question for java covered in this section</p>
-<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">OOP Concept</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">OOP Concept</h4>
-</a>
-<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
-<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Core Java</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Core Java</h4>
-</a>
-<p class="card-text mb-4"> Core java, OOP concept, Multithreading, Collection and Exception Handling </p>
-<a class="btn btn-primary btn-sm" href="corejava.html">Visit</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -971,10 +1050,10 @@
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -1003,5 +1082,7 @@
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

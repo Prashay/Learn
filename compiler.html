@@ -967,6 +967,305 @@
       .btn-run { font-size: 0.8rem; }
       .m-lbl { font-size: 0.6rem; }
     }  </style>
+  <style id="lq-glass-css">
+    /* ================= LIQUID GLASS SKIN (layout + IDs unchanged) ================= */
+    .compiler-workspace {
+      --lq-lang: #E24B4A;
+      --lq-panel: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.02) 42%, rgba(255,255,255,.035));
+      --lq-border: rgba(255,255,255,.11);
+      --lq-hi: rgba(255,255,255,.14);
+      --lq-well: rgba(0,0,0,.32);
+      --lq-well-border: rgba(255,255,255,.06);
+      --lq-chip: rgba(255,255,255,.05);
+      --lq-chip-h: rgba(255,255,255,.10);
+      --lq-chip-border: rgba(255,255,255,.12);
+      --lq-menu: linear-gradient(160deg, rgba(38,38,44,.95), rgba(22,22,26,.95));
+      --lq-shadow: 0 20px 50px -30px rgba(0,0,0,.85);
+      --lq-sheen: rgba(255,255,255,.07);
+      background:
+        radial-gradient(700px 320px at 12% -8%, rgba(255,255,255,.05), transparent 60%),
+        radial-gradient(600px 300px at 100% 110%, rgba(255,255,255,.035), transparent 60%),
+        #09090b;
+      border-top: 0;
+      padding: 10px 12px 0;
+      gap: 10px;
+    }
+    html[data-theme="light"] .compiler-workspace {
+      --lq-panel: linear-gradient(160deg, rgba(255,255,255,.95), rgba(255,255,255,.74));
+      --lq-border: rgba(15,23,42,.10);
+      --lq-hi: rgba(255,255,255,.95);
+      --lq-well: #ffffff;
+      --lq-well-border: rgba(15,23,42,.09);
+      --lq-chip: rgba(15,23,42,.04);
+      --lq-chip-h: rgba(15,23,42,.08);
+      --lq-chip-border: rgba(15,23,42,.12);
+      --lq-menu: rgba(255,255,255,.97);
+      --lq-shadow: 0 18px 40px -26px rgba(15,23,42,.35);
+      --lq-sheen: rgba(55,138,221,.06);
+      background:
+        radial-gradient(700px 320px at 12% -8%, rgba(55,138,221,.08), transparent 60%),
+        radial-gradient(600px 300px at 100% 110%, rgba(29,158,117,.06), transparent 60%),
+        #eef1f6;
+    }
+
+    /* --- glass panels --- */
+    .ide-toolbar, .pane-left, .stdin-section, .output-section {
+      position: relative;
+      background: var(--lq-panel) !important;
+      border: 1px solid var(--lq-border) !important;
+      border-radius: 20px;
+      box-shadow: inset 0 1px 0 var(--lq-hi), inset 0 -1px 0 rgba(0,0,0,.18), var(--lq-shadow);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+    }
+    .ide-toolbar::after, .pane-left::after, .stdin-section::after, .output-section::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), var(--lq-sheen), transparent 60%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .ide-toolbar:hover::after, .pane-left:hover::after, .stdin-section:hover::after, .output-section:hover::after { opacity: 1; }
+    .ide-toolbar { border-radius: 24px; padding: 7px 8px; }
+    .pane-left { overflow: hidden; }
+    .ide-split { overflow: visible; }
+    .pane-right { background: transparent; }
+    .pane-resizer { width: 10px; background: transparent !important; }
+    .pane-resizer::after { opacity: .5; }
+    .pane-resizer:hover::after, .pane-resizer.dragging::after { background: var(--ide-accent); opacity: 1; }
+    .io-resizer { height: 10px; background: transparent !important; border: 0 !important; }
+    .io-resizer::after { opacity: .5; }
+    .io-resizer:hover::after, .io-resizer.dragging::after { opacity: 1; }
+    .ide-footer { background: transparent; border-top: 0; height: 26px; padding: 0 10px; }
+
+    /* --- toolbar pieces --- */
+    .live-badge { padding: 0 8px 0 6px; font-weight: 800; }
+    .live-dot { background: #43E097; box-shadow: 0 0 10px #43E097; }
+    #preset-select { display: none !important; }
+
+    .lang-trigger, .lq-st-btn, .lq-prog-btn, #open-api-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      border-radius: 999px !important;
+      background: var(--lq-chip) !important;
+      border: 1px solid var(--lq-chip-border) !important;
+      color: var(--ide-text-strong) !important;
+      font-family: inherit; font-weight: 700; cursor: pointer;
+      box-shadow: none;
+      transition: background .2s, transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .lang-trigger:hover, .lang-dropdown.open .lang-trigger, .lq-st-btn:hover, .lq-dd.open .lq-st-btn,
+    .lq-prog-btn:hover, #open-api-btn:hover {
+      background: var(--lq-chip-h) !important; transform: translateY(-1px); box-shadow: none;
+    }
+    .lang-trigger::before {
+      content: ""; width: 10px; height: 10px; border-radius: 3px; flex: none;
+      background: var(--lq-lang); box-shadow: 0 0 10px var(--lq-lang);
+    }
+    .lang-trigger > span:last-child { transition: transform .25s; }
+    .lang-dropdown.open .lang-trigger > span:last-child { transform: rotate(180deg); }
+
+    .lq-st-btn { border-color: rgba(240,194,122,.38) !important; background: linear-gradient(135deg, rgba(186,117,23,.22), rgba(255,255,255,.04)) !important; }
+    .lq-st-btn:hover, .lq-dd.open .lq-st-btn { background: linear-gradient(135deg, rgba(186,117,23,.32), rgba(255,255,255,.06)) !important; }
+    .lq-spark { color: #f0c27a; text-shadow: 0 0 10px #f0c27a; }
+    html[data-theme="light"] .lq-spark { color: #b26a00; text-shadow: none; }
+    .lq-car { color: var(--ide-muted); transition: transform .25s; font-size: .75rem; }
+    .lq-dd.open .lq-car { transform: rotate(180deg); }
+    .lq-dd { position: relative; }
+
+    /* glass menus (language + starter) */
+    .lang-menu, .lq-menu {
+      background: var(--lq-menu) !important;
+      border: 1px solid var(--lq-chip-border) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,.7) !important;
+      -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+      top: calc(100% + 8px) !important;
+    }
+    .lang-dropdown.open .lang-menu, .lq-dd.open .lq-menu { animation: lqPop .22s cubic-bezier(.2,.8,.2,1); }
+    @keyframes lqPop { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+    .lang-search-wrap { background: transparent !important; border-bottom: 1px solid var(--lq-well-border) !important; }
+    .lang-search { border-radius: 12px !important; background: var(--lq-well) !important; border: 1px solid var(--lq-well-border) !important; }
+    .lang-option { border-radius: 12px !important; padding: 8px 10px !important; }
+    .lang-option:hover { background: var(--lq-chip-h) !important; }
+    .lang-option.selected { background: color-mix(in srgb, var(--lq-lang) 20%, transparent) !important; color: var(--ide-text-strong) !important; }
+    .lang-option.selected .lang-option-tag::after { content: " ✓"; }
+    .lang-option-tag { border-radius: 999px !important; background: var(--lq-chip) !important; }
+
+    .lq-menu {
+      position: absolute; left: 0; width: 320px; max-height: 380px; overflow-y: auto;
+      padding: 6px; z-index: 150; display: none;
+    }
+    .lq-dd.open .lq-menu { display: block; }
+    .lq-mh { font-size: .64rem; font-weight: 800; letter-spacing: .08em; color: var(--ide-muted); padding: 6px 10px 4px; text-transform: uppercase; }
+    .lq-opt {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      border: 0; background: none; color: var(--ide-text-strong);
+      font-family: inherit; font-size: .84rem; padding: 8px 10px; border-radius: 12px; cursor: pointer; text-align: left;
+    }
+    .lq-opt:hover, .lq-opt:focus-visible { background: var(--lq-chip-h); outline: none; }
+    .lq-opt .lq-sw {
+      flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center;
+      font-size: .7rem; font-weight: 800; color: #fff; background: var(--c);
+    }
+    .lq-opt .lq-txt { flex: 1; min-width: 0; font-weight: 650; }
+    .lq-opt .lq-txt em { display: block; font-style: normal; font-size: .72rem; color: var(--ide-muted); font-weight: 500; }
+    .lq-opt[aria-selected="true"] { background: color-mix(in srgb, var(--c) 20%, transparent); }
+    .lq-opt[aria-selected="true"]::after { content: "✓"; font-weight: 800; }
+
+    /* Instant / Cloud slider */
+    .mode-switch {
+      position: relative; border-radius: 999px !important; padding: 3px !important; gap: 0 !important;
+      background: rgba(0,0,0,.28) !important; border: 1px solid var(--lq-well-border) !important;
+    }
+    html[data-theme="light"] .mode-switch { background: rgba(15,23,42,.06) !important; }
+    .mode-btn { position: relative; z-index: 1; border-radius: 999px !important; padding: 4px 12px !important; background: transparent !important; color: var(--ide-muted) !important; transition: color .25s; }
+    .mode-btn.active { color: var(--ide-text-strong) !important; }
+    .lq-knob {
+      position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--w, 0);
+      transform: translateX(var(--x, 3px)); border-radius: 999px;
+      background: linear-gradient(135deg, rgba(55,138,221,.75), rgba(55,138,221,.45));
+      border: 1px solid rgba(140,192,242,.5);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 6px 16px -8px #378ADD;
+      transition: transform .35s cubic-bezier(.3,1.4,.5,1), width .35s;
+    }
+    .mode-btn.active { color: #fff !important; }
+    html[data-theme="light"] .lq-knob { background: linear-gradient(135deg, #378ADD, #2a6fb8); border-color: #2a6fb8; }
+
+    /* Run */
+    .btn-run {
+      position: relative; overflow: hidden; border-radius: 999px !important;
+      border: 1px solid rgba(111,224,180,.5) !important;
+      background: linear-gradient(135deg, rgba(29,158,117,.95), rgba(19,122,89,.95)) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 10px 30px -10px #1D9E75 !important;
+      font-weight: 800 !important;
+      transition: transform .15s, box-shadow .3s, filter .2s;
+    }
+    .btn-run:hover { transform: translateY(-1px); filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 14px 36px -8px #1D9E75 !important; }
+    .btn-run:active { transform: scale(.96); }
+    .btn-run .kbd-run { background: rgba(0,0,0,.22) !important; border-radius: 6px; }
+    .btn-run:disabled { opacity: .9; }
+    .btn-run:disabled > span:first-child { visibility: hidden; }
+    .btn-run:disabled::before {
+      content: "Running"; position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+      text-align: center; pointer-events: none;
+    }
+    .btn-run:disabled .kbd-run { visibility: hidden; }
+    .btn-run:disabled::after {
+      content: ""; position: absolute; right: 12px; top: 50%; width: 12px; height: 12px; margin-top: -6px;
+      border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: lqSpin .8s linear infinite;
+    }
+    .lq-rp { position: absolute; border-radius: 50%; background: rgba(255,255,255,.45); transform: scale(0); animation: lqRp .6s ease-out forwards; pointer-events: none; }
+    @keyframes lqRp { to { transform: scale(4); opacity: 0; } }
+    @keyframes lqSpin { to { transform: rotate(360deg); } }
+    #open-api-btn { justify-content: center; }
+    .compiler-workspace button:focus:not(:focus-visible) { outline: none !important; }
+
+    @media (min-width: 601px) {
+      .lang-trigger, .lq-st-btn, .lq-prog-btn { height: 36px; padding: 0 13px; font-size: .84rem; }
+      .lang-trigger { min-width: 0; }
+      #open-api-btn { width: 36px; height: 36px; padding: 0; }
+      .mode-switch { height: 36px; }
+      .btn-run { height: 38px; padding: 0 20px !important; }
+    }
+
+    /* --- editor panel --- */
+    .file-bar { background: transparent !important; border-bottom: 0 !important; height: 48px; padding: 0 10px !important; gap: 8px; }
+    .file-tab {
+      height: 30px !important; padding: 0 12px !important; border-radius: 10px;
+      background: var(--lq-chip) !important; border: 1px solid var(--lq-chip-border) !important;
+    }
+    .file-tab > span:first-child { color: var(--lq-lang) !important; text-shadow: 0 0 8px var(--lq-lang); }
+    .lq-tname { flex: 1; min-width: 0; font-size: .74rem; font-weight: 700; color: #f0c27a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html[data-theme="light"] .lq-tname { color: #9a5b00; }
+    .lq-tname[hidden] { display: block; visibility: hidden; }
+    .file-actions { gap: 5px; }
+    .mini-btn {
+      min-width: 30px; height: 30px; padding: 0 8px !important; border-radius: 10px !important;
+      background: var(--lq-chip) !important; border: 1px solid var(--lq-chip-border) !important;
+      color: var(--ide-muted) !important; display: inline-flex; align-items: center; justify-content: center;
+      transition: transform .2s cubic-bezier(.3,1.6,.5,1), background .2s, color .2s, border-color .2s !important;
+    }
+    .mini-btn:hover { transform: translateY(-2px) scale(1.05); background: var(--lq-chip-h) !important; color: var(--ide-text-strong) !important; }
+    .mini-btn:active { transform: scale(.9); }
+    .mini-btn.lq-done { color: #6fe0b4 !important; border-color: rgba(111,224,180,.55) !important; }
+    html[data-theme="light"] .mini-btn.lq-done { color: #0f7a55 !important; }
+    .mini-btn.lq-spin { animation: lqSpin .5s ease; }
+    .editor-wrap {
+      margin: 0 8px 8px; border-radius: 14px; overflow: hidden;
+      background: var(--lq-well); border: 1px solid var(--lq-well-border);
+    }
+    .line-gutter { background: transparent !important; border-right: 0 !important; color: var(--ide-gutter-text); opacity: .7; }
+    .code-editor { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+
+    /* --- custom input --- */
+    .stdin-section { padding: 12px !important; gap: 8px !important; }
+    .stdin-box {
+      border-radius: 14px !important; background: var(--lq-well) !important; border: 1px solid var(--lq-well-border) !important;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .stdin-box:focus { border-color: rgba(55,138,221,.6) !important; box-shadow: 0 0 0 3px rgba(55,138,221,.16); }
+    .stdin-hint code { background: var(--lq-chip) !important; border: 1px solid var(--lq-chip-border); border-radius: 999px !important; padding: 1px 8px !important; }
+
+    /* --- output console --- */
+    .output-section { padding: 12px !important; }
+    .console-card { border-radius: 14px !important; background: rgba(0,0,0,.36) !important; border: 1px solid var(--lq-well-border) !important; }
+    html[data-theme="light"] .console-card { background: #0f172a !important; }
+    .console-bar { background: transparent !important; border-bottom: 1px solid rgba(255,255,255,.06) !important; }
+    .status-pill { padding: 2px 9px !important; transition: background .3s, color .3s; }
+    .status-pill.running { background: rgba(186,117,23,.22) !important; color: #f0c27a !important; }
+    .console-body > div { animation: lqIn .3s both; }
+    .console-body > div:nth-child(2) { animation-delay: .06s; }
+    .console-body > div:nth-child(3) { animation-delay: .12s; }
+    .console-body > div:nth-child(n+4) { animation-delay: .18s; }
+    @keyframes lqIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* --- toast, drawer, modal --- */
+    .ide-toast {
+      left: 50%; right: auto; bottom: 36px; transform: translate(-50%, 8px); border-radius: 999px !important;
+      background: rgba(26,26,30,.92) !important; border: 1px solid rgba(255,255,255,.16) !important;
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    }
+    .ide-toast.show { transform: translate(-50%, 0); }
+    .programs-drawer {
+      background: linear-gradient(160deg, rgba(30,30,35,.94), rgba(16,16,19,.96)) !important;
+      -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+      border-left: 1px solid rgba(255,255,255,.12) !important; border-radius: 22px 0 0 22px;
+    }
+    html[data-theme="light"] .programs-drawer { background: rgba(255,255,255,.96) !important; border-left-color: rgba(15,23,42,.1) !important; }
+    .prog-card { border-radius: 14px !important; background: rgba(255,255,255,.04) !important; border: 1px solid rgba(255,255,255,.09) !important; transition: transform .2s, border-color .2s, background .2s !important; }
+    .prog-card:hover { transform: translateY(-2px) !important; background: rgba(255,255,255,.07) !important; border-color: rgba(55,138,221,.55) !important; }
+    html[data-theme="light"] .prog-card { background: rgba(15,23,42,.03) !important; border-color: rgba(15,23,42,.1) !important; }
+    .chip { border-radius: 999px !important; }
+    .ide-modal-box { border-radius: 20px !important; background: linear-gradient(160deg, rgba(34,34,40,.96), rgba(18,18,22,.97)) !important; border-color: rgba(255,255,255,.14) !important; }
+    html[data-theme="light"] .ide-modal-box { background: #fff !important; border-color: rgba(15,23,42,.12) !important; }
+
+    /* --- tablet & phone --- */
+    @media (max-width: 900px) {
+      .pane-resizer { width: 100% !important; height: 10px !important; border: 0 !important; }
+      .pane-left { flex: none; }
+    }
+    @media (max-width: 600px) {
+      .compiler-workspace { padding: 8px 8px 8px; gap: 8px; }
+      .ide-toolbar { border-radius: 18px; padding: 6px; }
+      #lq-starter, .lq-prog-btn { display: none !important; }
+      .lang-trigger { border-radius: 14px !important; }
+      .btn-run { border-radius: 14px !important; }
+      .btn-run:disabled::after { display: none; }
+      .m-btn { border-radius: 14px; background: var(--lq-chip); border-color: var(--lq-chip-border); }
+      .m-mode-btn { background: rgba(55,138,221,.16); border-color: rgba(55,138,221,.5); }
+      .m-menu { border-radius: 18px; background: var(--lq-menu); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border-color: var(--lq-chip-border); }
+      .m-item { border-radius: 12px; }
+      .file-bar { height: 40px; padding: 0 6px !important; }
+      .file-tab { height: 26px !important; }
+      .mini-btn { min-width: 26px; height: 26px; }
+      #copy-btn, #download-btn, #reset-btn { display: none !important; }
+      .lq-tname { display: none !important; }
+      .editor-wrap { margin: 0 6px 6px; }
+      .stdin-section, .output-section { padding: 8px !important; }
+      .stdin-box { border-radius: 10px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .compiler-workspace *, .lq-menu, .ide-toast { animation: none !important; transition: none !important; }
+    }
+  </style>
 </head>
 <body>
   <!-- STANDARD SITE NAVIGATION HEADER (MATCHES ALL PREVIOUS PAGES) -->
@@ -1012,7 +1311,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
         </li>
-        <li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
         <li class="t-nav-item"><a class="t-nav-link active" href="compiler.html">Compiler</a></li>
       </ul>
       <div class="t-nav-actions">
@@ -1036,7 +1334,7 @@
       <div class="toolbar-left">
         <span class="live-badge">
           <span class="live-dot"></span>
-          Online Compiler
+          Compiler
         </span>
 
         <!-- Searchable Multi-Language & Java Version Selector -->
@@ -1064,19 +1362,32 @@
           <option value="sql-rank">SQL: Second Highest Salary</option>
           <option value="cpp-binary-search">C++: Binary Search</option>
         </select>
+
+        <!-- Glass Starter dropdown (drives #preset-select above) -->
+        <div class="lq-dd" id="lq-starter">
+          <button type="button" class="lq-st-btn" id="lq-st-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lq-st-menu" title="Load a starter template">
+            <span class="lq-spark">✦</span><span>Starter</span><span class="lq-car">▾</span>
+          </button>
+          <div class="lq-menu" id="lq-st-menu" role="listbox" aria-label="Starter templates"></div>
+        </div>
+
+        <button type="button" class="btn-tool lq-prog-btn" id="open-drawer-btn" title="Load Practice Programs In-Page (No Redirect)">
+          <span>📚<span class="btn-label"> Programs</span></span>
+        </button>
       </div>
 
       <div class="toolbar-center">
+        <!-- Instant vs Cloud Speed Switch -->
+        <div class="mode-switch" title="Both modes compile and run your code for real. Instant shows the sample programs' output at once; Cloud always compiles.">
+          <span class="lq-knob" aria-hidden="true"></span>
+          <button type="button" class="mode-btn active" id="mode-instant-btn" aria-label="Instant">⚡<span class="btn-label"> Instant</span></button>
+          <button type="button" class="mode-btn" id="mode-cloud-btn" aria-label="Cloud">☁<span class="btn-label"> Cloud</span></button>
+        </div>
+
         <button type="button" class="btn-run" id="run-btn" title="Run Code (Ctrl + Enter)">
           <span>▶ Run</span>
           <span class="kbd-run">Ctrl + ↵</span>
         </button>
-
-        <!-- Instant vs Cloud Speed Switch -->
-        <div class="mode-switch" title="Both modes compile and run your code for real. Instant shows the sample programs' output at once; Cloud always compiles.">
-          <button type="button" class="mode-btn active" id="mode-instant-btn" aria-label="Instant">⚡<span class="btn-label"> Instant</span></button>
-          <button type="button" class="mode-btn" id="mode-cloud-btn" aria-label="Cloud">☁<span class="btn-label"> Cloud</span></button>
-        </div>
 
         <!-- PHONE ONLY: labelled mode toggle + More menu (other buttons hide on phones) -->
         <button type="button" class="m-only m-btn m-mode-btn" id="m-mode-btn" aria-label="Mode: Instant (tap to switch to Cloud)">
@@ -1100,17 +1411,10 @@
             <button type="button" class="m-item" role="menuitem" data-click="open-api-btn"><span class="m-item-ico">⚙</span>Compiler settings</button>
           </div>
         </div>
-
-        <button type="button" class="btn-tool" id="reset-btn" title="Reset to Starter Code" aria-label="Reset">↻<span class="btn-label"> Reset</span></button>
-        <button type="button" class="btn-tool" id="copy-btn" title="Copy Code" aria-label="Copy code">⧉<span class="btn-label"> Copy</span></button>
-        <button type="button" class="btn-tool" id="download-btn" title="Download Source File" aria-label="Download">↓<span class="btn-label"> Download</span></button>
       </div>
 
       <div class="toolbar-right">
-        <button type="button" class="btn-tool" id="open-drawer-btn" title="Load Practice Programs In-Page (No Redirect)">
-          <span>📚<span class="btn-label"> Practice Programs</span></span>
-        </button>
-        <button type="button" class="btn-tool" id="open-api-btn" title="Cloud API Settings">⚙</button>
+        <button type="button" class="btn-tool" id="open-api-btn" title="Cloud API Settings" aria-label="Compiler settings">⚙</button>
       </div>
     </div>
 
@@ -1123,10 +1427,14 @@
             <span style="color:var(--ide-accent);">◈</span>
             <span id="filename-label">Solution.java</span>
           </div>
+          <span class="lq-tname" id="lq-tname" hidden></span>
           <div class="file-actions">
-            <button type="button" class="mini-btn" id="format-btn" title="Auto-indent code">Format</button>
+            <button type="button" class="mini-btn" id="format-btn" title="Format (auto-indent)" aria-label="Format code">{ }</button>
             <button type="button" class="mini-btn" id="font-dec-btn" title="Decrease Font Size">A-</button>
             <button type="button" class="mini-btn" id="font-inc-btn" title="Increase Font Size">A+</button>
+            <button type="button" class="mini-btn" id="copy-btn" title="Copy code" aria-label="Copy code">⧉</button>
+            <button type="button" class="mini-btn" id="download-btn" title="Download source file" aria-label="Download">↓</button>
+            <button type="button" class="mini-btn" id="reset-btn" title="Reset to template" aria-label="Reset">↻</button>
           </div>
         </div>
         <div class="editor-wrap">
@@ -2513,6 +2821,203 @@ int main() {
     // Initialize
     selectLanguage('java21', false);
     setMode('instant');
+
+    // Code-from-memory drill from the home page: compiler.html?task=<title> opens a blank Java file
+    (function () {
+      var task = '';
+      try { task = new URLSearchParams(location.search).get('task') || ''; } catch (e) { return; }
+      task = task.replace(/[\r\n*\/]+/g, ' ').trim().slice(0, 160);
+      if (!task) return;
+      el.editor.value =
+        '// Task: ' + task + '\n' +
+        '// Write it from memory, then press Run. The solution is on the home page card.\n\n' +
+        'import java.util.*;\n' +
+        'import java.util.stream.*;\n\n' +
+        'public class Main {\n' +
+        '    public static void main(String[] args) {\n' +
+        '        \n' +
+        '    }\n' +
+        '}\n';
+      state.codeCache[state.langId] = el.editor.value;
+      updateLineNumbers();
+      updateCursorPos();
+      var caret = el.editor.value.indexOf('        \n') + 8;
+      el.editor.focus();
+      el.editor.setSelectionRange(caret, caret);
+    })();
+  })();
+  </script>
+
+  <!-- LIQUID GLASS: Starter menu, Instant/Cloud knob, language colour, Run ripple, button feedback -->
+  <script>
+  (function () {
+    'use strict';
+    var ws = document.getElementById('compiler-workspace');
+    var preset = document.getElementById('preset-select');
+    var dd = document.getElementById('lq-starter');
+    var btn = document.getElementById('lq-st-btn');
+    var menu = document.getElementById('lq-st-menu');
+    var tname = document.getElementById('lq-tname');
+    var toast = document.getElementById('ide-toast');
+    if (!ws || !preset || !dd) return;
+
+    function say(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(say._t);
+      say._t = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+    }
+
+    /* ---- language colour (chip swatch + file tab) ---- */
+    var COLORS = [
+      [/typescript/i, '#378ADD'], [/javascript|node/i, '#BA7517'], [/java/i, '#E24B4A'],
+      [/python/i, '#378ADD'], [/sql/i, '#1D9E75'], [/c\+\+/i, '#7F77DD'], [/\bgo\b/i, '#2BB3C0'],
+      [/rust/i, '#D85A30'], [/\bc\b/i, '#8b8b94']
+    ];
+    var langLabel = document.getElementById('selected-lang-label');
+    function paintLang() {
+      var t = langLabel.textContent, c = '#378ADD';
+      for (var i = 0; i < COLORS.length; i++) { if (COLORS[i][0].test(t)) { c = COLORS[i][1]; break; } }
+      ws.style.setProperty('--lq-lang', c);
+    }
+    paintLang();
+    new MutationObserver(paintLang).observe(langLabel, { childList: true, characterData: true, subtree: true });
+
+    /* ---- Starter dropdown (mirrors #preset-select) ---- */
+    var META = {
+      'starter':           { sw: '✦', c: '#BA7517', d: 'Fresh starter for the current language' },
+      'array-sort':        { sw: '☕', c: '#E24B4A', d: 'Ascending sort with nested loops' },
+      'two-sum':           { sw: '☕', c: '#E24B4A', d: 'O(n) index lookup with a HashMap' },
+      'java8-streams':     { sw: '8',  c: '#D85A30', d: 'groupingBy + counting on employee roles' },
+      'py-palindrome':     { sw: 'Py', c: '#378ADD', d: 'Two pointers, ignores punctuation and case' },
+      'js-freq':           { sw: 'JS', c: '#BA7517', d: 'Word frequency counter, runs in the browser' },
+      'sql-rank':          { sw: '⛁',  c: '#1D9E75', d: 'DENSE_RANK window query' },
+      'cpp-binary-search': { sw: 'C+', c: '#7F77DD', d: 'O(log n) search on a sorted vector' }
+    };
+    var cur = 'starter';
+    function nameOf(v) {
+      var o = preset.querySelector('option[value="' + v + '"]');
+      var t = o ? o.textContent : v;
+      return v === 'starter' ? 'Starter template' : t.replace(/^[^:]+:\s*/, '');
+    }
+    function build() {
+      var html = '<div class="lq-mh">Starter templates</div>';
+      Array.prototype.forEach.call(preset.options, function (o) {
+        var m = META[o.value] || { sw: '•', c: '#8b8b94', d: '' };
+        var label = o.value === 'starter' ? 'Starter template' : o.textContent;
+        html += '<button type="button" class="lq-opt" role="option" data-v="' + o.value + '" aria-selected="' + (o.value === cur) + '" style="--c:' + m.c + '">' +
+          '<span class="lq-sw">' + m.sw + '</span><span class="lq-txt">' + label.replace(/&/g, '&amp;').replace(/</g, '&lt;') +
+          (m.d ? '<em>' + m.d + '</em>' : '') + '</span></button>';
+      });
+      menu.innerHTML = html;
+    }
+    function open() { build(); dd.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    function close() { dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    function showName() {
+      if (cur === 'starter') { tname.hidden = true; tname.textContent = ''; }
+      else { tname.hidden = false; tname.textContent = '✦ ' + nameOf(cur); }
+    }
+    function load(v) {
+      preset.value = v;
+      preset.dispatchEvent(new Event('change', { bubbles: true }));
+      cur = v;
+      showName();
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (dd.classList.contains('open')) close(); else open();
+    });
+    menu.addEventListener('click', function (e) {
+      var o = e.target.closest('.lq-opt');
+      if (!o) return;
+      var v = o.getAttribute('data-v');
+      load(v);
+      close();
+      if (v === 'starter') say('✦ Loaded the starter template');
+      btn.focus();
+    });
+    menu.addEventListener('keydown', function (e) {
+      var opts = Array.prototype.slice.call(menu.querySelectorAll('.lq-opt'));
+      var i = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0]).focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); (opts[i - 1] || opts[opts.length - 1]).focus(); }
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); open(); var s = menu.querySelector('[aria-selected="true"]') || menu.querySelector('.lq-opt'); if (s) s.focus(); }
+    });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.classList.contains('open')) { close(); btn.focus(); } });
+
+    // Anything else that swaps the code clears the template name
+    var langList = document.getElementById('lang-list');
+    var drawerList = document.getElementById('drawer-list');
+    if (langList) langList.addEventListener('click', function () { cur = 'starter'; showName(); }, true);
+    if (drawerList) drawerList.addEventListener('click', function () { cur = 'starter'; showName(); }, true);
+    var mPreset = document.getElementById('m-preset-select');
+    if (mPreset) mPreset.addEventListener('change', function () { cur = mPreset.value; showName(); });
+
+    // Reset returns to the picked template (falls back to the language starter)
+    var reset = document.getElementById('reset-btn');
+    reset.addEventListener('click', function (e) {
+      if (cur === 'starter') return;
+      e.stopImmediatePropagation();
+      var v = cur;
+      load(v);
+      say('↻ Reset to ' + nameOf(v));
+    }, true);
+
+    /* ---- Instant / Cloud knob ---- */
+    var sw = document.querySelector('.mode-switch');
+    var knob = sw && sw.querySelector('.lq-knob');
+    function placeKnob() {
+      if (!knob) return;
+      var a = sw.querySelector('.mode-btn.active');
+      if (!a || !a.offsetWidth) return;
+      knob.style.setProperty('--w', a.offsetWidth + 'px');
+      knob.style.setProperty('--x', a.offsetLeft + 'px');
+    }
+    if (knob) {
+      sw.querySelectorAll('.mode-btn').forEach(function (b) {
+        new MutationObserver(placeKnob).observe(b, { attributes: true, attributeFilter: ['class'] });
+      });
+      window.addEventListener('resize', placeKnob);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeKnob);
+      setTimeout(placeKnob, 60);
+    }
+
+    /* ---- Run ripple ---- */
+    var run = document.getElementById('run-btn');
+    run.addEventListener('pointerdown', function (e) {
+      if (run.disabled) return;
+      var r = run.getBoundingClientRect(), d = document.createElement('span'), s = Math.max(r.width, r.height);
+      d.className = 'lq-rp';
+      d.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX - r.left - s / 2) + 'px;top:' + (e.clientY - r.top - s / 2) + 'px';
+      run.appendChild(d);
+      setTimeout(function () { d.remove(); }, 650);
+    });
+
+    /* ---- small button feedback ---- */
+    ['copy-btn', 'download-btn', 'format-btn', 'copy-output-btn'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) return;
+      b.addEventListener('click', function () {
+        b.classList.add('lq-done');
+        clearTimeout(b._lq);
+        b._lq = setTimeout(function () { b.classList.remove('lq-done'); }, 1100);
+      });
+    });
+    reset.addEventListener('click', function () {
+      reset.classList.remove('lq-spin'); void reset.offsetWidth; reset.classList.add('lq-spin');
+    });
+
+    /* ---- sheen that follows the mouse ---- */
+    document.querySelectorAll('.ide-toolbar, .pane-left, .stdin-section, .output-section').forEach(function (g) {
+      g.addEventListener('pointermove', function (e) {
+        var r = g.getBoundingClientRect();
+        g.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
   })();
   </script>
 </body>

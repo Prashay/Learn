@@ -40,7 +40,8 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -106,7 +107,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -134,71 +134,56 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="exception">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="backend.html">Backend</a>
-<span>/</span>
-<span>Java Exception Handling</span>
+<div class="tk-hero" style="--g:#E24B4A">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="backend.html">Backend</a><span>/</span><a href="corejava.html">Core Java</a><span>/</span><span aria-current="page">Exception handling</span></nav>
+<span class="tk-tag">TOPIC 5 OF 6 · CORE JAVA</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Java Exception Handling<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Checked vs unchecked exceptions, try-with-resources, custom exceptions, and best practices.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Checked vs unchecked exceptions, try-with-resources, custom exceptions, and best practices.</p>
+<div class="tk-stats">
+<div><b>19</b><span>questions</span></div>
+<div><b>8 · 6 · 5</b><span>core · advanced · quick prep</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 19</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>ExceptionHandling</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>19</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>8</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>6</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COURSES</h6>
-<p class="mb-0">04 Month</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 19 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">DURATION</h6>
-<p class="mb-0">01 Hours</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Exception Handling Fundamentals</h2><p>Basic • Developer — Try, catch, finally blocks, throw vs throws, Exception hierarchy, and Custom Exceptions.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-</ul>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Define different type of Exception and its example?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
-<!-- border -->
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
 </div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
-<h2 class="level-heading">Exception Handling Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">Try, catch, finally blocks, throw vs throws, Exception hierarchy, and Custom Exceptions.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
-<h3>Define different type of Exception and its example?</h3>
+<div class="t-sol-body">
 <div class="poly">
 <table>
 <thead>
@@ -234,9 +219,14 @@
 </table>
 </div>
 </div>
-<br/>
-<div class="col-12 mb-4">
-<h3>Difference between Error and Exception?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Error and Exception?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -290,8 +280,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between ClassNotFound Exception and NoClassDefine Error?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between ClassNotFound Exception and NoClassDefine Error?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -312,8 +308,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>what is Try, Catch and Finally block in Exception Handling in java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">what is Try, Catch and Finally block in Exception Handling in java?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><b>Try: </b>try block is used to defined the exception ,it is definition block which must include with catch and finally .only try block will not executed ,either catch or finally block must be present in the code along with try block.</p>
 <p><b>Catch:</b> catch block is used to handled the exception .it must be included with try block and followed by finally block. for handling multiple exceptions, we may have multiple catch block.</p>
 <p>Try without catch block is possible but catch without try is not possible.<br/>
@@ -333,8 +335,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between final, finally and finalize keyword in java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between final, finally and finalize keyword in java?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -392,8 +400,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Throw and Throws in Java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Throw and Throws in Java?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -433,8 +447,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>How to create custom Exception in java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">How to create custom Exception in java?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>When we extend exception class then custom checked exception is created whereas when runtime exception class is extended hen custom unchecked exception is created.</p>
 <h6>Create custom exception :</h6>
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Scanner;
@@ -463,23 +483,35 @@
               <span style="font-weight:bold;color:#D3171B">}</span>
           <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>What happen if exception throws by main method ?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">What happen if exception throws by main method ?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>When exception I thrown by main () method it will terminate the program at runtime and print exception method at console. If file not founded filenotfoundexception thrown.</p>
 </div>
-<!-- ========================================================================== -->
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<!-- ========================================================================== -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
-<h2 class="level-heading">Advanced Exception Handling &amp; Distributed Fault Contracts (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">RFC 7807 Problem Details, asynchronous/reactive error handling, suppressed exceptions, retriable vs fatal failure classification, and distributed trace correlation.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">RFC 7807 • Modern API Standards</span>
-<h3 class="text-dark font-weight-bold mb-3">1. RFC 7807 Problem Details in Spring Boot 3 &amp; Modern Microservices Error Contracts.</h3>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced Exception Handling &amp; Distributed Fault Contracts (2026)</h2><p>Senior • Tech Lead • 2026 — RFC 7807 Problem Details, asynchronous/reactive error handling, suppressed exceptions, retriable vs fatal failure classification, and distributed trace correlation.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>RFC 7807 Problem Details in Spring Boot 3 &amp; Modern Microservices Error Contracts.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Modern API Standards</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>In modern REST APIs, returning non-standard JSON error responses (e.g., <code>{"status": "error", "msg": "failed"}</code>) makes cross-service client error parsing brittle. <strong>RFC 7807 (Problem Details for HTTP APIs)</strong> standardizes error reporting across the industry and is supported natively in Spring Boot 3 via <code>ProblemDetail</code>:</p>
 <pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;">{
   "type": "https://api.technointerview.com/errors/insufficient-balance",
@@ -493,10 +525,14 @@
 <p class="mt-2">Spring Boot 3 enables this globally with <code>spring.mvc.problemdetails.enabled=true</code>, automatically mapping validation failures (<code>MethodArgumentNotValidException</code>) and framework exceptions to standardized Problem Details.</p>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Async Pipelines • Reactive</span>
-<h3 class="text-dark font-weight-bold mb-3">2. Exception Handling in Asynchronous &amp; Reactive Pipelines (CompletableFuture &amp; Project Reactor).</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Exception Handling in Asynchronous &amp; Reactive Pipelines (CompletableFuture &amp; Project Reactor).</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Reactive</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Standard <code>try-catch</code> blocks cannot catch exceptions in asynchronous or reactive code because execution occurs on worker threads outside the caller's call stack frame.</p>
 <h5 class="font-weight-bold text-dark mt-3">CompletableFuture Error Handling:</h5>
 <ul class="list-styled pl-4">
@@ -511,10 +547,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Language Mechanics • AutoCloseable</span>
-<h3 class="text-dark font-weight-bold mb-3">3. Suppressed Exceptions in Try-With-Resources: Preserving root cause diagnostic traces.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Suppressed Exceptions in Try-With-Resources: Preserving root cause diagnostic traces.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">AutoCloseable</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>In legacy Java, if a <code>try</code> block threw an exception and the corresponding <code>finally</code> block's <code>close()</code> also threw an exception, the <code>finally</code> exception <strong>masked and erased</strong> the original business exception!</p>
 <h5 class="font-weight-bold text-dark mt-3">How Try-With-Resources Solves This:</h5>
 <p>The original exception thrown inside the <code>try</code> block is preserved as the primary exception. Any secondary exceptions thrown while closing <code>AutoCloseable</code> resources are attached to the primary exception as <strong>Suppressed Exceptions</strong>:</p>
@@ -528,10 +568,14 @@
 }</pre>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Resilience • Failure Classification</span>
-<h3 class="text-dark font-weight-bold mb-3">4. Exception Classification in Distributed Systems: Transient Retriable vs Fatal Domain Errors.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Exception Classification in Distributed Systems: Transient Retriable vs Fatal Domain Errors.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Failure Classification</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>A major cause of cascading failure in microservices is retrying the wrong errors. Microservices must strictly classify exceptions into two categories:</p>
 <div class="poly">
 <table>
@@ -558,10 +602,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Modern Consensus • Clean Architecture</span>
-<h3 class="text-dark font-weight-bold mb-3">5. Checked vs Unchecked Exceptions: Why modern Java frameworks abandoned Checked Exceptions.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Checked vs Unchecked Exceptions: Why modern Java frameworks abandoned Checked Exceptions.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Clean Architecture</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Java is the only mainstream programming language with checked exceptions (C#, Kotlin, TypeScript, Go, and Python have none). In modern enterprise architecture, checked exceptions are widely considered an anti-pattern:</p>
 <ul class="list-styled pl-4">
 <li><strong>Violation of Open/Closed Principle:</strong> Declaring <code>throws SQLException</code> on a repository leaks storage details into business service interfaces. Changing an implementation to MongoDB forces signature changes across 10 layers.</li>
@@ -570,10 +618,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Observability • SRE Troubleshooting</span>
-<h3 class="text-dark font-weight-bold mb-3">6. Correlating Distributed Exceptions using OpenTelemetry, MDC, and Automated Alerts.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Correlating Distributed Exceptions using OpenTelemetry, MDC, and Automated Alerts.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">SRE Troubleshooting</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>When an unhandled exception occurs in production across a chain of 6 microservices, finding the root cause manually through SSH logs is impossible. Senior engineering teams implement <strong>Unified Trace Correlation</strong>:</p>
 <ul class="list-styled pl-4">
 <li><strong>Automatic MDC Injection:</strong> Spring Boot 3 Observation extracts the OpenTelemetry <code>traceId</code> and injects it into SLF4J MDC before any controller or listener executes.</li>
@@ -583,143 +635,125 @@
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Exception Handling Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">Resource management, hierarchy, and lambda exception patterns.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>Exception Handling Preparation Questions</h2><p>Resource management, hierarchy, and lambda exception patterns.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='#tq-quick .tk-qi'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. Checked vs Unchecked Exceptions — when to use each?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Checked vs Unchecked Exceptions — when to use each?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Checked exceptions (extend Exception) force callers to handle or declare recoverable conditions (IOException). Unchecked exceptions (extend RuntimeException) represent programming errors or unrecoverable states (NullPointerException, IllegalArgumentException).</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. How does try-with-resources handle suppressed exceptions?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>How does try-with-resources handle suppressed exceptions?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Resources implementing AutoCloseable close in reverse declaration order. If both the try block and close() throw exceptions, the primary try exception is thrown and the close() exception is attached via getSuppressed().</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. What happens if both try and finally have a return statement?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>What happens if both try and finally have a return statement?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">The finally block's return overrides the try block's return (and can even swallow exceptions thrown in try)—which is why returning inside finally is an anti-pattern.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. How do you handle checked exceptions inside Java 8 Streams/Lambdas?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>How do you handle checked exceptions inside Java 8 Streams/Lambdas?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Standard functional interfaces (Function, Consumer) don't declare checked exceptions. Wrap the call in a helper method that converts checked exceptions into a RuntimeException, or use a custom throwing functional interface wrapper.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. Why shouldn't you catch Throwable or generic Exception blindly?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Why shouldn't you catch Throwable or generic Exception blindly?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Catching Throwable also catches fatal JVM Errors (OutOfMemoryError, StackOverflowError) that the application cannot safely recover from.</p>
+
 </div>
 </div>
 </div>
 </div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Core Java · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="basicjava.html" data-pages="basicjava.html" data-img="images/courses/course-9.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">TOPIC 1</span></span>
+<span class="tk-cb"><span class="tk-h">Basic Java</span><span class="tk-d">Fundamentals for freshers and experienced: types, keywords, static and final.</span>
+<span class="tk-chips"><span>Keywords</span><span>Static</span><span>Final</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="oopsconcept.html" data-pages="oopsconcept.html" data-img="images/courses/course-10.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg></span><span class="tk-q">22 Qs</span><span class="tk-n">TOPIC 2</span></span>
+<span class="tk-cb"><span class="tk-h">OOP Concepts</span><span class="tk-d">Inheritance, polymorphism, abstraction and encapsulation.</span>
+<span class="tk-chips"><span>Inheritance</span><span>Polymorphism</span><span>Abstraction</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>22 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="collection.html" data-pages="collection.html" data-img="images/courses/course-3.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="tk-q">28 Qs</span><span class="tk-n">TOPIC 3</span></span>
+<span class="tk-cb"><span class="tk-h">Collections</span><span class="tk-d">List, Set and Map internals, HashMap and ConcurrentHashMap.</span>
+<span class="tk-chips"><span>HashMap</span><span>ConcurrentHashMap</span><span>Fail-fast</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>28 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="multithreding.html" data-pages="multithreding.html" data-img="images/courses/course-6.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg></span><span class="tk-q">31 Qs</span><span class="tk-n">TOPIC 4</span></span>
+<span class="tk-cb"><span class="tk-h">Multithreading</span><span class="tk-d">Threads vs processes, synchronization, join, priorities, executors and locks.</span>
+<span class="tk-chips"><span>Executors</span><span>Locks</span><span>join()</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>31 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="designp.html" data-pages="designp.html" data-img="images/courses/course-5.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span class="tk-q">18 Qs</span><span class="tk-n">TOPIC 6</span></span>
+<span class="tk-cb"><span class="tk-h">Design Patterns</span><span class="tk-d">Singleton, Factory, Builder, Strategy and Observer in Java.</span>
+<span class="tk-chips"><span>Singleton</span><span>Factory</span><span>Strategy</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>18 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="multithreding.html" style="--c:#D85A30"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous topic</small><b>Multithreading</b></span></a>
+<a class="tk-nx tk-nx-r" href="designp.html" style="--c:#BA7517"><span><small>Next topic · 18 Qs</small><b>Design Patterns</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Course</h2>
-</div>
-</div>
-<div class="row justify-content-center">
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Basic Java</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Basic Java</h4>
-</a>
-<p class="card-text mb-4"> All basic level question for java covered in this section</p>
-<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">OOP Concept</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">OOP Concept</h4>
-</a>
-<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
-<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Multithreading</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Multithreading</h4>
-</a>
-<p class="card-text mb-4"> All multi-threading level questions such as thread ,process,synchronization.</p>
-<a class="btn btn-primary btn-sm" href="multithreding.html">Visit</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -754,10 +788,10 @@
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -786,5 +820,7 @@
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

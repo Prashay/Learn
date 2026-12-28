@@ -40,7 +40,8 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -106,7 +107,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -134,81 +134,81 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="basicjava">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="backend.html">Backend</a>
-<span>/</span>
-<span>Basic Java Fundamentals</span>
+<div class="tk-hero" style="--g:#378ADD">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="backend.html">Backend</a><span>/</span><a href="corejava.html">Core Java</a><span>/</span><span aria-current="page">Basic Java</span></nav>
+<span class="tk-tag">TOPIC 1 OF 6 · CORE JAVA</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Basic Java Fundamentals<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Data types, operators, control flow, JVM basics, and foundational interview questions.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Data types, JVM basics, keywords, strings and foundational interview questions.</p>
+<div class="tk-stats">
+<div><b>32</b><span>questions</span></div>
+<div><b>21 · 6 · 5</b><span>core · advanced · quick</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 32</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tq-core">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Basic Java Interview</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>32</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>21</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>6</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COURSES</h6>
-<p class="mb-0">03 Month</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 32 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">DURATION</h6>
-<p class="mb-0">03 Hours</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Core fundamentals</h2><p>Basic · Developer — platform independence, JVM/JRE/JDK, keywords, strings and constructors.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-</ul>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Is Java Platform independent?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">JVM</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
-<!-- border -->
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
 </div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
-<h2 class="level-heading">Core Java Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">Platform independence, JVM/JRE/JDK differences, primitive types, loops, and marker interfaces.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
-<h3>Is Java Platform independent?</h3>
+<div class="t-sol-body">
 <p>Yes java is platform independent we can write code in one platform and run any platform
             present.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>Is Java Is pure Object oriented?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Is Java Is pure Object oriented?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">OOP</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>No java is not purely object oriented, it supports primitive data types also int, short, char
             where as in object oriented every thing will be happen through object only.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between JDK,JRE and JVM?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between JDK,JRE and JVM?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">JVM</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -248,8 +248,15 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3 class="mb-3">What is the ClassLoader in java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">What is the ClassLoader in java?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">JVM</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Class Loader is an abstract class. it belongsto Java.lang package.</p>
 <p>It defined as process of loading the class file from secondary storage into JVM memory.</p>
 <div class="col-12 px-0">
@@ -279,8 +286,15 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3 class="mb-3">Explain Static Keyword in java ?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Explain Static Keyword in java ?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Keywords</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Static is class level keyword which always loaded with class loading time do not wait for
             object creation and initialization.it is used with variable, method and block.</p>
 <div class="col-12 px-0">
@@ -300,8 +314,15 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3 class="mb-3">Final keyword in Java ?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Final keyword in Java ?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Keywords</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Final is a restriction keyword which restrict the access of data to the user</p>
 <div class="col-12 px-0">
 <div class="row">
@@ -320,8 +341,15 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3 class="mb-3">Explain Super keyword in java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Explain Super keyword in java?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Keywords</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Super keyword inherit the property from parent class to child class using super keyword</p>
 <div class="col-12 px-0">
 <div class="row">
@@ -335,17 +363,38 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Why main method is Static by nature?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Why main method is Static by nature?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Keywords</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Main() method is static by nature because it is loaded once class loaded as it is class level and not need object initialization to call the method ,which will save the memory and execute the code faster.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>Why String is immutable in java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Why String is immutable in java?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Strings</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>String is immutable by nature, it stores the value in string pool, when new value store in
             string pool it will check the object refence, if the value is same then assign the same object reference. if string is non immutable so value will be changing every time which cause the problem for security aspect and also class loading. </p>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between String ,StringBuilder and StringBuffer?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between String ,StringBuilder and StringBuffer?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Strings</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -385,8 +434,15 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between “==” and .equals method?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between “==” and .equals method?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Equality</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table has-aspect-col">
 <thead>
@@ -438,8 +494,15 @@
               <span style="font-weight:bold;color:#7B0052;">return</span> <span style="font-weight:bold;color:#7B0052;">true</span>;
           <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Method and Constructor</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Method and Constructor</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Constructors</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -474,12 +537,26 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>what is constructor chaining?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">what is constructor chaining?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Constructors</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Constructor chaining is calling one constructor from other constructor.</p>
 </div>
-<div class="col-12 mb-4">
-<h3 class="mb-3">Can a Constructor be private?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Can a Constructor be private?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Constructors</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Yes, we can declare a constructor as private. If we declare a constructor as private we are not able to create an object of a class.We can use this private constructor in the Singleton Design Pattern</p>
 <h4 class="mb-3">Conditions for Private Constructor</h4>
 <div class="col-12 px-0">
@@ -496,8 +573,15 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>What are the access modifier in java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">What are the access modifier in java?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">OOP</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="containertable">
 <table>
 <thead>
@@ -546,8 +630,15 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>What are wrapper class in java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">What are wrapper class in java?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Wrappers</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Java support primitive datatypes. The wrapper class in Java provides the mechanism to convert primitive into object and object into primitive.</p>
 <div class="containertable">
 <table>
@@ -594,15 +685,15 @@
 </table>
 </div>
 </div>
-<br/>
-<div class="col-12 mb-4">
-<h3></h3>
-<p></p></div>
-<div class="col-12 mb-4">
-<h3></h3>
-<p></p></div>
-<div class="col-12 mb-4">
-<h3>What do you mean by Volatile and transient keyword?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">What do you mean by Volatile and transient keyword?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Keywords</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="containertable">
 <table>
 <thead>
@@ -644,16 +735,30 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>What is Serialization in java? how to make any class serializable in java</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">What is Serialization in java? how to make any class serializable in java</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Serialization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Serialization in Java is a mechanism of writing the state of an object into a byte-stream.
 
             For serializing the object, we call the writeObject() method of ObjectOutputStream class, and for deserialization we call the readObject() method of ObjectInputStream class.
             
             Serializable is a marker interface (has no data member and method). It is used to “mark” Java classes so that the objects of these classes may get a certain capability. The Cloneable and Remote are also marker interfaces</p>
 </div>
-<div class="col-12 mb-4">
-<h3 class="mb-3">How to make any class immutable in java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">How to make any class immutable in java?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Immutability</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>To make any immutable we have to perform following steps:</p>
 <div class="col-12 px-0">
 <div class="row">
@@ -670,8 +775,15 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>What is object cloning in java ?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">What is object cloning in java ?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cloning</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>The object cloning is a way to create exact copy of an object. The clone() method of Object class is used to clone an object.
             <br/>The java.lang.Cloneable interface must be implemented by the class whose object clone we want to create. If we don’t implement Cloneable interface, clone() method generates CloneNotSupportedException.
         </p>
@@ -704,8 +816,15 @@
           <span style="font-weight:bold;color:#D3171B">}</span>
       <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Define marker interface and its example?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Define marker interface and its example?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Interfaces</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Marker interface is an interface that does not contain methods, fields, and constants is known as marker interface.
             <br/>Marker interface is used by JVM and compiler have additional information about an object. The Serializable and Cloneable interfaces are the example of marker interface. In short, it indicates a signal or command to the JVM.
         </p>
@@ -715,19 +834,25 @@
                 <br/>  //marker interface <br/>}
          </p>
 </div>
-<!-- ========================================================================== -->
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<!-- ========================================================================== -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
-<h2 class="level-heading">Advanced Java Core &amp; JVM Internals (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">Virtual threads vs platform threads, Java Memory Model (JMM), modern Algebraic Data Types, Generational ZGC, and Metaspace classloader dynamics.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">JVM Internals • Java 21 Loom</span>
-<h3 class="text-dark font-weight-bold mb-3">1. Java 21 Virtual Threads vs Platform Threads: Deep dive into heap memory, stack frames, and scheduling.</h3>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced &amp; JVM internals</h2><p>Senior · Tech Lead · 2026 — virtual threads, the memory model, records, modern GCs and class loaders.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Java 21 Virtual Threads vs Platform Threads: Deep dive into heap memory, stack frames, and scheduling.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java 21 Loom</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Virtual Threads (Project Loom, Java 21) revolutionize Java concurrency by decoupling user-mode threads from operating system kernel threads:</p>
 <div class="poly">
 <table>
@@ -770,10 +895,14 @@
 <p class="mt-3"><strong>When NOT to use Virtual Threads:</strong> CPU-bound tasks (cryptographic hashing, video transcoding, in-memory ML matrix operations). Virtual threads do not make CPU calculations faster; they only scale I/O-bound concurrency.</p>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Memory Model • Concurrency</span>
-<h3 class="text-dark font-weight-bold mb-3">2. Explain the Java Memory Model (JMM), the Happens-Before relationship, and hardware cache coherency.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Explain the Java Memory Model (JMM), the Happens-Before relationship, and hardware cache coherency.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Concurrency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Modern multi-core CPUs maintain L1/L2/L3 hardware caches. Without memory synchronization, writes to a variable by CPU Core 1 reside in its local store buffer/cache and may never be seen by Core 2.</p>
 <ul class="list-styled pl-4">
 <li><strong>The <code>volatile</code> Keyword:</strong> Instructs the compiler and CPU to generate <strong>Memory Barriers</strong> (LoadLoad, StoreStore, StoreLoad). Ensures that all reads read directly from main memory and writes flush immediately to main memory.</li>
@@ -787,10 +916,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Language Evolution • Java 17-21</span>
-<h3 class="text-dark font-weight-bold mb-3">3. How do Records, Sealed Classes, and Pattern Matching enable Algebraic Data Types (ADT) in modern Java?</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>How do Records, Sealed Classes, and Pattern Matching enable Algebraic Data Types (ADT) in modern Java?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java 17-21</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Modern Java allows developers to build robust, compiler-enforced domain models using <strong>Algebraic Data Types</strong>:</p>
 <pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;"><span style="color: #38bdf8;">public sealed interface</span> PaymentMethod permits CreditCard, Upi, BankTransfer {}
 
@@ -808,10 +941,14 @@
 <p class="mt-2">If a new payment type is added to the <code>sealed interface</code>, the compiler immediately flags errors on all unhandled switch expressions across the entire codebase!</p>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Garbage Collection • Performance</span>
-<h3 class="text-dark font-weight-bold mb-3">4. Modern Garbage Collectors: G1GC vs Generational ZGC vs Shenandoah on multi-terabyte heaps.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Modern Garbage Collectors: G1GC vs Generational ZGC vs Shenandoah on multi-terabyte heaps.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Performance</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>In high-scale enterprise Java, choosing and tuning the Garbage Collector is critical for meeting P99 latency Service Level Objectives (SLOs):</p>
 <div class="poly">
 <table>
@@ -853,10 +990,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Memory Management • String Internals</span>
-<h3 class="text-dark font-weight-bold mb-3">5. How does the JVM optimize String memory via Compact Strings, and what are the dangers of <code>String.intern()</code>?</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>How does the JVM optimize String memory via Compact Strings, and what are the dangers of <code>String.intern()</code>?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">String Internals</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <ul class="list-styled pl-4">
 <li><strong>Compact Strings (Java 9+):</strong> Strings historically stored <code>char[]</code> (2 bytes per character). Compact Strings store <code>byte[]</code> + a <code>coder</code> byte flag. If all characters fit into ISO-8859-1 (Latin-1), only 1 byte per character is allocated, slashing heap consumption by ~45% in typical web applications.</li>
 <li><strong>G1 String Deduplication:</strong> G1 GC identifies distinct <code>String</code> objects that share identical character arrays and points them to the same underlying <code>byte[]</code> without changing object identity. Enabled via <code>-XX:+UseStringDeduplication</code>.</li>
@@ -864,10 +1005,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">ClassLoading • Metaspace Leakage</span>
-<h3 class="text-dark font-weight-bold mb-3">6. Explain the ClassLoader Delegation Hierarchy and how custom ClassLoaders cause Metaspace OutOfMemoryError.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Explain the ClassLoader Delegation Hierarchy and how custom ClassLoaders cause Metaspace OutOfMemoryError.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Metaspace Leakage</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><strong>Delegation Hierarchy:</strong> Bootstrap ClassLoader (C++ native JVM core) → Platform/Extension ClassLoader → Application (System) ClassLoader → Custom / WebApp ClassLoader. Class loading follows parent-first delegation.</p>
 <h5 class="font-weight-bold text-dark mt-3">The Hot-Deploy Metaspace Memory Leak:</h5>
 <p>A loaded class can only be garbage-collected if its <code>ClassLoader</code> is garbage-collected. A ClassLoader can only be garbage-collected if:</p>
@@ -880,143 +1025,130 @@
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Basic Java Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">Foundational language mechanics and common interview traps.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>Basic Java Preparation Questions</h2><p>Foundational language mechanics and common interview traps.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='.tk-qi[data-part="quick"]'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. Is Java pass-by-value or pass-by-reference?</h4>
-<div class="t-practice-item-controls">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Is Java pass-by-value or pass-by-reference?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Trap</span>
 <button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Java is strictly pass-by-value. For primitives, the value is copied. For objects, the reference (memory address pointer) is copied by value—so mutating the object's fields inside a method affects the caller, but reassigning the parameter reference does not.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. Why does Integer a = 127; Integer b = 127; (a == b) return true, while 128 returns false?</h4>
-<div class="t-practice-item-controls">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Why does Integer a = 127; Integer b = 127; (a == b) return true, while 128 returns false?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Caching</span>
 <button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Integer.valueOf() caches values in the IntegerCache range [-128, 127] by default. Thus 127 returns the same cached instance, whereas 128 allocates two distinct Integer objects on the heap.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#D85A30">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. Compare final, finally, and finalize().</h4>
-<div class="t-practice-item-controls">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Compare final, finally, and finalize().</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Keywords</span>
 <button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">final restricts modification (constant variable, non-overridable method, non-inheritable class). finally is a try/catch block that always executes (unless System.exit() or JVM crash). finalize() was a deprecated GC hook removed in modern Java—use try-with-resources or Cleaner instead.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#A86BE0">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. Can we override a static or private method in Java?</h4>
-<div class="t-practice-item-controls">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Can we override a static or private method in Java?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Overriding</span>
 <button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">No. Static methods are bound at compile time (method hiding, not overriding). Private methods are invisible to subclasses, so defining a same-signature method in a subclass creates an unrelated method.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#BA7517">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. What is the order of execution of static blocks, instance blocks, and constructors?</h4>
-<div class="t-practice-item-controls">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>What is the order of execution of static blocks, instance blocks, and constructors?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Init order</span>
 <button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Static blocks run once when the class is loaded (parent before child). On each instantiation: parent instance initializer -&gt; parent constructor -&gt; child instance initializer -&gt; child constructor.</p>
+
 </div>
 </div>
 </div>
 </div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Core Java · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="oopsconcept.html" data-pages="oopsconcept.html" data-img="images/courses/course-10.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg></span><span class="tk-q">22 Qs</span><span class="tk-n">TOPIC 2</span></span>
+<span class="tk-cb"><span class="tk-h">OOP Concepts</span><span class="tk-d">Inheritance, polymorphism, abstraction and encapsulation.</span>
+<span class="tk-chips"><span>Inheritance</span><span>Polymorphism</span><span>Abstraction</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>22 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="collection.html" data-pages="collection.html" data-img="images/courses/course-3.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="tk-q">28 Qs</span><span class="tk-n">TOPIC 3</span></span>
+<span class="tk-cb"><span class="tk-h">Collections</span><span class="tk-d">List, Set and Map internals, HashMap and ConcurrentHashMap.</span>
+<span class="tk-chips"><span>HashMap</span><span>ConcurrentHashMap</span><span>Fail-fast</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>28 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="multithreding.html" data-pages="multithreding.html" data-img="images/courses/course-6.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg></span><span class="tk-q">31 Qs</span><span class="tk-n">TOPIC 4</span></span>
+<span class="tk-cb"><span class="tk-h">Multithreading</span><span class="tk-d">Threads vs processes, synchronization, join, priorities, executors and locks.</span>
+<span class="tk-chips"><span>Executors</span><span>Locks</span><span>join()</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>31 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="exception.html" data-pages="exception.html" data-img="images/courses/course-4.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><span class="tk-q">19 Qs</span><span class="tk-n">TOPIC 5</span></span>
+<span class="tk-cb"><span class="tk-h">Exception handling</span><span class="tk-d">Checked vs unchecked, Error vs Exception, custom exceptions and try-with-resources.</span>
+<span class="tk-chips"><span>Checked</span><span>Error vs Exception</span><span>Custom</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>19 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="designp.html" data-pages="designp.html" data-img="images/courses/course-5.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span class="tk-q">18 Qs</span><span class="tk-n">TOPIC 6</span></span>
+<span class="tk-cb"><span class="tk-h">Design Patterns</span><span class="tk-d">Singleton, Factory, Builder, Strategy and Observer in Java.</span>
+<span class="tk-chips"><span>Singleton</span><span>Factory</span><span>Strategy</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>18 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="corejava.html" style="--c:#378ADD"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Back to course</small><b>Core Java</b></span></a>
+<a class="tk-nx tk-nx-r" href="oopsconcept.html" style="--c:#7F77DD"><span><small>Next topic · 22 Qs</small><b>OOP Concepts</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Course</h2>
-</div>
-</div>
-<div class="row justify-content-center">
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="oopsconcept.html">OOP Concept</a></li>
-</ul>
-<a href="oopsconcept.html">
-<h4 class="card-title">OOP Concept</h4>
-</a>
-<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
-<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="exception.html">Exception handling</a></li>
-</ul>
-<a href="exception.html">
-<h4 class="card-title">Exception handling</h4>
-</a>
-<p class="card-text mb-4">Exception handling ,it type ,error vs Exception </p>
-<a class="btn btn-primary btn-sm" href="exception.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-8.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="topicwiseprogram.html">All Topics Questions</a></li>
-</ul>
-<a href="topicwiseprogram.html">
-<h4 class="card-title">All Topics Questions</h4>
-</a>
-<p class="card-text mb-4">This section we will cover all topic wise java question</p>
-<a class="btn btn-primary btn-sm" href="topicwiseprogram.html">Visit</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -1051,10 +1183,10 @@
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -1083,5 +1215,7 @@
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

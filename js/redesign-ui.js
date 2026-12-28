@@ -54,7 +54,6 @@
     { title: "SQL Interview Queries (56 Classic SQL)", url: "sqlqueries.html", cat: "Coding" },
     { title: "Personal Interview Playbook (60 Qs)", url: "personal-interview.html", cat: "Playbook" },
     { title: "Last Minute Grill (Revision Sheet)", url: "last-minute-grill.html", cat: "Playbook" },
-    { title: "About Prashant Kumar Jha", url: "about.html", cat: "About" },
     { title: "Online Compiler & IDE", url: "compiler.html", cat: "Compiler" }
   ];
 
@@ -344,4 +343,86 @@
     });
     showHere.addEventListener("click", function () { set(false); });
   });
+})();
+
+/* ---------- Study tracking for the home dashboard ----------
+   Records, in this browser only: which days you studied (study calendar + streak)
+   and the last pages you opened with the question you were on (Continue).
+   Opening a page from Continue (#resume) scrolls back to where you left it. */
+(function () {
+  var KEY = "learn_activity_v1";
+  var file = decodeURIComponent((location.pathname.split("/").pop() || "index.html"));
+  if (!file || file === "index.html" || !/\.html?$/i.test(file)) return;
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function read() {
+    try { var a = JSON.parse(localStorage.getItem(KEY)); if (a && typeof a === "object") return a; } catch (e) {}
+    return {};
+  }
+  function write(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+
+  var pageName = (function () {
+    var h1 = document.querySelector("h1.t-topic-h1") || document.querySelector("main h1");
+    var t = h1 ? h1.textContent : document.title.split(/\s+[—|-]\s+/)[0];
+    return t.replace(/\s+/g, " ").replace(/\s*\.\s*$/, "").trim() || file;
+  })();
+
+  // count this page once per day
+  var a = read();
+  a.days = a.days || {};
+  a.seen = a.seen && a.seen.date === today() ? a.seen : { date: today(), pages: [] };
+  if (a.seen.pages.indexOf(file) < 0) {
+    a.seen.pages.push(file);
+    a.days[today()] = (a.days[today()] || 0) + 1;
+  }
+  // keep about a year of days
+  var keys = Object.keys(a.days).sort();
+  while (keys.length > 400) delete a.days[keys.shift()];
+  write(a);
+
+  function currentQuestion() {
+    var hs = document.querySelectorAll("main h3, main h4.t-practice-item-title");
+    var best = null;
+    for (var i = 0; i < hs.length; i++) {
+      var r = hs[i].getBoundingClientRect();
+      if (r.height === 0) continue;
+      if (r.top < 160) best = hs[i]; else break;
+    }
+    if (!best) return "";
+    var t = best.textContent.replace(/\s+/g, " ").trim();
+    var m = t.match(/^(Q\s?\d+)\b/i);
+    if (m) return m[1].replace(/\s/, "");
+    return t.length > 34 ? t.slice(0, 33).trim() + "…" : t;
+  }
+
+  function remember() {
+    var a = read();
+    var q = window.scrollY > 200 ? currentQuestion() : "";
+    var entry = { url: file, title: pageName + (q ? " · " + q : ""), y: Math.round(window.scrollY),
+                  h: Math.max(0, document.documentElement.scrollHeight - window.innerHeight), ts: Date.now() };
+    // furthest point read on this page, 0-100 (course cards on the home page show the average)
+    var pct = entry.h > 0 ? Math.round(Math.min(1, (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight) * 100) : 100;
+    a.read = a.read || {};
+    // counted once you scroll (a page too short to scroll counts as read)
+    if ((entry.h === 0 || window.scrollY > 0) && pct > (a.read[file] || 0)) a.read[file] = pct;
+    a.recent = (a.recent || []).filter(function (r) { return r.url !== file; });
+    a.recent.unshift(entry);
+    a.recent = a.recent.slice(0, 8);
+    write(a);
+  }
+  var timer = null;
+  window.addEventListener("scroll", function () { clearTimeout(timer); timer = setTimeout(remember, 600); }, { passive: true });
+  window.addEventListener("pagehide", remember);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") remember(); });
+
+  if (location.hash === "#resume") {
+    var saved = (read().recent || []).filter(function (r) { return r.url === file; })[0];
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    if (saved && saved.y > 0) {
+      window.addEventListener("load", function () { setTimeout(function () { window.scrollTo(0, saved.y); }, 60); });
+    }
+  } else {
+    remember();
+  }
 })();

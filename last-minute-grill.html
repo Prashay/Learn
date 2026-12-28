@@ -110,7 +110,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -317,11 +316,10 @@ Minimalist engineering interview &amp; architecture preparation hub covering Jav
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
 <li><a href="last-minute-grill.html">Last Minute Grill</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
 </ul>
 </div>
 </div>
@@ -814,6 +812,18 @@ System.out.println(freq);                                   // {b=1, a=3, n=2}` 
   });
 
   updateCount();
+
+  // last-minute-grill.html?q=Wipro opens the page already filtered (used by the home dashboard)
+  try {
+    var preset = new URLSearchParams(location.search).get("q");
+    if (preset) {
+      var f = document.getElementById("lmg-filter");
+      f.value = preset;
+      f.dispatchEvent(new Event("input"));
+      var first = items.filter(function (i) { return i.style.display !== "none"; })[0];
+      if (first) setTimeout(function () { first.scrollIntoView({ block: "center" }); }, 50);
+    }
+  } catch (e) {}
 })();
 </script>
 

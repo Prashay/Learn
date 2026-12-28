@@ -47,7 +47,8 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -113,7 +114,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -141,98 +141,107 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page" id="tk" data-track="cloud">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="index.html">Tracks</a>
-<span>/</span>
-<span>Cloud &amp; DevOps Track</span>
+<div class="tk-hero" style="--g:#1D9E75">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#tracks">Tracks</a><span>/</span><span aria-current="page">Cloud</span></nav>
+<span class="tk-tag">TRACK · DEVOPS</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19Z"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Cloud &amp; DevOps Track<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Containerization, cloud-native services, and production deployment patterns.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Containerization, cloud-native services, and production deployment patterns.</p>
+<div class="tk-stats">
+<div><b>3</b><span>courses</span></div>
+<div><b>38</b><span>interview questions</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tk-on">Docker</b><span id="tk-on-l">start with</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter courses</span><input id="tk-filter" type="search" placeholder="Filter courses and questions…" autocomplete="off"/></label>
+<a class="tk-cont" id="tk-cont" href="docker.html">Start <small>Docker</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Cloud Interview</h2>
+<div class="tk-sec"><h2>Learning path</h2><span>Suggested order · tap a stop</span></div>
+<ol class="tk-path" id="tk-path" style="--n:3"><li class="tk-fill" aria-hidden="true"></li>
+<li><a class="tk-stop" href="#tk-c0" data-i="0" style="--c:#BA7517"><i>1</i><b>Docker</b><small>—</small></a></li>
+<li><a class="tk-stop" href="#tk-c1" data-i="1" style="--c:#D85A30"><i>2</i><b>AWS</b><small>—</small></a></li>
+<li><a class="tk-stop" href="#tk-c2" data-i="2" style="--c:#378ADD"><i>3</i><b>Google Cloud</b><small>—</small></a></li>
+</ol>
+<div class="tk-sec"><h2>Linked courses</h2><span id="tk-cnt">3 courses</span></div>
+<div class="tk-grid" id="tk-grid">
+<a class="tk-cc" id="tk-c0" href="docker.html" data-pages="docker.html" data-img="images/courses/course-5.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span class="tk-q">10 Qs</span><span class="tk-n">STEP 1</span></span>
+<span class="tk-cb"><span class="tk-h">Docker</span><span class="tk-d">Images, layers, multi-stage builds, Compose and running containers in production.</span>
+<span class="tk-chips"><span>Images</span><span>Compose</span><span>Networking</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>10 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="aws.html" data-pages="aws.html" data-img="images/courses/course-2.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19Z"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19Z"/></svg></span><span class="tk-q">13 Qs</span><span class="tk-n">STEP 2</span></span>
+<span class="tk-cb"><span class="tk-h">AWS</span><span class="tk-d">Core AWS services, IAM, VPC networking, serverless and well-architected design.</span>
+<span class="tk-chips"><span>IAM</span><span>VPC</span><span>Lambda</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>13 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="gcp.html" data-pages="gcp.html" data-img="images/courses/course-3.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19Z"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19Z"/></svg></span><span class="tk-q">11 Qs</span><span class="tk-n">STEP 3</span></span>
+<span class="tk-cb"><span class="tk-h">Google Cloud</span><span class="tk-d">GKE, Cloud Run, Pub/Sub, BigQuery and IAM on Google Cloud Platform.</span>
+<span class="tk-chips"><span>GKE</span><span>Cloud Run</span><span>Pub/Sub</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>11 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COURSES</h6>
-<p class="mb-0">06 Month</p>
-</div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">DURATION</h6>
-<p class="mb-0">03 Hours</p>
-</div>
-</div>
-</li>
-<!-- <li class="list-inline-item mr-4 mb-3 mb-sm-0">
-            <div class="d-flex align-items-center">
-              <i class="ti-wallet text-primary icon-md mr-2"></i>
-              <div class="text-left">
-                <h6 class="mb-0">FEE</h6>
-                <p class="mb-0">From: $699</p>
-              </div>
-            </div>
-          </li> -->
-</ul>
-</div>
-<!-- border -->
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
+<div class="tk-sec tk-sec-q"><h2>Track questions</h2><span>4 questions across the whole track</span></div>
+<div class="tk-parts tk-trackq">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tt-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Cloud &amp; DevOps Fundamentals</h2><p>Basic • Developer — Core cloud computing models, virtualization, CI/CD automation, and cloud networking basics.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
-<h2 class="level-heading">Cloud &amp; DevOps Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">Core cloud computing models, virtualization, CI/CD automation, and cloud networking basics.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>IaaS vs PaaS vs SaaS: Key differences and shared responsibility model</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
-<div class="col-12 mb-4">
-<h3>1. IaaS vs PaaS vs SaaS: Key differences and shared responsibility model</h3>
+</div>
+<div class="t-sol-body">
 <p><strong>IaaS (Infrastructure as a Service):</strong> Cloud provider manages hardware and virtualization; customer manages OS, runtime, and app (e.g. AWS EC2, GCP GCE). <strong>PaaS (Platform as a Service):</strong> Provider manages OS and runtime; customer manages app code (e.g. Cloud Run, Elastic Beanstalk). <strong>SaaS (Software as a Service):</strong> Fully managed end-user application (e.g. Gmail, Salesforce).</p>
 </div>
-<div class="col-12 mb-4">
-<h3>2. Virtual Machines (Hypervisors) vs Containers</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Virtual Machines (Hypervisors) vs Containers</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Virtual Machines virtualize the hardware layer via a Hypervisor (Type 1 or Type 2), running a complete guest OS with separate kernel per VM. Containers share the host Linux kernel, isolating user space via namespaces and cgroups, booting in milliseconds with negligible overhead.</p>
 </div>
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
-<h2 class="level-heading">Advanced Cloud Architecture &amp; Enterprise DevOps <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">Multi-region active-active disaster recovery, FinOps cost governance, Karpenter autoscaling, and Chaos Engineering.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">High Availability • Disaster Recovery</span>
-<h3 class="text-dark font-weight-bold mb-3">1. Multi-Region Active-Active Architecture: RPO, RTO, and Data Synchronization.</h3>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tt-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced Cloud Architecture &amp; Enterprise DevOps</h2><p>Senior • Tech Lead • 2026 — Multi-region active-active disaster recovery, FinOps cost governance, Karpenter autoscaling, and Chaos Engineering.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Multi-Region Active-Active Architecture: RPO, RTO, and Data Synchronization.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Disaster Recovery</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <ul class="list-styled pl-4">
 <li><strong>RPO (Recovery Point Objective):</strong> Maximum acceptable data loss duration during an outage.</li>
 <li><strong>RTO (Recovery Time Objective):</strong> Maximum acceptable downtime duration to restore service.</li>
@@ -240,64 +249,24 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Cloud Financial Engineering • FinOps</span>
-<h3 class="text-dark font-weight-bold mb-3">2. FinOps: Cloud Cost Optimization and Unit Economics.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>FinOps: Cloud Cost Optimization and Unit Economics.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">FinOps</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>As a Tech Lead, managing cloud expenditure requires: 1) Utilizing Spot Instances / Preemptible VMs for stateless workloads; 2) Right-sizing container CPU/memory requests based on Prometheus P95 metrics; 3) Storage lifecycle policies transitioning S3/GCS to Glacier/Archive; 4) Purchasing Savings Plans for baseline continuous compute.</p>
 </div>
 </div>
 </div>
 </div>
-</section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Course</h2>
 </div>
-</div>
-<div class="row justify-content-center">
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-2.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="aws.html">AWS</a></li>
-</ul>
-<a href="aws.html">
-<h4 class="card-title">AWS</h4>
-</a>
-<p class="card-text mb-4">Amazon web service interview question are covered in this section .all interview question are here .</p>
-<a class="btn btn-primary btn-sm" href="aws.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="gcp.html">GCP</a></li>
-</ul>
-<a href="gcp.html">
-<h4 class="card-title">GCP</h4>
-</a>
-<p class="card-text mb-4"> Google Cloud Platform are covered in this section .all interview question are here</p>
-<a class="btn btn-primary btn-sm" href="gcp.html">Visit</a>
-</div>
-</div>
-</div>
-</div>
+<p class="tk-none" id="tk-none" hidden>Nothing matches that.</p>
 </div>
 </section>
-<!-- /related course -->
+<!-- /track page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -332,10 +301,10 @@
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -364,5 +333,6 @@
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script></body>
 </html>

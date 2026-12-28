@@ -41,7 +41,8 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -107,7 +108,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -135,81 +135,42 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page" id="tk" data-track="corejava">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="backend.html">Backend</a>
-<span>/</span>
-<span>Core Java Interview Guide</span>
+<div class="tk-hero" style="--g:#378ADD">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="backend.html">Backend</a><span>/</span><span aria-current="page">Core Java</span></nav>
+<span class="tk-tag">COURSE · STEP 1 OF BACKEND</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17c4 1.5 8 0 8 0M7 13c5 1.5 10 0 10 0M12 3c2 2-2 3 0 6M15 5c1.5 1.5-1.5 2.5 0 4.5"/><path d="M6 21h12"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Core Java Interview Guide<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">JVM internals, memory model, immutability, strings, and core language mechanics.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">JVM internals, memory model, immutability, strings and core language mechanics.</p>
+<div class="tk-stats">
+<div><b>6</b><span>topics</span></div>
+<div><b>155</b><span>interview questions</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tk-on">Basic Java</b><span id="tk-on-l">start with</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions and topics</span><input id="tk-filter" type="search" placeholder="Filter questions and topics…" autocomplete="off"/></label>
+<a class="tk-cont" id="tk-cont" href="basicjava.html">Start <small>Basic Java</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Core Java Interview</h2>
-</div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COURSES</h6>
-<p class="mb-0">06 Month</p>
-</div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">DURATION</h6>
-<p class="mb-0">03 Hours</p>
-</div>
-</div>
-</li>
-</ul>
-</div>
-<!-- border -->
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
-</div>
-</div>
-<!-- course details -->
-<div class="row">
-</div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Core Java Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">High-frequency JVM, memory model, and language internals questions.</p>
-</div>
+<div class="t-practice-section tk-prep" id="tk-prep">
+<div class="t-practice-header tk-sec">
+<h2>Quick prep · 5 questions</h2>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" aria-live="polite"><span id="tk-known">0 of 5 known</span><i aria-hidden="true"><b id="tk-known-bar"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. How does the Java Memory Model (Heap vs Metaspace vs Stack) work?</h4>
-<div class="t-practice-item-controls">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>How does the Java Memory Model (Heap vs Metaspace vs Stack) work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">JVM</span>
 <button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
@@ -217,10 +178,10 @@
 <p style="margin:0;line-height:1.65;">Each thread gets its own Stack (frames, local primitives, object references). Objects and class instances live on the shared Heap (Young Gen: Eden + S0/S1, Old Gen). Since Java 8, class metadata, method bytecode, and static metadata moved from PermGen to native-memory Metaspace, which auto-resizes up to OS limits unless capped via -XX:MaxMetaspaceSize.</p>
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. Why is String immutable in Java, and how does the String Pool help?</h4>
-<div class="t-practice-item-controls">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Why is String immutable in Java, and how does the String Pool help?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Strings</span>
 <button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
@@ -228,10 +189,10 @@
 <p style="margin:0;line-height:1.65;">Immutability makes String thread-safe without synchronization, enables safe caching of its hashCode for HashMap keys, prevents security tampering (e.g., DB URLs, classloading), and allows the JVM to intern literals in the String Pool to deduplicate memory.</p>
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. What is the contract between equals() and hashCode()?</h4>
-<div class="t-practice-item-controls">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>What is the contract between equals() and hashCode()?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Equality</span>
 <button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
@@ -239,10 +200,10 @@
 <p style="margin:0;line-height:1.65;">If a.equals(b) is true, a.hashCode() == b.hashCode() MUST be true. The reverse is not required (hash collisions are valid). Overriding equals() without hashCode() breaks HashMap/HashSet lookups because equal objects land in different buckets.</p>
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" style="--c:#D85A30">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. Difference between ==, equals(), and compareTo()?</h4>
-<div class="t-practice-item-controls">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Difference between ==, equals(), and compareTo()?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Compare</span>
 <button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
@@ -287,10 +248,10 @@
 </div>
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" style="--c:#A86BE0">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. How do G1GC and ZGC differ in modern Java (17/21)?</h4>
-<div class="t-practice-item-controls">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>How do G1GC and ZGC differ in modern Java (17/21)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">GC</span>
 <button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
@@ -300,123 +261,64 @@
 </div>
 </div>
 </div>
+<div class="tk-sec"><h2>Topic path</h2><span>Suggested order · tap a stop</span></div>
+<ol class="tk-path" id="tk-path" style="--n:6"><li class="tk-fill" aria-hidden="true"></li>
+<li><a class="tk-stop" href="#tk-c0" data-i="0" style="--c:#378ADD"><i>1</i><b>Basic Java</b><small>—</small></a></li>
+<li><a class="tk-stop" href="#tk-c1" data-i="1" style="--c:#7F77DD"><i>2</i><b>OOP Concepts</b><small>—</small></a></li>
+<li><a class="tk-stop" href="#tk-c2" data-i="2" style="--c:#1D9E75"><i>3</i><b>Collections</b><small>—</small></a></li>
+<li><a class="tk-stop" href="#tk-c3" data-i="3" style="--c:#D85A30"><i>4</i><b>Multithreading</b><small>—</small></a></li>
+<li><a class="tk-stop" href="#tk-c4" data-i="4" style="--c:#E24B4A"><i>5</i><b>Exception handling</b><small>—</small></a></li>
+<li><a class="tk-stop" href="#tk-c5" data-i="5" style="--c:#BA7517"><i>6</i><b>Design Patterns</b><small>—</small></a></li>
+</ol>
+<div class="tk-sec"><h2>Topics</h2><span id="tk-cnt" data-unit="topics">6 topics</span></div>
+<div class="tk-grid" id="tk-grid">
+<a class="tk-cc" id="tk-c0" href="basicjava.html" data-pages="basicjava.html" data-img="images/courses/course-9.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">TOPIC 1</span></span>
+<span class="tk-cb"><span class="tk-h">Basic Java</span><span class="tk-d">Fundamentals for freshers and experienced: types, keywords, static and final.</span>
+<span class="tk-chips"><span>Keywords</span><span>Static</span><span>Final</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="oopsconcept.html" data-pages="oopsconcept.html" data-img="images/courses/course-10.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg></span><span class="tk-q">22 Qs</span><span class="tk-n">TOPIC 2</span></span>
+<span class="tk-cb"><span class="tk-h">OOP Concepts</span><span class="tk-d">Inheritance, polymorphism, abstraction and encapsulation.</span>
+<span class="tk-chips"><span>Inheritance</span><span>Polymorphism</span><span>Abstraction</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>22 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="collection.html" data-pages="collection.html" data-img="images/courses/course-3.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="tk-q">28 Qs</span><span class="tk-n">TOPIC 3</span></span>
+<span class="tk-cb"><span class="tk-h">Collections</span><span class="tk-d">List, Set and Map internals, HashMap and ConcurrentHashMap.</span>
+<span class="tk-chips"><span>HashMap</span><span>ConcurrentHashMap</span><span>Fail-fast</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>28 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="multithreding.html" data-pages="multithreding.html" data-img="images/courses/course-6.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg></span><span class="tk-q">31 Qs</span><span class="tk-n">TOPIC 4</span></span>
+<span class="tk-cb"><span class="tk-h">Multithreading</span><span class="tk-d">Threads vs processes, synchronization, join, priorities, executors and locks.</span>
+<span class="tk-chips"><span>Executors</span><span>Locks</span><span>join()</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>31 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="exception.html" data-pages="exception.html" data-img="images/courses/course-4.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><span class="tk-q">19 Qs</span><span class="tk-n">TOPIC 5</span></span>
+<span class="tk-cb"><span class="tk-h">Exception handling</span><span class="tk-d">Checked vs unchecked, Error vs Exception, custom exceptions and try-with-resources.</span>
+<span class="tk-chips"><span>Checked</span><span>Error vs Exception</span><span>Custom</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>19 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c5" href="designp.html" data-pages="designp.html" data-img="images/courses/course-5.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span class="tk-q">18 Qs</span><span class="tk-n">TOPIC 6</span></span>
+<span class="tk-cb"><span class="tk-h">Design Patterns</span><span class="tk-d">Singleton, Factory, Builder, Strategy and Observer in Java.</span>
+<span class="tk-chips"><span>Singleton</span><span>Factory</span><span>Strategy</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>18 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<p class="tk-none" id="tk-none" hidden>Nothing matches that.</p>
 </div>
 </section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Course</h2>
-</div>
-</div>
-<div class="row justify-content-center">
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="basicjava.html">Basic Java</a></li>
-</ul>
-<a href="basicjava.html">
-<h4 class="card-title">Basic Java</h4>
-</a>
-<p class="card-text mb-4"> All basic level question for java covered in this section for any one either experienced or fresher</p>
-<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="oopsconcept.html">OOP Concept</a></li>
-</ul>
-<a href="oopsconcept.html">
-<h4 class="card-title">OOP Concept</h4>
-</a>
-<p class="card-text mb-4">All oops concept related topics inheritance,Polimorphism,Abstraction and Encapsulation</p>
-<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="multithreding.html">Multithreading</a></li>
-</ul>
-<a href="multithreding.html">
-<h4 class="card-title">Multithreading</h4>
-</a>
-<p class="card-text mb-4"> All multi-threading level questions such as thread ,process,synchronization ,join,thread priorities covered.</p>
-<a class="btn btn-primary btn-sm" href="multithreding.html">Visit</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="exception.html">Exception handling</a></li>
-</ul>
-<a href="exception.html">
-<h4 class="card-title">Exception handling</h4>
-</a>
-<p class="card-text mb-4">Exception handling ,it type ,error vs Exception </p>
-<a class="btn btn-primary btn-sm" href="exception.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="collection.html">Collection </a></li>
-</ul>
-<a href="collection.html">
-<h4 class="card-title">Collection Framework</h4>
-</a>
-<p class="card-text mb-4">All collection related topics are covered in this section</p>
-<a class="btn btn-primary btn-sm" href="collection.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-5.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="designp.html">Design Pattern</a></li>
-</ul>
-<a href="designp.html">
-<h4 class="card-title">Design Pattern</h4>
-</a>
-<p class="card-text mb-4">in this section we will cover design patterns</p>
-<a class="btn btn-primary btn-sm" href="designp.html">Visit</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- /related course -->
+<!-- /track page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -451,10 +353,10 @@
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -483,5 +385,6 @@
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script></body>
 </html>

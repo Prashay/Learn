@@ -23,7 +23,8 @@
 <!-- Main Stylesheet -->
 
 
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -89,7 +90,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -117,81 +117,58 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="numberprograms">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="programmin.html">Programs</a>
-<span>/</span>
-<span>Number &amp; Bitwise Programs</span>
+<div class="tk-hero" style="--g:#1D9E75">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="programmin.html">Programs</a><span>/</span><span aria-current="page">Number Programs</span></nav>
+<span class="tk-tag">SET 3 OF 5 · CODING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Number &amp; Bitwise Programs<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Primes, Fibonacci, bit manipulation, and mathematical interview logic.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Primes, Fibonacci, bit manipulation, and mathematical interview logic.</p>
+<div class="tk-stats">
+<div><b>12</b><span>questions</span></div>
+<div><b>4 · 3 · 5</b><span>core · advanced · quick prep</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 12</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-4 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Number Programming Interview Questions</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>12</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>4</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>3</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TRACK</h6>
-<p class="mb-0">Interview Coding</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 12 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TARGET</h6>
-<p class="mb-0">Developer • Lead 2026</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Core Number Theory &amp; Mathematical Algorithms</h2><p>Basic • Developer — Essential math, prime factorization, digit extraction, and 32-bit overflow guards.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-pulse text-success icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COMPILER</h6>
-<p class="mb-0">Interactive • Editable</p>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 1: Prime Number Verification in O(sqrt(N))</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
-</li>
-</ul>
-</div>
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
-</div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL INTERVIEW PROGRAMS</div>
-<h2 class="level-heading">Core Number Theory &amp; Mathematical Algorithms <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">Essential math, prime factorization, digit extraction, and 32-bit overflow guards.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Primality &amp; Factoring</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 1: Prime Number Verification in O(sqrt(N))</h3>
+
 <div class="answer-content">
 <p>Skips multiples of 2 and 3 and iterates only $6k pm 1$ numbers up to $sqrt{N}$.</p>
 <pre><code class="language-java">public class PrimeChecker {
@@ -216,10 +193,15 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 2: Reverse 32-bit Signed Integer with Overflow Guard (LeetCode 7)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Overflow Guard</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 2: Reverse 32-bit Signed Integer with Overflow Guard (LeetCode 7)</h3>
+
 <div class="answer-content">
 <p>Prevents 32-bit signed overflow when reversing an integer.</p>
 <pre><code class="language-java">public class ReverseInteger {
@@ -244,10 +226,15 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 3: Two Sum in O(N) using Single-Pass HashMap (LeetCode 1)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> HashMap Complement</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 3: Two Sum in O(N) using Single-Pass HashMap (LeetCode 1)</h3>
+
 <div class="answer-content">
 <p>The #1 most frequently asked interview question worldwide. Looks up complement in $O(1)$ time.</p>
 <pre><code class="language-java">import java.util.*;
@@ -275,10 +262,15 @@ public class TwoSum {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 4: Check if Number is Power of Two without Loops</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Bitwise Logic</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 4: Check if Number is Power of Two without Loops</h3>
+
 <div class="answer-content">
 <p>Uses the fundamental property that a power of two has exactly one set bit: <code>(n &gt; 0) &amp;&amp; ((n &amp; (n - 1)) == 0)</code>.</p>
 <pre><code class="language-java">public class PowerOfTwo {
@@ -296,17 +288,24 @@ public class TwoSum {
 </div>
 </div>
 </div>
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; RECENTLY ASKED (2026 EDITION)</div>
-<h2 class="level-heading">Advanced Bitwise Manipulation &amp; Algorithmic Math (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">Bit frequency masks, cycle detection in numbers, and factorial prime factor counting.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag"><i class="ti-star mr-1"></i> Bitwise Mastery</span>
-<h3 class="text-dark font-weight-bold mb-3">Advance Q1 (2026): Find Single Number where other elements appear 3 times (LeetCode 137)</h3>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced Bitwise Manipulation &amp; Algorithmic Math (2026)</h2><p>Senior • Tech Lead • 2026 — Bit frequency masks, cycle detection in numbers, and factorial prime factor counting.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Advance Q1 (2026): Find Single Number where other elements appear 3 times (LeetCode 137)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Bitwise Mastery</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="answer-content">
 <p>Tracks bit frequencies using two 32-bit registers (<code>ones</code> and <code>twos</code>) modulo 3 without additional array memory.</p>
 <pre><code class="language-java">public class SingleNumberII {
@@ -329,10 +328,14 @@ public class TwoSum {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag"><i class="ti-star mr-1"></i> Cycle Detection in Math</span>
-<h3 class="text-dark font-weight-bold mb-3">Advance Q2 (2026): Happy Number via Floyd's Tortoise &amp; Hare (LeetCode 202)</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Advance Q2 (2026): Happy Number via Floyd's Tortoise &amp; Hare (LeetCode 202)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cycle Detection in Math</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="answer-content">
 <p>Detects number cycles in $O(1)$ space without requiring a HashSet by applying fast &amp; slow pointer cycle detection.</p>
 <pre><code class="language-java">public class HappyNumber {
@@ -364,10 +367,14 @@ public class TwoSum {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag"><i class="ti-star mr-1"></i> Combinatorics &amp; Factors</span>
-<h3 class="text-dark font-weight-bold mb-3">Advance Q3 (2026): Count Trailing Zeroes in Factorial of N in O(log5(N)) (LeetCode 172)</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Advance Q3 (2026): Count Trailing Zeroes in Factorial of N in O(log5(N)) (LeetCode 172)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Combinatorics &amp; Factors</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="answer-content">
 <p>Avoids calculating the astronomically large factorial by counting the total factors of 5: $lfloor N/5 
 floor + lfloor N/25 
@@ -394,176 +401,118 @@ floor + dots$</p>
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Number &amp; Bitwise Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">Bit manipulation, math tricks, and complexity analysis.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>Number &amp; Bitwise Preparation Questions</h2><p>Bit manipulation, math tricks, and complexity analysis.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='#tq-quick .tk-qi'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. How do you check if a number is a power of 2 in O(1)?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>How do you check if a number is a power of 2 in O(1)?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">n &gt; 0 &amp;&amp; (n &amp; (n - 1)) == 0. A power of 2 has exactly one set bit, so n &amp; (n - 1) clears it to 0.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. How do you find the single non-duplicate element when all others appear twice?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>How do you find the single non-duplicate element when all others appear twice?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">XOR all elements together. Since a ^ a = 0 and a ^ 0 = a, all pairs cancel out in O(n) time and O(1) space.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. Why does Sieve of Eratosthenes run in O(n log log n)?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Why does Sieve of Eratosthenes run in O(n log log n)?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Starting from p*p for each prime p &lt;= sqrt(n) and marking multiples avoids redundant work over composite factors.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. How do you count trailing zeros in n! without computing the factorial?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>How do you count trailing zeros in n! without computing the factorial?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Count factors of 5: sum(n / 5 + n / 25 + n / 125 + ...), because factors of 2 always outnumber factors of 5.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. How do you swap two numbers without a temp variable?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>How do you swap two numbers without a temp variable?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Using XOR: a = a ^ b; b = a ^ b; a = a ^ b; (note: check a != b if operating on array indices).</p>
+
 </div>
 </div>
 </div>
 </div>
 </div>
-</section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Programming Tracks</h2>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Coding · 4</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ArrayPrograms.html" data-pages="ArrayPrograms.html" data-img="images/courses/course-3.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">SET 1</span></span>
+<span class="tk-cb"><span class="tk-h">Array Programs</span><span class="tk-d">Rotations, subarray sums, sorting and two-pointer array algorithms.</span>
+<span class="tk-chips"><span>Two pointers</span><span>Subarrays</span><span>Sorting</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="Stringprograms.html" data-pages="Stringprograms.html" data-img="images/courses/course-4.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span><span class="tk-q">19 Qs</span><span class="tk-n">SET 2</span></span>
+<span class="tk-cb"><span class="tk-h">String Programs</span><span class="tk-d">Anagrams, sliding window, palindromic substrings and compression.</span>
+<span class="tk-chips"><span>Anagrams</span><span>Sliding window</span><span>Palindromes</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>19 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="java8programs.html" data-pages="java8programs.html" data-img="images/courses/course-6.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span><span class="tk-q">12 Qs</span><span class="tk-n">SET 4</span></span>
+<span class="tk-cb"><span class="tk-h">Java 8 Streams</span><span class="tk-d">Stream API, Collectors, lambdas, groupingBy and virtual threads.</span>
+<span class="tk-chips"><span>Collectors</span><span>groupingBy</span><span>Lambdas</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>12 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="topicwiseprogram.html" data-pages="topicwiseprogram.html" data-img="images/courses/course-7.jpg" style="--c:#A86BE0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3M10.6 13.4L7.4 17.6M13.4 13.4l3.2 4.2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3M10.6 13.4L7.4 17.6M13.4 13.4l3.2 4.2"/></svg></span><span class="tk-q">10 Qs</span><span class="tk-n">SET 5</span></span>
+<span class="tk-cb"><span class="tk-h">Topicwise DSA</span><span class="tk-d">Linked lists, trees BFS/DFS, LRU cache, heaps and dynamic programming.</span>
+<span class="tk-chips"><span>Trees</span><span>LRU</span><span>DP</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>10 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
 </div>
-</div>
-<div class="row justify-content-center">
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="String Programs" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="Stringprograms.html">String</a></li>
-</ul>
-<a href="Stringprograms.html"><h4 class="card-title">String Programs</h4></a>
-<p class="card-text mb-4">Anagrams, Sliding Window, Palindromic substrings, and compression.</p>
-<a class="btn btn-primary btn-sm" href="Stringprograms.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Number Programs" class="card-img-top rounded-0" src="images/courses/course-5.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="numberprograms.html">Number</a></li>
-</ul>
-<a href="numberprograms.html"><h4 class="card-title">Number Programs</h4></a>
-<p class="card-text mb-4">Two Sum, Bit Manipulation, Primes, Reversals, and Math algorithms.</p>
-<a class="btn btn-primary btn-sm" href="numberprograms.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Java8 Programs" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="java8programs.html">Java 8</a></li>
-</ul>
-<a href="java8programs.html"><h4 class="card-title">Java 8 Streams</h4></a>
-<p class="card-text mb-4">Stream API, Collectors, Lambdas, GroupingBy, and Virtual Threads.</p>
-<a class="btn btn-primary btn-sm" href="java8programs.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Topicwise Programs" class="card-img-top rounded-0" src="images/courses/course-7.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="topicwiseprogram.html">DSA</a></li>
-</ul>
-<a href="topicwiseprogram.html"><h4 class="card-title">Topicwise Programs</h4></a>
-<p class="card-text mb-4">LinkedList, Trees BFS/DFS, LRU Cache, Heap, and Dynamic Programming.</p>
-<a class="btn btn-primary btn-sm" href="topicwiseprogram.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Spring Boot" class="card-img-top rounded-0" src="images/courses/course-2.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="springboot.html">SpringBoot</a></li>
-</ul>
-<a href="springboot.html"><h4 class="card-title">Spring Boot Coding</h4></a>
-<p class="card-text mb-4">Custom Validators, Global Exception Handlers, Rate Limiters, REST.</p>
-<a class="btn btn-primary btn-sm" href="springboot.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Array Programs" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="ArrayPrograms.html">Array</a></li>
-</ul>
-<a href="ArrayPrograms.html"><h4 class="card-title">Array Programs</h4></a>
-<p class="card-text mb-4">Rotations, Subarray Sums, Sorting, and Two-pointer array algorithms.</p>
-<a class="btn btn-primary btn-sm" href="ArrayPrograms.html">Practice</a>
-</div>
-</div>
-</div>
-</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="Stringprograms.html" style="--c:#7F77DD"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous set</small><b>String Programs</b></span></a>
+<a class="tk-nx tk-nx-r" href="java8programs.html" style="--c:#D85A30"><span><small>Next set · 12 Qs</small><b>Java 8 Streams</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -598,10 +547,10 @@ floor + dots$</p>
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -620,5 +569,7 @@ floor + dots$</p>
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

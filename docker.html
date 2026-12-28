@@ -23,7 +23,8 @@
 <!-- Main Stylesheet -->
 
 
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -89,7 +90,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -117,74 +117,66 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="docker">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="cloud.html">Cloud</a>
-<span>/</span>
-<span>Docker &amp; Containers</span>
+<div class="tk-hero" style="--g:#BA7517">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="backend.html">Backend</a><span>/</span><span aria-current="page">Docker</span></nav>
+<span class="tk-tag">COURSE · STEP 7 OF BACKEND</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Docker &amp; Containers<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Images, multi-stage Dockerfiles, networking, volumes, and Docker Compose.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Images, multi-stage Dockerfiles, networking, volumes, and Docker Compose.</p>
+<div class="tk-stats">
+<div><b>10</b><span>questions</span></div>
+<div><b>3 · 2 · 5</b><span>core · advanced · quick prep</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 10</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Docker &amp; Containers</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>10</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>3</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>2</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TRACK</h6>
-<p class="mb-0">Interview Prep</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 10 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TARGET</h6>
-<p class="mb-0">2026 Developer • Lead</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Docker Fundamentals</h2><p>Basic • Developer — Images vs containers, Dockerfile RUN/CMD/ENTRYPOINT, volumes, and networking.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-</ul>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Docker Images vs Containers</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
 </div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
-<h2 class="level-heading">Docker Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">Images vs containers, Dockerfile RUN/CMD/ENTRYPOINT, volumes, and networking.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
-<h3>1. Docker Images vs Containers</h3>
+<div class="t-sol-body">
 <p>A <strong>Docker Image</strong> is a read-only, immutable template with layers representing application code, libraries, and runtime dependencies. A <strong>Container</strong> is an isolated, runnable runtime instance of an image with a thin read-write layer added on top.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>2. Dockerfile Instructions: RUN vs CMD vs ENTRYPOINT</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Dockerfile Instructions: RUN vs CMD vs ENTRYPOINT</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="poly">
 <table>
 <thead><tr><th>Instruction</th><th>When Executed</th><th>Primary Purpose</th></tr></thead>
@@ -196,21 +188,35 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>3. Docker Volumes vs Bind Mounts</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Docker Volumes vs Bind Mounts</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><strong>Volumes</strong> are managed by Docker in a dedicated host directory (<code>/var/lib/docker/volumes/</code>), isolated from host OS specifics. <strong>Bind Mounts</strong> map an exact host directory into the container, exposing file permissions directly.</p>
 </div>
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
-<h2 class="level-heading">Advanced Container Internals &amp; Security (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">Linux kernel namespaces, cgroups v2, distroless images, multi-stage builds, and rootless execution.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Linux Internals • Kernel</span>
-<h3 class="text-dark font-weight-bold mb-3">1. Container Isolation Internals: Linux Namespaces vs Control Groups (cgroups v2).</h3>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced Container Internals &amp; Security (2026)</h2><p>Senior • Tech Lead • 2026 — Linux kernel namespaces, cgroups v2, distroless images, multi-stage builds, and rootless execution.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Container Isolation Internals: Linux Namespaces vs Control Groups (cgroups v2).</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Kernel</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Containers are NOT virtual machines. A container is a standard Linux process isolated using two Linux kernel features:</p>
 <ul class="list-styled pl-4">
 <li><strong>Namespaces (What a container can see):</strong> <code>pid</code> (process tree), <code>net</code> (network interfaces/routing), <code>mnt</code> (filesystem mounts), <code>ipc</code>, <code>uts</code> (hostname), and <code>user</code> (UID/GID mapping).</li>
@@ -218,10 +224,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Security • Image Optimization</span>
-<h3 class="text-dark font-weight-bold mb-3">2. Multi-Stage Builds, Distroless Images, and Rootless Docker.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Multi-Stage Builds, Distroless Images, and Rootless Docker.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Image Optimization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <ul class="list-styled pl-4">
 <li><strong>Multi-Stage Builds:</strong> Uses a heavy build stage with Maven/JDK to compile code, and copies only the output JAR into a minimal runtime image, reducing image size from 800MB to 70MB.</li>
 <li><strong>Distroless Images:</strong> Contains <em>only your application and runtime dependencies</em>—no package managers (apt, apk), no shells (bash, sh). Prevents attackers from spawning interactive shells upon remote code execution (RCE).</li>
@@ -230,122 +240,139 @@
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Docker &amp; Containers Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">Image optimization, networking, security, and runtime.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>Docker &amp; Containers Preparation Questions</h2><p>Image optimization, networking, security, and runtime.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='#tq-quick .tk-qi'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. Why use Multi-Stage Docker builds?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Why use Multi-Stage Docker builds?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Multi-stage builds use a heavy SDK image (e.g., Maven + JDK) to compile the artifact, then COPY only the final JAR/binary into a minimal distroless or Alpine JRE runtime image—shrinking image size and attack surface.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. CMD vs ENTRYPOINT?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>CMD vs ENTRYPOINT?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">ENTRYPOINT defines the fixed executable of the container, while CMD provides default arguments that can be overridden at `docker run` time.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. COPY vs ADD in a Dockerfile?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>COPY vs ADD in a Dockerfile?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Prefer COPY for straightforward local file copying. ADD has extra magic (auto-extracting tarballs and fetching remote URLs) that makes builds less predictable.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. How do Docker Bridge, Host, and Overlay networks differ?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>How do Docker Bridge, Host, and Overlay networks differ?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Bridge (default) isolates containers on a virtual network with port mapping. Host shares the host's network stack directly. Overlay spans multiple Docker daemons (Swarm/orchestrators).</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. Container security best practices?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Container security best practices?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Run as a non-root USER, pin base image digests, use minimal distroless images, scan images for CVEs, and pass secrets at runtime rather than baking them into ENV/layers.</p>
+
 </div>
 </div>
 </div>
 </div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Backend · 7</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="corejava.html" data-pages="corejava.html basicjava.html oopsconcept.html collection.html multithreding.html exception.html designp.html" data-img="images/courses/course-9.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17c4 1.5 8 0 8 0M7 13c5 1.5 10 0 10 0M12 3c2 2-2 3 0 6M15 5c1.5 1.5-1.5 2.5 0 4.5"/><path d="M6 21h12"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17c4 1.5 8 0 8 0M7 13c5 1.5 10 0 10 0M12 3c2 2-2 3 0 6M15 5c1.5 1.5-1.5 2.5 0 4.5"/><path d="M6 21h12"/></svg></span><span class="tk-q">155 Qs</span><span class="tk-n">STEP 1</span></span>
+<span class="tk-cb"><span class="tk-h">Core Java</span><span class="tk-d">OOP, Collections, Multithreading and Exception handling, with JVM and memory basics.</span>
+<span class="tk-chips"><span>OOP</span><span>Collections</span><span>Multithreading</span><span>Exceptions</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>155 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="java8theory.html" data-pages="java8theory.html" data-img="images/courses/course-10.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h3l9 16"/><path d="M12 11L6 20"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h3l9 16"/><path d="M12 11L6 20"/></svg></span><span class="tk-q">25 Qs</span><span class="tk-n">STEP 2</span></span>
+<span class="tk-cb"><span class="tk-h">Java 8</span><span class="tk-d">Lambdas, Streams, Optional, functional interfaces and the other Java 8 features.</span>
+<span class="tk-chips"><span>Streams</span><span>Optional</span><span>Lambdas</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>25 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="springboot.html" data-pages="springboot.html" data-img="images/courses/course-6.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></span><span class="tk-q">37 Qs</span><span class="tk-n">STEP 3</span></span>
+<span class="tk-cb"><span class="tk-h">Spring Boot</span><span class="tk-d">Auto-configuration, Security, JPA and REST structure, with database connection programs.</span>
+<span class="tk-chips"><span>Auto-config</span><span>Security</span><span>JPA</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>37 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="hibernate.html" data-pages="hibernate.html" data-img="images/courses/course-4.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span><span class="tk-q">24 Qs</span><span class="tk-n">STEP 4</span></span>
+<span class="tk-cb"><span class="tk-h">Hibernate</span><span class="tk-d">Entity lifecycle, caching, fetching strategies and the N+1 problem.</span>
+<span class="tk-chips"><span>Caching</span><span>Lazy vs eager</span><span>N+1</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>24 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="microservice.html" data-pages="microservice.html" data-img="images/courses/course-3.jpg" style="--c:#A86BE0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg></span><span class="tk-q">21 Qs</span><span class="tk-n">STEP 5</span></span>
+<span class="tk-cb"><span class="tk-h">Microservices</span><span class="tk-d">Sagas, circuit breakers, API gateway, service discovery and resilience patterns.</span>
+<span class="tk-chips"><span>Saga</span><span>Circuit breaker</span><span>Gateway</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>21 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c5" href="kafka.html" data-pages="kafka.html" data-img="images/courses/course-7.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span><span class="tk-q">9 Qs</span><span class="tk-n">STEP 6</span></span>
+<span class="tk-cb"><span class="tk-h">Apache Kafka</span><span class="tk-d">Partitions, consumer groups, ordering, retries and DLQs, exactly-once delivery.</span>
+<span class="tk-chips"><span>Partitions</span><span>Consumer groups</span><span>DLQ</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>9 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c6" href="junit.html" data-pages="junit.html" data-img="images/courses/course-8.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="tk-q">8 Qs</span><span class="tk-n">STEP 8</span></span>
+<span class="tk-cb"><span class="tk-h">JUnit &amp; Mockito</span><span class="tk-d">JUnit 5, Mockito, test slices and writing reliable tests for Spring services.</span>
+<span class="tk-chips"><span>JUnit 5</span><span>Mockito</span><span>Test slices</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>8 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="kafka.html" style="--c:#E24B4A"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>Apache Kafka</b></span></a>
+<a class="tk-nx tk-nx-r" href="junit.html" style="--c:#1D9E75"><span><small>Next course · 8 Qs</small><b>JUnit &amp; Mockito</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Tracks</h2>
-</div>
-</div>
-<div class="row justify-content-center">
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="AWS" class="card-img-top rounded-0" src="images/courses/course-2.jpg"/>
-<div class="card-body">
-<h4 class="card-title">AWS Cloud</h4>
-<p class="card-text mb-4">IAM, EKS, DynamoDB, Lambda, VPC, and multi-region resilience.</p>
-<a class="btn btn-primary btn-sm" href="aws.html">Visit Track</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="GCP" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
-<div class="card-body">
-<h4 class="card-title">Google Cloud (GCP)</h4>
-<p class="card-text mb-4">GKE Autopilot, Cloud Run, BigQuery, Pub/Sub, and Spanner.</p>
-<a class="btn btn-primary btn-sm" href="gcp.html">Visit Track</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Docker" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
-<div class="card-body">
-<h4 class="card-title">Docker &amp; Containers</h4>
-<p class="card-text mb-4">Linux namespaces, cgroups v2, multi-stage builds, and security.</p>
-<a class="btn btn-primary btn-sm" href="docker.html">Visit Track</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -380,10 +407,10 @@
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -402,5 +429,7 @@
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

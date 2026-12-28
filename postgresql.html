@@ -23,7 +23,8 @@
 <!-- Main Stylesheet -->
 
 
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -89,7 +90,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -117,91 +117,97 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="postgresql">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="database.html">Database</a>
-<span>/</span>
-<span>PostgreSQL</span>
+<div class="tk-hero" style="--g:#7F77DD">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="database.html">Database</a><span>/</span><span aria-current="page">PostgreSQL</span></nav>
+<span class="tk-tag">COURSE 2 OF 5 · DATABASE</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">PostgreSQL<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">MVCC, B-Tree &amp; GIN indexes, vacuuming, partitioning, and JSONB.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">MVCC, B-Tree &amp; GIN indexes, vacuuming, partitioning, and JSONB.</p>
+<div class="tk-stats">
+<div><b>11</b><span>questions</span></div>
+<div><b>3 · 3 · 5</b><span>core · advanced · quick prep</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 11</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>PostgreSQL</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>11</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>3</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>3</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TRACK</h6>
-<p class="mb-0">Interview Prep</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 11 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TARGET</h6>
-<p class="mb-0">2026 Developer • Lead</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>PostgreSQL Fundamentals</h2><p>Basic • Developer — Object-relational features, JSONB vs JSON, Views, and Foreign Keys.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-</ul>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Why is PostgreSQL the premier relational database for modern architectures?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
 </div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
-<h2 class="level-heading">PostgreSQL Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">Object-relational features, JSONB vs JSON, Views, and Foreign Keys.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
-<h3>1. Why is PostgreSQL the premier relational database for modern architectures?</h3>
+<div class="t-sol-body">
 <p>PostgreSQL is an open-source object-relational database renowned for strict SQL standards compliance, rich extensibility, rock-solid ACID guarantees, native JSONB support, and an ecosystem of powerful extensions (e.g. PostGIS, pgvector for AI embeddings, TimescaleDB).</p>
 </div>
-<div class="col-12 mb-4">
-<h3>2. Native JSONB vs JSON in PostgreSQL</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Native JSONB vs JSON in PostgreSQL</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><code>JSON</code> stores exact text (preserves whitespace and duplicate keys), requiring re-parsing on every query. <strong><code>JSONB</code></strong> decomposes JSON into a binary decomposed format: slightly slower on insert, but <strong>dramatically faster on reads and supports GIN indexing</strong> for fast sub-property search.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>3. Views vs Materialized Views</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Views vs Materialized Views</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>A standard <code>VIEW</code> is a stored query executed dynamically on every call. A <code>MATERIALIZED VIEW</code> persists the query results physically on disk, offering instant reads for complex aggregations. Refreshed via <code>REFRESH MATERIALIZED VIEW CONCURRENTLY</code>.</p>
 </div>
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
-<h2 class="level-heading">Advanced PostgreSQL Architecture (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">MVCC dead tuples, index taxonomy (GIN, BRIN, pgvector), and connection pool scaling with PgBouncer.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Storage Internals • MVCC</span>
-<h3 class="text-dark font-weight-bold mb-3">1. PostgreSQL MVCC, Dead Tuples, and Autovacuum Tuning.</h3>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced PostgreSQL Architecture (2026)</h2><p>Senior • Tech Lead • 2026 — MVCC dead tuples, index taxonomy (GIN, BRIN, pgvector), and connection pool scaling with PgBouncer.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>PostgreSQL MVCC, Dead Tuples, and Autovacuum Tuning.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">MVCC</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>In PostgreSQL, when a row is updated, it does NOT overwrite the old row in place. It marks the old row as a <strong>dead tuple</strong> (using <code>xmin</code> / <code>xmax</code> transaction IDs) and inserts a new row version:</p>
 <ul class="list-styled pl-4">
 <li><strong>VACUUM:</strong> Reclaims disk space occupied by dead tuples so future inserts can reuse those pages.</li>
@@ -210,10 +216,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Specialized Indexes • Search &amp; AI</span>
-<h3 class="text-dark font-weight-bold mb-3">2. Index Types: B-Tree vs GIN vs GiST vs BRIN vs pgvector HNSW.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Index Types: B-Tree vs GIN vs GiST vs BRIN vs pgvector HNSW.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Search &amp; AI</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="poly">
 <table>
 <thead><tr><th>Index Type</th><th>Internal Structure</th><th>Ideal Use Case</th></tr></thead>
@@ -227,140 +237,130 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Connection Pooling • Scaling</span>
-<h3 class="text-dark font-weight-bold mb-3">3. Scaling Connection Limits: Why PostgreSQL requires PgBouncer.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Scaling Connection Limits: Why PostgreSQL requires PgBouncer.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Scaling</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>PostgreSQL allocates a dedicated OS process (forking ~5MB to 10MB memory) per connected client. Exceeding 300-500 connections degrades performance due to CPU process context switching and lock contention. <strong>PgBouncer</strong> acts as a lightweight connection proxy in transaction pooling mode, enabling 10,000 application threads to share 50 backend PostgreSQL connections.</p>
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">PostgreSQL Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">MVCC, indexing strategies, vacuuming, and query plans.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>PostgreSQL Preparation Questions</h2><p>MVCC, indexing strategies, vacuuming, and query plans.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='#tq-quick .tk-qi'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. How does PostgreSQL MVCC (Multi-Version Concurrency Control) work?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>How does PostgreSQL MVCC (Multi-Version Concurrency Control) work?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Readers never block writers and writers never block readers. Updates/deletes create new tuple versions marked with transaction IDs (xmin/xmax) rather than overwriting in place.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. Why is VACUUM / Autovacuum critical in PostgreSQL?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Why is VACUUM / Autovacuum critical in PostgreSQL?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Because MVCC leaves dead tuples behind, VACUUM reclaims dead space for reuse and prevents Transaction ID (XID) wraparound.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. B-Tree vs GIN vs BRIN indexes?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>B-Tree vs GIN vs BRIN indexes?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">B-Tree (default) is best for equality/range queries. GIN indexes composite values like JSONB, arrays, and full-text search. BRIN is tiny and ideal for huge append-only time-series tables.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. How do you diagnose a slow query in PostgreSQL?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>How do you diagnose a slow query in PostgreSQL?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Run EXPLAIN (ANALYZE, BUFFERS) to inspect actual vs estimated rows, sequential scans vs index scans, join strategies (Nested Loop, Hash Join, Merge Join), and buffer hits.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. What is a Covering Index (INCLUDE)?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>What is a Covering Index (INCLUDE)?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Adding non-key columns via INCLUDE (col) lets PostgreSQL satisfy queries via Index-Only Scans without fetching the heap table.</p>
+
 </div>
 </div>
 </div>
 </div>
 </div>
-</section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Tracks</h2>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Databases · 4</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="sql.html" data-pages="sql.html" data-img="images/courses/course-2.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><span class="tk-q">12 Qs</span><span class="tk-n">STEP 1</span></span>
+<span class="tk-cb"><span class="tk-h">SQL</span><span class="tk-d">Queries, joins, window functions, indexing and reading EXPLAIN plans.</span>
+<span class="tk-chips"><span>Joins</span><span>Window functions</span><span>Indexes</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>12 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="mongodb.html" data-pages="mongodb.html" data-img="images/courses/course-3.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c4 4 4 14 0 20-4-6-4-16 0-20Z"/><path d="M12 8v14"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c4 4 4 14 0 20-4-6-4-16 0-20Z"/><path d="M12 8v14"/></svg></span><span class="tk-q">11 Qs</span><span class="tk-n">STEP 3</span></span>
+<span class="tk-cb"><span class="tk-h">MongoDB</span><span class="tk-d">Replica sets, sharding, WiredTiger and the aggregation pipeline.</span>
+<span class="tk-chips"><span>Sharding</span><span>Replica sets</span><span>Aggregation</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>11 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="elasticsearch.html" data-pages="elasticsearch.html" data-img="images/courses/course-6.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span class="tk-q">11 Qs</span><span class="tk-n">STEP 4</span></span>
+<span class="tk-cb"><span class="tk-h">Elasticsearch</span><span class="tk-d">Inverted index, Lucene segments, ILM and deep pagination with search_after.</span>
+<span class="tk-chips"><span>Inverted index</span><span>Lucene</span><span>ILM</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>11 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="sqlqueries.html" data-pages="sqlqueries.html" data-img="images/courses/course-8.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><span class="tk-q">56 Qs</span><span class="tk-n">STEP 5</span></span>
+<span class="tk-cb"><span class="tk-h">SQL Queries</span><span class="tk-d">56 level-wise SQL queries, from basics to round-2 and real-world scenarios.</span>
+<span class="tk-chips"><span>Basics</span><span>Round 2</span><span>Scenarios</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>56 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
 </div>
-</div>
-<div class="row justify-content-center">
-<div class="col-lg-3 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="SQL" class="card-img-top rounded-0" src="images/courses/course-2.jpg"/>
-<div class="card-body">
-<h4 class="card-title">SQL</h4>
-<p class="card-text mb-4">Queries, Window Functions, Indexing, and EXPLAIN plans.</p>
-<a class="btn btn-primary btn-sm" href="sql.html">Visit Track</a>
-</div>
-</div>
-</div>
-<div class="col-lg-3 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="PostgreSQL" class="card-img-top rounded-0" src="images/courses/course-5.jpg"/>
-<div class="card-body">
-<h4 class="card-title">PostgreSQL</h4>
-<p class="card-text mb-4">MVCC, Vacuum, JSONB, GIN/BRIN indexes, and PgBouncer.</p>
-<a class="btn btn-primary btn-sm" href="postgresql.html">Visit Track</a>
-</div>
-</div>
-</div>
-<div class="col-lg-3 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="MongoDB" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
-<div class="card-body">
-<h4 class="card-title">MongoDB</h4>
-<p class="card-text mb-4">Replica sets, Sharding, WiredTiger, and Aggregations.</p>
-<a class="btn btn-primary btn-sm" href="mongodb.html">Visit Track</a>
-</div>
-</div>
-</div>
-<div class="col-lg-3 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Elasticsearch" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
-<div class="card-body">
-<h4 class="card-title">Elasticsearch</h4>
-<p class="card-text mb-4">Inverted index, Lucene segments, ILM, and search_after.</p>
-<a class="btn btn-primary btn-sm" href="elasticsearch.html">Visit Track</a>
-</div>
-</div>
-</div>
-</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="sql.html" style="--c:#378ADD"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>SQL</b></span></a>
+<a class="tk-nx tk-nx-r" href="mongodb.html" style="--c:#1D9E75"><span><small>Next course · 11 Qs</small><b>MongoDB</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -395,10 +395,10 @@
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -417,5 +417,7 @@
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

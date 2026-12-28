@@ -23,7 +23,8 @@
 <!-- Main Stylesheet -->
 
 
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -89,7 +90,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -117,77 +117,69 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="sql">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="database.html">Database</a>
-<span>/</span>
-<span>SQL Mastery</span>
+<div class="tk-hero" style="--g:#378ADD">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="database.html">Database</a><span>/</span><span aria-current="page">SQL</span></nav>
+<span class="tk-tag">COURSE 1 OF 5 · DATABASE</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">SQL Mastery<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Joins, window functions, CTEs, normalization, and query optimization.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Joins, window functions, CTEs, normalization, and query optimization.</p>
+<div class="tk-stats">
+<div><b>12</b><span>questions</span></div>
+<div><b>4 · 3 · 5</b><span>core · advanced · quick prep</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 12</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>SQL</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>12</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>4</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>3</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TRACK</h6>
-<p class="mb-0">Interview Prep</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 12 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TARGET</h6>
-<p class="mb-0">2026 Developer • Lead</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>SQL Fundamentals</h2><p>Basic • Developer — DDL vs DML, JOIN types, WHERE vs HAVING, and Window Functions.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-</ul>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>DDL vs DML vs DQL vs DCL vs TCL commands</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
 </div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
-<h2 class="level-heading">SQL Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">DDL vs DML, JOIN types, WHERE vs HAVING, and Window Functions.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
-<h3>1. DDL vs DML vs DQL vs DCL vs TCL commands</h3>
+<div class="t-sol-body">
 <p><strong>DDL (Data Definition):</strong> <code>CREATE, ALTER, DROP, TRUNCATE</code>.<br/>
 <strong>DML (Data Manipulation):</strong> <code>INSERT, UPDATE, DELETE</code>.<br/>
 <strong>DQL (Data Query):</strong> <code>SELECT</code>.<br/>
 <strong>TCL (Transaction Control):</strong> <code>COMMIT, ROLLBACK, SAVEPOINT</code>.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>2. Difference between WHERE and HAVING clause</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Difference between WHERE and HAVING clause</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table has-aspect-col">
 <thead>
@@ -222,12 +214,24 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>3. SQL JOIN Types: INNER vs LEFT vs RIGHT vs FULL OUTER</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>SQL JOIN Types: INNER vs LEFT vs RIGHT vs FULL OUTER</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>INNER JOIN returns records with matching keys in both tables. LEFT JOIN returns all records from left table and matched records from right table. FULL OUTER JOIN returns all rows when there is a match in either table.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>4. Window Functions: ROW_NUMBER() vs RANK() vs DENSE_RANK()</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Window Functions: ROW_NUMBER() vs RANK() vs DENSE_RANK()</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="poly">
 <table>
 <thead><tr><th>Function</th><th>Behavior on Duplicate Values</th><th>Sequence Example</th></tr></thead>
@@ -239,17 +243,25 @@
 </table>
 </div>
 </div>
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
-<h2 class="level-heading">Advanced SQL &amp; Query Optimization (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">EXPLAIN execution plans, composite indexes, CTEs, and deadlock resolution.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Performance • Query Plans</span>
-<h3 class="text-dark font-weight-bold mb-3">1. Reading EXPLAIN and EXPLAIN ANALYZE: Sequential Scan vs Index Scan vs Bitmap Scan.</h3>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced SQL &amp; Query Optimization (2026)</h2><p>Senior • Tech Lead • 2026 — EXPLAIN execution plans, composite indexes, CTEs, and deadlock resolution.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Reading EXPLAIN and EXPLAIN ANALYZE: Sequential Scan vs Index Scan vs Bitmap Scan.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Query Plans</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <ul class="list-styled pl-4">
 <li><strong>Seq Scan (Table Scan):</strong> Reads every database block sequentially on disk. Acceptable for small tables or when fetching &gt;30% of rows.</li>
 <li><strong>Index Scan:</strong> Traverses the B-Tree index to find row pointers (TIDs) and fetches heap pages individually. Fast for high-selectivity queries (&lt;5% rows).</li>
@@ -257,10 +269,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Indexing • Leftmost Prefix Rule</span>
-<h3 class="text-dark font-weight-bold mb-3">2. Composite Indexing and the Leftmost Prefix Rule.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Composite Indexing and the Leftmost Prefix Rule.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Leftmost Prefix Rule</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>When creating a composite index on <code>(tenant_id, status, created_at)</code>, the database can use the index for queries filtering on:</p>
 <ul class="list-styled pl-4">
 <li><code>tenant_id</code> (Yes)</li>
@@ -270,10 +286,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Recursion • CTE</span>
-<h3 class="text-dark font-weight-bold mb-3">3. Recursive Common Table Expressions (WITH RECURSIVE) for Hierarchies.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Recursive Common Table Expressions (WITH RECURSIVE) for Hierarchies.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">CTE</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Querying organizational hierarchies (employee managers) or graph relationships without multiple nested self-joins:</p>
 <pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 12px; font-size: 13px; overflow: auto;">WITH RECURSIVE OrgChart AS (
     SELECT emp_id, manager_id, 1 as level FROM employees WHERE manager_id IS NULL
@@ -285,132 +305,118 @@ SELECT * FROM OrgChart ORDER BY level;</pre>
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">SQL Mastery Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">Window functions, joins, CTEs, and isolation levels.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>SQL Mastery Preparation Questions</h2><p>Window functions, joins, CTEs, and isolation levels.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='#tq-quick .tk-qi'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. ROW_NUMBER() vs RANK() vs DENSE_RANK()?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>ROW_NUMBER() vs RANK() vs DENSE_RANK()?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">For ties (100, 100, 90): ROW_NUMBER gives 1, 2, 3; RANK gives 1, 1, 3 (skips 2); DENSE_RANK gives 1, 1, 2 (no gaps).</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. WHERE vs HAVING?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>WHERE vs HAVING?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">WHERE filters individual rows BEFORE GROUP BY aggregation. HAVING filters aggregated groups AFTER GROUP BY.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. Explain the 4 SQL Transaction Isolation Levels.</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Explain the 4 SQL Transaction Isolation Levels.</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Read Uncommitted (dirty reads allowed), Read Committed (no dirty reads; non-repeatable &amp; phantom reads possible), Repeatable Read (locks read rows; phantoms possible in some DBs), Serializable (strictest, prevents all anomalies).</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. CTE (WITH) vs Subquery vs Temp Table?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>CTE (WITH) vs Subquery vs Temp Table?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">CTEs improve readability and support recursion. Subqueries are inline. Temp tables materialize intermediate results and can be indexed for heavy multi-step analytics.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. UNION vs UNION ALL?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>UNION vs UNION ALL?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">UNION deduplicates rows (requires sorting/hashing, slower). UNION ALL keeps all rows including duplicates and is significantly faster.</p>
+
 </div>
 </div>
 </div>
 </div>
 </div>
-</section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Tracks</h2>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Databases · 4</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="postgresql.html" data-pages="postgresql.html" data-img="images/courses/course-5.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="tk-q">11 Qs</span><span class="tk-n">STEP 2</span></span>
+<span class="tk-cb"><span class="tk-h">PostgreSQL</span><span class="tk-d">MVCC, vacuum, JSONB, GIN/BRIN indexes and connection pooling with PgBouncer.</span>
+<span class="tk-chips"><span>MVCC</span><span>JSONB</span><span>PgBouncer</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>11 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="mongodb.html" data-pages="mongodb.html" data-img="images/courses/course-3.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c4 4 4 14 0 20-4-6-4-16 0-20Z"/><path d="M12 8v14"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c4 4 4 14 0 20-4-6-4-16 0-20Z"/><path d="M12 8v14"/></svg></span><span class="tk-q">11 Qs</span><span class="tk-n">STEP 3</span></span>
+<span class="tk-cb"><span class="tk-h">MongoDB</span><span class="tk-d">Replica sets, sharding, WiredTiger and the aggregation pipeline.</span>
+<span class="tk-chips"><span>Sharding</span><span>Replica sets</span><span>Aggregation</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>11 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="elasticsearch.html" data-pages="elasticsearch.html" data-img="images/courses/course-6.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span class="tk-q">11 Qs</span><span class="tk-n">STEP 4</span></span>
+<span class="tk-cb"><span class="tk-h">Elasticsearch</span><span class="tk-d">Inverted index, Lucene segments, ILM and deep pagination with search_after.</span>
+<span class="tk-chips"><span>Inverted index</span><span>Lucene</span><span>ILM</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>11 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="sqlqueries.html" data-pages="sqlqueries.html" data-img="images/courses/course-8.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><span class="tk-q">56 Qs</span><span class="tk-n">STEP 5</span></span>
+<span class="tk-cb"><span class="tk-h">SQL Queries</span><span class="tk-d">56 level-wise SQL queries, from basics to round-2 and real-world scenarios.</span>
+<span class="tk-chips"><span>Basics</span><span>Round 2</span><span>Scenarios</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>56 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
 </div>
-</div>
-<div class="row justify-content-center">
-<div class="col-lg-3 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="SQL" class="card-img-top rounded-0" src="images/courses/course-2.jpg"/>
-<div class="card-body">
-<h4 class="card-title">SQL</h4>
-<p class="card-text mb-4">Queries, Window Functions, Indexing, and EXPLAIN plans.</p>
-<a class="btn btn-primary btn-sm" href="sql.html">Visit Track</a>
-</div>
-</div>
-</div>
-<div class="col-lg-3 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="PostgreSQL" class="card-img-top rounded-0" src="images/courses/course-5.jpg"/>
-<div class="card-body">
-<h4 class="card-title">PostgreSQL</h4>
-<p class="card-text mb-4">MVCC, Vacuum, JSONB, GIN/BRIN indexes, and PgBouncer.</p>
-<a class="btn btn-primary btn-sm" href="postgresql.html">Visit Track</a>
-</div>
-</div>
-</div>
-<div class="col-lg-3 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="MongoDB" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
-<div class="card-body">
-<h4 class="card-title">MongoDB</h4>
-<p class="card-text mb-4">Replica sets, Sharding, WiredTiger, and Aggregations.</p>
-<a class="btn btn-primary btn-sm" href="mongodb.html">Visit Track</a>
-</div>
-</div>
-</div>
-<div class="col-lg-3 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Elasticsearch" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
-<div class="card-body">
-<h4 class="card-title">Elasticsearch</h4>
-<p class="card-text mb-4">Inverted index, Lucene segments, ILM, and search_after.</p>
-<a class="btn btn-primary btn-sm" href="elasticsearch.html">Visit Track</a>
-</div>
-</div>
-</div>
-</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="database.html" style="--c:#378ADD"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Back to</small><b>Databases</b></span></a>
+<a class="tk-nx tk-nx-r" href="postgresql.html" style="--c:#7F77DD"><span><small>Next course · 11 Qs</small><b>PostgreSQL</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -445,10 +451,10 @@ SELECT * FROM OrgChart ORDER BY level;</pre>
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -467,5 +473,7 @@ SELECT * FROM OrgChart ORDER BY level;</pre>
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

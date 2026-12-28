@@ -40,7 +40,8 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -106,7 +107,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -134,62 +134,46 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="sqlqueries">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="programmin.html">Programs</a>
-<span>/</span>
-<span>SQL Interview Queries</span>
+<div class="tk-hero" style="--g:#E24B4A">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="database.html">Database</a><span>/</span><span aria-current="page">SQL Queries</span></nav>
+<span class="tk-tag">COURSE 5 OF 5 · DATABASE</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">SQL Interview Queries<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">56 level-wise SQL interview queries (Basics → Round-2 → Real-World Scenarios) — classic JOINs, subqueries &amp; GROUP BY, each runnable separately.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter SQL queries (e.g. JOIN, Subquery, Self Join, Duplicate, Pivot, NOT EXISTS)..." type="search"/>
+<p class="tk-sub">56 level-wise SQL interview queries (Basics → Round-2 → Real-World Scenarios) — classic JOINs, subqueries &amp; GROUP BY, each runnable separately.</p>
+<div class="tk-stats">
+<div><b>56</b><span>questions</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 56</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-4 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>SQL Interview Queries</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>56</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-5 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">QUERIES</h6>
-<p class="mb-0">56 SQL Problems</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 56 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Questions</h2></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">FORMAT</h6>
-<p class="mb-0">Code Only</p>
-</div>
-</div>
-</li>
-</ul>
-</div>
-<!-- border -->
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
-</div>
-</div>
-<!-- query list -->
-<div class="row">
+<div class="t-practice-grid tk-qa">
+<div class="tk-note">
 <div class="col-12 mb-4">
 <div class="p-4 rounded" style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.28);">
 <h4 class="mb-2">Practice Schema (Levels 1–5: Queries 1–40; Level 6 Uses Sales, Orders, Logs &amp; Users Tables)</h4>
@@ -200,59 +184,100 @@
 <p class="mb-0" style="font-size:0.88rem;opacity:0.85;">Each query below is independently editable and runnable using the inline SQL runner.</p>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="d-flex flex-wrap" id="sql-level-tabs" style="gap:8px;">
-<button class="btn btn-primary btn-sm sql-level-btn" data-level="all" type="button">All Levels (56)</button>
-<button class="btn btn-outline-primary btn-sm sql-level-btn" data-level="basics" type="button">Level 1: Basics (1–7)</button>
-<button class="btn btn-outline-primary btn-sm sql-level-btn" data-level="aggregates" type="button">Level 2: Aggregates (8–12)</button>
-<button class="btn btn-outline-primary btn-sm sql-level-btn" data-level="joins" type="button">Level 3: Joins (13–18)</button>
-<button class="btn btn-outline-primary btn-sm sql-level-btn" data-level="subqueries" type="button">Level 4: Subqueries (19–24)</button>
-<button class="btn btn-outline-primary btn-sm sql-level-btn" data-level="round2" type="button">Level 5: Round-2 (25–40)</button>
-<button class="btn btn-outline-primary btn-sm sql-level-btn" data-level="scenarios" type="button">Level 6: Scenarios (41–56)</button>
 </div>
-</div>
+<div class="tk-note">
 <div class="col-12 mt-3 mb-3 sql-level-group" data-level="basics">
 <h2 class="mb-1" style="border-left:4px solid #3b82f6;padding-left:12px;">Level 1: Basics (Queries 1–7)</h2>
 <p class="mb-3" style="opacity:0.8;">Core SELECT, WHERE, IN, BETWEEN, LIKE, IS NULL, and ORDER BY / LIMIT.</p>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="basics">
-<h3>1. All Employees</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>All Employees</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT * FROM EMPLOYEE;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="basics">
-<h3>2. One Employee by ID</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>One Employee by ID</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT * FROM EMPLOYEE WHERE EMP_ID = 3;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="basics">
-<h3>3. Several IDs (IN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Several IDs (IN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT * FROM EMPLOYEE WHERE EMP_ID IN (3, 5, 7);</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="basics">
-<h3>4. Salary in a Range (BETWEEN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Salary in a Range (BETWEEN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT * FROM EMPLOYEE WHERE SALARY BETWEEN 50000 AND 80000;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="basics">
-<h3>5. Name Starts With &#x27;A&#x27; (LIKE)</h3>
-<pre><code>SELECT * FROM EMPLOYEE WHERE NAME LIKE &#x27;A%&#x27;;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="basics">
-<h3>6. No Department Assigned (IS NULL)</h3>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Name Starts With 'A' (LIKE)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
+<pre><code>SELECT * FROM EMPLOYEE WHERE NAME LIKE 'A%';</code></pre>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>No Department Assigned (IS NULL)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT * FROM EMPLOYEE WHERE DEPT_ID IS NULL;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="basics">
-<h3>7. Top 5 Salaries (ORDER BY + LIMIT / FETCH FIRST)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>Top 5 Salaries (ORDER BY + LIMIT / FETCH FIRST)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT * FROM EMPLOYEE
 ORDER BY SALARY DESC
 FETCH FIRST 5 ROWS ONLY; -- Oracle 12c+ / Postgres
 -- MySQL / Postgres / SQLite:
 -- SELECT * FROM EMPLOYEE ORDER BY SALARY DESC LIMIT 5;</code></pre>
 </div>
+</div>
+<div class="tk-note">
 <div class="col-12 mt-3 mb-3 sql-level-group" data-level="aggregates">
 <h2 class="mb-1" style="border-left:4px solid #3b82f6;padding-left:12px;">Level 2: Aggregates &amp; GROUP BY (Queries 8–12)</h2>
 <p class="mb-3" style="opacity:0.8;">COUNT, SUM, AVG, MAX, MIN, GROUP BY, HAVING, and finding duplicates.</p>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="aggregates">
-<h3>8. Total, Average, Max, Min Salary</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>Total, Average, Max, Min Salary</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT COUNT(*) AS TOTAL_EMP,
        SUM(SALARY) AS TOTAL_SAL,
        AVG(SALARY) AS AVG_SAL,
@@ -260,95 +285,177 @@ FETCH FIRST 5 ROWS ONLY; -- Oracle 12c+ / Postgres
        MIN(SALARY) AS MIN_SAL
 FROM EMPLOYEE;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="aggregates">
-<h3>9. Employee Count per Department</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>Employee Count per Department</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT DEPT_ID, COUNT(*) AS EMP_COUNT
 FROM EMPLOYEE
 GROUP BY DEPT_ID;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="aggregates">
-<h3>10. Departments With More Than 3 Employees (HAVING)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>Departments With More Than 3 Employees (HAVING)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT DEPT_ID, COUNT(*) AS EMP_COUNT
 FROM EMPLOYEE
 GROUP BY DEPT_ID
 HAVING COUNT(*) &gt; 3;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="aggregates">
-<h3>11. Average Salary per Department, Highest First</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>Average Salary per Department, Highest First</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT DEPT_ID, AVG(SALARY) AS AVG_SAL
 FROM EMPLOYEE
 GROUP BY DEPT_ID
 ORDER BY AVG_SAL DESC;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="aggregates">
-<h3>12. Duplicate Employee Names</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>Duplicate Employee Names</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT NAME, COUNT(*) AS NAME_COUNT
 FROM EMPLOYEE
 GROUP BY NAME
 HAVING COUNT(*) &gt; 1;</code></pre>
 </div>
+</div>
+<div class="tk-note">
 <div class="col-12 mt-3 mb-3 sql-level-group" data-level="joins">
 <h2 class="mb-1" style="border-left:4px solid #3b82f6;padding-left:12px;">Level 3: Joins (Queries 13–18)</h2>
 <p class="mb-3" style="opacity:0.8;">LEFT JOIN, INNER JOIN, empty departments, and self-joins for manager hierarchies.</p>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="joins">
-<h3>13. Employee With Department Name (All Employees — LEFT JOIN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>Employee With Department Name (All Employees — LEFT JOIN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e.NAME, d.DEPT_NAME
 FROM EMPLOYEE e
 LEFT JOIN DEPARTMENT d ON e.DEPT_ID = d.DEPT_ID;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="joins">
-<h3>14. Only Employees That Have a Department (INNER JOIN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>Only Employees That Have a Department (INNER JOIN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e.NAME, d.DEPT_NAME
 FROM EMPLOYEE e
 INNER JOIN DEPARTMENT d ON e.DEPT_ID = d.DEPT_ID;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="joins">
-<h3>15. Count per Department Including Empty Ones (LEFT JOIN + GROUP BY)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>Count per Department Including Empty Ones (LEFT JOIN + GROUP BY)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT d.DEPT_NAME, COUNT(e.EMP_ID) AS EMP_COUNT
 FROM DEPARTMENT d
 LEFT JOIN EMPLOYEE e ON e.DEPT_ID = d.DEPT_ID
 GROUP BY d.DEPT_ID, d.DEPT_NAME
 ORDER BY EMP_COUNT DESC, d.DEPT_NAME ASC;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="joins">
-<h3>16. Departments With No Employees (LEFT JOIN + IS NULL)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>Departments With No Employees (LEFT JOIN + IS NULL)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT d.DEPT_NAME
 FROM DEPARTMENT d
 LEFT JOIN EMPLOYEE e ON e.DEPT_ID = d.DEPT_ID
 WHERE e.EMP_ID IS NULL;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="joins">
-<h3>17. Employee With Their Manager&#x27;s Name (Self LEFT JOIN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>Employee With Their Manager's Name (Self LEFT JOIN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e.NAME AS EMPLOYEE, m.NAME AS MANAGER
 FROM EMPLOYEE e
 LEFT JOIN EMPLOYEE m ON e.MANAGER_ID = m.EMP_ID;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="joins">
-<h3>18. Employees Earning More Than Their Manager (Self JOIN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>Employees Earning More Than Their Manager (Self JOIN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e.NAME
 FROM EMPLOYEE e
 JOIN EMPLOYEE m ON e.MANAGER_ID = m.EMP_ID
 WHERE e.SALARY &gt; m.SALARY;</code></pre>
 </div>
+</div>
+<div class="tk-note">
 <div class="col-12 mt-3 mb-3 sql-level-group" data-level="subqueries">
 <h2 class="mb-1" style="border-left:4px solid #3b82f6;padding-left:12px;">Level 4: Subqueries &amp; Classics (Queries 19–24)</h2>
 <p class="mb-3" style="opacity:0.8;">Classic interview subqueries, correlated Nth highest salary, date filtering, and deduplication.</p>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="subqueries">
-<h3>19. Second Highest Salary (Subquery)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>Second Highest Salary (Subquery)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT MAX(SALARY) AS SECOND_HIGHEST_SALARY
 FROM EMPLOYEE
 WHERE SALARY &lt; (SELECT MAX(SALARY) FROM EMPLOYEE);</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="subqueries">
-<h3>20. Earning More Than the Company Average</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>Earning More Than the Company Average</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT *
 FROM EMPLOYEE
 WHERE SALARY &gt; (SELECT AVG(SALARY) FROM EMPLOYEE);</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="subqueries">
-<h3>21. Highest-Paid Employee in Each Department (Correlated Subquery)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>Highest-Paid Employee in Each Department (Correlated Subquery)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT *
 FROM EMPLOYEE e
 WHERE SALARY = (
@@ -357,8 +464,14 @@ WHERE SALARY = (
     WHERE DEPT_ID = e.DEPT_ID
 );</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="subqueries">
-<h3>22. Nth Highest Salary (Here N = 3, Classic Correlated Subquery)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>Nth Highest Salary (Here N = 3, Classic Correlated Subquery)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT DISTINCT e1.SALARY
 FROM EMPLOYEE e1
 WHERE 3 = (
@@ -367,16 +480,28 @@ WHERE 3 = (
     WHERE e2.SALARY &gt;= e1.SALARY
 ); -- Replace 3 with N</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="subqueries">
-<h3>23. Joined in the Last 30 Days</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>Joined in the Last 30 Days</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT *
 FROM EMPLOYEE
-WHERE JOIN_DATE &gt;= CURRENT_DATE - INTERVAL &#x27;30 days&#x27;; -- Postgres
+WHERE JOIN_DATE &gt;= CURRENT_DATE - INTERVAL '30 days'; -- Postgres
 -- Oracle: WHERE JOIN_DATE &gt;= SYSDATE - 30
 -- MySQL:  WHERE JOIN_DATE &gt;= DATE_SUB(CURDATE(), INTERVAL 30 DAY)</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="subqueries">
-<h3>24. Delete Duplicate Rows, Keeping Lowest EMP_ID per Name</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>Delete Duplicate Rows, Keeping Lowest EMP_ID per Name</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>DELETE FROM EMPLOYEE
 WHERE EMP_ID NOT IN (
     SELECT MIN_ID FROM (
@@ -386,12 +511,20 @@ WHERE EMP_ID NOT IN (
     ) t
 );</code></pre>
 </div>
+</div>
+<div class="tk-note">
 <div class="col-12 mt-3 mb-3 sql-level-group" data-level="round2">
 <h2 class="mb-1" style="border-left:4px solid #3b82f6;padding-left:12px;">Level 5: Round-2 Interview Queries (Queries 25–40)</h2>
 <p class="mb-3" style="opacity:0.8;">Advanced classic SQL using self-joins, correlated subqueries, CASE WHEN, and NOT EXISTS (no CTEs or window functions).</p>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>25. Top 2 Highest-Paid Employees in Each Department (Correlated Subquery)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>Top 2 Highest-Paid Employees in Each Department (Correlated Subquery)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e1.EMP_ID, e1.NAME, e1.DEPT_ID, e1.SALARY
 FROM EMPLOYEE e1
 WHERE (
@@ -402,8 +535,14 @@ WHERE (
 ) &lt; 2
 ORDER BY e1.DEPT_ID, e1.SALARY DESC;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>26. Running Total of Salaries Ordered by Join Date (Self Join)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>Running Total of Salaries Ordered by Join Date (Self Join)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e1.EMP_ID, e1.NAME, e1.JOIN_DATE, e1.SALARY,
        SUM(e2.SALARY) AS RUNNING_TOTAL
 FROM EMPLOYEE e1
@@ -413,8 +552,14 @@ JOIN EMPLOYEE e2
 GROUP BY e1.EMP_ID, e1.NAME, e1.JOIN_DATE, e1.SALARY
 ORDER BY e1.JOIN_DATE, e1.EMP_ID;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>27. Each Employee&#x27;s Salary vs Their Department&#x27;s Average (JOIN + Subquery)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>Each Employee's Salary vs Their Department's Average (JOIN + Subquery)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e.NAME, e.DEPT_ID, e.SALARY,
        ROUND(d.AVG_SAL, 2) AS DEPT_AVG,
        ROUND(e.SALARY - d.AVG_SAL, 2) AS DIFF_FROM_AVG
@@ -425,8 +570,14 @@ JOIN (
     GROUP BY DEPT_ID
 ) d ON e.DEPT_ID = d.DEPT_ID;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>28. Compare Employee Salary With Previous Hire&#x27;s Salary (Correlated Subquery)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>Compare Employee Salary With Previous Hire's Salary (Correlated Subquery)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e1.NAME, e1.JOIN_DATE, e1.SALARY,
        (
            SELECT e2.SALARY
@@ -439,58 +590,100 @@ JOIN (
 FROM EMPLOYEE e1
 ORDER BY e1.JOIN_DATE, e1.EMP_ID;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>29. Bucket Employees into Salary Bands (CASE WHEN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>Bucket Employees into Salary Bands (CASE WHEN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT NAME, SALARY,
        CASE
-           WHEN SALARY &lt; 50000 THEN &#x27;Low&#x27;
-           WHEN SALARY BETWEEN 50000 AND 100000 THEN &#x27;Medium&#x27;
-           ELSE &#x27;High&#x27;
+           WHEN SALARY &lt; 50000 THEN 'Low'
+           WHEN SALARY BETWEEN 50000 AND 100000 THEN 'Medium'
+           ELSE 'High'
        END AS SALARY_BAND
 FROM EMPLOYEE;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>30. Count High vs Standard Earners per Department in One Row (Conditional Aggregation)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>Count High vs Standard Earners per Department in One Row (Conditional Aggregation)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT DEPT_ID,
        SUM(CASE WHEN SALARY &gt;= 80000 THEN 1 ELSE 0 END) AS HIGH_EARNERS,
        SUM(CASE WHEN SALARY &lt; 80000 THEN 1 ELSE 0 END) AS STANDARD_EARNERS
 FROM EMPLOYEE
 GROUP BY DEPT_ID;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>31. Conditional Salary Hike Update by Department (CASE WHEN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>Conditional Salary Hike Update by Department (CASE WHEN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>UPDATE EMPLOYEE
 SET SALARY = CASE
                  WHEN DEPT_ID = 2 THEN SALARY * 1.10
                  ELSE SALARY * 1.05
              END;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>32. Number of Employees Hired Each Year (GROUP BY)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>Number of Employees Hired Each Year (GROUP BY)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT EXTRACT(YEAR FROM JOIN_DATE) AS JOIN_YEAR, COUNT(*) AS HIRES
 FROM EMPLOYEE
 GROUP BY EXTRACT(YEAR FROM JOIN_DATE)
 ORDER BY JOIN_YEAR;
 -- MySQL shortcut: YEAR(JOIN_DATE)</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>33. Managers Who Have at Least 2 Direct Reports (Self Join + HAVING)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">33. </span>Managers Who Have at Least 2 Direct Reports (Self Join + HAVING)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT m.EMP_ID, m.NAME AS MANAGER, COUNT(e.EMP_ID) AS REPORT_COUNT
 FROM EMPLOYEE e
 JOIN EMPLOYEE m ON e.MANAGER_ID = m.EMP_ID
 GROUP BY m.EMP_ID, m.NAME
 HAVING COUNT(e.EMP_ID) &gt;= 2;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>34. Employees Who Are NOT Managers (NOT EXISTS — NULL-Safe)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">34. </span>Employees Who Are NOT Managers (NOT EXISTS — NULL-Safe)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e.EMP_ID, e.NAME
 FROM EMPLOYEE e
 WHERE NOT EXISTS (
     SELECT 1 FROM EMPLOYEE sub WHERE sub.MANAGER_ID = e.EMP_ID
 );</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>35. Employees Earning the Same Salary as Someone Else in Their Department (Self Join)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">35. </span>Employees Earning the Same Salary as Someone Else in Their Department (Self Join)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT DISTINCT e1.NAME, e1.DEPT_ID, e1.SALARY
 FROM EMPLOYEE e1
 JOIN EMPLOYEE e2
@@ -498,16 +691,28 @@ JOIN EMPLOYEE e2
  AND e1.SALARY = e2.SALARY
  AND e1.EMP_ID &lt;&gt; e2.EMP_ID;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>36. Employees Who Joined Before Their Own Manager (Self Join)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">36. </span>Employees Who Joined Before Their Own Manager (Self Join)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e.NAME AS EMPLOYEE, e.JOIN_DATE AS EMP_JOIN,
        m.NAME AS MANAGER, m.JOIN_DATE AS MGR_JOIN
 FROM EMPLOYEE e
 JOIN EMPLOYEE m ON e.MANAGER_ID = m.EMP_ID
 WHERE e.JOIN_DATE &lt; m.JOIN_DATE;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>37. Second Highest Salary in Each Department (Correlated Subquery)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">37. </span>Second Highest Salary in Each Department (Correlated Subquery)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e.DEPT_ID, MAX(e.SALARY) AS SECOND_HIGHEST_SALARY
 FROM EMPLOYEE e
 WHERE e.SALARY &lt; (
@@ -517,8 +722,14 @@ WHERE e.SALARY &lt; (
 )
 GROUP BY e.DEPT_ID;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>38. Employees Earning More Than Their Own Department&#x27;s Average</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">38. </span>Employees Earning More Than Their Own Department's Average</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e.EMP_ID, e.NAME, e.DEPT_ID, e.SALARY
 FROM EMPLOYEE e
 WHERE e.SALARY &gt; (
@@ -527,8 +738,14 @@ WHERE e.SALARY &gt; (
     WHERE e2.DEPT_ID = e.DEPT_ID
 );</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>39. Department(s) With the Highest Total Salary Expense (HAVING + Subquery)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">39. </span>Department(s) With the Highest Total Salary Expense (HAVING + Subquery)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT d.DEPT_ID, d.DEPT_NAME, SUM(e.SALARY) AS TOTAL_SALARY
 FROM DEPARTMENT d
 JOIN EMPLOYEE e ON e.DEPT_ID = d.DEPT_ID
@@ -543,20 +760,34 @@ HAVING SUM(e.SALARY) = (
     ) t
 );</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="round2">
-<h3>40. Find Where Missing Sequential ID Gaps Start (Self LEFT JOIN, No RECURSIVE)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">40. </span>Find Where Missing Sequential ID Gaps Start (Self LEFT JOIN, No RECURSIVE)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e1.EMP_ID + 1 AS GAP_STARTS_AT
 FROM EMPLOYEE e1
 LEFT JOIN EMPLOYEE e2 ON e1.EMP_ID + 1 = e2.EMP_ID
 WHERE e2.EMP_ID IS NULL
   AND e1.EMP_ID &lt; (SELECT MAX(EMP_ID) FROM EMPLOYEE);</code></pre>
 </div>
+</div>
+<div class="tk-note">
 <div class="col-12 mt-3 mb-3 sql-level-group" data-level="scenarios">
 <h2 class="mb-1" style="border-left:4px solid #3b82f6;padding-left:12px;">Level 6: Advanced Real-World &amp; Scenario Queries (Queries 41–56)</h2>
 <p class="mb-3" style="opacity:0.8;">Restored from the previous 40-query set — sales running totals, MoM growth, moving averages, retention, consecutive rows, pivots, medians, and multi-table diffs (100% classic SQL).</p>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>41. Top 3 Salaries per Department (Correlated Subquery)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">41. </span>Top 3 Salaries per Department (Correlated Subquery)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e1.department, e1.name, e1.salary
 FROM employees e1
 WHERE (
@@ -567,14 +798,26 @@ WHERE (
 ) &lt; 3
 ORDER BY e1.department, e1.salary DESC;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>42. Employees With No Manager Assigned (IS NULL)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">42. </span>Employees With No Manager Assigned (IS NULL)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT emp_id, name, department
 FROM employees
 WHERE manager_id IS NULL;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>43. Running Total / Cumulative Sum of Daily Sales (Self Join)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">43. </span>Running Total / Cumulative Sum of Daily Sales (Self Join)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT s1.sale_date, s1.amount,
        SUM(s2.amount) AS running_total
 FROM daily_sales s1
@@ -583,8 +826,14 @@ JOIN daily_sales s2
 GROUP BY s1.sale_date, s1.amount
 ORDER BY s1.sale_date;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>44. Month-over-Month (MoM) Revenue Growth (Subquery Self Join)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">44. </span>Month-over-Month (MoM) Revenue Growth (Subquery Self Join)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT curr.yr, curr.mth, curr.revenue,
        prev.revenue AS prev_month_revenue,
        ROUND(100.0 * (curr.revenue - prev.revenue) / NULLIF(prev.revenue, 0), 2) AS mom_growth_pct
@@ -606,42 +855,72 @@ LEFT JOIN (
   OR (curr.yr = prev.yr + 1 AND curr.mth = 1 AND prev.mth = 12)
 ORDER BY curr.yr, curr.mth;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>45. 7-Day Moving Average of Revenue (Self Join Date Range)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">45. </span>7-Day Moving Average of Revenue (Self Join Date Range)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT s1.sale_date, s1.amount,
        ROUND(AVG(s2.amount), 2) AS moving_avg_7d
 FROM daily_sales s1
 JOIN daily_sales s2
-  ON s2.sale_date BETWEEN s1.sale_date - INTERVAL &#x27;6 days&#x27; AND s1.sale_date
+  ON s2.sale_date BETWEEN s1.sale_date - INTERVAL '6 days' AND s1.sale_date
 GROUP BY s1.sale_date, s1.amount
 ORDER BY s1.sale_date;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>46. Find Numbers Appearing Consecutively at Least 3 Times (Self Join)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">46. </span>Find Numbers Appearing Consecutively at Least 3 Times (Self Join)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT DISTINCT l1.num AS consecutive_num
 FROM logs l1
 JOIN logs l2 ON l2.id = l1.id + 1 AND l2.num = l1.num
 JOIN logs l3 ON l3.id = l1.id + 2 AND l3.num = l1.num;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>47. Customers Who Never Placed Any Order (NOT EXISTS)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">47. </span>Customers Who Never Placed Any Order (NOT EXISTS)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT c.customer_id, c.name
 FROM customers c
 WHERE NOT EXISTS (
     SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id
 );</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>48. Pivot Rows into Columns Using Conditional Aggregation (CASE WHEN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">48. </span>Pivot Rows into Columns Using Conditional Aggregation (CASE WHEN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT department,
-       SUM(CASE WHEN gender = &#x27;M&#x27; THEN 1 ELSE 0 END) AS male_count,
-       SUM(CASE WHEN gender = &#x27;F&#x27; THEN 1 ELSE 0 END) AS female_count,
+       SUM(CASE WHEN gender = 'M' THEN 1 ELSE 0 END) AS male_count,
+       SUM(CASE WHEN gender = 'F' THEN 1 ELSE 0 END) AS female_count,
        COUNT(*) AS total_employees
 FROM employees
 GROUP BY department;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>49. Find Median Salary Overall (Classic Self Join)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">49. </span>Find Median Salary Overall (Classic Self Join)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT AVG(e1.salary) AS median_salary
 FROM employees e1
 WHERE (SELECT COUNT(*) FROM employees e2 WHERE e2.salary &lt;= e1.salary)
@@ -649,33 +928,57 @@ WHERE (SELECT COUNT(*) FROM employees e2 WHERE e2.salary &lt;= e1.salary)
   AND (SELECT COUNT(*) FROM employees e2 WHERE e2.salary &gt;= e1.salary)
       &gt;= (SELECT COUNT(*) FROM employees) / 2.0;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>50. Employees Hired in the Last 90 Days</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">50. </span>Employees Hired in the Last 90 Days</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT emp_id, name, hire_date
 FROM employees
-WHERE hire_date &gt;= CURRENT_DATE - INTERVAL &#x27;90 days&#x27;
+WHERE hire_date &gt;= CURRENT_DATE - INTERVAL '90 days'
 ORDER BY hire_date DESC;
 -- Oracle: WHERE hire_date &gt;= SYSDATE - 90</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>51. Swap Column Values in a Single UPDATE Statement (CASE WHEN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">51. </span>Swap Column Values in a Single UPDATE Statement (CASE WHEN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>UPDATE employees
 SET gender = CASE
-    WHEN gender = &#x27;M&#x27; THEN &#x27;F&#x27;
-    WHEN gender = &#x27;F&#x27; THEN &#x27;M&#x27;
+    WHEN gender = 'M' THEN 'F'
+    WHEN gender = 'F' THEN 'M'
     ELSE gender
 END;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>52. Common Records Between Two Tables (INNER JOIN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">52. </span>Common Records Between Two Tables (INNER JOIN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT DISTINCT a.emp_id, a.email
 FROM employees_2025 a
 INNER JOIN employees_2026 b
   ON a.emp_id = b.emp_id
  AND a.email = b.email;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>53. Records Present in Table A but Missing in Table B (LEFT JOIN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">53. </span>Records Present in Table A but Missing in Table B (LEFT JOIN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT a.product_id, a.sku
 FROM catalog_master a
 LEFT JOIN warehouse_stock b
@@ -683,8 +986,14 @@ LEFT JOIN warehouse_stock b
  AND a.sku = b.sku
 WHERE b.product_id IS NULL;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>54. Multi-Level Employee Reporting Hierarchy (Self Joins)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">54. </span>Multi-Level Employee Reporting Hierarchy (Self Joins)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT e.name AS employee,
        m.name AS manager,
        d.name AS director
@@ -693,8 +1002,14 @@ LEFT JOIN employees m ON e.manager_id = m.emp_id
 LEFT JOIN employees d ON m.manager_id = d.emp_id
 ORDER BY d.name, m.name, e.name;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>55. First and Last Order Date per Customer (GROUP BY)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">55. </span>First and Last Order Date per Customer (GROUP BY)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT customer_id,
        MIN(order_date) AS first_order_date,
        MAX(order_date) AS last_order_date,
@@ -702,8 +1017,14 @@ ORDER BY d.name, m.name, e.name;</code></pre>
 FROM orders
 GROUP BY customer_id;</code></pre>
 </div>
-<div class="col-12 mb-4 sql-level-item" data-level="scenarios">
-<h3>56. Day-1 User Retention Rate (Subquery + LEFT JOIN)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">56. </span>Day-1 User Retention Rate (Subquery + LEFT JOIN)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre><code>SELECT ROUND(
     100.0 * COUNT(DISTINCT l.user_id) / NULLIF(COUNT(DISTINCT f.user_id), 0), 2
 ) AS day1_retention_pct
@@ -714,103 +1035,51 @@ FROM (
 ) f
 LEFT JOIN user_logins l
   ON f.user_id = l.user_id
- AND l.login_date = f.signup_date + INTERVAL &#x27;1 day&#x27;;</code></pre>
+ AND l.login_date = f.signup_date + INTERVAL '1 day';</code></pre>
 </div>
-
-<script>
-(function(){
-  var buttons = document.querySelectorAll('.sql-level-btn');
-  var groups = document.querySelectorAll('.sql-level-group');
-  var items = document.querySelectorAll('.sql-level-item');
-  if (!buttons.length) return;
-  buttons.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var target = btn.getAttribute('data-level');
-      buttons.forEach(function(b){
-        b.classList.remove('btn-primary');
-        b.classList.add('btn-outline-primary');
-      });
-      btn.classList.remove('btn-outline-primary');
-      btn.classList.add('btn-primary');
-      groups.forEach(function(g){
-        g.style.display = (target === 'all' || g.getAttribute('data-level') === target) ? '' : 'none';
-      });
-      items.forEach(function(it){
-        it.style.display = (target === 'all' || it.getAttribute('data-level') === target) ? '' : 'none';
-      });
-    });
-  });
-})();
-</script>
-
 </div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Databases · 4</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="sql.html" data-pages="sql.html" data-img="images/courses/course-2.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><span class="tk-q">12 Qs</span><span class="tk-n">STEP 1</span></span>
+<span class="tk-cb"><span class="tk-h">SQL</span><span class="tk-d">Queries, joins, window functions, indexing and reading EXPLAIN plans.</span>
+<span class="tk-chips"><span>Joins</span><span>Window functions</span><span>Indexes</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>12 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="postgresql.html" data-pages="postgresql.html" data-img="images/courses/course-5.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="tk-q">11 Qs</span><span class="tk-n">STEP 2</span></span>
+<span class="tk-cb"><span class="tk-h">PostgreSQL</span><span class="tk-d">MVCC, vacuum, JSONB, GIN/BRIN indexes and connection pooling with PgBouncer.</span>
+<span class="tk-chips"><span>MVCC</span><span>JSONB</span><span>PgBouncer</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>11 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="mongodb.html" data-pages="mongodb.html" data-img="images/courses/course-3.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c4 4 4 14 0 20-4-6-4-16 0-20Z"/><path d="M12 8v14"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c4 4 4 14 0 20-4-6-4-16 0-20Z"/><path d="M12 8v14"/></svg></span><span class="tk-q">11 Qs</span><span class="tk-n">STEP 3</span></span>
+<span class="tk-cb"><span class="tk-h">MongoDB</span><span class="tk-d">Replica sets, sharding, WiredTiger and the aggregation pipeline.</span>
+<span class="tk-chips"><span>Sharding</span><span>Replica sets</span><span>Aggregation</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>11 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="elasticsearch.html" data-pages="elasticsearch.html" data-img="images/courses/course-6.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span class="tk-q">11 Qs</span><span class="tk-n">STEP 4</span></span>
+<span class="tk-cb"><span class="tk-h">Elasticsearch</span><span class="tk-d">Inverted index, Lucene segments, ILM and deep pagination with search_after.</span>
+<span class="tk-chips"><span>Inverted index</span><span>Lucene</span><span>ILM</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>11 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="elasticsearch.html" style="--c:#BA7517"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>Elasticsearch</b></span></a>
+<a class="tk-nx tk-nx-r" href="database.html" style="--c:#E24B4A"><span><small>All done · back to</small><b>Databases</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Course</h2>
-</div>
-</div>
-<div class="row justify-content-center">
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="oopsconcept.html">OOP Concept</a></li>
-</ul>
-<a href="oopsconcept.html">
-<h4 class="card-title">OOP Concept</h4>
-</a>
-<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
-<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="exception.html">Exception handling</a></li>
-</ul>
-<a href="exception.html">
-<h4 class="card-title">Exception handling</h4>
-</a>
-<p class="card-text mb-4">Exception handling ,it type ,error vs Exception </p>
-<a class="btn btn-primary btn-sm" href="exception.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-8.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="topicwiseprogram.html">All Topics Questions</a></li>
-</ul>
-<a href="topicwiseprogram.html">
-<h4 class="card-title">All Topics Questions</h4>
-</a>
-<p class="card-text mb-4">This section we will cover all topic wise java question</p>
-<a class="btn btn-primary btn-sm" href="topicwiseprogram.html">Visit</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -845,10 +1114,10 @@ LEFT JOIN user_logins l
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -877,5 +1146,7 @@ LEFT JOIN user_logins l
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

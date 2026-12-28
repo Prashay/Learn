@@ -40,7 +40,8 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -106,7 +107,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -134,71 +134,56 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="designp">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="backend.html">Backend</a>
-<span>/</span>
-<span>Design Patterns</span>
+<div class="tk-hero" style="--g:#BA7517">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="backend.html">Backend</a><span>/</span><a href="corejava.html">Core Java</a><span>/</span><span aria-current="page">Design Patterns</span></nav>
+<span class="tk-tag">TOPIC 6 OF 6 · CORE JAVA</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Design Patterns<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Creational, structural, and behavioral patterns with real-world Java implementations.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Creational, structural, and behavioral patterns with real-world Java implementations.</p>
+<div class="tk-stats">
+<div><b>18</b><span>questions</span></div>
+<div><b>7 · 6 · 5</b><span>core · advanced · quick prep</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 18</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Design Pattern</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>18</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>7</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>6</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COURSES</h6>
-<p class="mb-0">03 Month</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 18 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">DURATION</h6>
-<p class="mb-0">01 Hours</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Design Pattern Fundamentals</h2><p>Basic • Developer — Creational, Structural, and Behavioral Gang of Four (GoF) patterns with Java code examples.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-</ul>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Different type of Design patterns :</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
-<!-- border -->
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
 </div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
-<h2 class="level-heading">Design Pattern Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">Creational, Structural, and Behavioral Gang of Four (GoF) patterns with Java code examples.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
-<h3>Different type of Design patterns :</h3>
+<div class="t-sol-body">
 <div class="col-12 px-0">
 <div class="row">
 <div class="col-md-6">
@@ -210,13 +195,25 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Singleton Design Pattern</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Singleton Design Pattern</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>The Singleton pattern is a design pattern that make sure Class has only one<br/>
                  instance and provides a global point of access to that instance.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>key Feature of Singleton pattern:</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">key Feature of Singleton pattern:</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="col-12 px-0">
 <div class="row">
 <div class="col-md-6">
@@ -232,8 +229,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Singleton Class</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Singleton Class</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; overflow: auto;">Public <span style="font-weight:bold;color:#7B0052;">class</span> Singleton <span style="font-weight:bold;color:#D3171B">{</span>
             <span style="font-weight:bold;color:#7B0052;">private</span> <span style="font-weight:bold;color:#7B0052;">static</span> Singleton instance;
             <span style="color:#3F7F5F">//private constructor
@@ -250,8 +253,14 @@
             <span style="font-weight:bold;color:#D3171B">}</span>
         <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Here are the main points of Above code :</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Here are the main points of Above code :</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="col-12 px-0">
 <div class="row">
 <div class="col-md-6">
@@ -266,6 +275,8 @@
 </div>
 </div>
 </div>
+</div>
+<div class="tk-note">
 <div class="col-12 mb-4">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;">Public <span style="font-weight:bold;color:#7B0052;">class</span> Singleton main() <span style="font-weight:bold;color:#D3171B">{</span>
             <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -274,13 +285,25 @@
         </span>    <span style="font-weight:bold;color:#D3171B">}</span>
         <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Factory Design Pattern</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Factory Design Pattern</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>The factory pattern is design pattern that provides a way to create objects <br/>without 
             specifying the exact class of object that will be created.</p>
 </div>
-<div class="col-12 mb-4">
-<h3>key Feature of Factory Pattern :</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">key Feature of Factory Pattern :</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="col-12 px-0">
 <div class="row">
 <div class="col-md-6">
@@ -293,6 +316,18 @@
 </div>
 </div>
 </div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced Design Patterns, Cloud-Native Architecture &amp; Enterprise Systems (2026)</h2><p>Senior • Tech Lead • 2026 — CQRS &amp; Event Sourcing, defense-in-depth resiliency, Spring dynamic Strategy factories, Kubernetes Sidecar/Ambassador patterns, and Strangler Fig migrations.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="tk-note">
 <div class="col-12 mb-4">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">package</span> factoryPattern;
 
@@ -343,19 +378,15 @@
                 <span style="font-weight:bold;color:#D3171B">}</span>
             <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<!-- ========================================================================== -->
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<!-- ========================================================================== -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
-<h2 class="level-heading">Advanced Design Patterns, Cloud-Native Architecture &amp; Enterprise Systems (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">CQRS &amp; Event Sourcing, defense-in-depth resiliency, Spring dynamic Strategy factories, Kubernetes Sidecar/Ambassador patterns, and Strangler Fig migrations.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Cloud-Native • Event Sourcing</span>
-<h3 class="text-dark font-weight-bold mb-3">1. CQRS (Command Query Responsibility Segregation) &amp; Event Sourcing Architecture.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>CQRS (Command Query Responsibility Segregation) &amp; Event Sourcing Architecture.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Event Sourcing</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>In high-scale enterprise systems, traditional CRUD models where the same relational schema handles both complex business writes and reporting queries suffer from contention, indexing trade-offs, and lock saturation.</p>
 <h5 class="font-weight-bold text-dark mt-3">CQRS + Event Sourcing Architecture:</h5>
 <ul class="list-styled pl-4">
@@ -365,10 +396,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Resiliency Patterns • Stability</span>
-<h3 class="text-dark font-weight-bold mb-3">2. Defense-in-Depth Resiliency: Circuit Breaker, Bulkhead, Rate Limiter, and Retry Patterns.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Defense-in-Depth Resiliency: Circuit Breaker, Bulkhead, Rate Limiter, and Retry Patterns.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Stability</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Cascading failures in distributed systems happen when a slow or failing downstream dependency causes upstream callers to wait, exhausting threads and toppling the entire platform. Senior architects combine 4 orthogonal patterns:</p>
 <div class="poly">
 <table>
@@ -405,10 +440,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Spring Boot Design • Clean Code</span>
-<h3 class="text-dark font-weight-bold mb-3">3. Modern Strategy &amp; Factory Patterns via Spring Boot Dynamic Dependency Injection.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Modern Strategy &amp; Factory Patterns via Spring Boot Dynamic Dependency Injection.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Clean Code</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Senior Java developers eliminate brittle <code>switch-case</code> statements and <code>if-else</code> chains by leveraging Spring's built-in container injection:</p>
 <pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;">public interface PaymentStrategy {
     PaymentType getType();
@@ -433,10 +472,14 @@ public class PaymentFactory {
 <p class="mt-2">Adding a new payment provider (e.g. ApplePay) requires creating a new <code>@Component</code> implementing <code>PaymentStrategy</code>. <strong>Zero modifications to existing classes (Pure Open/Closed Principle)</strong>.</p>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Kubernetes Patterns • Mesh</span>
-<h3 class="text-dark font-weight-bold mb-3">4. Cloud-Native Pod Patterns: Sidecar, Ambassador, and Adapter Patterns in Kubernetes.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Cloud-Native Pod Patterns: Sidecar, Ambassador, and Adapter Patterns in Kubernetes.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Mesh</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>In containerized Kubernetes environments, multi-container pods implement three classic structural patterns:</p>
 <ul class="list-styled pl-4">
 <li><strong>Sidecar Pattern:</strong> Extends or enhances the main application container without modifying application source code. Example: Envoy proxy sidecar in Istio injecting mutual TLS (mTLS), Prometheus metric scraping, and distributed tracing headers.</li>
@@ -445,10 +488,14 @@ public class PaymentFactory {
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Reliable Messaging • Kafka</span>
-<h3 class="text-dark font-weight-bold mb-3">5. Transactional Outbox Pattern &amp; Idempotent Consumer Pattern in Event-Driven Architecture.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Transactional Outbox Pattern &amp; Idempotent Consumer Pattern in Event-Driven Architecture.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Kafka</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Asynchronous microservice communication requires guaranteed delivery and processing without duplicates:</p>
 <ul class="list-styled pl-4">
 <li><strong>The Outbox Pattern:</strong> Eliminates the dual-write bug when saving to database and publishing to Apache Kafka. The event is persisted into an <code>outbox</code> database table inside the same local ACID transaction. A Debezium CDC pipeline tails the transaction log to stream messages to Kafka.</li>
@@ -460,10 +507,14 @@ public class PaymentFactory {
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Legacy Migration • Zero Downtime</span>
-<h3 class="text-dark font-weight-bold mb-3">6. The Strangler Fig Pattern: Incrementally Migrating Monoliths to Microservices Without Big-Bang Risk.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>The Strangler Fig Pattern: Incrementally Migrating Monoliths to Microservices Without Big-Bang Risk.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Zero Downtime</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Big-Bang rewrites of multi-million-line legacy systems fail over 80% of the time. The <strong>Strangler Fig Pattern</strong> (inspired by the Australian strangler fig tree that envelops and replaces its host tree) migrates systems iteratively over 12-24 months:</p>
 <ol class="pl-4 text-secondary">
 <li><strong>Phase 1 (Interception):</strong> Place an API Gateway (Envoy/Kong) in front of the legacy monolith. All user traffic flows through the gateway to the monolith unchanged.</li>
@@ -475,143 +526,125 @@ public class PaymentFactory {
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Design Patterns Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">Creational, structural, behavioral, and distributed system patterns.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>Design Patterns Preparation Questions</h2><p>Creational, structural, behavioral, and distributed system patterns.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='#tq-quick .tk-qi'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. How do you implement a thread-safe, reflection-proof Singleton?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>How do you implement a thread-safe, reflection-proof Singleton?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">An enum Singleton (enum Config { INSTANCE; }) is the cleanest approach—thread-safe, serialization-safe, and reflection-proof. Alternatively, use Double-Checked Locking with a volatile instance field.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. Factory Method vs Abstract Factory vs Builder?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Factory Method vs Abstract Factory vs Builder?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Factory Method creates one product via a subclass/method. Abstract Factory creates families of related objects. Builder constructs complex objects step-by-step with readable fluent parameters and validation before build().</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. Strategy vs State pattern?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Strategy vs State pattern?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Both use composition and polymorphism. Strategy lets the client choose/swap an algorithm externally (e.g., PaymentStrategy). State allows an object to alter its behavior internally as its state transitions (e.g., OrderState).</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. Decorator vs Proxy pattern?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Decorator vs Proxy pattern?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Decorator adds new responsibilities/behaviors dynamically by wrapping an object (e.g., BufferedInputStream). Proxy controls access to an object (e.g., Spring AOP transactional proxy, lazy loading, rate limiting).</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. Explain the Circuit Breaker pattern in microservices.</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Explain the Circuit Breaker pattern in microservices.</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Prevents cascading failures when a downstream service is unhealthy. It transitions between Closed (normal), Open (fail-fast after threshold), and Half-Open (probe a few requests to test recovery).</p>
+
 </div>
 </div>
 </div>
 </div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Core Java · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="basicjava.html" data-pages="basicjava.html" data-img="images/courses/course-9.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">TOPIC 1</span></span>
+<span class="tk-cb"><span class="tk-h">Basic Java</span><span class="tk-d">Fundamentals for freshers and experienced: types, keywords, static and final.</span>
+<span class="tk-chips"><span>Keywords</span><span>Static</span><span>Final</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="oopsconcept.html" data-pages="oopsconcept.html" data-img="images/courses/course-10.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg></span><span class="tk-q">22 Qs</span><span class="tk-n">TOPIC 2</span></span>
+<span class="tk-cb"><span class="tk-h">OOP Concepts</span><span class="tk-d">Inheritance, polymorphism, abstraction and encapsulation.</span>
+<span class="tk-chips"><span>Inheritance</span><span>Polymorphism</span><span>Abstraction</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>22 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="collection.html" data-pages="collection.html" data-img="images/courses/course-3.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="tk-q">28 Qs</span><span class="tk-n">TOPIC 3</span></span>
+<span class="tk-cb"><span class="tk-h">Collections</span><span class="tk-d">List, Set and Map internals, HashMap and ConcurrentHashMap.</span>
+<span class="tk-chips"><span>HashMap</span><span>ConcurrentHashMap</span><span>Fail-fast</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>28 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="multithreding.html" data-pages="multithreding.html" data-img="images/courses/course-6.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg></span><span class="tk-q">31 Qs</span><span class="tk-n">TOPIC 4</span></span>
+<span class="tk-cb"><span class="tk-h">Multithreading</span><span class="tk-d">Threads vs processes, synchronization, join, priorities, executors and locks.</span>
+<span class="tk-chips"><span>Executors</span><span>Locks</span><span>join()</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>31 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="exception.html" data-pages="exception.html" data-img="images/courses/course-4.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><span class="tk-q">19 Qs</span><span class="tk-n">TOPIC 5</span></span>
+<span class="tk-cb"><span class="tk-h">Exception handling</span><span class="tk-d">Checked vs unchecked, Error vs Exception, custom exceptions and try-with-resources.</span>
+<span class="tk-chips"><span>Checked</span><span>Error vs Exception</span><span>Custom</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>19 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="exception.html" style="--c:#E24B4A"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous topic</small><b>Exception handling</b></span></a>
+<a class="tk-nx tk-nx-r" href="corejava.html" style="--c:#BA7517"><span><small>All done · back to</small><b>Core Java</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Course</h2>
-</div>
-</div>
-<div class="row justify-content-center">
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Basic Java</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Basic Java</h4>
-</a>
-<p class="card-text mb-4"> All basic level question for java covered in this section</p>
-<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">OOP Concept</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">OOP Concept</h4>
-</a>
-<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
-<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Multithreading</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Multithreading</h4>
-</a>
-<p class="card-text mb-4"> All multi-threading level questions such as thread ,process,synchronization.</p>
-<a class="btn btn-primary btn-sm" href="multithreding.html">Visit</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -646,10 +679,10 @@ public class PaymentFactory {
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -678,5 +711,7 @@ public class PaymentFactory {
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

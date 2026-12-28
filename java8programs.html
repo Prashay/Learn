@@ -23,7 +23,8 @@
 <!-- Main Stylesheet -->
 
 
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -89,7 +90,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -117,81 +117,58 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="java8programs">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="programmin.html">Programs</a>
-<span>/</span>
-<span>Java 8 Stream Programs</span>
+<div class="tk-hero" style="--g:#D85A30">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="programmin.html">Programs</a><span>/</span><span aria-current="page">Java 8 Streams</span></nav>
+<span class="tk-tag">SET 4 OF 5 · CODING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Java 8 Stream Programs<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">GroupingBy, partitioning, frequency counting, and lambda pipelines.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">GroupingBy, partitioning, frequency counting, and lambda pipelines.</p>
+<div class="tk-stats">
+<div><b>12</b><span>questions</span></div>
+<div><b>4 · 3 · 5</b><span>core · advanced · quick prep</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 12</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-4 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Java 8 Coding Programs &amp; Stream API Practice</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>12</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>4</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>3</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TRACK</h6>
-<p class="mb-0">Interview Coding</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 12 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TARGET</h6>
-<p class="mb-0">Developer • Lead 2026</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Core Stream API &amp; Functional Programming Solutions</h2><p>Basic • Developer — Mastering character frequency, sorting, partitioning, and reduction with Java 8 Streams.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-pulse text-success icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COMPILER</h6>
-<p class="mb-0">Interactive • Editable</p>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 1: Find Frequency of Each Character in a String using Streams</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
-</li>
-</ul>
-</div>
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
-</div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL INTERVIEW PROGRAMS</div>
-<h2 class="level-heading">Core Stream API &amp; Functional Programming Solutions <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">Mastering character frequency, sorting, partitioning, and reduction with Java 8 Streams.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Streams &amp; GroupingBy</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 1: Find Frequency of Each Character in a String using Streams</h3>
+
 <div class="answer-content">
 <p>Uses <code>chars()</code>, boxed characters, and <code>Collectors.groupingBy()</code> with <code>Collectors.counting()</code>.</p>
 <pre><code class="language-java">import java.util.*;
@@ -215,10 +192,15 @@ public class CharacterFrequency {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 2: Find First Non-Repeated Character in a String</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Order Preservation</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 2: Find First Non-Repeated Character in a String</h3>
+
 <div class="answer-content">
 <p>Utilizes <code>LinkedHashMap</code> to maintain order, followed by stream filtering for count == 1.</p>
 <pre><code class="language-java">import java.util.*;
@@ -244,10 +226,15 @@ public class FirstNonRepeated {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 3: Find Second Highest Number in an Integer List</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Deduplication &amp; Sorting</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 3: Find Second Highest Number in an Integer List</h3>
+
 <div class="answer-content">
 <p>Uses <code>distinct()</code>, <code>sorted(Comparator.reverseOrder())</code>, <code>skip(1)</code>, and <code>findFirst()</code>.</p>
 <pre><code class="language-java">import java.util.*;
@@ -269,10 +256,15 @@ public class SecondHighest {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 4: Partition List of Numbers into Even and Odd Lists</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Partitioning Streams</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 4: Partition List of Numbers into Even and Odd Lists</h3>
+
 <div class="answer-content">
 <p>Demonstrates <code>Collectors.partitioningBy(n -&gt; n % 2 == 0)</code> partitioning into a <code>Map&lt;Boolean, List&lt;Integer&gt;&gt;</code>.</p>
 <pre><code class="language-java">import java.util.*;
@@ -292,17 +284,24 @@ public class PartitionEvenOdd {
 </div>
 </div>
 </div>
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; RECENTLY ASKED (2026 EDITION)</div>
-<h2 class="level-heading">Advanced Stream Engineering &amp; Java 21 Modern Concurrency <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">Custom collectors, flatMap transformations, multi-field object comparators, and Virtual Threads.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag"><i class="ti-star mr-1"></i> FlatMap Transformation</span>
-<h3 class="text-dark font-weight-bold mb-3">Advance Q1 (2026): Flatten Nested Lists (List<list<string>&gt;) and Deduplicate</list<string></h3>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced Stream Engineering &amp; Java 21 Modern Concurrency</h2><p>Senior • Tech Lead • 2026 — Custom collectors, flatMap transformations, multi-field object comparators, and Virtual Threads.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Advance Q1 (2026): Flatten Nested Lists (List<list<string>&gt;) and Deduplicate</list<string></h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">FlatMap Transformation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="answer-content">
 <p>Demonstrates <code>flatMap(List::stream)</code> flattening multi-dimensional collections into a single stream.</p>
 <pre><code class="language-java">import java.util.*;
@@ -328,10 +327,14 @@ public class FlatMapDemo {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag"><i class="ti-star mr-1"></i> Multi-Field Comparator</span>
-<h3 class="text-dark font-weight-bold mb-3">Advance Q2 (2026): Sort Custom Employee Objects by Department, then Salary Descending</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Advance Q2 (2026): Sort Custom Employee Objects by Department, then Salary Descending</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multi-Field Comparator</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="answer-content">
 <p>Uses <code>Comparator.comparing().thenComparing(reverseOrder)</code> for clean functional composition.</p>
 <pre><code class="language-java">import java.util.*;
@@ -366,10 +369,14 @@ public class EmployeeSorter {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag"><i class="ti-star mr-1"></i> Parallel Streams vs Virtual Threads</span>
-<h3 class="text-dark font-weight-bold mb-3">Advance Q3 (2026): Parallel Stream Pitfalls vs Java 21 Loom Virtual Threads</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Advance Q3 (2026): Parallel Stream Pitfalls vs Java 21 Loom Virtual Threads</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Parallel Streams vs Virtual Threads</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="answer-content">
 <p>Parallel streams consume the shared global <code>ForkJoinPool.commonPool()</code>. In Java 21+, prefer structured concurrency or Virtual Threads for I/O operations.</p>
 <pre><code class="language-java">import java.util.concurrent.*;
@@ -397,176 +404,118 @@ public class VirtualThreadExecution {
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Java 8 Stream Coding Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">Common live-coding Stream API challenges.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>Java 8 Stream Coding Preparation Questions</h2><p>Common live-coding Stream API challenges.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='#tq-quick .tk-qi'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. Find the 2nd highest salary using Streams:</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Find the 2nd highest salary using Streams:</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">employees.stream().map(Employee::getSalary).distinct().sorted(Comparator.reverseOrder()).skip(1).findFirst()</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. Count frequency of each word in a List&lt;String&gt;:</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Count frequency of each word in a List&lt;String&gt;:</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">words.stream().collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. Partition a list of integers into even and odd:</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Partition a list of integers into even and odd:</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">nums.stream().collect(Collectors.partitioningBy(n -&gt; n % 2 == 0))</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. Find the first non-repeating character in a String using Streams:</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Find the first non-repeating character in a String using Streams:</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">str.chars().mapToObj(c -&gt; (char) c).collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting())).entrySet().stream().filter(e -&gt; e.getValue() == 1).map(Map.Entry::getKey).findFirst()</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. Join names into a comma-separated string with prefix/suffix:</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Join names into a comma-separated string with prefix/suffix:</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">names.stream().collect(Collectors.joining(", ", "[", "]"))</p>
+
 </div>
 </div>
 </div>
 </div>
 </div>
-</section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Programming Tracks</h2>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Coding · 4</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ArrayPrograms.html" data-pages="ArrayPrograms.html" data-img="images/courses/course-3.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">SET 1</span></span>
+<span class="tk-cb"><span class="tk-h">Array Programs</span><span class="tk-d">Rotations, subarray sums, sorting and two-pointer array algorithms.</span>
+<span class="tk-chips"><span>Two pointers</span><span>Subarrays</span><span>Sorting</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="Stringprograms.html" data-pages="Stringprograms.html" data-img="images/courses/course-4.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span><span class="tk-q">19 Qs</span><span class="tk-n">SET 2</span></span>
+<span class="tk-cb"><span class="tk-h">String Programs</span><span class="tk-d">Anagrams, sliding window, palindromic substrings and compression.</span>
+<span class="tk-chips"><span>Anagrams</span><span>Sliding window</span><span>Palindromes</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>19 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="numberprograms.html" data-pages="numberprograms.html" data-img="images/courses/course-5.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span><span class="tk-q">12 Qs</span><span class="tk-n">SET 3</span></span>
+<span class="tk-cb"><span class="tk-h">Number Programs</span><span class="tk-d">Two Sum, bit manipulation, primes, reversals and math algorithms.</span>
+<span class="tk-chips"><span>Bitwise</span><span>Primes</span><span>Math</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>12 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="topicwiseprogram.html" data-pages="topicwiseprogram.html" data-img="images/courses/course-7.jpg" style="--c:#A86BE0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3M10.6 13.4L7.4 17.6M13.4 13.4l3.2 4.2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3M10.6 13.4L7.4 17.6M13.4 13.4l3.2 4.2"/></svg></span><span class="tk-q">10 Qs</span><span class="tk-n">SET 5</span></span>
+<span class="tk-cb"><span class="tk-h">Topicwise DSA</span><span class="tk-d">Linked lists, trees BFS/DFS, LRU cache, heaps and dynamic programming.</span>
+<span class="tk-chips"><span>Trees</span><span>LRU</span><span>DP</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>10 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
 </div>
-</div>
-<div class="row justify-content-center">
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="String Programs" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="Stringprograms.html">String</a></li>
-</ul>
-<a href="Stringprograms.html"><h4 class="card-title">String Programs</h4></a>
-<p class="card-text mb-4">Anagrams, Sliding Window, Palindromic substrings, and compression.</p>
-<a class="btn btn-primary btn-sm" href="Stringprograms.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Number Programs" class="card-img-top rounded-0" src="images/courses/course-5.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="numberprograms.html">Number</a></li>
-</ul>
-<a href="numberprograms.html"><h4 class="card-title">Number Programs</h4></a>
-<p class="card-text mb-4">Two Sum, Bit Manipulation, Primes, Reversals, and Math algorithms.</p>
-<a class="btn btn-primary btn-sm" href="numberprograms.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Java8 Programs" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="java8programs.html">Java 8</a></li>
-</ul>
-<a href="java8programs.html"><h4 class="card-title">Java 8 Streams</h4></a>
-<p class="card-text mb-4">Stream API, Collectors, Lambdas, GroupingBy, and Virtual Threads.</p>
-<a class="btn btn-primary btn-sm" href="java8programs.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Topicwise Programs" class="card-img-top rounded-0" src="images/courses/course-7.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="topicwiseprogram.html">DSA</a></li>
-</ul>
-<a href="topicwiseprogram.html"><h4 class="card-title">Topicwise Programs</h4></a>
-<p class="card-text mb-4">LinkedList, Trees BFS/DFS, LRU Cache, Heap, and Dynamic Programming.</p>
-<a class="btn btn-primary btn-sm" href="topicwiseprogram.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Spring Boot" class="card-img-top rounded-0" src="images/courses/course-2.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="springboot.html">SpringBoot</a></li>
-</ul>
-<a href="springboot.html"><h4 class="card-title">Spring Boot Coding</h4></a>
-<p class="card-text mb-4">Custom Validators, Global Exception Handlers, Rate Limiters, REST.</p>
-<a class="btn btn-primary btn-sm" href="springboot.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Array Programs" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="ArrayPrograms.html">Array</a></li>
-</ul>
-<a href="ArrayPrograms.html"><h4 class="card-title">Array Programs</h4></a>
-<p class="card-text mb-4">Rotations, Subarray Sums, Sorting, and Two-pointer array algorithms.</p>
-<a class="btn btn-primary btn-sm" href="ArrayPrograms.html">Practice</a>
-</div>
-</div>
-</div>
-</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="numberprograms.html" style="--c:#1D9E75"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous set</small><b>Number Programs</b></span></a>
+<a class="tk-nx tk-nx-r" href="topicwiseprogram.html" style="--c:#A86BE0"><span><small>Next set · 10 Qs</small><b>Topicwise DSA</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -601,10 +550,10 @@ public class VirtualThreadExecution {
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -623,5 +572,7 @@ public class VirtualThreadExecution {
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

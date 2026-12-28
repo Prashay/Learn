@@ -40,7 +40,8 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/><style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/><style>
   /* Modern Comparison Table Format (Dark & Light Theme Ready) */
   .modern-compare-wrap {
     margin: 18px 0 22px;
@@ -207,7 +208,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -298,73 +298,56 @@
 </div>
 </div>
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="oopsconcept">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="backend.html">Backend</a>
-<span>/</span>
-<span>Object-Oriented Programming (OOPs)</span>
+<div class="tk-hero" style="--g:#7F77DD">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="backend.html">Backend</a><span>/</span><a href="corejava.html">Core Java</a><span>/</span><span aria-current="page">OOP Concepts</span></nav>
+<span class="tk-tag">TOPIC 2 OF 6 · CORE JAVA</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Object-Oriented Programming (OOPs)<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Encapsulation, inheritance, polymorphism, abstraction, and SOLID design principles.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Encapsulation, inheritance, polymorphism, abstraction, and SOLID design principles.</p>
+<div class="tk-stats">
+<div><b>22</b><span>questions</span></div>
+<div><b>11 · 6 · 5</b><span>core · advanced · quick prep</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 22</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>OOP Concept Interview</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>22</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>11</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>6</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COURSES</h6>
-<p class="mb-0">04 Month</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 22 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">DURATION</h6>
-<p class="mb-0">03 Hours</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>OOP Fundamentals</h2><p>Basic • Developer — Inheritance, Polymorphism, Abstraction, Encapsulation, Classes, and Objects.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-</ul>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Explain OOPs concept in java?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
-<!-- border -->
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
 </div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
-<h2 class="level-heading">OOP Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">Inheritance, Polymorphism, Abstraction, Encapsulation, Classes, and Objects.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-
-<!-- 1. Explain OOPs -->
-<div class="col-12 mb-4">
-<h3 class="mb-3">Explain OOPs concept in java?</h3>
+<div class="t-sol-body">
 <p>Object-Oriented Programming (OOP) organizes software around <strong>objects</strong> that bundle state (fields) and behavior (methods).<br/>There are four core pillars of OOP along with Classes and Objects:</p>
 <div class="col-12 px-0">
 <div class="row">
@@ -402,10 +385,14 @@ public class OopDemo {
     }
 }</code></pre>
 </div>
-
-<!-- 2. Inheritance -->
-<div class="col-12 mb-4">
-<h3>Inheritance</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Inheritance</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Inheritance is a mechanism where a child class acquires the properties and behavior of a parent class.<br/>The <code>extends</code> keyword is used to implement inheritance in Java.<br/>Inheritance represents an <strong>IS-A</strong> relationship (parent–child relationship).</p>
 <h5 class="mt-3">Need of Inheritance</h5>
 <div class="col-12 px-0">
@@ -443,10 +430,14 @@ public class InheritanceDemo {
     }
 }</code></pre>
 </div>
-
-<!-- 3. Why multiple inheritance is not supported -->
-<div class="col-12 mb-4">
-<h3>Why multiple inheritance is not supported in java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Why multiple inheritance is not supported in java?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>To avoid the <strong>Diamond Problem</strong> (method ambiguity), Java does not support multiple inheritance with classes. If a child class extended two parent classes having the same method signature, the JVM would not know which parent's implementation to execute. Instead, Java achieves multiple inheritance cleanly through <strong>interfaces</strong>.</p>
 <div class="code-example-label">Java Code Example — Resolving Multiple Inheritance via Interfaces</div>
 <pre><code>interface Camera {
@@ -470,10 +461,14 @@ class Smartphone implements Camera, MusicPlayer {
     }
 }</code></pre>
 </div>
-
-<!-- 4. Polymorphism -->
-<div class="col-12 mb-4">
-<h3>Polymorphism</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Polymorphism</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>“Poly” means many and “Morphs” means forms.<br/>When an object exhibits multiple behaviors depending on context, it is known as Polymorphism.<br/>Example: The same person behaves as a family member at home and as a senior software engineer at the office.</p>
 <h6>There are two types of Polymorphism:</h6>
 <div class="col-12 px-0">
@@ -549,10 +544,14 @@ public class PolymorphismDemo {
     }
 }</code></pre>
 </div>
-
-<!-- 5. Difference between Method Overloading vs Method Overriding -->
-<div class="col-12 mb-4">
-<h3>Difference between Method Overloading vs Method Overriding</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Method Overloading vs Method Overriding</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="modern-compare-wrap">
 <table class="modern-compare-table has-aspect-col">
 <thead>
@@ -615,10 +614,14 @@ public class OverloadOverrideDemo {
     }
 }</code></pre>
 </div>
-
-<!-- 6. Can main method be overloaded or overridden? -->
-<div class="col-12 mb-4">
-<h3>Can main method can be overloaded or overridden?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Can main method can be overloaded or overridden?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>The <code>main</code> method <strong>can be overloaded</strong>, but <strong>cannot be overridden</strong> in Java.<br/>
 When you overload <code>main</code>, the JVM always invokes the standard entry point <code>public static void main(String[] args)</code>; overloaded versions must be called explicitly.<br/>
 Overriding is not possible because <code>main</code> is a <code>static</code> method (bound at class level rather than object level).</p>
@@ -640,10 +643,14 @@ Overriding is not possible because <code>main</code> is a <code>static</code> me
     }
 }</code></pre>
 </div>
-
-<!-- 7. Can we Override private or Static method? -->
-<div class="col-12 mb-4">
-<h3>Can we Override private or Static method?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Can we Override private or Static method?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><strong>No.</strong> You cannot override <code>static</code> methods because they belong to the class rather than an object instance (re-declaring a static method in a subclass is called <strong>Method Hiding</strong>). Similarly, <code>private</code> methods are not visible to subclasses, so they cannot be overridden.</p>
 <div class="code-example-label">Java Code Example — Static Method Hiding vs Instance Overriding</div>
 <pre><code>class Parent {
@@ -671,10 +678,14 @@ public class StaticPrivateDemo {
     }
 }</code></pre>
 </div>
-
-<!-- 8. Abstraction -->
-<div class="col-12 mb-4">
-<h3>Abstraction</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Abstraction</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Hiding internal implementation details and exposing only essential functionality to the user is known as <strong>Abstraction</strong>. Abstraction solves problems at the <em>design level</em> (for example, using a TV remote without knowing its internal circuitry). It is achieved in Java using <code>abstract</code> classes and <code>interface</code>s.</p>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -748,10 +759,14 @@ public class AbstractionDemo {
     }
 }</code></pre>
 </div>
-
-<!-- 9. Encapsulation -->
-<div class="col-12 mb-4">
-<h3>Encapsulation</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Encapsulation</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Encapsulation is wrapping data (fields) and code (methods) together into a single unit while restricting direct access to internal state (data hiding). It is achieved by making fields <code>private</code> and exposing controlled <code>public</code> getters and setters. A Java Bean class is a classic example. Encapsulation solves problems at the <em>implementation level</em>.</p>
 <div class="code-example-label">Java Code Example — Encapsulation with Validation</div>
 <pre><code>class BankAccount {
@@ -783,10 +798,14 @@ public class EncapsulationDemo {
     }
 }</code></pre>
 </div>
-
-<!-- 10. Association -->
-<div class="col-12 mb-4">
-<h3>Define Association in java</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Define Association in java</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Association represents a relationship or connection between two separate classes established through their objects. Association can be one-to-one, one-to-many, many-to-one, or many-to-many.<br/>Two common relationship forms in OOP are:</p>
 <div class="col-12 px-0">
 <div class="row">
@@ -819,10 +838,14 @@ public class AssociationDemo {
     }
 }</code></pre>
 </div>
-
-<!-- 11. Define Aggregation and Composition -->
-<div class="col-12 mb-4">
-<h3>Define Aggregation and Composition</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Define Aggregation and Composition</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Both <strong>Aggregation</strong> and <strong>Composition</strong> are specialized forms of <strong>HAS-A</strong> association, differing primarily in object lifecycle ownership and coupling strength:</p>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -907,29 +930,32 @@ public class AggregationCompositionDemo {
     public static void main(String[] args) {
         Professor p1 = new Professor("Dr. Mehta");
         Department cs = new Department("Computer Science", List.of(p1));
-        System.out.println("Aggregation -> " + cs.deptName + " has " + cs.professors.get(0).name);
+        System.out.println("Aggregation -&gt; " + cs.deptName + " has " + cs.professors.get(0).name);
 
         House house = new House();
-        System.out.println("Composition -> House owns " + house.getRoomCount() + " rooms");
+        System.out.println("Composition -&gt; House owns " + house.getRoomCount() + " rooms");
     }
 }</code></pre>
 </div>
-
-<!-- ========================================================================== -->
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<!-- ========================================================================== -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
-<h2 class="level-heading">Advanced OOP, Architecture &amp; System Modeling <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">Composition over inheritance, SOLID in microservices, Diamond problem resolution, synthetic bridge methods, and DDD Value Objects.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-
-<!-- Advanced 1 -->
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Design Principles • Architecture</span>
-<h3 class="text-dark font-weight-bold mb-3">1. Why do senior architects advocate "Composition over Inheritance"? Explain the Fragile Base Class problem.</h3>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced OOP, Architecture &amp; System Modeling</h2><p>Senior • Tech Lead • 2026 — Composition over inheritance, SOLID in microservices, Diamond problem resolution, synthetic bridge methods, and DDD Value Objects.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Why do senior architects advocate "Composition over Inheritance"? Explain the Fragile Base Class problem.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Architecture</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>While inheritance represents an <em>IS-A</em> relationship, it violates encapsulation because subclasses depend on the internal implementation details of the parent class (tight coupling).</p>
 <h5 class="font-weight-bold text-dark mt-3">The Fragile Base Class Problem:</h5>
 <p>Consider a subclass <code>CustomCountingSet</code> inheriting from <code>HashSet</code> that overrides <code>add()</code> and <code>addAll()</code> to count inserted items. If the superclass's <code>addAll()</code> internally calls <code>add()</code>, every item gets counted twice! A benign internal refactor in the parent library silently breaks subclass invariants.</p>
@@ -967,12 +993,14 @@ public class CompositionOverInheritanceDemo {
 }</code></pre>
 </div>
 </div>
-
-<!-- Advanced 2 -->
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">SOLID in Distributed Systems</span>
-<h3 class="text-dark font-weight-bold mb-3">2. How do the SOLID principles apply to modern Microservices and Distributed Architecture?</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>How do the SOLID principles apply to modern Microservices and Distributed Architecture?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">SOLID in Distributed Systems</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <ul class="list-styled pl-4">
 <li><strong>Single Responsibility Principle (SRP):</strong> A microservice should map to a single Domain-Driven Design (DDD) Bounded Context. If an order service also handles invoice PDF generation and SMS sending, it violates distributed SRP.</li>
 <li><strong>Open/Closed Principle (OCP):</strong> APIs and event schemas must be open for extension, closed for modification. Use protobuf/Avro schema registries with backward-compatible field additions; never introduce breaking REST payload changes without URL/header versioning.</li>
@@ -1013,12 +1041,14 @@ public class SolidHexagonalDemo {
 }</code></pre>
 </div>
 </div>
-
-<!-- Advanced 3 -->
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Language Internals • Diamond Problem</span>
-<h3 class="text-dark font-weight-bold mb-3">3. How does Java resolve the Diamond Problem with multiple interface default methods?</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>How does Java resolve the Diamond Problem with multiple interface default methods?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Diamond Problem</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Since Java 8 introduced <code>default</code> methods in interfaces, a class can inherit conflicting method implementations from multiple interfaces. The Java compiler resolves conflicts using 3 strict rules:</p>
 <ol class="pl-4 text-secondary">
 <li><strong>Classes beat Interfaces:</strong> A method declaration in a superclass or abstract class always takes precedence over any default method in an interface.</li>
@@ -1050,12 +1080,14 @@ public class DiamondResolutionDemo implements InterfaceA, InterfaceB {
 }</code></pre>
 </div>
 </div>
-
-<!-- Advanced 4 -->
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">JVM Bytecode • Covariant Returns</span>
-<h3 class="text-dark font-weight-bold mb-3">4. What are Covariant Return Types, and why does the JVM compiler generate synthetic Bridge Methods?</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>What are Covariant Return Types, and why does the JVM compiler generate synthetic Bridge Methods?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Covariant Returns</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><strong>Covariant Return:</strong> When an overriding method in a child class returns a narrower subtype of the type declared in the parent class.</p>
 <p><strong>Synthetic Bridge Methods:</strong> In Java bytecode, method descriptors include the return type (<code>()Ljava/lang/Number;</code> vs <code>()Ljava/lang/Integer;</code>). To maintain polymorphic binary compatibility with callers compiled against the superclass, the Java compiler automatically synthesizes a hidden <strong>bridge method</strong> with the superclass signature that delegates to the specialized child method.</p>
 <div class="code-example-label">Java Code Example — Covariant Return Type</div>
@@ -1078,12 +1110,14 @@ public class CovariantDemo {
 }</code></pre>
 </div>
 </div>
-
-<!-- Advanced 5 -->
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Domain-Driven Design • Value Objects</span>
-<h3 class="text-dark font-weight-bold mb-3">5. Entities vs Value Objects in DDD: Designing immutable Domain Value Objects with Java Records.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Entities vs Value Objects in DDD: Designing immutable Domain Value Objects with Java Records.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Value Objects</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>In Domain-Driven Design (DDD), clean domain separation between Entities and Value Objects prevents bugs and race conditions:</p>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -1135,12 +1169,14 @@ public class ValueObjectDemo {
 }</code></pre>
 </div>
 </div>
-
-<!-- Advanced 6 -->
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Architecture Metrics • Coupling</span>
-<h3 class="text-dark font-weight-bold mb-3">6. As a Tech Lead, how do you measure and govern Loose Coupling and High Cohesion? (Afferent vs Efferent Metrics).</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>As a Tech Lead, how do you measure and govern Loose Coupling and High Cohesion? (Afferent vs Efferent Metrics).</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Coupling</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Architectural modularity is measured mathematically using Robert C. Martin's Package Coupling Metrics:</p>
 <ul class="list-styled pl-4">
 <li><strong>Afferent Coupling (C<sub>a</sub>):</strong> Number of classes/modules outside this package that depend on classes inside it (incoming dependencies / responsibility).</li>
@@ -1156,150 +1192,132 @@ public class ValueObjectDemo {
     }
 
     public static void main(String[] args) {
-        System.out.printf("Core Domain (Ca=12, Ce=1) -> Instability I = %.2f (Stable)%n", instability(12, 1));
-        System.out.printf("REST Controller (Ca=0, Ce=8) -> Instability I = %.2f (Volatile)%n", instability(0, 8));
+        System.out.printf("Core Domain (Ca=12, Ce=1) -&gt; Instability I = %.2f (Stable)%n", instability(12, 1));
+        System.out.printf("REST Controller (Ca=0, Ce=8) -&gt; Instability I = %.2f (Volatile)%n", instability(0, 8));
     }
 }</code></pre>
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">OOPs &amp; SOLID Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">Object-oriented design principles and polymorphism nuances.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>OOPs &amp; SOLID Preparation Questions</h2><p>Object-oriented design principles and polymorphism nuances.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='#tq-quick .tk-qi'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. Explain the 5 SOLID principles with practical examples.</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Explain the 5 SOLID principles with practical examples.</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Single Responsibility (one reason to change), Open/Closed (extend via interfaces/strategies without editing core logic), Liskov Substitution (subtypes must honor parent contracts), Interface Segregation (small focused interfaces over fat ones), Dependency Inversion (depend on abstractions, inject implementations).</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. When should you prefer Composition over Inheritance?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>When should you prefer Composition over Inheritance?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Prefer composition ('has-a') whenever behavior may change at runtime or you want to combine capabilities without tight coupling or fragile base-class bugs. Use inheritance ('is-a') only for true subtype hierarchies.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. What is a covariant return type in method overriding?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>What is a covariant return type in method overriding?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">An overriding method in a subclass can return a subtype of the return type declared by the parent method (e.g., Parent returns Animal, Child returns Dog), improving type safety without casting.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. Abstract Class vs Interface in Java 8+?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Abstract Class vs Interface in Java 8+?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Abstract classes can hold mutable instance state, constructors, and protected/package-private methods, with single inheritance. Interfaces support multiple implementation, static/default/private methods, and constants (public static final), ideal for capability contracts.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. What is the Diamond Problem and how does Java resolve it?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>What is the Diamond Problem and how does Java resolve it?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">If a class implements two interfaces with the same default method signature, the compiler forces the implementing class to explicitly override the method and optionally delegate via InterfaceName.super.method().</p>
+
 </div>
 </div>
 </div>
 </div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Core Java · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="basicjava.html" data-pages="basicjava.html" data-img="images/courses/course-9.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">TOPIC 1</span></span>
+<span class="tk-cb"><span class="tk-h">Basic Java</span><span class="tk-d">Fundamentals for freshers and experienced: types, keywords, static and final.</span>
+<span class="tk-chips"><span>Keywords</span><span>Static</span><span>Final</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="collection.html" data-pages="collection.html" data-img="images/courses/course-3.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="tk-q">28 Qs</span><span class="tk-n">TOPIC 3</span></span>
+<span class="tk-cb"><span class="tk-h">Collections</span><span class="tk-d">List, Set and Map internals, HashMap and ConcurrentHashMap.</span>
+<span class="tk-chips"><span>HashMap</span><span>ConcurrentHashMap</span><span>Fail-fast</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>28 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="multithreding.html" data-pages="multithreding.html" data-img="images/courses/course-6.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg></span><span class="tk-q">31 Qs</span><span class="tk-n">TOPIC 4</span></span>
+<span class="tk-cb"><span class="tk-h">Multithreading</span><span class="tk-d">Threads vs processes, synchronization, join, priorities, executors and locks.</span>
+<span class="tk-chips"><span>Executors</span><span>Locks</span><span>join()</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>31 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="exception.html" data-pages="exception.html" data-img="images/courses/course-4.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><span class="tk-q">19 Qs</span><span class="tk-n">TOPIC 5</span></span>
+<span class="tk-cb"><span class="tk-h">Exception handling</span><span class="tk-d">Checked vs unchecked, Error vs Exception, custom exceptions and try-with-resources.</span>
+<span class="tk-chips"><span>Checked</span><span>Error vs Exception</span><span>Custom</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>19 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="designp.html" data-pages="designp.html" data-img="images/courses/course-5.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span class="tk-q">18 Qs</span><span class="tk-n">TOPIC 6</span></span>
+<span class="tk-cb"><span class="tk-h">Design Patterns</span><span class="tk-d">Singleton, Factory, Builder, Strategy and Observer in Java.</span>
+<span class="tk-chips"><span>Singleton</span><span>Factory</span><span>Strategy</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>18 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="basicjava.html" style="--c:#378ADD"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous topic</small><b>Basic Java</b></span></a>
+<a class="tk-nx tk-nx-r" href="collection.html" style="--c:#1D9E75"><span><small>Next topic · 28 Qs</small><b>Collections</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Course</h2>
-</div>
-</div>
-<div class="row justify-content-center">
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Basic Java</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Basic Java</h4>
-</a>
-<p class="card-text mb-4"> All basic level question for java covered in this section for any one either experienced or fresher</p>
-<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Multithreading</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Multithreading</h4>
-</a>
-<p class="card-text mb-4"> All multi-threading level questions such as thread ,process,synchronization ,join,thread priorities covered.</p>
-<a class="btn btn-primary btn-sm" href="multithreding.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Exception handling</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Exception handling</h4>
-</a>
-<p class="card-text mb-4">Exception handling ,it type ,error vs Exception </p>
-<a class="btn btn-primary btn-sm" href="exception.html">Visit</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -1334,10 +1352,10 @@ public class ValueObjectDemo {
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -1366,5 +1384,7 @@ public class ValueObjectDemo {
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

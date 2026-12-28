@@ -2794,3 +2794,7 @@ pre,
     word-break: break-word !important;
   }
 }
+
+/* No visible scrollbars anywhere: pages and inner panels still scroll by wheel, touch, keys. */
+html, body, * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; background: transparent !important; }

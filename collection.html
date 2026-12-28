@@ -40,7 +40,8 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -106,7 +107,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -134,74 +134,60 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="collection">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="backend.html">Backend</a>
-<span>/</span>
-<span>Java Collections Framework</span>
+<div class="tk-hero" style="--g:#1D9E75">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="backend.html">Backend</a><span>/</span><a href="corejava.html">Core Java</a><span>/</span><span aria-current="page">Collections</span></nav>
+<span class="tk-tag">TOPIC 3 OF 6 · CORE JAVA</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Java Collections Framework<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">HashMap internals, ConcurrentHashMap, TreeMap, ArrayList vs LinkedList, and fail-fast iterators.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">HashMap internals, ConcurrentHashMap, TreeMap, ArrayList vs LinkedList, and fail-fast iterators.</p>
+<div class="tk-stats">
+<div><b>28</b><span>questions</span></div>
+<div><b>17 · 6 · 5</b><span>core · advanced · quick prep</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 28</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Collection</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>28</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>17</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>6</em></button>
+<button type="button" data-tab="quick" aria-pressed="false">Quick prep<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COURSES</h6>
-<p class="mb-0">04 Month</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 28 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
 </div>
-</div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">DURATION</h6>
-<p class="mb-0">01 Hours</p>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Java Collection Fundamentals</h2><p>Basic • Developer — List, Set, Map hierarchies, ArrayList vs LinkedList, HashMap vs Hashtable, and basic iterators.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-</ul>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Collection and Collections in Java?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
-<!-- border -->
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
 </div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL QUESTIONS</div>
-<h2 class="level-heading">Java Collection Fundamentals <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">List, Set, Map hierarchies, ArrayList vs LinkedList, HashMap vs Hashtable, and basic iterators.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
+<div class="t-sol-body">
 <p>Collection is combination of different type of objects in a single entity.<br/>
 
             Ex- group of different type of book in library</p>
-<h3>Difference between Collection and Collections in Java?</h3>
+
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
 <thead>
@@ -248,9 +234,14 @@
 </table>
 </div>
 </div>
-<br/>
-<div class="col-12 mb-4">
-<h3>Difference between List and Set?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between List and Set?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -284,8 +275,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Array and ArrayList?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Array and ArrayList?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -318,15 +315,27 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>what are generics in java?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">what are generics in java?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Generics is used to convert heterogenous datatype to homogenous datatype. generics force the java programmer to store a specific type of objects.
             <br/>Generics is a part of collection interface, it used to specify the type of data either
             string or integer and specific wrapper class is used for it
         </p>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between ArrayList and LinkedList?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between ArrayList and LinkedList?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -376,8 +385,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference Between ArrayList and Vector?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference Between ArrayList and Vector?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -411,8 +426,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between HashSet and Linked HashSet?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between HashSet and Linked HashSet?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -446,8 +467,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between HashSet and TreeSet?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between HashSet and TreeSet?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -485,21 +512,39 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>HashMap</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">HashMap</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>HashMap is part of map interface ,follow key and value pair
                         </p>
 </div>
-<div class="col-12 mb-4">
-<h3>How HashMap works internally?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">How HashMap works internally?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>HashMap works internally on hashing principle. which internally generates the hashcode<br/>
                             .when put method is called it will check the value of key if key value is null <br/> it will store at
                             zero index. After that index value is calculated for hashcode<br/> by index= hashcode(key)&amp; (n-1) formula. Once the node value is calculated it followed LinkedList structure<br/> which compares the hashcode value and equal method check the key value if hashcode is same but different key.<br/>
                              it will store in same bucket with same index value but different value,<br/> but in the case of collision if both values are same for key <br/>then value will be overridden by new value itself.
                         </p>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between HashMap and HashTable?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between HashMap and HashTable?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -533,8 +578,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between HashMap and Linked HashMap?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between HashMap and Linked HashMap?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -569,8 +620,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between HashMap and Concurrent HashMap?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between HashMap and Concurrent HashMap?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -606,8 +663,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between HashMap and TreeMap?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between HashMap and TreeMap?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -649,8 +712,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Comparable and Comparator?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Comparable and Comparator?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -684,8 +753,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Iterator and List Iterator?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Iterator and List Iterator?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -716,8 +791,14 @@
 </table>
 </div>
 </div>
-<div class="col-12 mb-4">
-<h3>Difference between Queue and Stack?</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Difference between Queue and Stack?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <br/>
 <div class="modern-compare-wrap">
 <table class="modern-compare-table">
@@ -762,19 +843,25 @@
 </table>
 </div>
 </div>
-<!-- ========================================================================== -->
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<!-- ========================================================================== -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; 2026 INTERVIEW SPECS</div>
-<h2 class="level-heading">Advanced Collections, Concurrency &amp; Memory (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">ConcurrentHashMap CAS internals, CopyOnWrite performance, Java 21 Sequenced Collections, hash-flooding DoS defenses, and modern Caffeine caching.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Concurrent Collections • Internals</span>
-<h3 class="text-dark font-weight-bold mb-3">1. ConcurrentHashMap Deep Dive: CAS, synchronizing on bucket head nodes, and concurrent resizing.</h3>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced Collections, Concurrency &amp; Memory (2026)</h2><p>Senior • Tech Lead • 2026 — ConcurrentHashMap CAS internals, CopyOnWrite performance, Java 21 Sequenced Collections, hash-flooding DoS defenses, and modern Caffeine caching.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>ConcurrentHashMap Deep Dive: CAS, synchronizing on bucket head nodes, and concurrent resizing.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Internals</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><code>ConcurrentHashMap</code> in modern Java abandons the legacy Java 7 Segment locks (which had fixed concurrency level) in favor of fine-grained bucket-level concurrency:</p>
 <ul class="list-styled pl-4">
 <li><strong>Lock-Free CAS on Empty Buckets:</strong> When inserting into an empty bucket, it uses lock-free hardware <code>Compare-And-Swap</code> (<code>Unsafe / VarHandle.compareAndSetReference</code>). If multiple threads compete to insert into the same empty slot, only one CAS succeeds; the loser retries or acquires the bucket lock.</li>
@@ -784,10 +871,14 @@
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Concurrency • Trade-offs</span>
-<h3 class="text-dark font-weight-bold mb-3">2. <code>CopyOnWriteArrayList</code> vs <code>Collections.synchronizedList()</code> vs <code>ConcurrentLinkedQueue</code>: Performance &amp; GC impact.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span><code>CopyOnWriteArrayList</code> vs <code>Collections.synchronizedList()</code> vs <code>ConcurrentLinkedQueue</code>: Performance &amp; GC impact.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Trade-offs</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="poly">
 <table>
 <thead>
@@ -826,10 +917,14 @@
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Java 21 Feature • JEP 431</span>
-<h3 class="text-dark font-weight-bold mb-3">3. Java 21 Sequenced Collections: Unifying encounter order across List, Set, and Map.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Java 21 Sequenced Collections: Unifying encounter order across List, Set, and Map.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">JEP 431</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Prior to Java 21, collections with a defined encounter order lacked a common super-interface. Accessing the first or last element required inconsistent idioms (<code>list.get(list.size() - 1)</code> vs <code>deque.getLast()</code> vs <code>set.iterator().next()</code>). <strong>JEP 431</strong> introduced unified interfaces:</p>
 <pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;"><span style="color: #38bdf8;">SequencedCollection&lt;String&gt;</span> seq = new ArrayList&lt;&gt;();
 seq.addFirst(<span style="color: #fde047;">"Alpha"</span>);
@@ -842,10 +937,14 @@ SequencedCollection&lt;String&gt; reversed = seq.reversed();</pre>
 <p class="mt-2">This hierarchy spans <code>SequencedCollection</code>, <code>SequencedSet</code> (LinkedHashSet, SortedSet), and <code>SequencedMap</code> (LinkedHashMap, SortedMap) with <code>firstEntry()</code>, <code>lastEntry()</code>, and <code>reversed()</code>.</p>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Security • Hash Flooding DoS</span>
-<h3 class="text-dark font-weight-bold mb-3">4. How HashMap defends against Hash-Flooding Denial-of-Service attacks: Treeification &amp; Hysteresis.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>How HashMap defends against Hash-Flooding Denial-of-Service attacks: Treeification &amp; Hysteresis.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Hash Flooding DoS</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><strong>Hash Flooding Attack:</strong> Attackers crafted millions of malicious HTTP form parameter keys with identical hash codes. In Java 7, this collapsed <code>HashMap</code> into a single linked list, degrading lookup from $O(1)$ to $O(N)$ and causing 100% CPU lockup.</p>
 <h5 class="font-weight-bold text-dark mt-3">The Java 8+ Treeification Defense:</h5>
 <ul class="list-styled pl-4">
@@ -855,10 +954,14 @@ SequencedCollection&lt;String&gt; reversed = seq.reversed();</pre>
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">High-Throughput Queues • Hardware Cache</span>
-<h3 class="text-dark font-weight-bold mb-3">5. <code>ArrayBlockingQueue</code> vs <code>LinkedBlockingQueue</code>: False sharing, lock contention, and memory allocation.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span><code>ArrayBlockingQueue</code> vs <code>LinkedBlockingQueue</code>: False sharing, lock contention, and memory allocation.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Hardware Cache</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p>Choosing between blocking queues in high-throughput microservices requires understanding CPU cache lines and memory allocation:</p>
 <ul class="list-styled pl-4">
 <li><strong><code>ArrayBlockingQueue</code>:</strong> Backed by a single contiguous array. Uses a <strong>single <code>ReentrantLock</code></strong> shared by both producers and consumers (put and take lock each other out). However, it pre-allocates memory upfront, creating <strong>zero GC allocation churn</strong> during runtime enqueue/dequeue operations.</li>
@@ -866,10 +969,14 @@ SequencedCollection&lt;String&gt; reversed = seq.reversed();</pre>
 </ul>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Caching • Modern Algorithms</span>
-<h3 class="text-dark font-weight-bold mb-3">6. Building high-performance In-Memory Caches: Why Caffeine Cache outperforms <code>LinkedHashMap(accessOrder=true)</code>.</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Building high-performance In-Memory Caches: Why Caffeine Cache outperforms <code>LinkedHashMap(accessOrder=true)</code>.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Modern Algorithms</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <p><code>LinkedHashMap</code> with <code>accessOrder=true</code> and <code>removeEldestEntry()</code> is the traditional textbook LRU cache. However, in concurrent production systems, it suffers from a fatal flaw:</p>
 <p><strong>The Mutex Bottleneck:</strong> Because LRU ordering updates the internal doubly-linked list on every cache hit, <em>reading from the cache requires mutating the list</em>. Wrapping it in <code>Collections.synchronizedMap()</code> means concurrent readers block each other completely, destroying throughput on multi-core servers.</p>
 <h5 class="font-weight-bold text-dark mt-3">Why Caffeine Cache Dominates in 2026:</h5>
@@ -881,143 +988,125 @@ SequencedCollection&lt;String&gt; reversed = seq.reversed();</pre>
 </div>
 </div>
 </div>
-
-<div class="t-practice-section t-prep-qa-section">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Java Collections Preparation Questions</h3>
-<p style="margin:0;font-size:0.9rem;">Internal data structures, concurrency, and complexity trade-offs.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="quick" id="tq-quick">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 5 PREP QS</span><h2>Java Collections Preparation Questions</h2><p>Internal data structures, concurrency, and complexity trade-offs.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" data-hide-label="Hide All Answers" data-show-label="Show All Answers" type="button">Show All Answers</button>
-<span class="t-practice-badge">5 Prep Qs</span>
+<span class="tk-meter" data-meter='#tq-quick .tk-qi'><span class="tk-meter-t">0 of 5 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. How does HashMap work internally in Java 8+?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>How does HashMap work internally in Java 8+?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">HashMap stores entries in a Node[] table (power-of-2 capacity, default 16, load factor 0.75). Keys are hashed and spread via (h ^ (h &gt;&gt;&gt; 16)). When a bucket exceeds TREEIFY_THRESHOLD (8) and table capacity &gt;= 64, the linked list converts into a balanced Red-Black Tree for O(log n) worst-case lookup.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. How does ConcurrentHashMap achieve thread safety without locking the whole map?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>How does ConcurrentHashMap achieve thread safety without locking the whole map?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">In Java 8+, ConcurrentHashMap uses lock-free CAS (Compare-And-Swap) for empty bucket insertion and synchronized locking only on the head node of an individual bucket, while reads are volatile and mostly lock-free.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. Fail-Fast vs Fail-Safe iterators?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Fail-Fast vs Fail-Safe iterators?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Fail-fast iterators (ArrayList, HashMap) track modCount and immediately throw ConcurrentModificationException on structural changes during iteration. Fail-safe/weakly-consistent iterators (CopyOnWriteArrayList, ConcurrentHashMap) iterate over a snapshot or live concurrent view without throwing.</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. ArrayList vs LinkedList — when is LinkedList actually better?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>ArrayList vs LinkedList — when is LinkedList actually better?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">ArrayList wins almost everywhere due to CPU cache locality and O(1) random access. LinkedList is only preferable for frequent O(1) head/tail insertions/removals (using ArrayDeque is usually even faster for queues/stacks).</p>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="quick" style="--c:#1D9E75">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. Comparable vs Comparator?</h4>
-<div class="t-practice-item-controls">
-<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Comparable vs Comparator?</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <p style="margin:0;line-height:1.65;">Comparable (java.lang) defines natural ordering inside the class via compareTo(T o). Comparator (java.util) defines external, multiple, or ad-hoc orderings via compare(T a, T b) or Comparator.comparing(...).</p>
+
 </div>
 </div>
 </div>
 </div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Core Java · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="basicjava.html" data-pages="basicjava.html" data-img="images/courses/course-9.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">TOPIC 1</span></span>
+<span class="tk-cb"><span class="tk-h">Basic Java</span><span class="tk-d">Fundamentals for freshers and experienced: types, keywords, static and final.</span>
+<span class="tk-chips"><span>Keywords</span><span>Static</span><span>Final</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="oopsconcept.html" data-pages="oopsconcept.html" data-img="images/courses/course-10.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5l6 5.5"/></svg></span><span class="tk-q">22 Qs</span><span class="tk-n">TOPIC 2</span></span>
+<span class="tk-cb"><span class="tk-h">OOP Concepts</span><span class="tk-d">Inheritance, polymorphism, abstraction and encapsulation.</span>
+<span class="tk-chips"><span>Inheritance</span><span>Polymorphism</span><span>Abstraction</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>22 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="multithreding.html" data-pages="multithreding.html" data-img="images/courses/course-6.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M10 16v4"/></svg></span><span class="tk-q">31 Qs</span><span class="tk-n">TOPIC 4</span></span>
+<span class="tk-cb"><span class="tk-h">Multithreading</span><span class="tk-d">Threads vs processes, synchronization, join, priorities, executors and locks.</span>
+<span class="tk-chips"><span>Executors</span><span>Locks</span><span>join()</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>31 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="exception.html" data-pages="exception.html" data-img="images/courses/course-4.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><span class="tk-q">19 Qs</span><span class="tk-n">TOPIC 5</span></span>
+<span class="tk-cb"><span class="tk-h">Exception handling</span><span class="tk-d">Checked vs unchecked, Error vs Exception, custom exceptions and try-with-resources.</span>
+<span class="tk-chips"><span>Checked</span><span>Error vs Exception</span><span>Custom</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>19 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="designp.html" data-pages="designp.html" data-img="images/courses/course-5.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span class="tk-q">18 Qs</span><span class="tk-n">TOPIC 6</span></span>
+<span class="tk-cb"><span class="tk-h">Design Patterns</span><span class="tk-d">Singleton, Factory, Builder, Strategy and Observer in Java.</span>
+<span class="tk-chips"><span>Singleton</span><span>Factory</span><span>Strategy</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>18 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="oopsconcept.html" style="--c:#7F77DD"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous topic</small><b>OOP Concepts</b></span></a>
+<a class="tk-nx tk-nx-r" href="multithreding.html" style="--c:#D85A30"><span><small>Next topic · 31 Qs</small><b>Multithreading</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Course</h2>
-</div>
-</div>
-<div class="row justify-content-center">
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-9.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Basic Java</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Basic Java</h4>
-</a>
-<p class="card-text mb-4"> All basic level question for java covered in this section</p>
-<a class="btn btn-primary btn-sm" href="basicjava.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">OOP Concept</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">OOP Concept</h4>
-</a>
-<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
-<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="#">Exception handling</a></li>
-</ul>
-<a href="#">
-<h4 class="card-title">Exception handling</h4>
-</a>
-<p class="card-text mb-4">Exception handling ,it type ,error vs Exception </p>
-<a class="btn btn-primary btn-sm" href="exception.html">Visit</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -1052,10 +1141,10 @@ SequencedCollection&lt;String&gt; reversed = seq.reversed();</pre>
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -1084,5 +1173,7 @@ SequencedCollection&lt;String&gt; reversed = seq.reversed();</pre>
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

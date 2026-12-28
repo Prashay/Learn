@@ -40,7 +40,8 @@
 
 <meta content="#da532c" name="msapplication-TileColor"/>
 <meta content="#ffffff" name="theme-color"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -106,7 +107,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -134,64 +134,52 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="ArrayPrograms">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="programmin.html">Programs</a>
-<span>/</span>
-<span>Array Coding Programs</span>
+<div class="tk-hero" style="--g:#378ADD">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="programmin.html">Programs</a><span>/</span><span aria-current="page">Array Programs</span></nav>
+<span class="tk-tag">SET 1 OF 5 · CODING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">Array Coding Programs<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Two pointers, sliding window, prefix sums, and in-place array transformations.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Two pointers, sliding window, prefix sums, and in-place array transformations.</p>
+<div class="tk-stats">
+<div><b>32</b><span>questions</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 32</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Array Programs</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>32</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COURSES</h6>
-<p class="mb-0">03 Month</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 32 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Questions</h2></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">DURATION</h6>
-<p class="mb-0">03 Hours</p>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Integer Array Sorting using loop</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
-</li>
-</ul>
-</div>
-<!-- border -->
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
-</div>
-</div>
-<!-- course details -->
-<div class="row">
-<div class="col-12 mb-4">
-<h3>Integer Array Sorting using loop</h3>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
             <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> ArraySorting <span style="font-weight:bold;color:#D3171B">{</span>
               <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -211,9 +199,15 @@
               <span style="font-weight:bold;color:#D3171B">}</span>
             <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Integer Array Sorting and duplicate removal without
-            loop(Collection)</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Integer Array Sorting and duplicate removal without
+            loop(Collection)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
                 <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
                    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -226,8 +220,14 @@
                    <span style="font-weight:bold;color:#D3171B">}</span>
                 <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Program to print alternate shorting Array</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program to print alternate shorting Array</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
             <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> AlternateSort <span style="font-weight:bold;color:#D3171B">{</span>
               <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -249,8 +249,14 @@
               <span style="font-weight:bold;color:#D3171B">}</span>
             <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Program to print 2nd highest element from array</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program to print 2nd highest element from array</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
             <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
               <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -271,8 +277,14 @@
               <span style="font-weight:bold;color:#D3171B">}</span>
             <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>print the pairs from array having sum n</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">print the pairs from array having sum n</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
             <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
               <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -293,8 +305,14 @@
               <span style="font-weight:bold;color:#D3171B">}</span>
             <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Reverse Array using Loop </h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Reverse Array using Loop</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
             <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> RevArr <span style="font-weight:bold;color:#D3171B">{</span>
               <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -306,9 +324,15 @@
               <span style="font-weight:bold;color:#D3171B">}</span>
             <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Program to merge two array ,sort it and remove duplicate from
-            it without sort method</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program to merge two array ,sort it and remove duplicate from
+            it without sort method</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
                 <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
                    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -363,10 +387,16 @@
                   <span style="font-weight:bold;color:#D3171B">}</span>
                 <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Write a program to sort an array of strings based on their
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Write a program to sort an array of strings based on their
             lengths. If multiple words are of equal lengths then resolve the
-            tie based on alphabetical order.</h3>
+            tie based on alphabetical order.</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Arrays;
                 <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> StringShortBasedLength <span style="font-weight:bold;color:#D3171B">{</span>
                    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -391,8 +421,14 @@
                    <span style="font-weight:bold;color:#D3171B">}</span>
                 <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Print non duplicate elements from array from loop.</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Print non duplicate elements from array from loop.</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
             <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
                <span style="font-weight:bold;color:#7B0052;">int</span> arr []= <span style="font-weight:bold;color:#D3171B">{</span>12,1,2,11,6,7,8,5,2,11<span style="font-weight:bold;color:#D3171B">}</span>;
@@ -411,13 +447,19 @@
             <span style="font-weight:bold;color:#D3171B">}</span>
          <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Java program forGiven an unsorted array A of size N, find a
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Java program forGiven an unsorted array A of size N, find a
             continuous sub-array which sums up to S. For example if the
             input array is [ 12,7,29,6, 2, 11,4,8] and the expected sum is 8, then
             there are two possibilities [6,2] and [8] if the expected sum is 19
             there are two possibilities [12,7] and [6,2,11]. [11,8] is not a
-            possibility since its not continuous.(All Possible pairs of array)</h3>
+            possibility since its not continuous.(All Possible pairs of array)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Arrays;
                 <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> PairSum <span style="font-weight:bold;color:#D3171B">{</span>
                    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -436,8 +478,14 @@
                    <span style="font-weight:bold;color:#D3171B">}</span>
                 <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>print only non duplicate elements from array from set</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">print only non duplicate elements from array from set</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
             <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -452,15 +500,21 @@
               <span style="font-weight:bold;color:#D3171B">}</span>
             <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Given an integer array nums and an integer k, return the kth largest element in
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Given an integer array nums and an integer k, return the kth largest element in
             the array.<br/>
             Note:that it is the kth largest element in the sorted order, not the kth distinct
             element.<br/>
             Input: nums = [3,2,1,5,6,4], k = 2<br/>
             Output: 5<br/>
             Input: nums = [3,2,3,1,2,4,5,5,6], k = 4<br/>
-            Output: 4</h3>
+            Output: 4</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Arrays;
                 <span style="font-weight:bold;color:#7B0052;">import</span> java.util.Scanner;
                 <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Test <span style="font-weight:bold;color:#D3171B">{</span>
@@ -482,8 +536,10 @@
                    <span style="font-weight:bold;color:#D3171B">}</span>
                 <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Equilibrium index of an array is an index such that the sum of elements at lower
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Equilibrium index of an array is an index such that the sum of elements at lower
             indexes is equal to the sum of elements at higher indexes.<br/>
             For example, in an array A:<br/>
             Example :<br/>
@@ -494,7 +550,11 @@
             Input: A[] = {1, 2, 3}<br/>
             Output: -1;<br/>
             Write a function int equilibrium(int[] arr, int n); that given a sequence arr[] of<br/>
-            size n, returns an equilibrium index (if any) or -1 if no equilibrium indexes exist.</h3>
+            size n, returns an equilibrium index (if any) or -1 if no equilibrium indexes exist.</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> EquilibrimNo <span style="font-weight:bold;color:#D3171B">{</span>
                 <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
                    <span style="font-weight:bold;color:#7B0052;">int</span> arr[] = <span style="font-weight:bold;color:#D3171B">{</span> -7, 1, 5, 2, -4, 3, 0 <span style="font-weight:bold;color:#D3171B">}</span>;
@@ -520,8 +580,14 @@
                 <span style="font-weight:bold;color:#D3171B">}</span>
              <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Program to find the no of occurence each no in integer array</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program to find the no of occurence each no in integer array</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Arrays;
             <span style="font-weight:bold;color:#7B0052;">import</span> java.util.List;
             <span style="font-weight:bold;color:#7B0052;">import</span> java.util.Map;
@@ -537,8 +603,14 @@
                <span style="font-weight:bold;color:#D3171B">}</span>
             <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
-<div class="col-12 mb-4">
-<h3>Program to find total count of no of pair whose difference is 2</h3>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program to find total count of no of pair whose difference is 2</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.*;
             <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> ArrayRemoveDuplicate <span style="font-weight:bold;color:#D3171B">{</span>
                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
@@ -559,18 +631,17 @@
             <span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
 </div>
-
-<div class="t-practice-section" id="java-practice-28">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Java Practice 28 — Core Array Problems (1–16)</h3>
-<p style="margin:0;font-size:0.9rem;">Try solving each problem first, then click Show Solution to reveal the code.</p>
 </div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core2">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Java Practice 28 — Core Array Problems (1–16)</h2><p>Try solving each problem first, then click Show Solution to reveal the code.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" type="button">Show All Solutions</button>
-<span class="t-practice-badge">16 Array Problems</span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
+<div class="t-practice-grid tk-qa">
+<div class="tk-note">
 <div class="t-practice-table-wrap">
 <table class="t-practice-table">
 <thead><tr><th>#</th><th>Problem</th><th>Signature</th><th>Practice</th></tr></thead>
@@ -592,16 +663,16 @@
 <tr><td>16</td><td><strong>Longest run 🔵</strong></td><td><code>int longestRun(List&lt;Integer&gt; counts)</code></td><td>—</td></tr></tbody>
 </table>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">1. Merge two sorted arrays — three pointers, then copy leftovers. O(n + m)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Merge two sorted arrays — three pointers, then copy leftovers. O(n + m)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 1. Merge two sorted arrays — three pointers, then copy leftovers. O(n + m)
 static int[] merge(int[] a, int[] b) {
     int[] result = new int[a.length + b.length];
@@ -614,17 +685,18 @@ static int[] merge(int[] a, int[] b) {
     while (j &lt; b.length) result[k++] = b[j++];
     return result;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">2. Intersection — set of a, then keep b's numbers that are in it. O(n + m)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Intersection — set of a, then keep b's numbers that are in it. O(n + m)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 2. Intersection — set of a, then keep b's numbers that are in it. O(n + m)
 static int[] intersection(int[] arr1, int[] arr2) {
     Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
@@ -638,17 +710,18 @@ static int[] intersection(int[] arr1, int[] arr2) {
     for (int num : output) result[k++] = num;
     return result;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">3. Second largest — single pass, num &lt; highest skips duplicates. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Second largest — single pass, num &lt; highest skips duplicates. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 3. Second largest — single pass, num &lt; highest skips duplicates. O(n)
 static int secondLargest(int[] arr) {
     int highest = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
@@ -662,17 +735,18 @@ static int secondLargest(int[] arr) {
     }
     return second == Integer.MIN_VALUE ? -1 : second;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">4. Missing number 1 to n — expected sum minus actual sum. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Missing number 1 to n — expected sum minus actual sum. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 4. Missing number 1 to n — expected sum minus actual sum. O(n)
 static int missingNumber(int[] arr) {
     int n = arr.length + 1;
@@ -681,17 +755,18 @@ static int missingNumber(int[] arr) {
     for (int num : arr) sum += num;
     return expectedSum - sum;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">5. Kadane — extend or restart, keep the best. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Kadane — extend or restart, keep the best. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 5. Kadane — extend or restart, keep the best. O(n)
 static int maxSubarraySum(int[] arr) {
     int current = 0, top = arr[0];
@@ -701,17 +776,18 @@ static int maxSubarraySum(int[] arr) {
     }
     return top;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">6. Two sum — map of number -&gt; index; check before put. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Two sum — map of number -&gt; index; check before put. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 6. Two sum — map of number -&gt; index; check before put. O(n)
 static int[] twoSum(int[] nums, int target) {
     Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
@@ -724,17 +800,18 @@ static int[] twoSum(int[] nums, int target) {
     }
     return new int[] {};
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">7. Move zeros (in place) — keep pointer k, then fill zeros. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>Move zeros (in place) — keep pointer k, then fill zeros. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 7. Move zeros (in place) — keep pointer k, then fill zeros. O(n)
 static void moveZerosInPlace(int[] arr) {
     int k = 0;
@@ -743,17 +820,18 @@ static void moveZerosInPlace(int[] arr) {
     }
     for (int i = k; i &lt; arr.length; i++) arr[i] = 0;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">8. Rotate right by k — result[(i + k) % n] = arr[i]. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>Rotate right by k — result[(i + k) % n] = arr[i]. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 8. Rotate right by k — result[(i + k) % n] = arr[i]. O(n)
 static int[] rotate(int[] arr, int k) {
     int n = arr.length;
@@ -763,17 +841,18 @@ static int[] rotate(int[] arr, int k) {
     for (int i = 0; i &lt; n; i++) result[(i + k) % n] = arr[i];
     return result;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
 <h4 class="t-practice-item-title">9a. Reverse array — two pointers, in place. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 9a. Reverse array — two pointers, in place. O(n)
 static int[] reverse(int[] arr) {
     int left = 0, right = arr.length - 1;
@@ -786,17 +865,18 @@ static int[] reverse(int[] arr) {
     }
     return arr;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
 <h4 class="t-practice-item-title">9b. Reverse array — new array with j--. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 9b. Reverse array — new array with j--. O(n)
 static int[] reverseNewArray(int[] arr) {
     int j = arr.length - 1;
@@ -804,17 +884,18 @@ static int[] reverseNewArray(int[] arr) {
     for (int num : arr) result[j--] = num;
     return result;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">10. Remove duplicates (unsorted) — LinkedHashSet keeps order. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>Remove duplicates (unsorted) — LinkedHashSet keeps order. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 10. Remove duplicates (unsorted) — LinkedHashSet keeps order. O(n)
 static int[] removeDuplicates(int[] arr) {
     Set&lt;Integer&gt; seen = new LinkedHashSet&lt;&gt;();
@@ -825,17 +906,18 @@ static int[] removeDuplicates(int[] arr) {
     return result;
 }
 // List version (Wipro): return new ArrayList&lt;&gt;(new LinkedHashSet&lt;&gt;(list));</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">11. Largest and smallest — two separate ifs. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>Largest and smallest — two separate ifs. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 11. Largest and smallest — two separate ifs. O(n)
 static int[] findMinMax(int[] arr) {
     int highest = Integer.MIN_VALUE, lowest = Integer.MAX_VALUE;
@@ -845,17 +927,18 @@ static int[] findMinMax(int[] arr) {
     }
     return new int[] {lowest, highest};
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">12. Most frequent — frequency map, then count on the left. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>Most frequent — frequency map, then count on the left. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 12. Most frequent — frequency map, then count on the left. O(n)
 static int mostFrequent(int[] arr) {
     Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
@@ -876,17 +959,18 @@ static int mostFrequent(int[] arr) {
     }
     return result;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">13. Best time to buy and sell stock — lowest so far + best profit. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>Best time to buy and sell stock — lowest so far + best profit. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 13. Best time to buy and sell stock — lowest so far + best profit. O(n)
 static int maxProfit(int[] prices) {
     int lowest = Integer.MAX_VALUE, maxProfit = 0;
@@ -896,17 +980,18 @@ static int maxProfit(int[] prices) {
     }
     return maxProfit;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">14. Remove duplicates from sorted array — returns count k. O(n), O(1) space</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>Remove duplicates from sorted array — returns count k. O(n), O(1) space</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 14. Remove duplicates from sorted array — returns count k. O(n), O(1) space
 static int removeDuplicatesSorted(int[] arr) {
     if (arr.length == 0) return 0;
@@ -919,17 +1004,18 @@ static int removeDuplicatesSorted(int[] arr) {
     }
     return k;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">15. Closest numbers — sort, min neighbour gap, print pairs. O(n log n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>Closest numbers — sort, min neighbour gap, print pairs. O(n log n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 15. Closest numbers — sort, min neighbour gap, print pairs. O(n log n)
 static void closestNumbers(List&lt;Integer&gt; numbers) {
     List&lt;Integer&gt; sorted = new ArrayList&lt;&gt;(numbers);
@@ -945,17 +1031,18 @@ static void closestNumbers(List&lt;Integer&gt; numbers) {
         }
     }
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">16. Longest run of the same number — counter resets on change. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>Longest run of the same number — counter resets on change. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 16. Longest run of the same number — counter resets on change. O(n)
 static int longestRun(List&lt;Integer&gt; counts) {
     if (counts.isEmpty()) return 0;
@@ -969,77 +1056,51 @@ static int longestRun(List&lt;Integer&gt; counts) {
     }
     return longest;
 }</code></pre>
+
 </div>
 </div>
 </div>
 </div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Coding · 4</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="Stringprograms.html" data-pages="Stringprograms.html" data-img="images/courses/course-4.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span><span class="tk-q">19 Qs</span><span class="tk-n">SET 2</span></span>
+<span class="tk-cb"><span class="tk-h">String Programs</span><span class="tk-d">Anagrams, sliding window, palindromic substrings and compression.</span>
+<span class="tk-chips"><span>Anagrams</span><span>Sliding window</span><span>Palindromes</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>19 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="numberprograms.html" data-pages="numberprograms.html" data-img="images/courses/course-5.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span><span class="tk-q">12 Qs</span><span class="tk-n">SET 3</span></span>
+<span class="tk-cb"><span class="tk-h">Number Programs</span><span class="tk-d">Two Sum, bit manipulation, primes, reversals and math algorithms.</span>
+<span class="tk-chips"><span>Bitwise</span><span>Primes</span><span>Math</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>12 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="java8programs.html" data-pages="java8programs.html" data-img="images/courses/course-6.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span><span class="tk-q">12 Qs</span><span class="tk-n">SET 4</span></span>
+<span class="tk-cb"><span class="tk-h">Java 8 Streams</span><span class="tk-d">Stream API, Collectors, lambdas, groupingBy and virtual threads.</span>
+<span class="tk-chips"><span>Collectors</span><span>groupingBy</span><span>Lambdas</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>12 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="topicwiseprogram.html" data-pages="topicwiseprogram.html" data-img="images/courses/course-7.jpg" style="--c:#A86BE0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3M10.6 13.4L7.4 17.6M13.4 13.4l3.2 4.2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3M10.6 13.4L7.4 17.6M13.4 13.4l3.2 4.2"/></svg></span><span class="tk-q">10 Qs</span><span class="tk-n">SET 5</span></span>
+<span class="tk-cb"><span class="tk-h">Topicwise DSA</span><span class="tk-d">Linked lists, trees BFS/DFS, LRU cache, heaps and dynamic programming.</span>
+<span class="tk-chips"><span>Trees</span><span>LRU</span><span>DP</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>10 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="programmin.html" style="--c:#378ADD"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Back to</small><b>Coding</b></span></a>
+<a class="tk-nx tk-nx-r" href="Stringprograms.html" style="--c:#7F77DD"><span><small>Next set · 19 Qs</small><b>String Programs</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Course</h2>
-</div>
-</div>
-<div class="row justify-content-center">
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-10.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="oopsconcept.html">OOP Concept</a></li>
-</ul>
-<a href="oopsconcept.html">
-<h4 class="card-title">OOP Concept</h4>
-</a>
-<p class="card-text mb-4">Inheritance,Polimorphism,Abstraction and Encapsulation</p>
-<a class="btn btn-primary btn-sm" href="oopsconcept.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="exception.html">Exception handling</a></li>
-</ul>
-<a href="exception.html">
-<h4 class="card-title">Exception handling</h4>
-</a>
-<p class="card-text mb-4">Exception handling ,it type ,error vs Exception </p>
-<a class="btn btn-primary btn-sm" href="exception.html">Visit</a>
-</div>
-</div>
-</div>
-<!-- course item -->
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="course thumb" class="card-img-top rounded-0" src="images/courses/course-8.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="topicwiseprogram.html">All Topics Questions</a></li>
-</ul>
-<a href="topicwiseprogram.html">
-<h4 class="card-title">All Topics Questions</h4>
-</a>
-<p class="card-text mb-4">This section we will cover all topic wise java question</p>
-<a class="btn btn-primary btn-sm" href="topicwiseprogram.html">Visit</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -1074,10 +1135,10 @@ static int longestRun(List&lt;Integer&gt; counts) {
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -1106,5 +1167,7 @@ static int longestRun(List&lt;Integer&gt; counts) {
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>

@@ -23,7 +23,8 @@
 <!-- Main Stylesheet -->
 
 
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
 <body>
 <!-- preloader start -->
 <!-- preloader end -->
@@ -89,7 +90,6 @@
 <a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
 </div>
 </li>
-<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
 <li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
 </ul>
 <div class="t-nav-actions">
@@ -117,81 +117,57 @@
 </div>
 <!-- /header -->
 <!-- page title -->
-<section class="t-topic-hero">
+<section class="tk-page tk-topic" id="tk" data-track="Stringprograms">
 <div class="t-container">
-<div class="t-topic-hero-card">
-<div class="t-breadcrumb">
-<a href="index.html">Home</a>
-<span>/</span>
-<a href="programmin.html">Programs</a>
-<span>/</span>
-<span>String Coding Programs</span>
+<div class="tk-hero" style="--g:#7F77DD">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="programmin.html">Programs</a><span>/</span><span aria-current="page">String Programs</span></nav>
+<span class="tk-tag">SET 2 OF 5 · CODING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
 </div>
+<div class="tk-hb">
 <h1 class="t-topic-h1">String Coding Programs<span class="t-hero-dot">.</span></h1>
-<p class="t-topic-sub">Anagrams, palindromes, frequency maps, and pattern matching.</p>
-<div class="t-page-filter-bar">
-<input class="t-page-filter-input" id="t-page-filter" placeholder="Filter questions, keywords, or code on this page..." type="search"/>
+<p class="tk-sub">Anagrams, palindromes, frequency maps, and pattern matching.</p>
+<div class="tk-stats">
+<div><b>19</b><span>questions</span></div>
+<div><b>16 · 3</b><span>core · advanced</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 19</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
 </div>
 </div>
 </div>
-</section>
-<!-- /page title -->
-<!-- section -->
-<section class="section-sm">
-<div class="container">
-<!-- course info -->
-<div class="row align-items-center mb-5">
-<div class="col-xl-4 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>String Programming Interview Questions</h2>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>19</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>16</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Advanced<em>3</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
 </div>
-<div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
-<ul class="list-inline text-xl-center">
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-book text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TRACK</h6>
-<p class="mb-0">Interview Coding</p>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 19 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1</span><h2>Core String Algorithms Asked in Tech Interviews</h2><p>Basic • Developer — Foundational string manipulation, frequency mapping, and two-pointer interview programs.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-alarm-clock text-primary icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">TARGET</h6>
-<p class="mb-0">Developer • Lead 2026</p>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 1: Group Anagrams using Hash Frequency Map (LeetCode 49)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
-</li>
-<li class="list-inline-item mr-4 mb-3 mb-sm-0">
-<div class="d-flex align-items-center">
-<i class="ti-pulse text-success icon-md mr-2"></i>
-<div class="text-left">
-<h6 class="mb-0">COMPILER</h6>
-<p class="mb-0">Interactive • Editable</p>
-</div>
-</div>
-</li>
-</ul>
-</div>
-<div class="col-12 mt-4 order-4">
-<div class="border-bottom border-primary"></div>
-</div>
-</div>
-<!-- course details -->
-<div class="row">
-<!-- SECTION 1: BASIC & CORE -->
-<div class="col-12 mb-4">
-<div class="level-badge basic"><i class="ti-bookmark mr-1"></i> PART 1: CORE &amp; FOUNDATIONAL INTERVIEW PROGRAMS</div>
-<h2 class="level-heading">Core String Algorithms Asked in Tech Interviews <span class="badge badge-primary font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Basic • Developer</span></h2>
-<p class="text-secondary">Foundational string manipulation, frequency mapping, and two-pointer interview programs.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
-</div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Anagrams &amp; Frequency</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 1: Group Anagrams using Hash Frequency Map (LeetCode 49)</h3>
+
 <div class="answer-content">
 <p>A high-frequency interview question across Amazon, Microsoft, and Google. Groups words that are anagrams of each other.</p>
 <pre><code class="language-java">import java.util.*;
@@ -218,10 +194,15 @@ public class GroupAnagrams {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 2: Valid Palindrome with Alphanumeric Filtering (LeetCode 125)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Two-Pointer &amp; Palindrome</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 2: Valid Palindrome with Alphanumeric Filtering (LeetCode 125)</h3>
+
 <div class="answer-content">
 <p>Verifies if a phrase is a palindrome considering only alphanumeric characters and ignoring cases in O(N) time and O(1) space.</p>
 <pre><code class="language-java">public class ValidPalindrome {
@@ -252,10 +233,15 @@ public class GroupAnagrams {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 3: Longest Common Prefix across Array of Strings (LeetCode 14)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Common Prefix</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 3: Longest Common Prefix across Array of Strings (LeetCode 14)</h3>
+
 <div class="answer-content">
 <p>Horizontal scanning reducing prefix length in O(S) where S is the sum of characters across all strings.</p>
 <pre><code class="language-java">public class LongestCommonPrefix {
@@ -282,10 +268,15 @@ public class GroupAnagrams {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Program 4: String Compression in O(1) Auxiliary Space (LeetCode 443)</h4>
+<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> In-Place Modification</span>
-<h3 class="text-dark font-weight-bold mb-3">Program 4: String Compression in O(1) Auxiliary Space (LeetCode 443)</h3>
+
 <div class="answer-content">
 <p>Compresses consecutive repeated characters in-place inside a char array, returning new compressed length.</p>
 <pre><code class="language-java">import java.util.Arrays;
@@ -320,17 +311,24 @@ public class StringCompression {
 </div>
 </div>
 </div>
-<!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
-<div class="col-12 my-5 pt-4">
-<div class="level-badge advance mb-2"><i class="ti-star mr-1"></i> PART 2: ADVANCED &amp; RECENTLY ASKED (2026 EDITION)</div>
-<h2 class="level-heading">Advanced String Algorithms &amp; Complex Optimizations (2026) <span class="badge badge-success font-weight-normal text-white" style="font-size: 13px; vertical-align: middle;">Senior • Tech Lead • 2026</span></h2>
-<p class="text-secondary">Sliding window string matching, in-place compression, and expand-around-center algorithms.</p>
-<div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag"><i class="ti-star mr-1"></i> Sliding Window</span>
-<h3 class="text-dark font-weight-bold mb-3">Advance Q1 (2026): Longest Substring Without Repeating Characters (LeetCode 3)</h3>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2</span><h2>Advanced String Algorithms &amp; Complex Optimizations (2026)</h2><p>Senior • Tech Lead • 2026 — Sliding window string matching, in-place compression, and expand-around-center algorithms.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Advance Q1 (2026): Longest Substring Without Repeating Characters (LeetCode 3)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Sliding Window</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="answer-content">
 <p>Optimal sliding window using character index map achieving strict O(N) runtime and O(min(m, n)) space.</p>
 <pre><code class="language-java">import java.util.*;
@@ -361,10 +359,14 @@ public class LongestUniqueSubstring {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag"><i class="ti-star mr-1"></i> Dynamic Programming &amp; Centers</span>
-<h3 class="text-dark font-weight-bold mb-3">Advance Q2 (2026): Longest Palindromic Substring via Expand Around Center (LeetCode 5)</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Advance Q2 (2026): Longest Palindromic Substring via Expand Around Center (LeetCode 5)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Dynamic Programming &amp; Centers</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="answer-content">
 <p>Expands around $2N - 1$ centers in $O(N^2)$ time with zero additional dynamic programming matrix allocation ($O(1)$ space).</p>
 <pre><code class="language-java">public class LongestPalindrome {
@@ -400,10 +402,14 @@ public class LongestUniqueSubstring {
 </div>
 </div>
 </div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag"><i class="ti-star mr-1"></i> Two-Pointer Greed</span>
-<h3 class="text-dark font-weight-bold mb-3">Advance Q3 (2026): Valid Palindrome II with at most One Deletion (LeetCode 680)</h3>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title">Advance Q3 (2026): Valid Palindrome II with at most One Deletion (LeetCode 680)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Two-Pointer Greed</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body">
 <div class="answer-content">
 <p>Frequently asked in Meta and Uber interviews. Checks whether string can be a palindrome after deleting at most one character.</p>
 <pre><code class="language-java">public class ValidPalindromeII {
@@ -436,18 +442,16 @@ public class LongestUniqueSubstring {
 </div>
 </div>
 </div>
-
-<div class="t-practice-section" id="java-practice-28">
-<div class="t-practice-header">
-<div>
-<h3 style="margin:0 0 4px;font-weight:800;">Java Practice 28 — Core String Problems (17–28)</h3>
-<p style="margin:0;font-size:0.9rem;">Try solving each problem first, then click Show Solution to reveal the code.</p>
 </div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core2">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3</span><h2>Java Practice 28 — Core String Problems (17–28)</h2><p>Try solving each problem first, then click Show Solution to reveal the code.</p></div>
 <div class="t-practice-actions">
-<button class="t-toggle-all-btn" type="button">Show All Solutions</button>
-<span class="t-practice-badge">12 String Problems</span>
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
 </div>
 </div>
+<div class="t-practice-grid tk-qa">
+<div class="tk-note">
 <div class="t-practice-table-wrap">
 <table class="t-practice-table">
 <thead><tr><th>#</th><th>Problem</th><th>Signature</th><th>Practice</th></tr></thead>
@@ -465,16 +469,16 @@ public class LongestUniqueSubstring {
 <tr><td>28</td><td><strong>Group by first letter</strong></td><td><code>Map&lt;Character, List&lt;String&gt;&gt; groupByFirstLetter(List&lt;String&gt; names)</code></td><td>—</td></tr></tbody>
 </table>
 </div>
-<div class="t-practice-grid">
-<div class="t-practice-item">
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">17. First non-repeating — count, then first with count 1. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>First non-repeating — count, then first with count 1. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 17. First non-repeating — count, then first with count 1. O(n)
 static Character firstNonRepeating(String str) {
     char[] chr = str.toCharArray();
@@ -493,17 +497,18 @@ static Character firstNonRepeating(String str) {
     return null;
 }
 // No-map version: int[] count = new int[256]; count[ch]++; then count[ch] == 1</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">18. Anagram — lowercase, sort both, compare. O(n log n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>Anagram — lowercase, sort both, compare. O(n log n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 18. Anagram — lowercase, sort both, compare. O(n log n)
 static boolean isAnagram(String str1, String str2) {
     char[] ch1 = str1.toLowerCase().toCharArray();
@@ -512,17 +517,18 @@ static boolean isAnagram(String str1, String str2) {
     Arrays.sort(ch2);
     return Arrays.equals(ch1, ch2);
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">19. Palindrome — two pointers. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>Palindrome — two pointers. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 19. Palindrome — two pointers. O(n)
 // (LC 125: first str = str.toLowerCase().replaceAll("[^a-z0-9]", ""))
 static boolean isPalindrome(String str) {
@@ -535,17 +541,18 @@ static boolean isPalindrome(String str) {
     }
     return true;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">20. Reverse words — trim, split on \\s+, swap, join. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>Reverse words — trim, split on \\s+, swap, join. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 20. Reverse words — trim, split on \\s+, swap, join. O(n)
 static String reverseWords(String str) {
     String[] words = str.trim().split("\\s+");
@@ -559,17 +566,18 @@ static String reverseWords(String str) {
     }
     return String.join(" ", words);
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">21. Find duplicate characters — add() returns false if already seen. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>Find duplicate characters — add() returns false if already seen. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 21. Find duplicate characters — add() returns false if already seen. O(n)
 static Set&lt;Character&gt; findDuplicates(String str) {
     Set&lt;Character&gt; seen = new HashSet&lt;&gt;();
@@ -579,17 +587,18 @@ static Set&lt;Character&gt; findDuplicates(String str) {
     }
     return dups;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">22. Remove duplicates from string — LinkedHashSet, loop over seen. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>Remove duplicates from string — LinkedHashSet, loop over seen. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 22. Remove duplicates from string — LinkedHashSet, loop over seen. O(n)
 static String removeDuplicates(String str) {
     Set&lt;Character&gt; seen = new LinkedHashSet&lt;&gt;();
@@ -599,17 +608,18 @@ static String removeDuplicates(String str) {
     for (char ch : seen) result[k++] = ch;
     return new String(result);
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">23. Vowels and consonants — lowercase first, isLetter skips spaces. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>Vowels and consonants — lowercase first, isLetter skips spaces. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 23. Vowels and consonants — lowercase first, isLetter skips spaces. O(n)
 static int[] countVowelsAndConsonants(String str) {
     int vowel = 0, consonant = 0;
@@ -619,17 +629,18 @@ static int[] countVowelsAndConsonants(String str) {
     }
     return new int[] {vowel, consonant};
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">24. Character frequency — containsKey if/else. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>Character frequency — containsKey if/else. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 24. Character frequency — containsKey if/else. O(n)
 // HashMap: no order | LinkedHashMap: insertion order | TreeMap: sorted keys
 static Map&lt;Character, Integer&gt; charFrequency(String str) {
@@ -644,17 +655,18 @@ static Map&lt;Character, Integer&gt; charFrequency(String str) {
     }
     return seen;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">25. Reverse string — two pointers, keep case. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>Reverse string — two pointers, keep case. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 25. Reverse string — two pointers, keep case. O(n)
 static String reverseString(String str) {
     char[] chr = str.toCharArray();
@@ -668,17 +680,18 @@ static String reverseString(String str) {
     }
     return new String(chr);
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">26. Maximum occurring character — tie goes to the smaller letter. O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>Maximum occurring character — tie goes to the smaller letter. O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 26. Maximum occurring character — tie goes to the smaller letter. O(n)
 static char maxOccurring(String str) {
     char[] chr = str.toCharArray();
@@ -701,17 +714,18 @@ static char maxOccurring(String str) {
     }
     return result;
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">27. Remove white spaces — keep pointer, new String(chr, 0, k). O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>Remove white spaces — keep pointer, new String(chr, 0, k). O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 27. Remove white spaces — keep pointer, new String(chr, 0, k). O(n)
 static String removeSpaces(String str) {
     char[] chr = str.toCharArray();
@@ -724,17 +738,18 @@ static String removeSpaces(String str) {
     }
     return new String(chr, 0, k);
 }</code></pre>
+
 </div>
 </div>
-<div class="t-practice-item">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
 <div class="t-practice-item-head">
-<h4 class="t-practice-item-title">28. Group by first letter — put an empty list once, then get().add(). O(n)</h4>
-<div class="t-practice-item-controls">
-<span class="t-practice-item-tag">Java</span>
-<button class="t-sol-toggle-btn" type="button">Show Solution</button>
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>Group by first letter — put an empty list once, then get().add(). O(n)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Java</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
 </div>
 </div>
 <div class="t-sol-body">
+
 <pre class="compiler-enhanced"><code class="language-java">// 28. Group by first letter — put an empty list once, then get().add(). O(n)
 static Map&lt;Character, List&lt;String&gt;&gt; groupByFirstLetter(List&lt;String&gt; names) {
     Map&lt;Character, List&lt;String&gt;&gt; seen = new HashMap&lt;&gt;();
@@ -748,110 +763,51 @@ static Map&lt;Character, List&lt;String&gt;&gt; groupByFirstLetter(List&lt;Strin
     return seen;
 }
 // Streams: names.stream().collect(Collectors.groupingBy(n -&gt; n.charAt(0)));</code></pre>
+
 </div>
 </div>
 </div>
 </div>
 </div>
-</section>
-<!-- /section -->
-<!-- related course -->
-<section class="section pt-0">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<h2 class="section-title">Related Programming Tracks</h2>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in Coding · 4</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ArrayPrograms.html" data-pages="ArrayPrograms.html" data-img="images/courses/course-3.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">SET 1</span></span>
+<span class="tk-cb"><span class="tk-h">Array Programs</span><span class="tk-d">Rotations, subarray sums, sorting and two-pointer array algorithms.</span>
+<span class="tk-chips"><span>Two pointers</span><span>Subarrays</span><span>Sorting</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="numberprograms.html" data-pages="numberprograms.html" data-img="images/courses/course-5.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span><span class="tk-q">12 Qs</span><span class="tk-n">SET 3</span></span>
+<span class="tk-cb"><span class="tk-h">Number Programs</span><span class="tk-d">Two Sum, bit manipulation, primes, reversals and math algorithms.</span>
+<span class="tk-chips"><span>Bitwise</span><span>Primes</span><span>Math</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>12 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="java8programs.html" data-pages="java8programs.html" data-img="images/courses/course-6.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span><span class="tk-q">12 Qs</span><span class="tk-n">SET 4</span></span>
+<span class="tk-cb"><span class="tk-h">Java 8 Streams</span><span class="tk-d">Stream API, Collectors, lambdas, groupingBy and virtual threads.</span>
+<span class="tk-chips"><span>Collectors</span><span>groupingBy</span><span>Lambdas</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>12 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="topicwiseprogram.html" data-pages="topicwiseprogram.html" data-img="images/courses/course-7.jpg" style="--c:#A86BE0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3M10.6 13.4L7.4 17.6M13.4 13.4l3.2 4.2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3M10.6 13.4L7.4 17.6M13.4 13.4l3.2 4.2"/></svg></span><span class="tk-q">10 Qs</span><span class="tk-n">SET 5</span></span>
+<span class="tk-cb"><span class="tk-h">Topicwise DSA</span><span class="tk-d">Linked lists, trees BFS/DFS, LRU cache, heaps and dynamic programming.</span>
+<span class="tk-chips"><span>Trees</span><span>LRU</span><span>DP</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>10 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
 </div>
-</div>
-<div class="row justify-content-center">
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="String Programs" class="card-img-top rounded-0" src="images/courses/course-4.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="Stringprograms.html">String</a></li>
-</ul>
-<a href="Stringprograms.html"><h4 class="card-title">String Programs</h4></a>
-<p class="card-text mb-4">Anagrams, Sliding Window, Palindromic substrings, and compression.</p>
-<a class="btn btn-primary btn-sm" href="Stringprograms.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Number Programs" class="card-img-top rounded-0" src="images/courses/course-5.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="numberprograms.html">Number</a></li>
-</ul>
-<a href="numberprograms.html"><h4 class="card-title">Number Programs</h4></a>
-<p class="card-text mb-4">Two Sum, Bit Manipulation, Primes, Reversals, and Math algorithms.</p>
-<a class="btn btn-primary btn-sm" href="numberprograms.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Java8 Programs" class="card-img-top rounded-0" src="images/courses/course-6.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="java8programs.html">Java 8</a></li>
-</ul>
-<a href="java8programs.html"><h4 class="card-title">Java 8 Streams</h4></a>
-<p class="card-text mb-4">Stream API, Collectors, Lambdas, GroupingBy, and Virtual Threads.</p>
-<a class="btn btn-primary btn-sm" href="java8programs.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Topicwise Programs" class="card-img-top rounded-0" src="images/courses/course-7.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="topicwiseprogram.html">DSA</a></li>
-</ul>
-<a href="topicwiseprogram.html"><h4 class="card-title">Topicwise Programs</h4></a>
-<p class="card-text mb-4">LinkedList, Trees BFS/DFS, LRU Cache, Heap, and Dynamic Programming.</p>
-<a class="btn btn-primary btn-sm" href="topicwiseprogram.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Spring Boot" class="card-img-top rounded-0" src="images/courses/course-2.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="springboot.html">SpringBoot</a></li>
-</ul>
-<a href="springboot.html"><h4 class="card-title">Spring Boot Coding</h4></a>
-<p class="card-text mb-4">Custom Validators, Global Exception Handlers, Rate Limiters, REST.</p>
-<a class="btn btn-primary btn-sm" href="springboot.html">Practice</a>
-</div>
-</div>
-</div>
-<div class="col-lg-4 col-sm-6 mb-5">
-<div class="card p-0 border-primary rounded-0 hover-shadow">
-<img alt="Array Programs" class="card-img-top rounded-0" src="images/courses/course-3.jpg"/>
-<div class="card-body">
-<ul class="list-inline mb-2">
-<li class="list-inline-item"><i class="ti-calendar mr-1 text-color"></i>2026</li>
-<li class="list-inline-item"><a class="text-color" href="ArrayPrograms.html">Array</a></li>
-</ul>
-<a href="ArrayPrograms.html"><h4 class="card-title">Array Programs</h4></a>
-<p class="card-text mb-4">Rotations, Subarray Sums, Sorting, and Two-pointer array algorithms.</p>
-<a class="btn btn-primary btn-sm" href="ArrayPrograms.html">Practice</a>
-</div>
-</div>
-</div>
-</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ArrayPrograms.html" style="--c:#378ADD"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous set</small><b>Array Programs</b></span></a>
+<a class="tk-nx tk-nx-r" href="numberprograms.html" style="--c:#1D9E75"><span><small>Next set · 12 Qs</small><b>Number Programs</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
 </div>
 </section>
-<!-- /related course -->
+<!-- /topic page -->
 <!-- footer -->
 <footer class="t-footer">
 <div class="t-container">
@@ -886,10 +842,10 @@ static Map&lt;Character, List&lt;String&gt;&gt; groupByFirstLetter(List&lt;Strin
 </ul>
 </div>
 <div>
-<h4>Playbook &amp; Profile</h4>
+<h4>Playbook</h4>
 <ul>
 <li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
-<li><a href="about.html">About Prashant Kumar Jha</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
 </ul>
 </div>
 </div>
@@ -908,5 +864,7 @@ static Map&lt;Character, List&lt;String&gt;&gt; groupByFirstLetter(List&lt;Strin
 <script src="js/online-compiler.js"></script>
 <script src="js/jarvis-ai.js"></script>
 
-<script src="js/redesign-ui.js"></script></body>
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
 </html>
