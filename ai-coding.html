@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>Coding &amp; Implementation · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Hands-on Python: RAG, agents, chunking, caching, guardrails, attention, BPE, sampling, rate limiters and SSE parsing." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#5A6B85">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">Coding &amp; Implementation</span></nav>
+<span class="tk-tag">COURSE 11 OF 15 · SHIP · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">Coding &amp; Practical Implementation<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">The live-coding round — compact, working Python you can explain line by line, plus what you'd change for production.</p>
+<div class="tk-stats">
+<div><b>32</b><span>questions</span></div>
+<div><b>22 · 10</b><span>core · deep dive</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 32</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>32</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>22</em></button>
+<button type="button" data-tab="mid" aria-pressed="false">Deep dive<em>10</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 32 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 22 QS</span><h2>Application building blocks</h2><p>RAG, agents, search, memory, caching and guardrails in code.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Implement a basic RAG pipeline using an embedding model and a vector database.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RAG</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Index once, then retrieve + generate per question. Here with OpenAI-style clients and Chroma, but any embedding model and vector store fit the same shape.</p>
+<pre class="tk-code" data-lang="python"><code>import chromadb
+from openai import OpenAI
+
+llm = OpenAI()
+db = chromadb.Client().get_or_create_collection("docs")
+
+def embed(texts):
+    r = llm.embeddings.create(model="text-embedding-3-small", input=texts)
+    return [d.embedding for d in r.data]
+
+def index(docs):  # docs: list of (doc_id, text)
+    chunks, ids, metas = [], [], []
+    for doc_id, text in docs:
+        for i, c in enumerate(chunk(text, size=800, overlap=100)):
+            chunks.append(c); ids.append(f"{doc_id}-{i}"); metas.append({"doc": doc_id})
+    db.add(ids=ids, documents=chunks, embeddings=embed(chunks), metadatas=metas)
+
+def answer(question, k=5):
+    hits = db.query(query_embeddings=embed([question]), n_results=k)
+    context = "\n\n".join(f"[{m['doc']}] {d}" for d, m in
+                          zip(hits["documents"][0], hits["metadatas"][0]))
+    msgs = [{"role": "system", "content": "Answer only from the context. Cite [doc] ids. "
+                                          "If the answer is not there, say you don't know."},
+            {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"}]
+    return llm.chat.completions.create(model="gpt-4o-mini", messages=msgs,
+                                       temperature=0).choices[0].message.content
+
+def chunk(text, size, overlap):
+    return [text[i:i + size] for i in range(0, len(text), size - overlap)]</code></pre>
+<p class="tk-tldr">For production I'd add hybrid search, a reranker, metadata/ACL filters and an eval set.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Build a simple AI agent with tool use (e.g., calculator, web search).</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Agents</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The agent loop: call the model with tool schemas, run any tool calls, feed results back, stop when it answers.</p>
+<pre class="tk-code" data-lang="python"><code>import json
+from openai import OpenAI
+client = OpenAI()
+
+def calculator(expression: str) -&gt; str:
+    import ast, operator as op
+    ops = {ast.Add: op.add, ast.Sub: op.sub, ast.Mult: op.mul, ast.Div: op.truediv, ast.Pow: op.pow}
+    def ev(n):
+        if isinstance(n, ast.Constant): return n.value
+        if isinstance(n, ast.BinOp): return ops[type(n.op)](ev(n.left), ev(n.right))
+        raise ValueError("unsupported expression")
+    return str(ev(ast.parse(expression, mode="eval").body))  # safe: no eval()
+
+def web_search(query: str) -&gt; str:
+    return "stub: call your search API here"
+
+TOOLS = {"calculator": calculator, "web_search": web_search}
+SCHEMAS = [{"type": "function", "function": {"name": n, "description": f.__doc__ or n,
+            "parameters": {"type": "object", "properties": {k: {"type": "string"}
+            for k in f.__annotations__ if k != "return"}, "required": [k for k in f.__annotations__ if k != "return"]}}}
+           for n, f in TOOLS.items()]
+
+def run(task, max_steps=8):
+    msgs = [{"role": "user", "content": task}]
+    for _ in range(max_steps):
+        m = client.chat.completions.create(model="gpt-4o-mini", messages=msgs, tools=SCHEMAS).choices[0].message
+        msgs.append(m)
+        if not m.tool_calls:
+            return m.content
+        for call in m.tool_calls:
+            try:
+                out = TOOLS[call.function.name](**json.loads(call.function.arguments))
+            except Exception as e:
+                out = f"error: {e}"
+            msgs.append({"role": "tool", "tool_call_id": call.id, "content": out})
+    return "Stopped: step budget reached."</code></pre>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Implement semantic search using embeddings and cosine similarity.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Search</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Normalise vectors once, then cosine similarity is a single matrix-vector product.</p>
+<pre class="tk-code" data-lang="python"><code>import numpy as np
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+class SemanticSearch:
+    def __init__(self, docs):
+        self.docs = docs
+        self.vecs = model.encode(docs, normalize_embeddings=True)   # (n, d), unit length
+
+    def search(self, query, k=3):
+        q = model.encode([query], normalize_embeddings=True)[0]
+        scores = self.vecs @ q                                     # cosine similarity
+        top = np.argpartition(-scores, min(k, len(scores) - 1))[:k]
+        top = top[np.argsort(-scores[top])]
+        return [(self.docs[i], float(scores[i])) for i in top]
+
+s = SemanticSearch(["How to reset my password", "Refund policy for orders", "Change login email"])
+print(s.search("I forgot my credentials"))</code></pre>
+<p><code>argpartition</code> keeps it O(n) for top-k instead of sorting everything; at scale you'd swap the matrix product for an ANN index.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Write code for different text chunking strategies (fixed-size, recursive, semantic).</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Chunking</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import re, numpy as np
+
+def fixed_size(text, size=500, overlap=50):
+    step = size - overlap
+    return [text[i:i + size] for i in range(0, len(text), step)]
+
+def recursive(text, size=500, seps=("\n\n", "\n", ". ", " ")):
+    if len(text) &lt;= size:
+        return [text]
+    sep = next((s for s in seps if s in text), None)
+    if sep is None:
+        return fixed_size(text, size, 0)
+    chunks, cur = [], ""
+    for piece in text.split(sep):
+        cand = cur + sep + piece if cur else piece
+        if len(cand) &lt;= size:
+            cur = cand
+        else:
+            if cur: chunks.append(cur)
+            cur = piece if len(piece) &lt;= size else ""
+            if len(piece) &gt; size:
+                chunks += recursive(piece, size, seps[seps.index(sep) + 1:])
+    if cur: chunks.append(cur)
+    return chunks
+
+def semantic(text, embed, threshold=0.75):
+    sents = re.split(r"(?&lt;=[.!?])\s+", text)
+    vecs = np.array(embed(sents)); vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
+    chunks, cur = [], [sents[0]]
+    for i in range(1, len(sents)):
+        if vecs[i] @ vecs[i - 1] &lt; threshold:   # topic shift → start a new chunk
+            chunks.append(" ".join(cur)); cur = []
+        cur.append(sents[i])
+    chunks.append(" ".join(cur))
+    return chunks</code></pre>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Implement a prompt template system with variable substitution.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Prompts</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Strict about missing variables, safe with user content, and versioned.</p>
+<pre class="tk-code" data-lang="python"><code>import re
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class PromptTemplate:
+    name: str
+    version: str
+    template: str
+
+    @property
+    def variables(self):
+        return set(re.findall(r"{{\s*(\w+)\s*}}", self.template))
+
+    def render(self, **values):
+        missing = self.variables - values.keys()
+        if missing:
+            raise KeyError(f"{self.name}@{self.version} missing: {sorted(missing)}")
+        def sub(m):
+            v = str(values[m.group(1)])
+            return v.replace("{{", "{ {")  # user text can't inject new placeholders
+        return re.sub(r"{{\s*(\w+)\s*}}", sub, self.template)
+
+summarise = PromptTemplate("summarise", "1.2",
+    "Summarise for a {{audience}} in at most {{words}} words.\n&lt;doc&gt;\n{{document}}\n&lt;/doc&gt;")
+print(summarise.render(audience="CFO", words=80, document="Q3 revenue grew 12%..."))</code></pre>
+<p>Using <code>{{ }}</code> avoids clashing with JSON braces in prompts; the XML-style tags keep user content clearly separated from instructions.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Build an evaluation pipeline for LLM outputs using LLM-as-a-judge.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Evaluation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import json, statistics
+from concurrent.futures import ThreadPoolExecutor
+from openai import OpenAI
+client = OpenAI()
+
+RUBRIC = """You are grading an answer. Criteria:
+1. Correct: agrees with the reference answer.
+2. Grounded: makes no claims beyond the reference.
+3. Complete: covers the key points.
+Return JSON: {"reasoning": "...", "score": 1-5, "pass": true/false}"""
+
+def judge(q, reference, answer):
+    r = client.chat.completions.create(
+        model="gpt-4o", temperature=0, response_format={"type": "json_object"},
+        messages=[{"role": "system", "content": RUBRIC},
+                  {"role": "user", "content": f"Question: {q}\nReference: {reference}\nAnswer: {answer}"}])
+    return json.loads(r.choices[0].message.content)
+
+def evaluate(dataset, system_under_test, workers=8):
+    def one(case):
+        ans = system_under_test(case["question"])
+        return {**case, "answer": ans, **judge(case["question"], case["reference"], ans)}
+    with ThreadPoolExecutor(workers) as ex:
+        results = list(ex.map(one, dataset))
+    print(f"pass rate {sum(r['pass'] for r in results) / len(results):.0%}, "
+          f"mean score {statistics.mean(r['score'] for r in results):.2f}")
+    return results</code></pre>
+<p class="tk-tldr">Calibrate the judge against ~50 human-labelled cases and use a different model family as the judge when you can.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>Implement streaming responses for an LLM API.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Streaming</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A FastAPI endpoint that relays tokens to the browser as Server-Sent Events, and stops the upstream call if the client disconnects.</p>
+<pre class="tk-code" data-lang="python"><code>import json
+from fastapi import FastAPI, Request
+from fastapi.responses import StreamingResponse
+from openai import AsyncOpenAI
+
+app, client = FastAPI(), AsyncOpenAI()
+
+@app.post("/chat")
+async def chat(req: Request):
+    body = await req.json()
+
+    async def events():
+        stream = await client.chat.completions.create(
+            model="gpt-4o-mini", messages=body["messages"], stream=True)
+        try:
+            async for chunk in stream:
+                if await req.is_disconnected():
+                    break                      # stop paying for tokens nobody reads
+                delta = chunk.choices[0].delta.content if chunk.choices else None
+                if delta:
+                    yield f"data: {json.dumps({'text': delta})}\n\n"
+            yield "data: [DONE]\n\n"
+        finally:
+            await stream.close()
+
+    return StreamingResponse(events(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})</code></pre>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>Build a simple vector similarity search from scratch.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Search</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A flat (exact) index with cosine similarity and a heap for top-k — no libraries beyond the standard library.</p>
+<pre class="tk-code" data-lang="python"><code>import heapq, math
+
+class FlatIndex:
+    def __init__(self):
+        self.ids, self.vecs = [], []
+
+    @staticmethod
+    def _norm(v):
+        n = math.sqrt(sum(x * x for x in v)) or 1.0
+        return [x / n for x in v]
+
+    def add(self, id_, vec):
+        self.ids.append(id_); self.vecs.append(self._norm(vec))
+
+    def search(self, query, k=5):
+        q = self._norm(query)
+        scored = ((sum(a * b for a, b in zip(q, v)), i) for i, v in zip(self.ids, self.vecs))
+        return heapq.nlargest(k, scored)   # O(n log k)
+
+idx = FlatIndex()
+idx.add("cat", [0.9, 0.1, 0.0]); idx.add("dog", [0.8, 0.2, 0.1]); idx.add("car", [0.0, 0.1, 0.9])
+print(idx.search([1.0, 0.0, 0.0], k=2))</code></pre>
+<p>Next steps I'd mention: NumPy for vectorised maths, then an ANN index (HNSW/IVF) when n gets into the millions.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>Implement a conversation memory system for a chatbot (sliding window, summary, buffer).</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>class ConversationMemory:
+    """Keeps the last `window` turns verbatim and folds older turns into a running summary."""
+    def __init__(self, summarise, window=6, max_buffer=50):
+        self.summarise = summarise          # fn(old_summary, messages) -&gt; new_summary
+        self.window, self.max_buffer = window, max_buffer
+        self.buffer, self.summary = [], ""
+
+    def add(self, role, content):
+        self.buffer.append({"role": role, "content": content})
+        if len(self.buffer) &gt; self.window:
+            overflow = self.buffer[:-self.window]
+            self.summary = self.summarise(self.summary, overflow)
+            self.buffer = self.buffer[-self.window:]
+
+    def messages(self, system_prompt):
+        msgs = [{"role": "system", "content": system_prompt}]
+        if self.summary:
+            msgs.append({"role": "system", "content": f"Conversation so far (summary): {self.summary}"})
+        return msgs + self.buffer
+
+def llm_summarise(old, msgs):
+    text = "\n".join(f"{m['role']}: {m['content']}" for m in msgs)
+    prompt = f"Update this summary with the new messages. Keep names, IDs, decisions.\nSummary: {old}\nNew:\n{text}"
+    return call_llm(prompt)  # your LLM call</code></pre>
+<p>Three strategies in one: <strong>buffer</strong> (raw recent turns), <strong>sliding window</strong> (<code>window</code>), and <strong>summary</strong> for everything older.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>Write code to detect and handle hallucinations in LLM outputs.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Hallucination</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Split the answer into claims, check each against the source context, and decide what to do.</p>
+<pre class="tk-code" data-lang="python"><code>import json, re
+from openai import OpenAI
+client = OpenAI()
+
+def claims(answer):
+    return [s for s in re.split(r"(?&lt;=[.!?])\s+", answer) if len(s.split()) &gt; 3]
+
+def supported(claim, context):
+    r = client.chat.completions.create(
+        model="gpt-4o-mini", temperature=0, response_format={"type": "json_object"},
+        messages=[{"role": "user", "content":
+            f"Context:\n{context}\n\nClaim: {claim}\n"
+            'Is the claim fully supported by the context? Reply JSON {"supported": true|false}'}])
+    return json.loads(r.choices[0].message.content)["supported"]
+
+def check_answer(answer, context, threshold=1.0):
+    results = [(c, supported(c, context)) for c in claims(answer)]
+    score = sum(ok for _, ok in results) / max(len(results), 1)
+    unsupported = [c for c, ok in results if not ok]
+    if score &gt;= threshold:
+        return {"status": "ok", "answer": answer}
+    if score &gt;= 0.5:  # drop unsupported sentences
+        kept = " ".join(c for c, ok in results if ok)
+        return {"status": "trimmed", "answer": kept, "removed": unsupported}
+    return {"status": "abstain", "answer": "I couldn't verify an answer from the sources.",
+            "removed": unsupported}</code></pre>
+<p>In production I'd use an NLI model for speed and log every abstain for review.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>Implement a retry mechanism with exponential backoff for LLM API calls.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Reliability</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import random, time
+
+RETRYABLE = {408, 409, 429, 500, 502, 503, 504}
+
+class RetryableError(Exception):
+    def __init__(self, status, retry_after=None):
+        self.status, self.retry_after = status, retry_after
+
+def with_retries(fn, *args, max_attempts=5, base=0.5, cap=20.0, deadline=60.0, **kwargs):
+    start = time.monotonic()
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return fn(*args, **kwargs)
+        except RetryableError as e:
+            if attempt == max_attempts or e.status not in RETRYABLE:
+                raise
+            delay = e.retry_after or random.uniform(0, min(cap, base * 2 ** attempt))  # full jitter
+            if time.monotonic() - start + delay &gt; deadline:
+                raise
+            time.sleep(delay)</code></pre>
+<p>Key points to say out loud: only retry transient errors, honour <code>Retry-After</code>, add <strong>jitter</strong> so clients don't retry in sync, cap the total time, and make sure the call is idempotent (or use idempotency keys).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>Write a function calling (tool use) handler for an LLM API.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tools</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A registry that builds schemas from type hints, validates arguments and always returns a result the model can read.</p>
+<pre class="tk-code" data-lang="python"><code>import inspect, json
+from typing import get_type_hints
+
+PY2JSON = {str: "string", int: "integer", float: "number", bool: "boolean"}
+
+class ToolRegistry:
+    def __init__(self):
+        self.tools = {}
+
+    def tool(self, fn):
+        hints = {k: v for k, v in get_type_hints(fn).items() if k != "return"}
+        params = inspect.signature(fn).parameters
+        self.tools[fn.__name__] = (fn, {
+            "type": "function",
+            "function": {"name": fn.__name__, "description": inspect.getdoc(fn) or "",
+                         "parameters": {"type": "object",
+                                        "properties": {k: {"type": PY2JSON[t]} for k, t in hints.items()},
+                                        "required": [k for k, p in params.items() if p.default is p.empty]}}})
+        return fn
+
+    def schemas(self):
+        return [s for _, s in self.tools.values()]
+
+    def dispatch(self, call):
+        name = call.function.name
+        if name not in self.tools:
+            return json.dumps({"error": f"unknown tool {name}"})
+        fn, _ = self.tools[name]
+        try:
+            args = json.loads(call.function.arguments or "{}")
+            return json.dumps({"result": fn(**args)}, default=str)
+        except (json.JSONDecodeError, TypeError) as e:
+            return json.dumps({"error": f"bad arguments: {e}"})
+        except Exception as e:
+            return json.dumps({"error": str(e)})
+
+tools = ToolRegistry()
+
+@tools.tool
+def get_order_status(order_id: str) -&gt; str:
+    """Look up the shipping status of an order by its ID, e.g. 'A-1042'."""
+    return "shipped"</code></pre>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>Implement a simple re-ranker for search results.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Ranking</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A cross-encoder scores (query, passage) pairs together, which is much sharper than the first-stage retriever.</p>
+<pre class="tk-code" data-lang="python"><code>from sentence_transformers import CrossEncoder
+
+reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+
+def rerank(query, candidates, top_n=5, min_score=None):
+    """candidates: list of dicts with a 'text' key, e.g. top-50 from vector/BM25 search."""
+    scores = reranker.predict([(query, c["text"]) for c in candidates], batch_size=32)
+    ranked = sorted(zip(candidates, scores), key=lambda x: x[1], reverse=True)
+    if min_score is not None:
+        ranked = [(c, s) for c, s in ranked if s &gt;= min_score]
+    return [{**c, "rerank_score": float(s)} for c, s in ranked[:top_n]]</code></pre>
+<p>If no model is allowed, a quick lexical re-ranker works as a fallback: score = BM25 + bonus for exact phrase matches + bonus for title matches.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>Build a basic document parser that extracts text from PDFs and splits it into chunks.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Parsing</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import re
+from pypdf import PdfReader
+
+def parse_pdf(path):
+    pages = []
+    for n, page in enumerate(PdfReader(path).pages, start=1):
+        text = page.extract_text() or ""
+        text = re.sub(r"-\n(\w)", r"\1", text)        # join hyphenated line breaks
+        text = re.sub(r"[ \t]+", " ", text)
+        text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        if text:
+            pages.append((n, text))
+    return pages
+
+def chunk_pages(pages, max_chars=1200, overlap=150):
+    chunks = []
+    for page_no, text in pages:
+        paras = [p.strip() for p in text.split("\n\n") if p.strip()]
+        cur = ""
+        for p in paras:
+            if len(cur) + len(p) + 2 &gt; max_chars and cur:
+                chunks.append({"page": page_no, "text": cur})
+                cur = cur[-overlap:]                    # carry a little context forward
+            cur = f"{cur}\n\n{p}" if cur else p
+        if cur:
+            chunks.append({"page": page_no, "text": cur})
+    return chunks
+
+chunks = chunk_pages(parse_pdf("handbook.pdf"))</code></pre>
+<p>Keeping the page number on each chunk gives you citations for free. For scanned PDFs or tables I'd switch to OCR or a layout-aware parser.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>Write code to implement token counting and context window management.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Context</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Count tokens with the model's tokenizer and trim the oldest messages to fit, always keeping the system prompt and the latest user turn.</p>
+<pre class="tk-code" data-lang="python"><code>import tiktoken
+
+enc = tiktoken.get_encoding("o200k_base")
+
+def count(msg):
+    return 4 + len(enc.encode(msg["content"]))   # ~4 tokens of chat-format overhead per message
+
+def fit_to_window(messages, context_limit=128_000, reserve_output=4_000):
+    budget = context_limit - reserve_output
+    system, rest = messages[0], messages[1:]
+    used = count(system) + count(rest[-1])
+    kept = [rest[-1]]
+    for msg in reversed(rest[:-1]):               # newest first
+        t = count(msg)
+        if used + t &gt; budget:
+            break
+        kept.append(msg); used += t
+    dropped = len(rest) - len(kept)
+    return [system] + kept[::-1], {"tokens": used, "dropped_messages": dropped}</code></pre>
+<p>Improvements I'd mention: summarise dropped turns instead of losing them, and truncate huge single messages (like tool outputs) rather than dropping the whole thing.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>Build a simple prompt versioning system.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Prompts</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import hashlib, json, sqlite3, time
+
+class PromptStore:
+    def __init__(self, path="prompts.db"):
+        self.db = sqlite3.connect(path)
+        self.db.execute("""CREATE TABLE IF NOT EXISTS prompts(
+            name TEXT, version INTEGER, template TEXT, hash TEXT, meta TEXT, created REAL,
+            PRIMARY KEY(name, version))""")
+        self.db.execute("CREATE TABLE IF NOT EXISTS labels(name TEXT, label TEXT, version INTEGER, PRIMARY KEY(name, label))")
+
+    def publish(self, name, template, **meta):
+        h = hashlib.sha256(template.encode()).hexdigest()[:12]
+        last = self.db.execute("SELECT version, hash FROM prompts WHERE name=? ORDER BY version DESC LIMIT 1", (name,)).fetchone()
+        if last and last[1] == h:
+            return last[0]                                   # unchanged: no new version
+        v = (last[0] + 1) if last else 1
+        self.db.execute("INSERT INTO prompts VALUES (?,?,?,?,?,?)", (name, v, template, h, json.dumps(meta), time.time()))
+        self.db.commit()
+        return v
+
+    def set_label(self, name, label, version):              # e.g. "production", "staging"
+        self.db.execute("INSERT OR REPLACE INTO labels VALUES (?,?,?)", (name, label, version)); self.db.commit()
+
+    def get(self, name, label="production"):
+        row = self.db.execute("""SELECT p.version, p.template FROM prompts p JOIN labels l
+            ON p.name=l.name AND p.version=l.version WHERE p.name=? AND l.label=?""", (name, label)).fetchone()
+        return {"name": name, "version": row[0], "template": row[1]}</code></pre>
+<p>Rollback is just <code>set_label(name, "production", previous_version)</code>. Log the version with every LLM call.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>Implement a caching layer for LLM responses.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Caching</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Exact-match cache keyed on everything that affects the output, with a TTL. Redis in production; a dict here.</p>
+<pre class="tk-code" data-lang="python"><code>import hashlib, json, time
+
+class LLMCache:
+    def __init__(self, ttl=3600):
+        self.ttl, self.store, self.hits, self.misses = ttl, {}, 0, 0
+
+    @staticmethod
+    def key(model, messages, **params):
+        payload = json.dumps({"model": model, "messages": messages, **params}, sort_keys=True)
+        return hashlib.sha256(payload.encode()).hexdigest()
+
+    def get_or_call(self, call, model, messages, **params):
+        if params.get("temperature", 1) &gt; 0.3:      # creative outputs shouldn't be cached
+            return call(model=model, messages=messages, **params)
+        k = self.key(model, messages, **params)
+        hit = self.store.get(k)
+        if hit and hit[1] &gt; time.time():
+            self.hits += 1
+            return hit[0]
+        self.misses += 1
+        result = call(model=model, messages=messages, **params)
+        self.store[k] = (result, time.time() + self.ttl)
+        return result</code></pre>
+<p>Things to say: include model version and prompt version in the key, never share cache entries across users if responses contain personal data, and track the hit rate.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>Implement semantic caching for LLM queries (cache responses for semantically similar queries).</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Caching</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import numpy as np
+
+class SemanticCache:
+    def __init__(self, embed, threshold=0.92, max_items=10_000):
+        self.embed, self.threshold, self.max_items = embed, threshold, max_items
+        self.vecs = np.empty((0, 0)); self.answers = []
+
+    def _vec(self, text):
+        v = np.asarray(self.embed(text), dtype=np.float32)
+        return v / np.linalg.norm(v)
+
+    def lookup(self, query):
+        if not self.answers:
+            return None
+        sims = self.vecs @ self._vec(query)
+        i = int(np.argmax(sims))
+        return self.answers[i] if sims[i] &gt;= self.threshold else None
+
+    def store(self, query, answer):
+        v = self._vec(query)[None, :]
+        self.vecs = v if self.vecs.size == 0 else np.vstack([self.vecs, v])[-self.max_items:]
+        self.answers = (self.answers + [answer])[-self.max_items:]
+
+def ask(cache, query, llm):
+    cached = cache.lookup(query)
+    if cached is not None:
+        return cached
+    answer = llm(query)
+    cache.store(query, answer)
+    return answer</code></pre>
+<p>The threshold is the whole game: too low and "cancel my order" matches "track my order". Tune it on real query pairs, scope the cache per tenant, and skip it for personalised answers.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>Write code to detect prompt injection attempts in user inputs.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Security</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Layer cheap heuristics with a classifier model; flag rather than silently block when unsure.</p>
+<pre class="tk-code" data-lang="python"><code>import base64, re
+from transformers import pipeline
+
+PATTERNS = [r"ignore (all|any|the)? ?(previous|prior|above) (instructions|rules)",
+            r"(reveal|print|show) (your|the) (system )?prompt", r"you are now (dan|in developer mode)",
+            r"disregard .* (guidelines|policy)", r"act as .* (without|no) (restrictions|filters)"]
+classifier = pipeline("text-classification", model="protectai/deberta-v3-base-prompt-injection-v2")
+
+def decoded_variants(text):
+    yield text
+    for blob in re.findall(r"[A-Za-z0-9+/=]{24,}", text):   # hidden base64 payloads
+        try:
+            yield base64.b64decode(blob).decode("utf-8", "ignore")
+        except Exception:
+            pass
+
+def injection_risk(text):
+    for t in decoded_variants(text):
+        low = t.lower()
+        if any(re.search(p, low) for p in PATTERNS):
+            return {"risk": "high", "reason": "pattern"}
+        r = classifier(t[:2000])[0]
+        if r["label"] == "INJECTION" and r["score"] &gt; 0.9:
+            return {"risk": "high", "reason": f"classifier {r['score']:.2f}"}
+    return {"risk": "low"}</code></pre>
+<p class="tk-tldr">Detection is one layer. The real protection is least privilege: even a successful injection shouldn't be able to do damage.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>Implement an LLM output guardrails system that checks for off-topic responses and PII leakage.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Guardrails</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import re
+import numpy as np
+
+PII = {"email": r"[\w.+-]+@[\w-]+\.[\w.]+", "phone": r"\+?\d[\d\s-]{8,}\d",
+       "card": r"\b(?:\d[ -]?){13,16}\b", "aadhaar": r"\b\d{4}\s?\d{4}\s?\d{4}\b"}
+
+class OutputGuard:
+    def __init__(self, embed, topic_examples, min_sim=0.35):
+        self.embed, self.min_sim = embed, min_sim
+        vecs = np.array([embed(t) for t in topic_examples])
+        self.topic = vecs.mean(0) / np.linalg.norm(vecs.mean(0))
+
+    def check(self, text):
+        issues = []
+        for name, pat in PII.items():
+            if re.search(pat, text):
+                issues.append(f"pii:{name}")
+                text = re.sub(pat, f"[{name.upper()} REDACTED]", text)
+        v = np.asarray(self.embed(text)); v = v / np.linalg.norm(v)
+        if float(v @ self.topic) &lt; self.min_sim:
+            issues.append("off_topic")
+        return {"ok": not issues, "issues": issues, "text": text}
+
+guard = OutputGuard(embed, ["billing questions", "order tracking", "returns and refunds"])
+result = guard.check(llm_answer)
+if "off_topic" in result["issues"]:
+    reply = "I can only help with orders, billing and returns."
+else:
+    reply = result["text"]        # PII already redacted</code></pre>
+<p>In production I'd use Presidio for PII and an LLM or trained classifier for topic checks, but the structure is the same.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>Build a multi-agent system where agents have different roles and collaborate on a task.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multi-agent</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A researcher → writer → reviewer pipeline with a revision loop and a hard cap on rounds.</p>
+<pre class="tk-code" data-lang="python"><code>from dataclasses import dataclass
+
+@dataclass
+class Agent:
+    name: str
+    system: str
+    def run(self, task: str) -&gt; str:
+        return call_llm(system=self.system, user=task)   # your LLM call
+
+researcher = Agent("researcher", "Find the key facts needed for the task. Return concise bullet points with sources.")
+writer = Agent("writer", "Write a clear answer using ONLY the provided facts.")
+reviewer = Agent("reviewer", "Review the draft against the facts. Reply 'APPROVED' or list concrete fixes.")
+
+def collaborate(task, max_rounds=3):
+    facts = researcher.run(task)
+    draft = writer.run(f"Task: {task}\nFacts:\n{facts}")
+    for round_no in range(max_rounds):
+        review = reviewer.run(f"Task: {task}\nFacts:\n{facts}\nDraft:\n{draft}")
+        if review.strip().startswith("APPROVED"):
+            return {"answer": draft, "rounds": round_no + 1}
+        draft = writer.run(f"Task: {task}\nFacts:\n{facts}\nPrevious draft:\n{draft}\nFix these:\n{review}")
+    return {"answer": draft, "rounds": max_rounds, "note": "max review rounds reached"}</code></pre>
+<p>Design points: structured hand-offs (the facts travel with every step), a single owner of the final answer, and a budget on loops.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#5A6B85">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>Implement a minimal agent loop with tool dispatch, error handling, and a step budget.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Agents</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import json, time
+
+def agent_loop(llm, tools, schemas, task, max_steps=10, max_seconds=120):
+    """llm(messages, tools) -&gt; message with .content and .tool_calls; tools: name -&gt; callable"""
+    messages = [{"role": "user", "content": task}]
+    start, seen = time.monotonic(), {}
+    for step in range(max_steps):
+        if time.monotonic() - start &gt; max_seconds:
+            return {"status": "timeout", "steps": step}
+        msg = llm(messages, schemas)
+        messages.append(msg)
+        if not msg.tool_calls:
+            return {"status": "done", "answer": msg.content, "steps": step + 1}
+        for call in msg.tool_calls:
+            sig = (call.function.name, call.function.arguments)
+            seen[sig] = seen.get(sig, 0) + 1
+            if seen[sig] &gt; 2:                                    # loop guard
+                result = "error: same call repeated 3 times; try a different approach"
+            elif call.function.name not in tools:
+                result = f"error: unknown tool '{call.function.name}'"
+            else:
+                try:
+                    result = str(tools[call.function.name](**json.loads(call.function.arguments)))
+                except json.JSONDecodeError:
+                    result = "error: arguments were not valid JSON"
+                except Exception as e:
+                    result = f"error: {type(e).__name__}: {e}"
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": result[:4000]})
+    return {"status": "budget_exhausted", "steps": max_steps}</code></pre>
+<p>Errors go back to the model as text so it can recover; the loop guard and the budget stop runaway costs.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="mid" id="tq-mid">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 10 QS</span><h2>From scratch: LLM internals &amp; systems</h2><p>Attention, KV cache, BPE, sampling, and production-grade utilities.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>Implement cosine similarity, dot product, and Euclidean distance functions from scratch.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Math</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import math
+
+def dot(a, b):
+    if len(a) != len(b):
+        raise ValueError("vectors must have the same length")
+    return sum(x * y for x, y in zip(a, b))
+
+def norm(a):
+    return math.sqrt(dot(a, a))
+
+def cosine_similarity(a, b):
+    na, nb = norm(a), norm(b)
+    if na == 0 or nb == 0:
+        return 0.0                     # define similarity with a zero vector as 0
+    return dot(a, b) / (na * nb)
+
+def euclidean(a, b):
+    return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))
+
+a, b = [1, 2, 3], [2, 4, 6]
+print(dot(a, b), cosine_similarity(a, b), euclidean(a, b))   # 28, 1.0, 3.74</code></pre>
+<p>Worth saying: for unit vectors, cosine = dot product and <code>euclidean² = 2 − 2·cosine</code>, so all three rank results identically.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>Implement scaled dot-product attention with a causal mask from scratch (NumPy or PyTorch).</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import numpy as np
+
+def softmax(x, axis=-1):
+    x = x - x.max(axis=axis, keepdims=True)        # numerical stability
+    e = np.exp(x)
+    return e / e.sum(axis=axis, keepdims=True)
+
+def causal_attention(Q, K, V):
+    """Q, K, V: (seq_len, d_k). Returns (seq_len, d_k) and the attention weights."""
+    n, d_k = Q.shape
+    scores = Q @ K.T / np.sqrt(d_k)                 # (n, n)
+    mask = np.triu(np.ones((n, n), dtype=bool), k=1)
+    scores = np.where(mask, -np.inf, scores)        # block attention to future tokens
+    weights = softmax(scores, axis=-1)
+    return weights @ V, weights
+
+rng = np.random.default_rng(0)
+Q = K = V = rng.standard_normal((4, 8))
+out, w = causal_attention(Q, K, V)
+assert np.allclose(np.triu(w, k=1), 0)              # nothing attends to the future</code></pre>
+<p>Points to mention: subtract the max before <code>exp</code>, scale by <code>√d_k</code>, and mask with <code>-inf</code> <strong>before</strong> softmax so masked weights become exactly zero.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>Implement multi-head attention, then convert it to grouped-query attention.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>One class covers both: with <code>n_kv_heads == n_heads</code> it's MHA, with fewer KV heads it's GQA (and <code>n_kv_heads == 1</code> is MQA).</p>
+<pre class="tk-code" data-lang="python"><code>import torch, torch.nn as nn, torch.nn.functional as F
+
+class Attention(nn.Module):
+    def __init__(self, d_model, n_heads, n_kv_heads=None):
+        super().__init__()
+        self.h, self.kv = n_heads, n_kv_heads or n_heads
+        assert self.h % self.kv == 0
+        self.d = d_model // n_heads
+        self.q = nn.Linear(d_model, self.h * self.d, bias=False)
+        self.k = nn.Linear(d_model, self.kv * self.d, bias=False)   # fewer KV heads → smaller KV cache
+        self.v = nn.Linear(d_model, self.kv * self.d, bias=False)
+        self.o = nn.Linear(self.h * self.d, d_model, bias=False)
+
+    def forward(self, x):
+        B, T, _ = x.shape
+        q = self.q(x).view(B, T, self.h, self.d).transpose(1, 2)      # (B, h, T, d)
+        k = self.k(x).view(B, T, self.kv, self.d).transpose(1, 2)     # (B, kv, T, d)
+        v = self.v(x).view(B, T, self.kv, self.d).transpose(1, 2)
+        if self.kv != self.h:                                         # GQA: share each KV head across a group
+            rep = self.h // self.kv
+            k, v = k.repeat_interleave(rep, dim=1), v.repeat_interleave(rep, dim=1)
+        scores = q @ k.transpose(-2, -1) / self.d ** 0.5
+        mask = torch.triu(torch.ones(T, T, dtype=torch.bool, device=x.device), 1)
+        attn = F.softmax(scores.masked_fill(mask, float("-inf")), dim=-1)
+        out = (attn @ v).transpose(1, 2).reshape(B, T, self.h * self.d)
+        return self.o(out)
+
+mha = Attention(512, n_heads=8)                 # 8 KV heads
+gqa = Attention(512, n_heads=8, n_kv_heads=2)   # 4 query heads share each KV head
+print(gqa(torch.randn(2, 10, 512)).shape)</code></pre>
+<p>The only change for GQA is fewer K/V projections plus <code>repeat_interleave</code> — that's why converting a model is cheap and why the KV cache shrinks by <code>n_heads / n_kv_heads</code>.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>Implement a KV cache and single-step decode for causal multi-head attention.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">KV cache</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import torch, torch.nn.functional as F
+
+class KVCache:
+    def __init__(self):
+        self.k = self.v = None            # (B, h, T, d)
+
+    def append(self, k, v):
+        self.k = k if self.k is None else torch.cat([self.k, k], dim=2)
+        self.v = v if self.v is None else torch.cat([self.v, v], dim=2)
+        return self.k, self.v
+
+def decode_step(attn, x_new, cache):
+    """attn: module with q/k/v/o Linear layers, h heads of size d. x_new: (B, 1, d_model) — one new token."""
+    B, _, _ = x_new.shape
+    h, d = attn.h, attn.d
+    q = attn.q(x_new).view(B, 1, h, d).transpose(1, 2)              # (B, h, 1, d)
+    k = attn.k(x_new).view(B, 1, h, d).transpose(1, 2)
+    v = attn.v(x_new).view(B, 1, h, d).transpose(1, 2)
+    K, V = cache.append(k, v)                                       # (B, h, T+1, d)
+    scores = q @ K.transpose(-2, -1) / d ** 0.5                     # (B, h, 1, T+1)
+    out = F.softmax(scores, dim=-1) @ V                             # no mask needed: only past keys exist
+    return attn.o(out.transpose(1, 2).reshape(B, 1, h * d))</code></pre>
+<p>Explain the win: each step computes Q/K/V for <strong>one</strong> token and attends over cached keys, so decode cost is O(T) per token instead of re-running the whole sequence. Real engines pre-allocate or page the cache instead of <code>torch.cat</code>.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>Implement BPE (Byte Pair Encoding) training and encoding from scratch.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tokenizer</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Byte-level BPE: start from bytes, repeatedly merge the most frequent adjacent pair.</p>
+<pre class="tk-code" data-lang="python"><code>from collections import Counter
+
+def get_pairs(ids):
+    return Counter(zip(ids, ids[1:]))
+
+def merge(ids, pair, new_id):
+    out, i = [], 0
+    while i &lt; len(ids):
+        if i &lt; len(ids) - 1 and (ids[i], ids[i + 1]) == pair:
+            out.append(new_id); i += 2
+        else:
+            out.append(ids[i]); i += 1
+    return out
+
+def train_bpe(text, vocab_size):
+    ids = list(text.encode("utf-8"))
+    merges = {}                                   # (a, b) -&gt; new token id, in learned order
+    for new_id in range(256, vocab_size):
+        pairs = get_pairs(ids)
+        if not pairs:
+            break
+        best = max(pairs, key=pairs.get)
+        ids = merge(ids, best, new_id)
+        merges[best] = new_id
+    return merges
+
+def encode(text, merges):
+    ids = list(text.encode("utf-8"))
+    while len(ids) &gt; 1:
+        pairs = get_pairs(ids)
+        pair = min(pairs, key=lambda p: merges.get(p, float("inf")))   # earliest-learned merge first
+        if pair not in merges:
+            break
+        ids = merge(ids, pair, merges[pair])
+    return ids
+
+def decode(ids, merges):
+    vocab = {i: bytes([i]) for i in range(256)}
+    for (a, b), i in merges.items():
+        vocab[i] = vocab[a] + vocab[b]
+    return b"".join(vocab[i] for i in ids).decode("utf-8", errors="replace")
+
+merges = train_bpe("low lower lowest newer newest " * 50, vocab_size=280)
+ids = encode("lowest newer", merges)
+assert decode(ids, merges) == "lowest newer"</code></pre>
+<p>Real tokenizers also pre-split text with a regex (so merges don't cross word boundaries) and add special tokens.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>Implement top-k, top-p, and temperature sampling over a logits vector.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Sampling</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import numpy as np
+
+def sample(logits, temperature=1.0, top_k=0, top_p=1.0, rng=np.random.default_rng()):
+    logits = np.asarray(logits, dtype=np.float64)
+    if temperature == 0:
+        return int(np.argmax(logits))                       # greedy
+    logits = logits / temperature
+
+    if top_k &gt; 0:
+        kth = np.sort(logits)[-min(top_k, len(logits))]
+        logits = np.where(logits &lt; kth, -np.inf, logits)
+
+    probs = np.exp(logits - logits.max())
+    probs /= probs.sum()
+
+    if top_p &lt; 1.0:
+        order = np.argsort(-probs)
+        cum = np.cumsum(probs[order])
+        cutoff = np.searchsorted(cum, top_p) + 1            # smallest set with mass &gt;= top_p
+        keep = np.zeros_like(probs, dtype=bool)
+        keep[order[:cutoff]] = True
+        probs = np.where(keep, probs, 0.0)
+        probs /= probs.sum()
+
+    return int(rng.choice(len(probs), p=probs))
+
+logits = [2.0, 1.0, 0.5, -1.0, -3.0]
+print(sample(logits, temperature=0.7, top_k=3, top_p=0.9))</code></pre>
+<p>Order matters: temperature first, then filter (top-k, top-p), then renormalise and sample.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>Implement an LRU cache with O(1) get/put, then add per-entry TTL.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cache</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Hash map + ordered dict (a doubly linked list under the hood) gives O(1) for both operations.</p>
+<pre class="tk-code" data-lang="python"><code>import time
+from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity, default_ttl=None, clock=time.monotonic):
+        self.cap, self.default_ttl, self.clock = capacity, default_ttl, clock
+        self.data = OrderedDict()                 # key -&gt; (value, expires_at or None)
+
+    def get(self, key, default=None):
+        item = self.data.get(key)
+        if item is None:
+            return default
+        value, exp = item
+        if exp is not None and self.clock() &gt;= exp:
+            del self.data[key]                    # lazily expire
+            return default
+        self.data.move_to_end(key)                # mark as most recently used
+        return value
+
+    def put(self, key, value, ttl=None):
+        ttl = ttl if ttl is not None else self.default_ttl
+        exp = self.clock() + ttl if ttl is not None else None
+        if key in self.data:
+            self.data.move_to_end(key)
+        self.data[key] = (value, exp)
+        if len(self.data) &gt; self.cap:
+            self.data.popitem(last=False)         # evict least recently used
+
+cache = LRUCache(2, default_ttl=60)
+cache.put("a", 1); cache.put("b", 2); cache.get("a"); cache.put("c", 3)
+assert cache.get("b") is None                     # "b" was least recently used</code></pre>
+<p>If asked to avoid <code>OrderedDict</code>, implement the doubly linked list with head/tail sentinels — same idea. Expired entries are removed lazily on access; a periodic sweep can clean the rest.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>Implement a token-bucket rate limiter for an LLM API where cost scales with tokens, then make it distributed.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Rate limit</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Local version</strong> — each request "spends" its estimated tokens:</p>
+<pre class="tk-code" data-lang="python"><code>import time, threading
+
+class TokenBucket:
+    def __init__(self, tokens_per_minute):
+        self.capacity = tokens_per_minute
+        self.rate = tokens_per_minute / 60.0          # refill per second
+        self.tokens, self.updated = float(tokens_per_minute), time.monotonic()
+        self.lock = threading.Lock()
+
+    def try_consume(self, cost):
+        with self.lock:
+            now = time.monotonic()
+            self.tokens = min(self.capacity, self.tokens + (now - self.updated) * self.rate)
+            self.updated = now
+            if cost &lt;= self.tokens:
+                self.tokens -= cost
+                return True, 0.0
+            return False, (cost - self.tokens) / self.rate   # seconds until enough tokens</code></pre>
+<p><strong>Distributed version</strong> — the same logic as an atomic Redis Lua script, shared by all app servers:</p>
+<pre class="tk-code" data-lang="python"><code>import redis, time
+r = redis.Redis()
+
+LUA = """
+local cap, rate, now, cost = tonumber(ARGV[1]), tonumber(ARGV[2]), tonumber(ARGV[3]), tonumber(ARGV[4])
+local s = redis.call('HMGET', KEYS[1], 'tokens', 'ts')
+local tokens = tonumber(s[1]) or cap
+local ts = tonumber(s[2]) or now
+tokens = math.min(cap, tokens + (now - ts) * rate)
+local ok = 0
+if cost &lt;= tokens then tokens = tokens - cost; ok = 1 end
+redis.call('HSET', KEYS[1], 'tokens', tokens, 'ts', now)
+redis.call('EXPIRE', KEYS[1], 120)
+return {ok, tostring(tokens)}
+"""
+limiter = r.register_script(LUA)
+
+def allow(tenant, est_tokens, tpm=100_000):
+    ok, _ = limiter(keys=[f"tb:{tenant}"], args=[tpm, tpm / 60, time.time(), est_tokens])
+    return bool(ok)</code></pre>
+<p>Estimate cost as input tokens + <code>max_tokens</code>, then refund the unused part after the response (a negative <code>cost</code> call).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>Write an async batch processor that runs an LLM call over 50,000 documents with a concurrency limit, retries with jitter, and error isolation.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Batch</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<pre class="tk-code" data-lang="python"><code>import asyncio, json, random
+
+async def with_retry(fn, *args, attempts=5, base=1.0, cap=30.0):
+    for i in range(attempts):
+        try:
+            return await fn(*args)
+        except Exception as e:
+            transient = getattr(e, "status_code", 500) in (408, 409, 429, 500, 502, 503, 504)
+            if not transient or i == attempts - 1:
+                raise
+            await asyncio.sleep(random.uniform(0, min(cap, base * 2 ** i)))   # full jitter
+
+async def process_all(docs, llm_call, concurrency=32, out_path="results.jsonl"):
+    sem = asyncio.Semaphore(concurrency)
+    lock = asyncio.Lock()
+    stats = {"ok": 0, "failed": 0}
+
+    async def one(doc, out):
+        async with sem:
+            try:
+                result = await with_retry(llm_call, doc["text"])
+                rec, key = {"id": doc["id"], "result": result}, "ok"
+            except Exception as e:                       # one bad doc never stops the batch
+                rec, key = {"id": doc["id"], "error": repr(e)}, "failed"
+        async with lock:
+            out.write(json.dumps(rec) + "\n")
+            stats[key] += 1
+            if (stats["ok"] + stats["failed"]) % 1000 == 0:
+                print(stats)
+
+    with open(out_path, "a", encoding="utf-8") as out:
+        await asyncio.gather(*(one(d, out) for d in docs))
+    return stats</code></pre>
+<p>For 50k items I'd also mention: skip IDs already in the output file so a restart resumes where it stopped, keep a token-based rate limiter in front of the call, and consider the provider's batch API (cheaper, no rate-limit pain).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>Write a streaming SSE parser for LLM token streams that handles arbitrary chunk boundaries.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Streaming</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Network chunks can split anywhere — mid-line, mid-UTF-8 character — so buffer bytes and only emit complete events.</p>
+<pre class="tk-code" data-lang="python"><code>import codecs, json
+
+class SSEParser:
+    def __init__(self):
+        self.decoder = codecs.getincrementaldecoder("utf-8")()   # handles split multi-byte chars
+        self.buf = ""
+        self.event = {"event": "message", "data": []}
+
+    def feed(self, chunk: bytes):
+        self.buf += self.decoder.decode(chunk)
+        self.buf = self.buf.replace("\r\n", "\n").replace("\r", "\n")
+        while "\n" in self.buf:
+            line, self.buf = self.buf.split("\n", 1)
+            if line == "":                                      # blank line ends an event
+                if self.event["data"]:
+                    yield self.event["event"], "\n".join(self.event["data"])
+                self.event = {"event": "message", "data": []}
+            elif line.startswith(":"):
+                continue                                        # comment / keep-alive
+            else:
+                field, _, value = line.partition(":")
+                value = value[1:] if value.startswith(" ") else value
+                if field == "data":
+                    self.event["data"].append(value)
+                elif field == "event":
+                    self.event["event"] = value
+
+def stream_text(byte_chunks):
+    p = SSEParser()
+    for chunk in byte_chunks:
+        for _, data in p.feed(chunk):
+            if data == "[DONE]":
+                return
+            delta = json.loads(data)["choices"][0]["delta"].get("content")
+            if delta:
+                yield delta
+
+chunks = [b'data: {"choices":[{"delta":{"content":"Hel', b'lo \xe2\x9c', b'\x93"}}]}\n', b'\ndata: [DONE]\n\n']
+print("".join(stream_text(chunks)))   # Hello ✓</code></pre>
+<p>Test it by splitting a known stream at <strong>every</strong> possible byte offset — that's the edge case interviewers look for.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-llmops.html" data-pages="ai-llmops.html" data-img="images/courses/course-8.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg></span><span class="tk-q">53 Qs</span><span class="tk-n">COURSE 7</span></span>
+<span class="tk-cb"><span class="tk-h">LLMOps &amp; Production</span><span class="tk-d">Serving engines, prefill vs decode, caching, quantization, observability, guardrails, cost and resilience in production.</span>
+<span class="tk-chips"><span>vLLM</span><span>Caching</span><span>Observability</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>53 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-infra.html" data-pages="ai-infra.html" data-img="images/courses/course-3.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span class="tk-q">39 Qs</span><span class="tk-n">COURSE 8</span></span>
+<span class="tk-cb"><span class="tk-h">AI Infrastructure</span><span class="tk-d">GPUs, TPUs, CUDA, memory and roofline math, parallelism, speculative decoding, batching, scaling and scheduling.</span>
+<span class="tk-chips"><span>GPU math</span><span>Parallelism</span><span>Spec decoding</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>39 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="ai-eval.html" data-pages="ai-eval.html" data-img="images/courses/course-9.jpg" style="--c:#C2913A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><span class="tk-q">36 Qs</span><span class="tk-n">COURSE 9</span></span>
+<span class="tk-cb"><span class="tk-h">Evaluation &amp; Testing</span><span class="tk-d">Eval-driven development, LLM-as-judge, RAG and agent evals, red teaming, benchmarks, statistics and fairness audits.</span>
+<span class="tk-chips"><span>LLM-judge</span><span>Golden sets</span><span>Red team</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>36 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-multimodal.html" data-pages="ai-multimodal.html" data-img="images/courses/course-2.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><span class="tk-q">61 Qs</span><span class="tk-n">COURSE 10</span></span>
+<span class="tk-cb"><span class="tk-h">Multimodal &amp; Voice</span><span class="tk-d">Vision-language models, CLIP, diffusion, video, document AI, and real-time voice agents end to end.</span>
+<span class="tk-chips"><span>VLM</span><span>Diffusion</span><span>Voice agents</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>61 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-design.html" data-pages="ai-design.html" data-img="images/courses/course-7.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="tk-q">49 Qs</span><span class="tk-n">COURSE 12</span></span>
+<span class="tk-cb"><span class="tk-h">AI System Design</span><span class="tk-d">Whiteboard-ready designs: RAG at scale, voice agents, inference platforms, coding agents, gateways and more.</span>
+<span class="tk-chips"><span>RAG at scale</span><span>Voice</span><span>Gateway</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>49 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-multimodal.html" style="--c:#7F77DD"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>Multimodal &amp; Voice</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-design.html" style="--c:#E24B4A"><span><small>Next course · 49 Qs</small><b>AI System Design</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

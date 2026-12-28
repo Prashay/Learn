@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>Behavioral &amp; Leadership · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="How to talk about AI judgement, trade-offs, stakeholders, risk, ROI and your own projects like a Tech Lead." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#3E9C8F">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">Behavioral &amp; Leadership</span></nav>
+<span class="tk-tag">COURSE 14 OF 15 · LEAD · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.8.3 5 2.6 5 5.5"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">Behavioral &amp; Leadership<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">The questions that decide the Tech Lead offer — judgement, communication and trade-offs, answered in a calm first-person voice you can adapt.</p>
+<div class="tk-stats">
+<div><b>22</b><span>questions</span></div>
+<div><b>19 · 3</b><span>core · scenarios</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 22</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>22</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>19</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Scenarios<em>3</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 22 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 19 QS</span><h2>Judgement &amp; approach</h2><p>How you decide, measure and run AI work.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>What is AI Engineering, and how does it differ from Machine Learning Engineering?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>How I'd put it: <strong>ML engineering</strong> is mostly about <strong>building models</strong> — collecting and labelling data, feature engineering, training, tuning and deploying a model for a specific prediction task.</p>
+<p><strong>AI engineering</strong> is about <strong>building products on top of foundation models</strong>. The model usually already exists; my job is everything around it:</p>
+<ul><li>prompts and context engineering,</li><li>RAG pipelines and tools,</li><li>agents and orchestration,</li><li>evaluation, guardrails, cost and latency,</li><li>production reliability.</li></ul>
+<p>The skill mix shifts toward software engineering, systems design and evaluation. ML knowledge still matters — for fine-tuning, embeddings and understanding failure modes — but the day-to-day is closer to building distributed systems with a probabilistic component in the middle.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>How do you decide whether a problem needs AI or a traditional software solution?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Judgement</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>I ask a few questions:</p>
+<ol><li><strong>Can I write the rules?</strong> If the logic is clear and stable — tax calculation, validation, routing by fixed fields — plain code is cheaper, faster, testable and 100% predictable.</li><li><strong>Is the input unstructured or the task fuzzy?</strong> Free text, images, varied documents, natural-language requests — that's where AI earns its place.</li><li><strong>What does a mistake cost?</strong> If an error is unacceptable and can't be caught by a human or a check, AI needs heavy guardrails or isn't the right tool.</li><li><strong>Do we have data to evaluate it?</strong> No eval set means no way to know if it works.</li><li><strong>Does the value justify ongoing cost</strong> (tokens, monitoring, maintenance)?</li></ol>
+<p>Often the answer is a <strong>hybrid</strong>: AI handles the fuzzy part (extract fields from an email), deterministic code handles the rest (validate, apply business rules).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>How do you measure the ROI of an AI feature?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">ROI</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>I tie it to a <strong>business metric agreed before launch</strong>, not to model scores:</p>
+<ul><li><strong>Value side</strong> — time saved per task × volume × cost of that time; deflected support tickets; conversion or retention uplift; revenue from new capability; errors avoided.</li><li><strong>Cost side</strong> — inference and infrastructure, evaluation and monitoring, the team's build and maintenance time, human review effort.</li><li><strong>Measure causally</strong> — A/B test or a holdout group, so I'm not crediting the AI for a seasonal change.</li><li><strong>Leading indicators</strong> early on — adoption, task completion, acceptance rate of suggestions, user satisfaction.</li></ul>
+<p>Then I report cost per successful outcome (e.g. cost per resolved ticket vs the human baseline). If ROI isn't there, we either simplify (smaller model, narrower scope) or stop — and that's a valid outcome.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>How do you handle hallucinations when they occur in a production AI system?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Incidents</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>I treat it like any production incident, with an AI twist:</p>
+<ol><li><strong>Assess impact</strong> — how many users, how harmful? If it's serious (wrong medical, financial or legal info, or a customer-visible false promise), contain first: roll back the prompt/model, disable the feature, or add a hot-fix guardrail.</li><li><strong>Get the traces</strong> — look at the exact prompt, retrieved context and output. Was the right context there? Was it ignored? Was the question out of scope?</li><li><strong>Fix at the right layer</strong> — retrieval (missing or wrong documents), prompt (no permission to say "I don't know"), generation (add a groundedness check), or UX (show sources, add disclaimers).</li><li><strong>Add the case to the eval set</strong> so it can't silently come back.</li><li><strong>Communicate</strong> — tell affected users or stakeholders honestly what happened and what changed.</li></ol>
+<p>Longer term, I track hallucination rate as a metric with alerts, not just react to complaints.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>How do you decide between using an LLM API vs self-hosting an open-source model?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Strategy</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>I compare on five things:</p>
+<ul><li><strong>Quality</strong> — does an open model meet our eval bar? For complex reasoning, frontier APIs are often still ahead; for narrow tasks a fine-tuned open model can match them.</li><li><strong>Data and compliance</strong> — strict residency, air-gapped or highly sensitive data push toward self-hosting (or private deployments of API models).</li><li><strong>Cost at our volume</strong> — APIs are cheaper at low or spiky volume; self-hosting wins only at high, steady utilisation — and I include the people cost of running GPUs.</li><li><strong>Latency and control</strong> — self-hosting gives control over versions, latency and customisation.</li><li><strong>Team capability</strong> — do we have MLOps skills to run inference reliably 24/7?</li></ul>
+<p>My default is to <strong>start with an API</strong> to validate the product quickly, keep a gateway abstraction, and revisit self-hosting when volume or compliance makes the case with real numbers.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>How do you manage stakeholder expectations for AI projects?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Stakeholders</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Set expectations early</strong> — AI is probabilistic; it will be wrong sometimes. I agree on an acceptable error rate and how errors get handled (human review, confidence thresholds) before building.</li><li><strong>Define success with them</strong> — a measurable target and an eval set they help create, so "good enough" isn't a feeling.</li><li><strong>Show, don't promise</strong> — quick prototypes on real data within weeks, including failure examples, not just the impressive demos.</li><li><strong>Phase it</strong> — internal pilot → limited beta → wider rollout, with go/no-go criteria.</li><li><strong>Regular, honest updates</strong> — eval scores, costs, risks, what's blocked.</li><li><strong>Translate trade-offs</strong> into their language — "to get from 90% to 97% we need two more months and human review on 10% of cases."</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>Describe your approach to debugging a poor-performing RAG system.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Debugging</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>I work stage by stage instead of tweaking prompts randomly:</p>
+<ol><li><strong>Collect failing examples</strong> and build (or extend) an eval set with expected answers and source documents.</li><li><strong>Check the data</strong> — is the answer even in the corpus? Is parsing broken (tables, scanned PDFs)? Are chunks sensible?</li><li><strong>Check retrieval separately</strong> — for each failure, is the right chunk in the top-k? Measure recall@k. If not: hybrid search, better chunking, query rewriting, a better or fine-tuned embedding model, metadata filters.</li><li><strong>Check ranking</strong> — retrieved but ranked low? Add a reranker.</li><li><strong>Check generation</strong> — right context in the prompt but wrong answer? Fix the prompt, reduce noise, require citations, try a stronger model.</li><li><strong>Re-run the evals</strong> after each change and keep only what helps.</li></ol>
+<p>Most RAG problems I've seen are data and retrieval problems, not LLM problems.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>How do you stay current with the rapidly evolving AI landscape?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Growth</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>I keep it practical and time-boxed:</p>
+<ul><li><strong>A few high-signal sources</strong> — model provider release notes and engineering blogs, a couple of newsletters, selected researchers and practitioners, and papers when something seems important (I read the abstract and results first, then decide whether to go deeper).</li><li><strong>Hands-on testing</strong> — when a new model or technique matters for our work, I run it on our own eval set rather than trusting benchmarks or hype.</li><li><strong>Team learning</strong> — short weekly sharing sessions where people present something they tried; it spreads the load.</li><li><strong>Separate signal from noise</strong> — I ask "would this change a decision we're making?" If not, I note it and move on.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>How do you balance innovation with reliability in AI systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Balance</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>I separate <strong>where we experiment</strong> from <strong>where users depend on us</strong>:</p>
+<ul><li><strong>Stable core</strong> — production paths use pinned model versions, evaluated prompts, guardrails, fallbacks and SLOs.</li><li><strong>Safe experimentation</strong> — feature flags, shadow traffic, internal dogfooding and small beta cohorts for new models or agentic features.</li><li><strong>Evals as the gate</strong> — new ideas ship when they beat the baseline on quality without regressing cost, latency or safety.</li><li><strong>Reversibility</strong> — every change can be rolled back quickly.</li><li><strong>Time allocation</strong> — I deliberately reserve some team capacity for exploration so innovation doesn't only happen as risky last-minute changes.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>Tell me about a challenging AI project you worked on. What was the problem? What approach did you take? What trade-offs did you make? What was the outcome?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">STAR</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Use <strong>STAR</strong> and keep it to about two minutes. A model answer you can adapt with your own details:</p>
+<p><strong>Situation</strong> — "Our support team handled ~20k tickets a month, and agents spent a lot of time searching internal docs. We decided to build an AI assistant that drafts answers from our knowledge base."</p>
+<p><strong>Task</strong> — "I led a team of four engineers to ship it in one quarter with a clear goal: agents accept at least 60% of drafts with minor edits, and zero incorrect policy statements reach customers."</p>
+<p><strong>Action</strong> —</p>
+<ul><li>"We built an eval set of 300 real tickets with agents' best answers before writing prompts."</li><li>"The first version scored poorly. Tracing showed retrieval was the issue — PDFs with tables were parsed badly. We switched to layout-aware parsing and hybrid search with a reranker; recall@5 went from 62% to 88%."</li><li>"<strong>Trade-off:</strong> we chose a mid-size model over the strongest one because latency had to stay under 3 seconds and the quality difference on our evals was small."</li><li>"We kept a human in the loop — drafts, not auto-replies — and added a groundedness check that blocked unsupported claims."</li></ul>
+<p><strong>Result</strong> — "Draft acceptance reached 68%, average handle time dropped 25%, and we had no policy errors in production. The biggest lesson: invest in evaluation and data quality first; prompts were the last 10%."</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>How would you handle a situation where an AI model produces biased or harmful outputs in production?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Ethics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Contain quickly</strong> — assess severity and reach; if it's harmful, add a hot-fix filter, roll back the change, or disable the feature. Speed matters more than a perfect fix.</li><li><strong>Communicate</strong> — inform leadership, legal/trust &amp; safety as appropriate, and affected users if needed. No hiding it.</li><li><strong>Investigate</strong> — collect examples, find the pattern and root cause: training data, retrieved content, prompt, a missing guardrail, a specific user group or language.</li><li><strong>Fix properly</strong> — data or prompt changes, better guardrails, bias tests for the affected groups, human review where stakes are high.</li><li><strong>Prevent recurrence</strong> — add the cases to safety and fairness evals that run on every release; monitor the metric going forward.</li><li><strong>Blameless post-mortem</strong> and share learnings across teams.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>How do you approach cost optimization for an AI system that's exceeding budget?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cost</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Get visibility</strong> — break cost down by feature, endpoint, customer, model, and input vs output tokens. Usually a few flows drive most of it.</li><li><strong>Quick wins</strong> — prompt caching, trimming prompts and retrieved context, capping output length, caching repeated requests, batch APIs for offline work.</li><li><strong>Right-size models</strong> — route simple requests to smaller models; prove quality on evals before switching.</li><li><strong>Fix waste</strong> — agent loops, retries, duplicate calls, oversized context.</li><li><strong>Structural options</strong> — fine-tune a small model for high-volume tasks, self-host at scale, negotiate committed-use pricing.</li><li><strong>Guardrails on spend</strong> — budgets and alerts per team/feature.</li></ol>
+<p>Throughout, I track <strong>cost per successful outcome</strong> and quality side by side, so we don't save money by quietly making the product worse.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>Describe a time when you had to choose between model accuracy and latency. How did you make the decision?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Trade-offs</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Example structure (adapt with your own story):</p>
+<p>"We had an AI feature that suggested product categories as sellers typed. The most accurate model took ~1.8 seconds — fine in a test, but it made the UI feel broken.</p>
+<p>I started from the <strong>user need</strong>: suggestions only help if they appear while the user is still typing — under ~300 ms. So latency was a hard constraint, not a preference.</p>
+<p>We measured options on our eval set: a fine-tuned small classifier was 4 points less accurate but ran in 60 ms. We chose a <strong>hybrid</strong> — the fast model shows suggestions instantly, and when its confidence is low we call the larger model in the background and update the suggestion.</p>
+<p>Result: 95% of suggestions in under 100 ms, overall accuracy within 1 point of the large model, and lower cost. The lesson I took: frame accuracy vs latency around the user's experience and look for cascades instead of a single either/or choice."</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>How would you handle a situation where your AI system's quality degrades over time?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Drift</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>First figure out <strong>what changed</strong>, because "degradation" has different causes:</p>
+<ul><li><strong>Data drift</strong> — users ask new kinds of questions, new products or terminology appear.</li><li><strong>Knowledge drift</strong> — the knowledge base is stale or new documents weren't indexed.</li><li><strong>Model changes</strong> — a provider updated the model behind an alias.</li><li><strong>Upstream changes</strong> — a parser, API or data source changed format.</li></ul>
+<p>Steps: compare current production traces with the baseline, re-run the offline eval suite (if it still passes, the problem is new kinds of input), slice metrics by topic and time, and check change logs.</p>
+<p>Fixes: refresh data and indexes, pin model versions, update prompts and evals with the new cases, and fine-tune if needed. Long term: <strong>continuous evaluation</strong> with alerts on quality scores, so we see drift in days rather than from customer complaints.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>How do you communicate AI limitations to non-technical stakeholders?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Communication</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Use analogies</strong> — "It's like a very well-read new hire: fast and usually right, but sometimes confidently wrong, so we check important work."</li><li><strong>Show real examples</strong> — including failures, side by side with successes. Seeing one convincing wrong answer is more persuasive than any explanation.</li><li><strong>Use numbers they can act on</strong> — "On 500 real cases, it's correct 92% of the time; the 8% are mostly X, and here's how we catch them."</li><li><strong>Focus on risk and mitigation</strong> — what happens when it's wrong, who reviews it, what the fallback is.</li><li><strong>Avoid jargon</strong> — no "temperature" or "embeddings"; talk about outcomes, costs and risks.</li><li><strong>Be clear about what it won't do</strong> so expectations stay realistic.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>How would you approach building an AI feature with limited labeled data?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Data</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Start with foundation models</strong> — zero/few-shot prompting needs very little labelled data; often enough for a first version.</li><li><strong>Build a small, high-quality eval set first</strong> — even 50–100 carefully labelled examples, with domain experts' time focused there.</li><li><strong>Use LLMs to bootstrap labels</strong> — generate labels or synthetic examples, then have experts review and correct (much faster than labelling from scratch).</li><li><strong>Retrieval of examples</strong> — dynamic few-shot with the most similar labelled cases.</li><li><strong>Active learning</strong> — send the most uncertain cases to humans for labelling.</li><li><strong>Capture labels in the product</strong> — user corrections, accept/reject actions, feedback buttons.</li><li><strong>Fine-tune later</strong> once you've collected enough good data — and only if evals show prompting has hit its ceiling.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>Describe your experience working with cross-functional teams on AI projects.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Teamwork</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Shape your own story around these points:</p>
+<ul><li><strong>Product</strong> — co-defining the problem, success metrics and acceptable error rates; making AI uncertainty part of the product design (review flows, confidence indicators).</li><li><strong>Design/UX</strong> — designing for imperfect outputs: editable drafts, sources shown, easy feedback, graceful failure states.</li><li><strong>Domain experts</strong> — building eval sets and rubrics with them; they're the source of truth on quality.</li><li><strong>Legal, security and privacy</strong> — early reviews on data use, vendor terms, PII and regulatory requirements, instead of surprises before launch.</li><li><strong>Data/platform teams</strong> — data pipelines, access, observability.</li><li><strong>Support/operations</strong> — feedback loops from real users and handling escalations.</li></ul>
+<p>A good example sentence: "What worked best was a shared eval dashboard — product, experts and engineers all looked at the same quality numbers, which ended a lot of opinion-based debates."</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>Where do you see AI engineering heading in the next 3-5 years?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Vision</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>My view, framed as trends rather than certainties:</p>
+<ul><li><strong>Agents become normal</strong> — long-running agents doing real multi-step work (coding, operations, research), so harness and context engineering, permissions and evaluation become core skills.</li><li><strong>Evaluation and reliability as the main differentiator</strong> — models commoditise; the teams that win are the ones who can measure and guarantee quality.</li><li><strong>Cheaper, smaller, specialised models</strong> — more routing, distillation and on-device AI; cost per task keeps falling.</li><li><strong>Multimodal and voice by default</strong> in products.</li><li><strong>Governance and regulation</strong> (EU AI Act, standards) built into engineering practice — audit trails, documentation, safety testing.</li><li><strong>AI-assisted software development</strong> changes how teams work — engineers spend more time specifying, reviewing and designing systems.</li></ul>
+<p>The constant: strong software engineering fundamentals become *more* valuable, not less.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#3E9C8F">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>Why are you interested in this AI engineering role?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Motivation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Structure it in three parts and make it specific to the company:</p>
+<ol><li><strong>The problem</strong> — what this company does with AI and why it matters to you. ("You're using AI to cut claim processing from weeks to days — that's a real impact on people waiting for money.")</li><li><strong>Your fit</strong> — the experience you bring that maps to their needs. ("I've led teams shipping RAG and agent systems to production, with a focus on evaluation and reliability, which is exactly the stage you're at.")</li><li><strong>Your growth</strong> — what you want to learn or build next. ("I want to go deeper into agentic workflows at scale and help build the team's engineering practices around them.")</li></ol>
+<p>Avoid generic answers ("AI is the future"). Show you researched their product, and connect your story to their challenges.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv" data-fold-noun="scenario">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 3 QS</span><h2>Scenarios: how do you handle it?</h2><p>Leadership situations with stakeholders, risk and hard calls.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>Your PM wants to ship an AI feature with a 15% hallucination rate on edge cases. How do you communicate the risk?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Risk</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>I'd make it concrete, not abstract:</p>
+<ol><li><strong>Translate the number</strong> — "15% on edge cases; edge cases are about 10% of traffic, so ~1.5% of all answers — roughly 300 wrong answers a day at our volume." Then show 3–4 real examples of what those wrong answers look like.</li><li><strong>Map the consequences</strong> — who sees them, what could happen (a wrong refund policy → financial and legal exposure; a wrong recipe tip → minor annoyance). Severity matters more than the rate.</li><li><strong>Offer options, not a veto:</strong><ul><li>ship with mitigations — detect edge cases and route them to a human or a safe "I'm not sure" answer, show sources, add a disclaimer;</li><li>ship to a limited beta while we fix the top failure categories;</li><li>delay two weeks with a specific plan to get the rate down.</li></ul></li><li><strong>Agree on monitoring and a rollback trigger</strong> if we ship.</li></ol>
+<p>Then let the PM make the business call with full information, and document the decision.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>A non-technical executive asks why your AI feature cannot be 100% accurate. How do you explain LLM limitations?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Communication</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>"Great question — it's the most important thing to understand about this technology.</p>
+<p>These models don't look facts up like a database. They've learned patterns from huge amounts of text, and they generate the most <strong>likely</strong> answer. Most of the time likely and correct are the same thing — but not always, especially for rare or ambiguous questions. That's why it can sound confident and still be wrong.</p>
+<p>It's similar to a very capable new employee: fast and usually right, but you wouldn't let them sign contracts unchecked.</p>
+<p>So instead of promising 100%, we <strong>design for the errors</strong>: we ground answers in our own documents, measure accuracy on real cases (we're at 94% today), catch risky answers automatically, and send the uncertain ones to a human. The goal is a system that's reliably safe, not a model that's perfect."</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>You need to choose between a complex agentic system that scores 15% better on benchmarks, or a simpler RAG pipeline that is easier to maintain. How do you decide?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Trade-offs</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>I'd look past the headline number:</p>
+<ol><li><strong>Is the 15% real for us?</strong> Benchmarks vs our own eval set on real user tasks. Which cases improve — are they the ones that matter to users and the business?</li><li><strong>Total cost of ownership</strong> — latency (agents are often several times slower), cost per request, debugging difficulty, on-call burden, failure modes (loops, unpredictable actions), and the team's ability to maintain it.</li><li><strong>Risk</strong> — agents take more actions autonomously; what's the blast radius when they're wrong?</li><li><strong>Middle paths</strong> — improve the RAG pipeline (query decomposition, reranking) to capture part of the gain; or use the <strong>agent only for the hard query types</strong> and keep simple RAG for the rest via routing.</li></ol>
+<p>Usually I'd start with the simpler system, route the complex minority of cases to an agentic path, and let production data show whether broader adoption is worth it. Then document the decision and the metrics that would make us revisit it.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-design.html" data-pages="ai-design.html" data-img="images/courses/course-7.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="tk-q">49 Qs</span><span class="tk-n">COURSE 12</span></span>
+<span class="tk-cb"><span class="tk-h">AI System Design</span><span class="tk-d">Whiteboard-ready designs: RAG at scale, voice agents, inference platforms, coding agents, gateways and more.</span>
+<span class="tk-chips"><span>RAG at scale</span><span>Voice</span><span>Gateway</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>49 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-safety.html" data-pages="ai-safety.html" data-img="images/courses/course-10.jpg" style="--c:#D4537E">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="tk-q">47 Qs</span><span class="tk-n">COURSE 13</span></span>
+<span class="tk-cb"><span class="tk-h">Safety &amp; Responsible AI</span><span class="tk-d">Hallucination, injection, guardrails, bias, privacy law, interpretability, EU AI Act, NIST RMF and incident response.</span>
+<span class="tk-chips"><span>Guardrails</span><span>Bias</span><span>EU AI Act</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>47 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="springai.html" data-pages="springai.html" data-img="images/courses/course-6.jpg" style="--c:#639922">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></span><span class="tk-q">10 Qs</span><span class="tk-n">COURSE 15</span></span>
+<span class="tk-cb"><span class="tk-h">Spring AI (Java)</span><span class="tk-d">ChatClient, structured output, RAG, tool calling and MCP with Spring Boot and Java 21.</span>
+<span class="tk-chips"><span>Spring AI</span><span>ChatClient</span><span>Java 21</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>10 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-coding.html" data-pages="ai-coding.html" data-img="images/courses/course-4.jpg" style="--c:#5A6B85">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">COURSE 11</span></span>
+<span class="tk-cb"><span class="tk-h">Coding &amp; Implementation</span><span class="tk-d">Hands-on Python: RAG, agents, chunking, caching, guardrails, attention, BPE, sampling, rate limiters and SSE parsing.</span>
+<span class="tk-chips"><span>Python</span><span>From scratch</span><span>RAG code</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-multimodal.html" data-pages="ai-multimodal.html" data-img="images/courses/course-2.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><span class="tk-q">61 Qs</span><span class="tk-n">COURSE 10</span></span>
+<span class="tk-cb"><span class="tk-h">Multimodal &amp; Voice</span><span class="tk-d">Vision-language models, CLIP, diffusion, video, document AI, and real-time voice agents end to end.</span>
+<span class="tk-chips"><span>VLM</span><span>Diffusion</span><span>Voice agents</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>61 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-safety.html" style="--c:#D4537E"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>Safety &amp; Responsible AI</b></span></a>
+<a class="tk-nx tk-nx-r" href="springai.html" style="--c:#639922"><span><small>Next course · 10 Qs</small><b>Spring AI (Java)</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

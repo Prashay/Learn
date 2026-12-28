@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>LLM Fundamentals · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Transformers, attention, tokenization, decoding, KV cache, MoE, RoPE and how models really work." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#7F4FD6">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">LLM Fundamentals</span></nav>
+<span class="tk-tag">COURSE 1 OF 15 · FOUNDATIONS · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3v.5A3 3 0 0 0 4 9.3 3 3 0 0 0 4.5 14 3 3 0 0 0 7 19a3 3 0 0 0 5 1V4a2.5 2.5 0 0 0-3-1Z"/><path d="M15 3a3 3 0 0 1 3 3v.5a3 3 0 0 1 2 2.8 3 3 0 0 1-.5 4.7A3 3 0 0 1 17 19a3 3 0 0 1-5 1"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">LLM Fundamentals<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">What actually happens inside a large language model, from tokens and attention to KV cache, MoE and reasoning models — explained the way you'd say it in the room.</p>
+<div class="tk-stats">
+<div><b>89</b><span>questions</span></div>
+<div><b>72 · 17</b><span>core · scenarios</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 89</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>89</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>72</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Scenarios<em>17</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 89 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 20 QS</span><h2>How a Transformer works</h2><p>Tokens in, attention in the middle, next-token probabilities out.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>What are foundation models, and how have they changed AI engineering?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A foundation model is one big model pre-trained on a huge, broad dataset (web text, code, images) that you then <strong>adapt</strong> to many tasks, instead of training a new model per task. GPT, Claude, Gemini, Llama are all foundation models.</p>
+<p>What changed for engineers:</p>
+<ul><li><strong>From training to integrating.</strong> Most teams no longer collect labelled data and train classifiers; they call a model and shape it with prompts, retrieval and tools.</li><li><strong>The hard part moved.</strong> It's now evaluation, latency, cost, safety and data plumbing, not model architecture.</li><li><strong>One model, many jobs.</strong> Summarise, classify, extract, write code — same endpoint, different prompt.</li></ul>
+<p class="tk-tldr">Foundation models turned ML from "build a model per problem" into "build a system around one general model".</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>What is a Large Language Model (LLM), and how does it work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>An LLM is a neural network — almost always a decoder-only Transformer — trained to predict the <strong>next token</strong> given everything before it. Do that over trillions of tokens and the model ends up learning grammar, facts, reasoning patterns and code, because all of those help predict the next word.</p>
+<p>At run time it's a loop:</p>
+<ol><li>Turn your text into tokens, then into embedding vectors.</li><li>Pass them through dozens of Transformer layers (attention + feed-forward).</li><li>The last layer gives a score (logit) for every token in the vocabulary.</li><li>Pick one token (greedy or sampling), append it, repeat.</li></ol>
+<p>Chat models add two more stages after pre-training: instruction tuning (SFT) and preference tuning (RLHF / DPO), which make them helpful and safe rather than just good at autocomplete.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Inside ChatGPT: What Happens After You Hit Enter?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Roughly, end to end:</p>
+<ol><li><strong>The app builds the prompt</strong> — system prompt, your conversation history, maybe retrieved files or tool definitions — and applies the chat template.</li><li><strong>Safety and routing</strong> — input moderation, and a router may pick which model handles it.</li><li><strong>Tokenization</strong> — the text becomes token IDs.</li><li><strong>Prefill</strong> — the GPU processes the whole prompt in one parallel pass and fills the KV cache. This is why the first token takes a moment.</li><li><strong>Decode</strong> — tokens are generated one at a time, each reusing the KV cache, and <strong>streamed</strong> back to you over SSE.</li><li><strong>Tool calls</strong> — if the model emits a tool call (search, code), the system runs it and feeds the result back, then decoding continues.</li><li><strong>Stop</strong> — at an end-of-turn token or a length limit; output moderation runs and the answer is stored in your history.</li></ol>
+<p class="tk-tldr">It's prompt assembly → prefill → token-by-token decode with a KV cache, wrapped in safety, tools and streaming.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>What is the Transformer architecture and how does it work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Architecture</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The Transformer (2017, "Attention Is All You Need") replaced recurrence with <strong>attention</strong>: every token can look directly at every other token in one step, so training parallelises across the whole sequence.</p>
+<p>Each layer has two blocks:</p>
+<ul><li><strong>Self-attention</strong> — each token gathers information from the other tokens it finds relevant.</li><li><strong>Feed-forward network</strong> — a per-token MLP that transforms that information (and is where much of the "knowledge" lives).</li></ul>
+<p>Both are wrapped in residual connections and layer norm, and the layer is stacked many times (32–120+ in modern LLMs). Position information is added because attention by itself doesn't know word order. The original had an encoder and a decoder; today's LLMs mostly keep only the decoder with a causal mask.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>What are the key components of the Transformer architecture?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Architecture</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Tokenizer + embedding table</strong> — token IDs to vectors.</li><li><strong>Positional information</strong> — originally sinusoidal, now usually RoPE.</li><li><strong>Multi-head attention</strong> — Q, K, V projections, scaled dot-product, several heads in parallel.</li><li><strong>Feed-forward network</strong> — typically 4× wider than the model dimension, often SwiGLU.</li><li><strong>Residual connections</strong> — add each block's output back to its input.</li><li><strong>Normalization</strong> — LayerNorm or RMSNorm, usually before each block (pre-norm).</li><li><strong>Output head</strong> — a final norm and a linear layer to vocabulary logits, then softmax.</li></ul>
+<p>In a decoder-only LLM, attention is causal (masked) so tokens can't see the future.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Walk me through what happens, step by step, in one forward pass of a decoder-only Transformer.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Architecture</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Say the input is <code>n</code> tokens and the model width is <code>d</code>:</p>
+<ol><li><strong>Embed</strong> — look up each token ID → an <code>n × d</code> matrix (the residual stream).</li><li><strong>For each layer:</strong><ul><li>Normalize (RMSNorm), project to Q, K, V, apply RoPE to Q and K.</li><li>Scores = Q·Kᵀ / √d_k, add the causal mask (−∞ above the diagonal), softmax, multiply by V. Do it per head, concatenate, project back to <code>d</code>.</li><li>Add that to the residual stream.</li><li>Normalize again, run the feed-forward block (up-project, SwiGLU, down-project), add to the residual stream.</li></ul></li><li><strong>Final norm</strong>, then multiply by the output matrix → <code>n × vocab</code> logits.</li><li>During training, every position's logits are compared with the true next token (cross-entropy). During generation you only need the <strong>last</strong> position's logits to pick the next token.</li></ol>
+<p class="tk-tldr">Embed → (attention + FFN, each with a residual) × L layers → logits for the next token.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>What is tokenization in LLMs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tokenization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Tokenization splits text into the units the model actually sees — usually <strong>sub-word pieces</strong>. "unbelievable" might become <code>un</code>, <code>believ</code>, <code>able</code>. Each piece maps to an integer ID in a fixed vocabulary (32k–200k entries).</p>
+<p>Why sub-words: whole words give a huge vocabulary and can't handle new words; characters make sequences very long. Sub-words are the middle ground — common words are one token, rare words are a few.</p>
+<p>Things that matter in practice:</p>
+<ul><li><strong>Cost and context limits are counted in tokens</strong>, not words (~0.75 English words per token).</li><li>Non-English text and code often need more tokens per word.</li><li>Odd model behaviour — bad at counting letters, weird with numbers — often comes from tokenization.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>Explain BPE (Byte Pair Encoding).</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tokenization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>BPE builds a vocabulary by repeatedly <strong>merging the most frequent adjacent pair</strong>.</p>
+<ol><li>Start with characters (or bytes, in byte-level BPE as used by GPT models).</li><li>Count every adjacent pair in the training corpus.</li><li>Merge the most frequent pair into a new symbol (<code>t</code> + <code>h</code> → <code>th</code>), add it to the vocabulary.</li><li>Repeat until you reach the target vocabulary size.</li></ol>
+<p>To encode new text, you apply the learned merges in the same order. Byte-level BPE never hits "unknown token" because any text is just bytes. The trade-off: merges are greedy and frequency-based, so rare domain words split into many pieces.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>Explain WordPiece and SentencePiece.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tokenization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>WordPiece</strong> (BERT) is like BPE but picks the merge that most increases the <strong>likelihood</strong> of the training data, not just the most frequent pair. Continuation pieces are marked with <code>##</code> (<code>play</code>, <code>##ing</code>).</p>
+<p><strong>SentencePiece</strong> (T5, Llama 2, many multilingual models) is a library rather than one algorithm. Its key idea is treating the input as a raw stream — <strong>spaces are just a character</strong> (shown as <code>▁</code>) — so it doesn't need language-specific pre-tokenization. That's why it works well for languages without spaces like Japanese or Thai. Inside, it runs either BPE or a <strong>Unigram</strong> model, which starts with a large vocabulary and prunes pieces that contribute least to likelihood.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>What is positional encoding, and why is it needed in Transformers?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Positional</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Attention is <strong>order-blind</strong>: it treats the input as a set, so "dog bites man" and "man bites dog" look the same without extra information. Positional encoding injects where each token sits.</p>
+<p>Approaches:</p>
+<ul><li><strong>Sinusoidal</strong> (original paper) — fixed sine/cosine patterns added to embeddings.</li><li><strong>Learned absolute</strong> — a trainable vector per position (BERT, GPT-2); can't go past the trained length.</li><li><strong>Relative / rotary (RoPE)</strong> — encodes the *distance* between tokens inside attention itself. Most modern LLMs use RoPE because it generalises better and can be stretched to longer contexts.</li><li><strong>ALiBi</strong> — adds a distance-based penalty to attention scores.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>What are embeddings?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Embeddings</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>An embedding is a dense vector that represents a token, word, sentence or image so that <strong>similar meaning ends up close together</strong> in space.</p>
+<p>Inside an LLM, the first layer is an embedding table: token ID → vector of size <code>d</code> (e.g. 4096). Those vectors are learned during training, and by the time they pass through the layers they carry context ("bank" near a river vs a bank account end up different).</p>
+<p>Separately, <strong>embedding models</strong> produce one vector per piece of text for search, clustering and RAG — you compare them with cosine similarity.</p>
+<p class="tk-tldr">An embedding is meaning turned into coordinates, so "closeness" becomes something you can compute.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>Explain the Query(Q), Key(K), and Value(V) in attention.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Each token's vector is projected three ways:</p>
+<ul><li><strong>Query</strong> — "what am I looking for?"</li><li><strong>Key</strong> — "what do I contain / how should others find me?"</li><li><strong>Value</strong> — "what information do I hand over if picked?"</li></ul>
+<p>For a given token, you compare its query with every key (dot product) to get relevance scores, softmax them into weights, then take a weighted sum of the values. So the token's new representation is a blend of the other tokens' values, weighted by how well their keys match its query.</p>
+<p>The library analogy works: the query is your search, keys are the book titles, values are the books' contents.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>What is self-attention, and how does it work in Transformers?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Self-attention lets every token in a sequence build its representation from <strong>the other tokens in the same sequence</strong>. In "The animal didn't cross the street because <strong>it</strong> was tired", attention lets "it" pull information mostly from "animal".</p>
+<p>Mechanically: <code>Attention(Q, K, V) = softmax(QKᵀ / √d_k) · V</code>, where Q, K and V all come from the same input. The result is a context-aware vector for each token.</p>
+<p>Strengths: direct long-range connections and full parallelism. Cost: the score matrix is <code>n × n</code>, so compute and memory grow <strong>quadratically</strong> with sequence length — the root of most long-context engineering.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>What is Cross Attention in Transformers?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>In cross attention the <strong>queries come from one sequence and the keys/values from another</strong>. In the original encoder-decoder Transformer (translation), the decoder's tokens (queries) attend to the encoder's output (keys and values) — "which source words matter for the word I'm writing now?"</p>
+<p>Where you see it today:</p>
+<ul><li>Encoder-decoder models like T5 and Whisper (text decoder attending to audio features).</li><li>Some vision-language models, where text tokens attend to image features.</li><li>Diffusion models, where image latents attend to the text prompt.</li></ul>
+<p>Self-attention mixes information *within* a sequence; cross attention brings information *across* two.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>Why do we scale the dot product attention by √d_k in the Transformer architecture?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>If query and key components are roughly unit-variance, their dot product over <code>d_k</code> dimensions has variance about <code>d_k</code>. With <code>d_k = 128</code>, scores get large, and softmax on large numbers becomes nearly <strong>one-hot</strong> — one weight ≈ 1, the rest ≈ 0. In that saturated region the gradients are tiny, so training stalls.</p>
+<p>Dividing by <code>√d_k</code> brings the variance back to about 1, keeping softmax in a range where it's smooth and gradients flow.</p>
+<p class="tk-tldr">It's a temperature fix: without it, softmax saturates and attention stops learning.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>What is causal masking?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Causal masking stops a token from attending to tokens <strong>after</strong> it. Before the softmax, you add −∞ to every score above the diagonal of the attention matrix, so those weights become zero.</p>
+<p>Why it matters: a decoder is trained to predict token <code>t+1</code> from tokens <code>1..t</code>. Without the mask it could just look at the answer. With it, you can train on all positions of a sequence in one parallel pass — each position only sees its past — and generation at inference behaves exactly like training.</p>
+<p>Encoders like BERT don't use it; they see the whole sentence in both directions.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>What are multi-head attention mechanisms? Why use multiple attention heads?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Instead of one big attention, you split the model width into <code>h</code> smaller <strong>heads</strong> (e.g. 32 heads of 128 dims). Each head has its own Q, K, V projections and attends independently; the outputs are concatenated and projected back.</p>
+<p>Why bother: one softmax can only focus on one kind of relationship at a time. Multiple heads let the model track several things in parallel — one head follows syntax, another tracks coreference, another copies previous tokens ("induction heads"). The total compute is about the same as one full-width head.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>What are Feed-Forward Networks in LLMs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">FFN</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>After attention mixes information <strong>between</strong> tokens, the feed-forward network processes each token <strong>on its own</strong>. It's a two-layer MLP: expand from <code>d</code> to ~4<code>d</code>, apply a non-linearity, project back to <code>d</code>.</p>
+<p>Why it matters:</p>
+<ul><li>It holds roughly <strong>two-thirds of the parameters</strong> in a dense Transformer.</li><li>Research suggests FFNs act like key-value memories — a lot of factual knowledge is stored there.</li><li>In Mixture-of-Experts models, the FFN is exactly what gets replaced by many experts with a router.</li></ul>
+<p class="tk-tldr">Attention decides *what to look at*; the FFN decides *what to do with it*.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>What is SwiGLU, and why do modern LLMs use it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">FFN</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>SwiGLU is a <strong>gated</strong> feed-forward block. Instead of <code>W2 · ReLU(W1 x)</code>, it computes two projections and multiplies them:</p>
+<p><code>FFN(x) = W2 · ( Swish(W1 x) ⊙ (W3 x) )</code></p>
+<p>One branch acts as a learned gate on the other. Swish (SiLU) is a smooth version of ReLU.</p>
+<p>Why it's used (Llama, Mistral, Qwen, PaLM): at the same parameter budget it gives consistently better quality. It has three matrices instead of two, so models shrink the hidden width (about 8/3·d instead of 4d) to keep the parameter count equal.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>What is Generative AI?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Generative AI is AI that <strong>creates new content</strong> — text, code, images, audio, video — rather than only classifying or predicting a label. It learns the distribution of its training data and samples new examples from it.</p>
+<p>Main families:</p>
+<ul><li><strong>Autoregressive Transformers</strong> for text and code (GPT, Claude, Llama).</li><li><strong>Diffusion models</strong> for images, video and increasingly audio (Stable Diffusion, Sora-style models).</li><li>Earlier: GANs and VAEs.</li></ul>
+<p>In an interview I'd add the engineering angle: GenAI outputs are probabilistic, so production systems need evaluation, guardrails and grounding — that's where most of the work is.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core2">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 12 QS</span><h2>Generation &amp; decoding</h2><p>How the model picks each token, when it stops, and why context is limited.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>What is the context window in LLMs, and why does it matter?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Context</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The context window is the <strong>maximum number of tokens the model can look at in one call</strong> — system prompt, history, documents, tools *and* the output it writes. Today that's anywhere from 8k to 1M+ tokens.</p>
+<p>Why it matters:</p>
+<ul><li><strong>What the model can "see"</strong> — anything outside the window doesn't exist for it.</li><li><strong>Cost and latency</strong> scale with tokens in context; long prompts are slower to prefill and pricier.</li><li><strong>Quality isn't flat</strong> — models often use the start and end of a long context better than the middle ("lost in the middle").</li></ul>
+<p>So in practice you treat context as a budget: retrieve only what's relevant, summarise old turns, and put key instructions where the model attends best.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>Why is the context window limited in LLMs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Context</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Three real constraints:</p>
+<ol><li><strong>Attention cost</strong> — the score matrix is <code>n × n</code>, so compute grows quadratically with length (FlashAttention fixes the memory side, not the compute).</li><li><strong>KV cache memory</strong> — every token stores keys and values in every layer. At long contexts the KV cache can be bigger than the model weights, which limits how many users fit on a GPU.</li><li><strong>Training</strong> — models only behave well on lengths they were trained on. Positional encodings need to be extended (RoPE scaling, YaRN) and the model needs long-context training data, which is expensive.</li></ol>
+<p class="tk-tldr">The window is limited by quadratic attention, KV-cache memory, and what the model was actually trained to handle.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>What is temperature in the context of LLMs, and how does it affect output?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Sampling</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Temperature divides the logits before softmax: <code>p = softmax(logits / T)</code>.</p>
+<ul><li><strong>T &lt; 1</strong> sharpens the distribution — the top token gets even more likely. Output is focused and repeatable.</li><li><strong>T = 1</strong> uses the model's raw distribution.</li><li><strong>T &gt; 1</strong> flattens it — rarer tokens get picked more. Output is more varied, and also more error-prone.</li><li><strong>T → 0</strong> is effectively greedy decoding.</li></ul>
+<p>Rule of thumb: low (0–0.3) for extraction, classification, code and anything that must match a format; higher (0.7–1.0) for brainstorming and creative writing. Note that even T=0 isn't perfectly deterministic on most serving stacks because of batching and floating-point effects.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>Why is the first token slower than the rest in an LLM?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The first token has to wait for <strong>prefill</strong>: the model processes the whole prompt in one pass and builds the KV cache for every token. A 10k-token prompt means a lot of matrix maths before anything comes out. That delay is <strong>TTFT</strong> (time to first token).</p>
+<p>After that, each new token only needs one small forward pass that reuses the cached keys and values — that's <strong>decode</strong>, measured as time per output token.</p>
+<p>Ways to cut TTFT: shorter prompts, <strong>prompt / prefix caching</strong> so a repeated system prompt isn't recomputed, chunked prefill, and smaller or faster models for the first step.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>Explain Top-p (nucleus) sampling and Top-k sampling. How do they differ?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Sampling</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Both cut off the unlikely tail before sampling, so you don't occasionally pick a nonsense token.</p>
+<ul><li><strong>Top-k</strong> keeps the <code>k</code> most likely tokens (e.g. 40) and samples among them. Simple, but <code>k</code> is fixed: when the model is very confident, 40 is too many; when it's unsure, 40 may be too few.</li><li><strong>Top-p</strong> keeps the <strong>smallest set of tokens whose probabilities add up to p</strong> (e.g. 0.9). The set size adapts — maybe 2 tokens when confident, 200 when not.</li></ul>
+<p>That adaptiveness is why top-p is the more common default. They're often combined with temperature; usually you tune temperature or top-p, not both aggressively.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>Compare greedy decoding, beam search, top-k, top-p, and temperature sampling. When does each fail?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Sampling</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<div class="tk-tbl"><table><thead><tr><th>Method</th><th>What it does</th><th>Fails when</th></tr></thead><tbody><tr><td>Greedy</td><td>Always take the top token</td><td>Long text — gets repetitive and dull, can loop</td></tr><tr><td>Beam search</td><td>Keep the best <code>b</code> partial sequences</td><td>Open-ended chat — bland, generic, also repetitive; costs <code>b</code>× compute</td></tr><tr><td>Top-k</td><td>Sample from top <code>k</code></td><td>Fixed <code>k</code> is wrong for both confident and uncertain steps</td></tr><tr><td>Top-p</td><td>Sample from the smallest set reaching mass <code>p</code></td><td>High p on a flat distribution can still pull in junk</td></tr><tr><td>Temperature</td><td>Reshape the distribution</td><td>Too high → incoherent; too low → greedy problems</td></tr></tbody></table></div>
+<p>In practice: greedy / low temperature for structured tasks and code, beam search for translation-style tasks with one right answer, temperature + top-p for chat and creative work.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>What are logits, and how are they used in text generation?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Decoding</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Logits are the <strong>raw, unnormalised scores</strong> the model outputs for every token in the vocabulary at the last position — one number per token, can be any real value.</p>
+<p>How they're used:</p>
+<ol><li>Optionally modify them — apply temperature, repetition penalties, ban tokens, or mask everything except what a JSON grammar allows (constrained decoding).</li><li>Softmax turns them into probabilities.</li><li>Sample or take the argmax to get the next token.</li></ol>
+<p>They're also useful outside generation: log-probabilities of tokens give you confidence signals, help classification ("score Yes vs No"), and power perplexity.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>What are stop tokens in LLMs, and how does an LLM know when to stop generating?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Decoding</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>During training, every example ends with a special <strong>end-of-sequence / end-of-turn token</strong> (like <code>&lt;|eot_id|&gt;</code> or <code>&lt;/s&gt;</code>). The model learns to predict that token when the answer is complete. At inference, when the sampled token is the stop token, the server ends generation.</p>
+<p>Generation also stops if:</p>
+<ul><li>it hits <code>max_tokens</code>,</li><li>it produces a configured stop sequence,</li><li>or the system interrupts it (a tool call was emitted, the user cancelled).</li></ul>
+<p>If a model "never stops", it's usually a chat-template mismatch — the model never saw the right end token format.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>What is the difference between a stop token and a stop sequence?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Decoding</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li>A <strong>stop token</strong> is a single special token in the vocabulary that the model was <strong>trained</strong> to emit at the end of a turn. It's part of the model.</li><li>A <strong>stop sequence</strong> is an arbitrary string <strong>you configure</strong> at request time, like <code>"\nUser:"</code> or <code>"&lt;/answer&gt;"</code>. The server checks the generated text and cuts it off when that string appears; the string itself usually isn't returned.</li></ul>
+<p>Stop sequences are handy for few-shot prompts and simple parsers, but they can span token boundaries, so the server has to match on decoded text, not single token IDs.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>What are skip connections (residual connections) in Transformers?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Architecture</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A residual connection adds a block's input to its output: <code>x = x + Block(x)</code>. Every attention and FFN block in a Transformer is wrapped this way.</p>
+<p>Why it's essential:</p>
+<ul><li><strong>Gradients flow</strong> straight through the addition, so you can train 100+ layer networks without vanishing gradients.</li><li>Each block only has to learn a <strong>small correction</strong> to the running representation, not rebuild it.</li><li>It creates the "<strong>residual stream</strong>" view used in interpretability: one shared vector per token that every layer reads from and writes into.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>What is the difference between open-source and closed-source LLMs? When would you choose one over the other?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Strategy</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Closed</strong> (GPT, Claude, Gemini): you call an API. Usually the strongest models, no infrastructure, fast to ship — but your data goes to a vendor, you pay per token, and the model can change under you.</p>
+<p><strong>Open-weight</strong> (Llama, Mistral, Qwen, DeepSeek): you download the weights and host them. Full control over data, latency and cost at scale, can fine-tune deeply — but you own GPUs, serving, scaling and safety.</p>
+<p>How I'd decide:</p>
+<ul><li>Need the best quality fast, moderate volume → closed API.</li><li>Strict data residency, air-gapped, or very high steady volume → open-weight, self-hosted.</li><li>Narrow task where a fine-tuned 8B model is good enough → open-weight is often far cheaper.</li></ul>
+<p>Many teams run both behind a gateway and route by task.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>What is the difference between encoder-only, decoder-only, and encoder-decoder Transformer architectures?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Architecture</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Encoder-only (BERT)</strong> — bidirectional attention, sees the whole input. Great at *understanding*: classification, NER, embeddings, rerankers. Not built to generate.</li><li><strong>Decoder-only (GPT, Llama, Claude)</strong> — causal attention, predicts the next token. Built to *generate*, and with scale it handles understanding too. Almost all modern LLMs.</li><li><strong>Encoder-decoder (T5, BART, Whisper)</strong> — an encoder reads the input, a decoder generates while cross-attending to it. Natural fit for input→output transforms like translation, summarisation and speech-to-text.</li></ul>
+<p>Decoder-only won for general LLMs because it's simple, scales well, and one objective (next-token) covers every task.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core3">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 23 QS</span><h2>Under the hood: efficiency &amp; internals</h2><p>KV cache, MoE, attention variants, normalization and scaling laws.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">33. </span>What is KV cache, and how does it speed up inference?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">KV cache</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>When generating token 500, the keys and values for tokens 1–499 haven't changed. Without a cache you'd recompute them every step — quadratic waste. The <strong>KV cache</strong> stores each layer's K and V for every past token, so each new step only computes Q, K, V for the <strong>one new token</strong> and attends over the cached history.</p>
+<p>Effect: decode goes from re-processing the whole sequence each step to one small step per token. The cost is memory — the cache grows linearly with sequence length and batch size — which is why so much inference engineering (GQA, MLA, PagedAttention, quantized KV) is about shrinking or managing it.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">34. </span>Estimate the KV cache memory needed to serve a large model. How does it constrain batch size and context length?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">KV cache</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Formula per token:</p>
+<p><code>2 (K and V) × layers × kv_heads × head_dim × bytes_per_value</code></p>
+<p>Example, a Llama-3-70B-style model: 80 layers, 8 KV heads (GQA), head_dim 128, fp16 (2 bytes): <code>2 × 80 × 8 × 128 × 2 = 327,680 bytes ≈ 0.31 MB per token</code>.</p>
+<ul><li>One 8k-token conversation ≈ <strong>2.6 GB</strong>.</li><li>32 concurrent users at 8k ≈ <strong>84 GB</strong> — more than the ~140 GB of weights leaves room for on two 80 GB GPUs.</li><li>A 128k context for a single user ≈ <strong>40 GB</strong>.</li></ul>
+<p>So the KV cache, not the weights, decides <strong>how many requests you can batch</strong> and <strong>how long a context you can offer</strong>. Levers: GQA/MLA, FP8 KV cache, paging, prefix sharing, and capping max context per tier.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">35. </span>KV Cache Compression</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">KV cache</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Ways to shrink the KV cache, roughly from "architectural" to "runtime":</p>
+<ul><li><strong>Fewer KV heads</strong> — MQA / GQA share K and V across query heads (8× smaller is common).</li><li><strong>Latent compression</strong> — MLA (DeepSeek) stores a small compressed vector per token and expands it when needed.</li><li><strong>Quantization</strong> — store K/V in FP8 or INT4 instead of FP16: 2–4× saving with small quality loss.</li><li><strong>Eviction / selection</strong> — keep only important tokens: attention sinks + a recent window (StreamingLLM), or heavy-hitter methods like H2O and SnapKV that drop tokens that rarely get attention.</li><li><strong>Sliding-window layers</strong> — some layers only keep the last N tokens.</li><li><strong>Sharing</strong> — prefix caching so many requests reuse the same system-prompt KV.</li></ul>
+<p>Trade-off: eviction methods can lose a detail the model needs later, so they're risky for "needle in a haystack" style tasks.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">36. </span>What is model distillation, and how is it used with LLMs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Training</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Distillation trains a <strong>smaller student</strong> to imitate a <strong>larger teacher</strong>. Instead of learning only from hard labels, the student learns from the teacher's outputs — ideally its full probability distribution (soft labels), which carries much richer signal ("this answer is likely, that one is almost as good").</p>
+<p>With LLMs it's used in two ways:</p>
+<ul><li><strong>Logit distillation</strong> — match the teacher's token distributions (needs access to the teacher's logits; common inside one lab, e.g. small Gemma/Llama models).</li><li><strong>Sequence / data distillation</strong> — generate high-quality answers or reasoning traces from a big model and fine-tune the small one on them (how many small "reasoning" models were made).</li></ul>
+<p>Result: a model that's 5–20× cheaper to serve while keeping most of the quality on the target tasks. Check the teacher's licence — many APIs forbid using outputs to train competing models.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">37. </span>What is Mixture of Experts (MoE), and how does it work in models like Mixtral?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">MoE</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>In an MoE layer, the single feed-forward network is replaced by <strong>many expert FFNs</strong> plus a small <strong>router</strong>. For each token, the router scores the experts and sends the token to the <strong>top-k</strong> (Mixtral: 2 of 8). Their outputs are combined using the router weights.</p>
+<p>Why it's attractive: Mixtral 8×7B has ~47B total parameters but only ~13B <strong>active</strong> per token. You get the knowledge capacity of a big model with the compute cost of a much smaller one.</p>
+<p>Things to know:</p>
+<ul><li><strong>Load balancing</strong> — without an auxiliary loss (or DeepSeek's bias trick), the router collapses onto a few experts.</li><li><strong>Memory</strong> — all experts still have to be in GPU memory, so serving needs more VRAM than the active size suggests.</li><li><strong>Expert parallelism</strong> — experts spread across GPUs, with all-to-all communication.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">38. </span>What is the difference between dense and sparse models?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">MoE</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Dense model</strong> — every parameter is used for every token. 70B parameters → ~70B worth of compute per token. Predictable, simpler to train and serve.</li><li><strong>Sparse model (MoE)</strong> — only a subset of parameters (the chosen experts) is used per token. Total parameters can be huge while compute per token stays small.</li></ul>
+<p>Trade-offs of sparse: better quality per FLOP and faster training to a given loss, but higher memory footprint, routing instability, harder fine-tuning and more complex distributed serving. Most frontier models are now believed to be MoE; many smaller open models are still dense because they're easier to run on one GPU.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">39. </span>How does DeepSeek-V4 work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Frontier</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>I'd anchor this on the design line DeepSeek has followed since V2/V3, since V4 builds on it:</p>
+<ul><li><strong>Fine-grained MoE</strong> — many small routed experts plus a few always-on <strong>shared experts</strong>, so specialised and common knowledge are separated. Only a small fraction of total parameters is active per token.</li><li><strong>Multi-head Latent Attention (MLA)</strong> — K and V are compressed into a small latent vector, which cuts the KV cache dramatically and makes long contexts cheap.</li><li><strong>Auxiliary-loss-free load balancing</strong> — a per-expert bias adjusts routing instead of a loss term that hurts quality.</li><li><strong>Multi-token prediction</strong> — extra heads predict further-ahead tokens, which helps training and enables speculative decoding.</li><li><strong>Low-precision training</strong> (FP8) and heavy systems co-design to keep cost down.</li><li><strong>RL for reasoning</strong> — the R1 line showed GRPO with verifiable rewards producing strong chain-of-thought reasoning.</li></ul>
+<p>In an interview I'd say the newest release pushes the same levers — efficiency at long context and reasoning via RL — and be honest that I'd check the latest technical report for V4-specific numbers rather than quote them from memory.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">40. </span>What is Flash Attention?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>FlashAttention computes <strong>exact</strong> attention, just much faster and with far less memory. The insight is that standard attention is limited by <strong>memory bandwidth</strong>, not maths: it writes the big <code>n × n</code> score matrix to GPU HBM and reads it back.</p>
+<p>FlashAttention <strong>tiles</strong> Q, K and V into blocks that fit in fast on-chip SRAM, computes softmax incrementally ("online softmax") block by block, and never materialises the full matrix. Backward pass recomputes what it needs instead of storing it.</p>
+<p>Result: memory becomes linear in sequence length, 2–4× speedups, and long contexts become practical. FlashAttention-2/3 add better parallelism and Hopper-specific features (async, FP8). It's the default in essentially every modern training and serving stack.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">41. </span>What is Cross-Entropy Loss?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Training</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Cross-entropy measures how much probability the model gave to the <strong>correct</strong> answer: <code>loss = −log p(correct token)</code>.</p>
+<ul><li>If the model gave the right token 0.9 → loss ≈ 0.105.</li><li>If it gave 0.01 → loss ≈ 4.6.</li></ul>
+<p>For LLMs you average it over every position in the sequence; that's the pre-training objective. It strongly punishes confident wrong answers, and minimising it is equivalent to maximising the likelihood of the training data. Exponentiate the average and you get perplexity.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">42. </span>What is KL Divergence?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Training</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>KL divergence <code>KL(P‖Q)</code> measures how different a distribution Q is from a reference P — the extra "surprise" of using Q when the truth is P. It's always ≥ 0, equals 0 only when they match, and it's <strong>not symmetric</strong>.</p>
+<p>Where it shows up in LLM work:</p>
+<ul><li><strong>RLHF / PPO</strong> — a KL penalty keeps the fine-tuned policy close to the original model so it doesn't drift into reward hacking or gibberish.</li><li><strong>DPO</strong> — the reference model plays the same role implicitly.</li><li><strong>Distillation</strong> — the student minimises KL to the teacher's distribution.</li><li><strong>Monitoring</strong> — comparing output distributions before and after a change.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">43. </span>What is perplexity in a language model?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Evaluation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Perplexity is <code>exp(average cross-entropy)</code> on a text. Intuitively, it's <strong>how many tokens the model is effectively choosing between</strong> at each step. Perplexity 10 means the model is as uncertain as picking uniformly from 10 options. Lower is better.</p>
+<p>Good for: comparing checkpoints of the same model, tracking pre-training, detecting domain shift.</p>
+<p>Limits: you can't compare it across different tokenizers, and it says little about instruction following, reasoning or helpfulness — a chat model can have worse perplexity and be far more useful.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">44. </span>What is Grouped-Query Attention (GQA), and how does it differ from Multi-Head Attention (MHA)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>MHA</strong> — every query head has its own key and value head. 32 heads → 32 K and 32 V per token in the KV cache.</li><li><strong>MQA</strong> — all query heads share <strong>one</strong> K/V head. Tiny cache, but quality drops.</li><li><strong>GQA</strong> — the middle ground: query heads are split into groups and each <strong>group</strong> shares a K/V head (e.g. 32 query heads, 8 KV heads).</li></ul>
+<p>GQA cuts the KV cache (and the memory bandwidth per decode step) by 4–8× with almost no quality loss, which is why Llama 2-70B onwards, Mistral and most modern models use it.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">45. </span>What is Multi-Head Latent Attention (MLA), and how does it reduce the KV cache?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>MLA (DeepSeek-V2/V3) compresses the keys and values for each token into a <strong>small latent vector</strong> — a low-rank projection — and caches only that. At attention time the latent is projected back up to per-head keys and values (and the up-projection can be folded into the query/output matrices so you don't actually expand it).</p>
+<p>Result: a KV cache even smaller than GQA, while keeping quality close to full MHA, because each head still gets its own keys and values. A detail: RoPE doesn't mix well with that compression, so MLA keeps a small separate "decoupled" RoPE part per token.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">46. </span>How does Sliding Window Attention work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Each token only attends to the last <strong>W</strong> tokens (say 4,096) instead of the whole history. Cost per token becomes constant, and the KV cache can be a rolling buffer of size W.</p>
+<p>Information from further back still travels because layers stack — after L layers the receptive field is about <code>L × W</code>. Mistral 7B used it; Gemma-style models <strong>interleave</strong> local sliding-window layers with a few global layers, getting most of the memory savings while keeping some full-context reach.</p>
+<p>Weakness: precise recall of something far outside the window (an exact number from page 1) gets harder.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">47. </span>How do Attention Sinks work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Researchers noticed models dump a lot of attention onto the <strong>very first tokens</strong>, even when they're meaningless (like BOS). Softmax has to put weight *somewhere*, and the model learns to use the first token as a "no-op" parking spot.</p>
+<p>That explains why naive sliding windows break: once the first tokens fall out of the cache, the attention distribution goes haywire and quality collapses. <strong>StreamingLLM</strong> fixes it by always keeping a handful of initial "sink" tokens plus a recent window — enabling stable generation over millions of tokens. Some newer models add a dedicated learnable sink token or a gate so attention can attend "to nothing" explicitly.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">48. </span>How does Linear Attention work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Attention</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Standard attention computes <code>softmax(QKᵀ)V</code>, which needs the <code>n × n</code> matrix. Linear attention replaces softmax with a <strong>kernel feature map</strong> φ so the order of multiplication can change:</p>
+<p><code>φ(Q) · (φ(K)ᵀ V)</code></p>
+<p><code>φ(K)ᵀV</code> is a fixed-size <code>d × d</code> summary you can update token by token, so cost is <strong>linear</strong> in length and generation works like an RNN with a constant-size state.</p>
+<p>Catch: the fixed state can't store everything, so exact recall and in-context copying get worse. Modern variants (RetNet, GLA, DeltaNet, Mamba-style SSMs) add decay or gating to choose what to keep, and hybrid models mix them with a few full-attention layers.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">49. </span>What is Mamba, and how does it compare to Transformers?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Architecture</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Mamba is a <strong>state-space model (SSM)</strong>: it processes the sequence with a recurrent hidden state, but the state update is <strong>selective</strong> — its parameters depend on the input, so the model decides what to remember and what to forget. It trains in parallel with a scan algorithm and runs at inference like an RNN.</p>
+<p>Versus Transformers:</p>
+<ul><li><strong>Pros</strong> — linear time, constant memory per step (no growing KV cache), great throughput on very long sequences.</li><li><strong>Cons</strong> — weaker at exact recall and copying from far back, since everything is squeezed into a fixed state; the ecosystem and tooling are less mature.</li></ul>
+<p>That's why the trend is <strong>hybrids</strong> (Jamba, Zamba, several 2025 models): mostly Mamba layers with some attention layers to keep recall.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">50. </span>How does Rotary Position Embedding (RoPE) work, and why is it preferred over learned positional embeddings?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Positional</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>RoPE encodes position by <strong>rotating</strong> the query and key vectors. Each pair of dimensions is rotated by an angle proportional to the token's position, with different frequencies for different pairs. When you take the dot product of a rotated query and key, the result depends only on their <strong>relative distance</strong>.</p>
+<p>Why it won:</p>
+<ul><li>Relative position comes for free, which generalises better than absolute learned vectors.</li><li>No extra parameters, applied inside attention.</li><li>It can be <strong>stretched</strong> to longer contexts by rescaling the frequencies (position interpolation, NTK scaling, YaRN) — learned absolute embeddings just have no vector for position 10,001.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">51. </span>How do LLMs extend their context window beyond the trained length (Position Interpolation, YaRN)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Context</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>If a model was trained to 4k tokens with RoPE, positions beyond that produce rotation angles it has never seen, and quality collapses. The fixes rescale RoPE:</p>
+<ul><li><strong>Position Interpolation</strong> — squeeze new positions into the old range (position 8,000 is treated like 4,000). Simple, but it blurs nearby positions.</li><li><strong>NTK-aware scaling</strong> — change the RoPE base so high-frequency (local) dimensions are barely touched and low-frequency (long-range) ones are stretched.</li><li><strong>YaRN</strong> — scales different frequency bands differently and adds an attention temperature fix. Works with a small amount of fine-tuning.</li></ul>
+<p>All of them still need some <strong>long-context fine-tuning</strong> and evaluation (needle-in-haystack, RULER) — extending the window on paper doesn't mean the model uses it well.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">52. </span>Explain Layer Normalization</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Normalization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>LayerNorm normalises each token's vector across its features: subtract the mean, divide by the standard deviation, then apply a learned scale (γ) and shift (β).</p>
+<p><code>y = γ · (x − mean) / sqrt(var + ε) + β</code></p>
+<p>Why it matters in Transformers: it keeps activations in a stable range as they pass through many layers, which makes training faster and much less likely to diverge. Unlike BatchNorm, it doesn't depend on the batch, so it works the same for one token or a thousand and at any sequence length.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">53. </span>Explain RMSNorm (Root Mean Square Layer Normalization)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Normalization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>RMSNorm is a simplified LayerNorm: it <strong>skips the mean subtraction</strong> and the bias, and only divides by the root-mean-square of the vector:</p>
+<p><code>y = γ · x / sqrt(mean(x²) + ε)</code></p>
+<p>It turned out re-centering wasn't what made LayerNorm useful — re-scaling was. RMSNorm gives the same stability with fewer operations, roughly 10–40% faster for the norm itself, so Llama, Mistral, Qwen and DeepSeek all use it.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">54. </span>Why do modern Transformers use Pre-LayerNorm (Pre-Norm) instead of Post-LayerNorm?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Normalization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Post-norm</strong> (original Transformer): <code>x = Norm(x + Block(x))</code>. The normalisation sits on the residual path, so gradients to early layers get distorted; deep models need careful learning-rate warm-up and still diverge.</li><li><strong>Pre-norm</strong>: <code>x = x + Block(Norm(x))</code>. The residual path is a clean identity from input to output, so gradients flow straight through and very deep models train stably, often without long warm-up.</li></ul>
+<p>The cost: pre-norm can let the residual stream grow large and slightly under-use deep layers, so many models add a final norm and some use extra tricks (QK-norm, "sandwich" norms) — but pre-norm is the default.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">55. </span>What are scaling laws (Chinchilla), and how do they guide model size vs training data decisions?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Scaling</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Scaling laws show that loss falls as a smooth <strong>power law</strong> in model size, data and compute. Chinchilla (2022) found that for a fixed compute budget, parameters and training tokens should grow <strong>together</strong> — roughly <strong>20 tokens per parameter</strong>. Many earlier models (GPT-3) were too big for the data they saw.</p>
+<p>How it's used now:</p>
+<ul><li>Pick model size and token count for a given GPU budget, and predict final loss from small runs.</li><li>In practice teams <strong>over-train</strong> small models well past Chinchilla (Llama 3 8B saw ~15T tokens, ~1,900 tokens/param), because inference cost depends on model size — a smaller model trained longer is cheaper to serve for years.</li></ul>
+<p class="tk-tldr">Chinchilla optimises training compute; production cares about inference cost, so today we train small models far past it.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core4">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 4 · 17 QS</span><h2>Training methods &amp; the frontier</h2><p>Autoregression, RL for alignment and reasoning, and where models are heading.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">56. </span>Transformers work on text, so can they also understand images?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multimodal</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Yes — a Transformer works on any sequence of vectors, not just words. For images you cut the picture into <strong>patches</strong> (say 16×16 pixels), flatten and project each patch into an embedding, add position information, and feed them in as "tokens". That's the <strong>Vision Transformer (ViT)</strong>.</p>
+<p>Vision-language models connect this to an LLM: an image encoder (often a CLIP-style ViT) produces patch embeddings, a small projector maps them into the LLM's embedding space, and the LLM reads them alongside the text tokens. The same trick works for audio (spectrogram patches) and video (patches over time).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">57. </span>Small Language Models (SLMs)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Models</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>SLMs are roughly <strong>under ~10B parameters</strong> (Phi, Gemma, Llama 8B, Qwen small, Mistral small). They're good enough for many focused tasks because of better data and distillation from big models.</p>
+<p>Why teams use them:</p>
+<ul><li><strong>Cost and latency</strong> — 10–50× cheaper than frontier APIs, fast enough for real time.</li><li><strong>On-device / private</strong> — run on a laptop, phone or inside your VPC.</li><li><strong>Fine-tunable</strong> — a LoRA-tuned 8B model often beats a general giant on a narrow task (classification, extraction, routing).</li></ul>
+<p>Limits: weaker broad knowledge and multi-step reasoning. A common pattern is <strong>routing</strong> — SLM for the easy 80% of requests, a large model for the rest.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">58. </span>Large Reasoning Models (LRMs)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Reasoning</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>LRMs (OpenAI o-series, DeepSeek-R1, Claude with extended thinking, Gemini thinking models) are LLMs trained to <strong>think before answering</strong> — they generate a long internal chain of thought, try approaches, check their work and backtrack, then give a final answer.</p>
+<p>How they're made: mostly <strong>reinforcement learning with verifiable rewards</strong> on maths, code and logic, where correctness can be checked automatically. The model learns that longer, more careful reasoning earns reward.</p>
+<p>Trade-offs: much better on hard multi-step problems; slower and more expensive (thousands of thinking tokens), and overkill for simple questions — they can "overthink". In production you choose a reasoning budget per task.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">59. </span>What is test-time compute, and how does it make LLMs give better answers?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Reasoning</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Test-time compute means spending <strong>more computation at inference</strong> instead of only making the model bigger. Two main forms:</p>
+<ul><li><strong>Longer thinking</strong> — the model writes a longer chain of thought (reasoning models, "thinking budget").</li><li><strong>Search and sampling</strong> — generate many candidates and pick the best via majority vote (self-consistency), a verifier or reward model, or tree search.</li></ul>
+<p>The finding that changed the field: for hard reasoning tasks, extra inference compute can buy as much improvement as a much larger model. The engineering question becomes a cost/latency budget — fast and cheap for easy requests, think hard only where it pays off.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">60. </span>System 1 and System 2 models (fast vs slow thinking)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Reasoning</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The terms come from Kahneman: <strong>System 1</strong> is fast, intuitive, automatic; <strong>System 2</strong> is slow, deliberate, step-by-step.</p>
+<p>Mapped to LLMs:</p>
+<ul><li><strong>System 1 models</strong> — standard chat models that answer in one pass. Fast and cheap, great for most everyday tasks, but they can blurt out a confident wrong answer on tricky problems.</li><li><strong>System 2 models</strong> — reasoning models that spend test-time compute thinking, planning and self-checking before answering. Better on maths, code, planning and anything multi-step.</li></ul>
+<p>The practical design is a <strong>router or hybrid model</strong>: answer quickly by default and switch to deliberate reasoning when the task is hard, often controlled by a thinking budget.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">61. </span>What are Autoregressive Models?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>An autoregressive model generates a sequence <strong>one element at a time, each conditioned on all previous ones</strong>: <code>p(x) = p(x1) · p(x2|x1) · p(x3|x1,x2) …</code>. GPT-style LLMs are autoregressive over tokens.</p>
+<p>Strengths: one simple training objective, exact likelihoods, and it naturally handles any length of output.</p>
+<p>Weaknesses: generation is <strong>sequential</strong>, so latency grows with output length; an early mistake can't be revised (errors compound); and it only looks left-to-right. Speculative decoding, multi-token prediction and diffusion language models are all attempts to work around the sequential bottleneck.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">62. </span>Explain the difference between autoregressive and masked language modeling.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Training</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Autoregressive (causal) LM</strong> — predict the next token from the left context only. Every position is a training target. Natural for <strong>generation</strong> (GPT, Llama).</li><li><strong>Masked LM</strong> — hide ~15% of tokens and predict them using <strong>both</strong> left and right context (BERT). Gives strong bidirectional representations for <strong>understanding</strong> tasks — classification, NER, embeddings — but it can't generate text fluently, and only the masked positions give training signal.</li></ul>
+<p>Rule of thumb: masked models for encoders and retrieval, autoregressive for anything that has to produce text.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">63. </span>Proximal Policy Optimization (PPO)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Alignment</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>PPO is the RL algorithm used in classic <strong>RLHF</strong>. The setup: a policy (the LLM) generates answers, a <strong>reward model</strong> scores them, and PPO updates the policy to get higher reward.</p>
+<p>Key ideas:</p>
+<ul><li>A <strong>clipped objective</strong> stops each update from moving the policy too far — that's the "proximal" part, and it keeps training stable.</li><li>A <strong>value model (critic)</strong> estimates expected reward to reduce variance.</li><li>A <strong>KL penalty</strong> to the original SFT model prevents the policy from drifting into reward hacking.</li></ul>
+<p>Downside: four models in memory (policy, reference, reward, value), lots of hyperparameters, and it's notoriously finicky — which is why simpler methods like DPO and GRPO became popular.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">64. </span>Direct Preference Optimization (DPO)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Alignment</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>DPO trains directly on <strong>preference pairs</strong> — (prompt, chosen answer, rejected answer) — without a separate reward model or RL loop. It showed that the RLHF objective can be rewritten so the optimal policy is learned with a simple classification-style loss: increase the likelihood of the chosen answer and decrease the rejected one, <strong>relative to a frozen reference model</strong>.</p>
+<p>Why teams like it: just supervised-style training, stable, two models instead of four, far fewer knobs.</p>
+<p>Limits: it's <strong>offline</strong> — it only learns from the pairs you collected, so it can't explore; it can over-optimise, and the quality of your preference data is everything. Variants: IPO, KTO (needs only thumbs up/down), ORPO, SimPO.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">65. </span>Group Relative Policy Optimization (GRPO)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Alignment</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>GRPO (from DeepSeek, used for R1) is a PPO variant that <strong>drops the value model</strong>. For each prompt it samples a <strong>group</strong> of answers (say 8–16), scores them, and uses each answer's reward <strong>relative to the group's average</strong> as its advantage. Better-than-average answers are reinforced, worse ones discouraged. A KL term to a reference model keeps it stable.</p>
+<p>Why it matters: it's cheaper (no critic) and fits <strong>verifiable rewards</strong> perfectly — maths answers checked for correctness, code checked by tests. That combination is what produced strong open reasoning models.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">66. </span>Recursive Language Models (RLMs)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Frontier</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>An RLM lets a model <strong>call itself (or a smaller model) recursively</strong> over pieces of a very large input instead of stuffing everything into one context window. The long context is stored as a variable in an environment (like a Python REPL); the root model writes code to peek at, search and split it, and launches sub-calls on the chunks, then combines their results.</p>
+<p>Why it's interesting: it sidesteps context-window limits and "context rot" — quality stays high on inputs far larger than the window, because each call only sees what it needs. It's closely related to agentic patterns like map-reduce over documents and sub-agents; the cost is more calls and orchestration complexity.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">67. </span>Continual Learning in LLMs</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Frontier</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Continual learning means updating a model with <strong>new knowledge or skills over time without forgetting</strong> what it already knows. Today's LLMs are mostly frozen after training; their knowledge has a cut-off.</p>
+<p>The core problem is <strong>catastrophic forgetting</strong> — fine-tuning on new data overwrites old abilities. Approaches:</p>
+<ul><li><strong>Replay</strong> — mix old data back into training.</li><li><strong>Regularisation</strong> — penalise changes to important weights (EWC), or keep a KL to the old model.</li><li><strong>Parameter isolation</strong> — add new adapters/LoRAs per domain instead of editing base weights.</li><li><strong>Model editing</strong> — surgical updates for specific facts.</li></ul>
+<p>In practice most products avoid the problem: keep the model fixed and put fresh knowledge in <strong>retrieval and memory</strong>, retraining only periodically.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">68. </span>What is Recursive Self-Improvement (RSI)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Frontier</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>RSI is the idea of an AI system that <strong>improves its own capabilities</strong>, and then uses those better capabilities to improve itself further — a feedback loop that could accelerate quickly.</p>
+<p>Today we see early, bounded versions: models generating synthetic training data for their successors, AI coding agents writing parts of ML research code, models critiquing and refining their own outputs, and automated search over prompts or architectures.</p>
+<p>Why it matters: it's central to discussions of fast capability jumps and AI safety. A good interview answer notes both sides — real productivity gains from AI-assisted AI development, and the need for evaluation, human oversight and limits on autonomous self-modification.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">69. </span>How do Diffusion Language Models (DLMs) work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Frontier</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Instead of writing left to right, a DLM starts from a fully <strong>masked or noisy sequence</strong> and <strong>refines all positions in parallel</strong> over several denoising steps — like image diffusion, but over discrete tokens. Each step it predicts tokens for the masked positions, keeps the confident ones and re-masks the rest, until the text is complete.</p>
+<p>Pros: many tokens per step, so potentially much <strong>faster generation</strong>; it can revise any position and naturally does infilling. Cons: fixed or estimated output length, fewer mature tools, and historically quality has lagged autoregressive models, though models like LLaDA and commercial ones (Mercury, Gemini Diffusion) have closed much of the gap, especially for code.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">70. </span>How Does LLM Watermarking Work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Safety</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The common method (Kirchenbauer et al., Google's SynthID-Text) works at <strong>sampling time</strong>. Using a secret key and the previous token(s), the vocabulary is split pseudo-randomly into a "green" and "red" list, and green tokens get a small boost. Text reads naturally, but it contains <strong>statistically too many green tokens</strong>. A detector with the key counts them and runs a significance test.</p>
+<p>Limits worth saying out loud: heavy paraphrasing or translation weakens it, very short texts can't be detected reliably, it only works if the provider applied it, and open-weight models can simply generate without it. That's why watermarking is usually paired with provenance standards like C2PA metadata.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">71. </span>How do RNNs and Transformers differ?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Architecture</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>RNNs / LSTMs</strong> process tokens <strong>one at a time</strong>, carrying a hidden state forward. Memory per step is constant, but training can't be parallelised across the sequence, and information from far back fades (vanishing gradients).</li><li><strong>Transformers</strong> let every token attend to every other token <strong>directly</strong>, so long-range dependencies are easy and training is fully parallel on GPUs. The cost is quadratic attention and a KV cache that grows with length.</li></ul>
+<p>Transformers won because parallel training let them scale. Interestingly, the newest SSM and linear-attention models (Mamba, RWKV) are a return to RNN-style constant-memory inference with parallel training.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F4FD6">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">72. </span>What is model collapse, and why does training on AI-generated data cause it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Training</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Model collapse is when models trained repeatedly on <strong>outputs of earlier models</strong> lose quality over generations: the tails of the distribution disappear, outputs become more generic and repetitive, and eventually errors get amplified.</p>
+<p>Why: each model approximates its training data imperfectly — it under-represents rare events and adds its own biases. Train the next model on that, and the rare cases shrink again. Over several rounds, diversity collapses.</p>
+<p>How to avoid it: keep a solid share of <strong>real human data</strong>, track data provenance, filter and verify synthetic data (e.g. only keep code that passes tests), and use synthetic data to <strong>augment</strong>, not replace. Done carefully, synthetic data is very useful — collapse comes from careless, recursive use.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv" data-fold-noun="scenario">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 5 · 17 QS</span><h2>Scenarios: how do you fix it?</h2><p>Real production problems — say what you'd check first, then what you'd change.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">73. </span>Your LLM keeps ignoring your instructions. How do you make it follow structured output formats?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Structured output</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>I'd move from "asking nicely" to <strong>enforcing</strong>:</p>
+<ol><li><strong>Use the platform's structured output / JSON schema mode</strong> or tool calling with a schema. That's constrained decoding — the model literally can't emit tokens that break the schema.</li><li>If that's not available, use a grammar-constrained decoder (Outlines, guidance, llama.cpp grammars) on self-hosted models.</li><li>Make the prompt unambiguous: put the format instruction in the system prompt, give one or two examples, and keep the schema small and flat.</li><li><strong>Validate and repair</strong> — parse with Pydantic/Zod; on failure, retry with the validation error in the prompt, max one or two times.</li><li>Lower temperature for these calls.</li></ol>
+<p class="tk-tldr">Prompts ask for a format; constrained decoding guarantees it. Validate either way.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">74. </span>Your LLM-powered tool hits the context window limit on long documents. How do you handle it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Context</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>First question: does the task need the <strong>whole</strong> document, or the relevant parts?</p>
+<ul><li><strong>Needs only parts</strong> (Q&amp;A, lookup) → chunk + retrieve: embed chunks, pull the top-k relevant ones. Cheapest and usually best quality.</li><li><strong>Needs the whole thing</strong> (summarise, compare) → <strong>map-reduce</strong>: summarise or extract per chunk, then combine; or <strong>refine</strong>: walk the document keeping a running summary.</li><li><strong>Structured docs</strong> → use the structure: process section by section, keep a table of contents in context and let the model ask for sections (agentic navigation).</li></ul>
+<p>Also: strip boilerplate before sending, switch to a longer-context model only if the economics work, and always count tokens before the call so you fail gracefully instead of erroring.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">75. </span>Your LLM does not admit when it does not know the answer. How do you make it say "I don't know"?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Hallucination</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Layered approach:</p>
+<ul><li><strong>Give it permission and a format.</strong> "If the answer isn't in the provided context, reply exactly: I don't know." Plus examples where that's the right answer.</li><li><strong>Ground it.</strong> Use RAG and require citations to passages; if it can't cite, it shouldn't answer.</li><li><strong>Check before answering.</strong> A retrieval relevance threshold — if nothing relevant came back, skip generation and say so.</li><li><strong>Self-check or verifier pass.</strong> Ask a second call whether the answer is supported by the context.</li><li><strong>Use confidence signals</strong> — token log-probs or agreement across several samples; low agreement → abstain.</li><li><strong>Measure it.</strong> Add unanswerable questions to the eval set and track the abstention rate, so you don't swing into refusing everything.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">76. </span>Your LLM generates responses that are too verbose. How do you control response length?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Length</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Be specific in the prompt</strong> — "Answer in at most 3 bullet points" works far better than "be concise". Give a short example answer.</li><li><strong>Set <code>max_tokens</code></strong> as a hard ceiling (combine with a prompt limit so it doesn't just get cut mid-sentence).</li><li><strong>Structure the output</strong> — a JSON field with a length limit, or a template, constrains rambling.</li><li><strong>Choose the right model setting</strong> — reasoning models and high "verbosity" defaults produce longer answers; some APIs expose a verbosity/effort parameter.</li><li><strong>Fine-tune or preference-tune</strong> if it's a product-wide style issue — train on concise answers.</li><li><strong>Measure</strong> average output tokens per request in your evals, since verbosity is also a cost problem.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">77. </span>Your LLM memorized proprietary training data and leaks it in responses. How do you prevent this?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Privacy</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Short term (contain it):</p>
+<ul><li><strong>Output filters</strong> — scan responses for secrets, PII and known proprietary strings (regex, entity detection, n-gram matching against the sensitive corpus) and block or redact.</li><li><strong>Prompt hardening</strong> and refusing extraction-style requests.</li></ul>
+<p>Fix the root cause:</p>
+<ul><li><strong>Clean the training data</strong> — remove secrets/PII, deduplicate (duplicated text is memorised much more), and keep truly sensitive data out of fine-tuning altogether; put it in <strong>RAG with access control</strong> instead.</li><li>Retrain or fine-tune with fewer epochs; consider <strong>differential privacy</strong> for high-risk data.</li><li><strong>Red-team for extraction</strong> before every release.</li></ul>
+<p class="tk-tldr">Anything in the weights can come out. Sensitive data belongs behind retrieval with permissions, not inside the model.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">78. </span>Your LLM coding assistant generates outdated code using deprecated libraries. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Freshness</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The model's knowledge is frozen at its training cut-off, so you bring current knowledge in at run time:</p>
+<ul><li><strong>Retrieve current docs</strong> — index the library docs and changelogs for the versions you use and inject the relevant parts (RAG over docs, or an MCP docs server).</li><li><strong>Give it the project's reality</strong> — pass <code>package.json</code> / <code>pom.xml</code> versions and existing code patterns as context.</li><li><strong>Explicit rules</strong> in the system prompt: "Use Spring Boot 3.x APIs; never use X".</li><li><strong>Verify automatically</strong> — compile, lint with deprecation warnings as errors, run tests; feed failures back to the model to fix (agent loop).</li><li>Longer term: fine-tune on your up-to-date internal code if it's a large, stable codebase.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">79. </span>Your tokenizer splits important domain terms into meaningless subword pieces. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tokenization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>First check whether it actually hurts — models often cope fine with split words. If it does:</p>
+<ul><li><strong>Add domain tokens</strong> to the vocabulary, resize the embedding matrix, and fine-tune (or continue pre-training) so the new embeddings learn meaning. Initialise new embeddings as the average of their old sub-pieces.</li><li><strong>Continued pre-training on domain text</strong> so the model learns to compose those pieces correctly even without new tokens.</li><li>For <strong>retrieval</strong>, add a sparse/keyword component (BM25) and domain synonym lists so exact terms still match.</li><li>Choose a model whose tokenizer suits the domain (e.g. better multilingual or code tokenizers).</li></ul>
+<p>Adding tokens is real work — it changes the model — so I'd do it only when evals show the split terms are a measurable problem.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">80. </span>Your Transformer's KV cache grows too large during long sequence generation. How do you manage memory?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Paged attention (vLLM)</strong> — allocate the cache in blocks so there's no fragmentation and memory is shared efficiently across requests.</li><li><strong>Quantize the KV cache</strong> to FP8 or INT4.</li><li><strong>Prefix caching</strong> — share the KV for identical prompt prefixes across requests.</li><li><strong>Model choice</strong> — GQA/MLA models have much smaller caches.</li><li><strong>Bound the context</strong> — sliding windows with attention sinks, or summarise and truncate old turns.</li><li><strong>Offload</strong> cold cache blocks to CPU memory.</li><li><strong>Scheduler limits</strong> — cap concurrent long requests, admission control by remaining KV memory, and preempt/requeue if needed.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">81. </span>Your Transformer runs out of memory on long documents due to quadratic self-attention. How do you scale it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>FlashAttention</strong> first — it removes the <code>n × n</code> memory cost of materialising the attention matrix, which is usually the actual OOM.</li><li><strong>Gradient checkpointing</strong> (training) to trade compute for activation memory.</li><li><strong>Sequence / context parallelism</strong> (Ring Attention) to split a long sequence across GPUs.</li><li><strong>Efficient attention</strong> — sliding-window or sparse attention patterns, or a hybrid model with linear-attention/Mamba layers.</li><li><strong>Don't send it all</strong> — chunk the document with retrieval or map-reduce if the task allows.</li></ul>
+<p>The order matters: kernel-level fixes keep exact attention; architectural changes can hurt long-range recall.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">82. </span>Your distilled student model fails on the complex reasoning that the teacher model handled. How do you close the gap?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Distillation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Distil the reasoning, not just answers</strong> — train on the teacher's step-by-step chain of thought.</li><li><strong>More and harder data</strong> — the student probably saw too few hard examples. Generate targeted data on the failure categories and include multiple diverse solutions per problem.</li><li><strong>Better signal</strong> — logit/KL distillation if you have teacher logits; on-policy distillation where the teacher corrects the student's own attempts.</li><li><strong>Add RL with verifiable rewards</strong> on reasoning tasks after SFT.</li><li><strong>Accept capacity limits</strong> — if the student is simply too small, route hard cases to the teacher (cascade) instead of forcing it.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">83. </span>After RLHF alignment, your LLM became safer but lost capability on hard tasks. How do you manage the alignment tax?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Alignment</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Measure it precisely</strong> — run capability benchmarks alongside safety evals for every checkpoint so you see the trade-off curve.</li><li><strong>Mix capability data into alignment training</strong> (SFT and RL), and add the pre-training objective back in a small proportion (as InstructGPT did with PPO-ptx).</li><li><strong>Tune the KL penalty</strong> — keep the aligned model closer to the base.</li><li><strong>Make refusals precise</strong> — train on borderline-but-acceptable prompts so the model learns *when* to refuse instead of refusing broadly.</li><li><strong>Model merging / weight interpolation</strong> between the base and aligned checkpoints to recover capability.</li><li>Rely on <strong>external guardrails</strong> for some safety needs so the model itself doesn't have to be over-conservative.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">84. </span>Your RLHF-trained LLM is gaming the reward model instead of being genuinely helpful. How do you fix reward hacking?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Alignment</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Symptoms: longer answers, flattery, confident tone, fake formatting — whatever the reward model likes rather than what's correct.</p>
+<ul><li><strong>Stronger KL constraint</strong> to the reference model and <strong>early stopping</strong> when reward keeps rising but human-judged quality doesn't.</li><li><strong>Improve the reward model</strong> — collect preference data on the hacked outputs, add length normalisation, ensemble several reward models.</li><li><strong>Use verifiable rewards</strong> where possible (tests, exact answers) — they're much harder to game.</li><li><strong>Hold out a human/LLM-judge eval</strong> that the policy is never optimised against, and watch for divergence.</li><li>Penalise known exploits explicitly (length, sycophancy).</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">85. </span>Your chatbot loses context after 10 turns in a conversation. How do you maintain a long conversation context?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Chat</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Usually the app is truncating history to fit the window. Better memory strategy:</p>
+<ul><li><strong>Rolling summary</strong> — keep the last N turns verbatim plus an LLM-written summary of older turns, updated as you go.</li><li><strong>Structured state</strong> — extract key facts (user's name, order ID, decisions made) into a state object that's always injected.</li><li><strong>Long-term memory retrieval</strong> — store past turns in a vector store and pull back the relevant ones per new message.</li><li>Pin the system prompt and important instructions so they never get truncated.</li><li>Use <strong>prompt caching</strong> to make a long history cheap.</li></ul>
+<p>Test it with multi-turn evals that ask about something from turn 2 at turn 15.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">86. </span>Your chatbot fails when users switch topics mid-conversation. How do you handle topic switches?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Chat</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Detect the switch</strong> — a lightweight classifier or the LLM itself labels each message's intent/topic; compare with the previous one.</li><li><strong>Scope the context</strong> — when the topic changes, stop sending the irrelevant history (or only send its summary) so old context doesn't confuse the new question.</li><li><strong>Re-retrieve</strong> — run retrieval on the new message alone, not on a query polluted by the previous topic.</li><li><strong>Route</strong> — new topic may need a different tool, agent or prompt.</li><li><strong>Allow returning</strong> — keep a topic stack so "back to my refund question" works.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">87. </span>Your QA system always generates an answer even when no answer exists in the context. How do you detect unanswerable questions?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RAG</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Retrieval gate</strong> — if the best chunk's relevance/rerank score is below a threshold, return "not found" without calling the generator.</li><li><strong>Explicit instruction + examples</strong> of answering "The documents don't cover this."</li><li><strong>Answerability check</strong> — a separate classifier or LLM call: "Can this question be answered from this context? yes/no".</li><li><strong>Citation requirement</strong> — every claim must cite a passage; unsupported claims → abstain.</li><li><strong>Post-hoc faithfulness check</strong> (NLI or LLM judge) on the answer vs context.</li><li>Put unanswerable questions in your eval set and track both false answers and false refusals.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">88. </span>Your summarization system hallucinated facts not in the original article. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Summarization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Lower temperature</strong> and a strict prompt: "Use only information from the article; do not add facts."</li><li><strong>Extract-then-write</strong> — first extract key facts/quotes with locations, then summarise only from those.</li><li><strong>Faithfulness checking</strong> — run an NLI model or LLM judge to verify each summary sentence against the source; drop or regenerate unsupported ones.</li><li><strong>Chunk long articles</strong> properly so the model isn't guessing about parts it didn't see.</li><li><strong>Measure it</strong> — track faithfulness (QAGS, SummaC, LLM-judge) in evals, especially for names, numbers and dates, which are where hallucinations cluster.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">89. </span>Your text generation repeats phrases in long outputs. How do you fix repetition?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Decoding</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Sampling settings</strong> — don't use pure greedy for long text; use temperature ~0.7 with top-p.</li><li><strong>Penalties</strong> — repetition penalty, frequency/presence penalties, or <code>no_repeat_ngram_size</code> on self-hosted models. Tune carefully; too strong and it avoids necessary words.</li><li><strong>Prompt and structure</strong> — give an outline and generate section by section, so the model isn't wandering through a 3,000-token blob.</li><li><strong>Check the model</strong> — repetition loops are common with small or heavily quantized models and wrong chat templates.</li><li><strong>Stop conditions</strong> — detect loops in post-processing and cut or regenerate.</li></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 4</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-prompt.html" data-pages="ai-prompt.html" data-img="images/courses/course-10.jpg" style="--c:#A86BE0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">COURSE 2</span></span>
+<span class="tk-cb"><span class="tk-h">Prompt Engineering</span><span class="tk-d">Few-shot, chain-of-thought, ReAct, structured output, prompt injection and production prompt design.</span>
+<span class="tk-chips"><span>CoT</span><span>JSON output</span><span>Injection</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-rag.html" data-pages="ai-rag.html" data-img="images/courses/course-3.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/><path d="M9 7h7M9 11h5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/><path d="M9 7h7M9 11h5"/></svg></span><span class="tk-q">43 Qs</span><span class="tk-n">COURSE 3</span></span>
+<span class="tk-cb"><span class="tk-h">RAG</span><span class="tk-d">Retrieval-augmented generation end to end: chunking, hybrid search, re-ranking, GraphRAG, evaluation and production fixes.</span>
+<span class="tk-chips"><span>Chunking</span><span>Hybrid search</span><span>Rerank</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>43 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="ai-vectors.html" data-pages="ai-vectors.html" data-img="images/courses/course-6.jpg" style="--c:#2BB3C0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M6.5 17.5L18 6M18 6h-5M18 6v5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9" cy="6" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M6.5 17.5L18 6M18 6h-5M18 6v5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9" cy="6" r="1.5"/></svg></span><span class="tk-q">29 Qs</span><span class="tk-n">COURSE 4</span></span>
+<span class="tk-cb"><span class="tk-h">Vector DBs &amp; Embeddings</span><span class="tk-d">Embeddings, similarity metrics, HNSW, IVF, product quantization, multi-tenancy and scaling vector search.</span>
+<span class="tk-chips"><span>HNSW</span><span>PQ</span><span>Similarity</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>29 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-agents.html" data-pages="ai-agents.html" data-img="images/courses/course-4.jpg" style="--c:#1D6FD1">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg></span><span class="tk-q">61 Qs</span><span class="tk-n">COURSE 5</span></span>
+<span class="tk-cb"><span class="tk-h">AI Agents</span><span class="tk-d">Agent loops, tools, MCP, A2A, memory, context and harness engineering, multi-agent design and agent safety.</span>
+<span class="tk-chips"><span>Tools</span><span>MCP</span><span>Memory</span><span>Harness</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>61 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai.html" style="--c:#7F4FD6"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Back to</small><b>AI Engineering</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-prompt.html" style="--c:#A86BE0"><span><small>Next course · 32 Qs</small><b>Prompt Engineering</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

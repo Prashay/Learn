@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>Vector DBs &amp; Embeddings · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Embeddings, similarity metrics, HNSW, IVF, product quantization, multi-tenancy and scaling vector search." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#2BB3C0">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">Vector DBs &amp; Embeddings</span></nav>
+<span class="tk-tag">COURSE 4 OF 15 · BUILD · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M6.5 17.5L18 6M18 6h-5M18 6v5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9" cy="6" r="1.5"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">Vector Databases &amp; Embeddings<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">How meaning becomes numbers, how we search billions of them in milliseconds, and how to keep search quality from quietly breaking.</p>
+<div class="tk-stats">
+<div><b>29</b><span>questions</span></div>
+<div><b>23 · 6</b><span>core · scenarios</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 29</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>29</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>23</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Scenarios<em>6</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 29 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 6 QS</span><h2>Embeddings</h2><p>What vectors are, how they're trained and how to pick a model.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>What are embeddings in the context of AI engineering?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Embeddings are <strong>fixed-size numeric vectors that capture meaning</strong>, so that similar things end up close together. A support ticket about "card declined" and one about "payment failed" get nearby vectors even with no shared words.</p>
+<p>In AI engineering they power:</p>
+<ul><li><strong>Semantic search and RAG</strong> — find passages relevant to a question.</li><li><strong>Recommendations</strong> — similar products, articles, users.</li><li><strong>Clustering and topic discovery</strong>, <strong>deduplication</strong>, <strong>classification</strong> with a light model on top.</li><li><strong>Caching</strong> — detect semantically repeated questions.</li></ul>
+<p>They're produced by embedding models (text, image, or multimodal) and stored in vector databases for fast similarity search.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>How do embedding models convert text to vectors?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Tokenize</strong> the text.</li><li>Run it through a <strong>Transformer encoder</strong> (BERT-style, or a decoder LLM adapted for embeddings), which produces a contextual vector per token.</li><li><strong>Pool</strong> the token vectors into one vector — mean pooling, the [CLS] token, or the last token for decoder-based models.</li><li>Often <strong>normalise</strong> to unit length so cosine similarity becomes a dot product.</li></ol>
+<p>What makes the vectors meaningful is the <strong>training</strong>: contrastive learning on huge numbers of pairs (query ↔ relevant passage, title ↔ body, translation pairs), pulling matching pairs together and pushing others apart. Many models also take an <strong>instruction prefix</strong> ("query: ", "passage: ") because questions and documents look different.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>What is Contrastive Learning, and how is it used to train embedding models?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Training</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Contrastive learning teaches a model by <strong>comparison</strong>: given an anchor (a query), a <strong>positive</strong> (its relevant passage) and <strong>negatives</strong> (irrelevant passages), make the anchor's vector closer to the positive than to the negatives.</p>
+<p>The usual loss is <strong>InfoNCE</strong>: a softmax over similarities where the positive should win. A neat trick is <strong>in-batch negatives</strong> — every other example's positive in the batch serves as a negative, giving thousands of negatives for free.</p>
+<p>What matters most:</p>
+<ul><li><strong>Hard negatives</strong> — passages that look relevant but aren't; they teach fine distinctions.</li><li><strong>Large batches</strong> and diverse, clean pairs.</li><li><strong>Temperature</strong> — controls how sharply the loss separates pairs.</li></ul>
+<p>CLIP uses the same idea for image–text pairs.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>What is the difference between sparse and dense embeddings?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Sparse</strong> — very high-dimensional (vocabulary-sized, ~30k+), mostly zeros; each dimension is a <strong>term</strong>. Classic BM25/TF-IDF, or learned sparse models like <strong>SPLADE</strong> that also add related terms with weights. Great at exact keywords, IDs and rare terms; interpretable; works with inverted indexes.</li><li><strong>Dense</strong> — a few hundred to a few thousand dimensions, every value non-zero; dimensions aren't human-readable. Great at <strong>meaning</strong>, paraphrases, cross-lingual matching; weaker on exact codes and new jargon.</li></ul>
+<p>Best practice in production: <strong>hybrid</strong> — use both and fuse the rankings.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>What are Matryoshka embeddings, and how does Matryoshka Representation Learning work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Matryoshka</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Matryoshka embeddings are trained so that the <strong>first N dimensions are a useful embedding by themselves</strong> — like nested Russian dolls. A 1024-dim vector can be cut to 512, 256 or 64 dims and still work well.</p>
+<p>How it's trained: the loss is computed at <strong>several truncation sizes</strong> at once (e.g. 64, 128, 256, 512, 1024) and summed, so the model learns to pack the most important information into the earliest dimensions.</p>
+<p>Why it's useful:</p>
+<ul><li><strong>Cheaper storage and faster search</strong> with small vectors.</li><li><strong>Two-stage retrieval</strong> — search fast with 128 dims, re-score the top hits with the full 1024.</li><li>Choose the trade-off at deploy time without retraining. OpenAI's text-embedding-3 and many open models support it.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Explain cosine similarity, dot product, and Euclidean distance for vector search.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Similarity</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Cosine similarity</strong> — the angle between vectors: <code>a·b / (|a||b|)</code>, from −1 to 1. Ignores length, focuses on direction (meaning). The most common choice for text.</li><li><strong>Dot product</strong> — <code>a·b</code>. Includes magnitude, so longer vectors score higher. Some models are trained for it (magnitude can encode popularity or confidence). Fastest to compute.</li><li><strong>Euclidean (L2) distance</strong> — straight-line distance; smaller is closer. Sensitive to magnitude.</li></ul>
+<p>Key fact: if vectors are <strong>normalised</strong> to unit length, all three give the <strong>same ranking</strong> (cosine = dot product, and L2 is a simple function of them). Rule: use the metric the embedding model was trained with.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core2">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 17 QS</span><h2>Vector databases &amp; indexes</h2><p>How vector search works and scales.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>What is a vector database, and how does it differ from a traditional database?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">DB</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A vector database stores vectors (plus their text and metadata) and is built to answer <strong>"find the k most similar vectors to this one"</strong> fast, using approximate nearest neighbour indexes.</p>
+<p>vs a traditional database:</p>
+<ul><li><strong>Query type</strong> — similarity ranking instead of exact matches, ranges and joins.</li><li><strong>Indexes</strong> — HNSW, IVF, PQ instead of B-trees and hash indexes.</li><li><strong>Results</strong> — ranked by score, approximate rather than exact.</li><li><strong>Features</strong> — metadata filtering during search, hybrid keyword + vector search, multi-tenancy, quantization.</li></ul>
+<p>Options: purpose-built (Pinecone, Qdrant, Weaviate, Milvus) or extensions to existing systems (pgvector, Elasticsearch/OpenSearch, MongoDB, Redis). If your scale is moderate, pgvector inside your existing Postgres is often the simplest choice.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>How does Approximate Nearest Neighbor (ANN) search work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">ANN</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Exact search compares the query with <strong>every</strong> vector — fine for 100k, far too slow for 100M. ANN trades a little accuracy for huge speed by <strong>searching only a promising part of the data</strong>.</p>
+<p>Main families:</p>
+<ul><li><strong>Graph-based (HNSW)</strong> — navigate a graph of neighbours toward the query.</li><li><strong>Clustering/partitioning (IVF)</strong> — group vectors into clusters, search only the nearest clusters.</li><li><strong>Quantization (PQ, scalar, binary)</strong> — compress vectors so comparisons are cheap and the index fits in memory.</li><li><strong>Hashing (LSH)</strong> — similar vectors land in the same buckets (less common now).</li></ul>
+<p>You tune parameters to balance <strong>recall</strong> (did we find the true neighbours?) vs latency and memory. Recall of 95–99% is typical.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>How does HNSW work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">HNSW</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>HNSW (Hierarchical Navigable Small World) builds a <strong>multi-layer graph</strong>:</p>
+<ul><li>The <strong>bottom layer</strong> has every vector, each connected to its nearest neighbours.</li><li><strong>Upper layers</strong> have exponentially fewer nodes with long-range links — like an express highway.</li></ul>
+<p>Search: start at the top layer's entry point, <strong>greedily move</strong> to the neighbour closest to the query, drop down a layer when you can't get closer, and repeat. At the bottom, do a more thorough search with a candidate list of size <code>ef_search</code>.</p>
+<p>Key parameters: <code>M</code> (links per node — more = better recall, more memory), <code>ef_construction</code> (build quality), <code>ef_search</code> (query recall vs speed).</p>
+<p>Pros: excellent recall and speed. Cons: memory-hungry (vectors + graph in RAM), slower builds, deletes are awkward.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>How does Product Quantization (PQ) work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">PQ</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>PQ compresses vectors so they take far less memory:</p>
+<ol><li><strong>Split</strong> each vector into <code>m</code> sub-vectors (e.g. a 768-dim vector into 96 chunks of 8 dims).</li><li>For each sub-space, run <strong>k-means</strong> to learn a codebook of 256 centroids.</li><li><strong>Store each sub-vector as the ID of its nearest centroid</strong> — one byte. The 768 floats (3 KB) become 96 bytes — ~32× smaller.</li></ol>
+<p>Search: precompute a small table of distances from the query's sub-vectors to every centroid, then a vector's distance is just a sum of <code>m</code> table lookups — very fast.</p>
+<p>Trade-off: lossy, so recall drops. Common fix: use PQ for the fast first pass (often with IVF, i.e. IVF-PQ) and <strong>re-rank</strong> the top candidates with full-precision vectors.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>Compare HNSW, IVF, and flat indexes. How do you pick one, and what does recall@k cost in latency?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Indexes</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<div class="tk-tbl"><table><thead><tr><th>Index</th><th>How</th><th>Recall</th><th>Speed</th><th>Memory</th></tr></thead><tbody><tr><td>Flat</td><td>Compare with everything</td><td>100% (exact)</td><td>Slow at scale (linear)</td><td>Raw vectors</td></tr><tr><td>IVF</td><td>Search <code>nprobe</code> nearest clusters</td><td>Tunable, ~90–98%</td><td>Fast</td><td>Low, more with PQ compression</td></tr><tr><td>HNSW</td><td>Graph navigation</td><td>Very high, ~95–99%+</td><td>Very fast</td><td>High (graph + vectors)</td></tr></tbody></table></div>
+<p>How to pick:</p>
+<ul><li><strong>&lt; ~100k vectors</strong> → flat is fine and exact.</li><li><strong>Millions, memory available, low latency needed</strong> → HNSW.</li><li><strong>Hundreds of millions to billions, memory-limited</strong> → IVF-PQ (or disk-based indexes like DiskANN).</li></ul>
+<p>Recall vs latency: the last few points of recall are the most expensive. Going from 95% to 99% recall might double or triple latency (higher <code>ef_search</code> or <code>nprobe</code>). Measure on your data and pick the point where downstream answer quality stops improving.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>How does an Embedding Cache work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cache</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>An embedding cache stores <strong>text → vector</strong> so you don't re-embed the same content.</p>
+<ul><li><strong>Key</strong>: a hash of the normalised text <strong>plus the embedding model name and version</strong> (a new model must not reuse old vectors).</li><li><strong>Value</strong>: the vector.</li><li><strong>Store</strong>: Redis, a key-value DB, or local disk for batch jobs.</li></ul>
+<p>Where it helps: re-indexing documents where most chunks didn't change, popular repeated queries, and development loops. It cuts cost and latency of embedding API calls.</p>
+<p>A related idea is a <strong>semantic cache</strong>: embed the incoming question, and if a very similar question was answered recently, return the cached answer — careful with thresholds and personalised answers.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>How do you choose the right embedding model for your use case?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Embeddings</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Start with MTEB</strong> to shortlist, especially the retrieval tasks in your language/domain — but don't trust it blindly.</li><li><strong>Evaluate on your own data</strong> — 100–300 real queries with known relevant documents; measure recall@k and nDCG.</li><li><strong>Language and domain</strong> — multilingual? code? legal/medical text?</li><li><strong>Context length</strong> — must fit your chunks.</li><li><strong>Dimensions</strong> — storage and speed; Matryoshka support helps.</li><li><strong>Latency, cost and hosting</strong> — API vs self-hosted; data residency.</li><li><strong>Licence and stability</strong> — open weights avoid surprise deprecations.</li><li>Remember the reranker can compensate for a slightly weaker embedding model.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>What is embedding dimensionality, and how does it affect performance and cost?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Dimensions</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Dimensionality is the <strong>length of each vector</strong> — 384, 768, 1536, 3072.</p>
+<p>Higher dimensions:</p>
+<ul><li>can capture more nuance → sometimes better retrieval quality (with diminishing returns);</li><li>cost more <strong>storage and memory</strong> linearly — 100M vectors × 1536 floats × 4 bytes ≈ 600 GB;</li><li>make each similarity computation and index slower.</li></ul>
+<p>Ways to manage it: choose a smaller model if quality is close, use <strong>Matryoshka truncation</strong>, <strong>quantize</strong> (int8, binary), or apply PCA. Always measure the quality loss on your eval set — a 256-dim vector is often within a point or two of a 1536-dim one.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>How do you handle embedding drift when the embedding model is updated?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Drift</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Vectors from different models (or even versions) live in <strong>different spaces</strong> — you can't compare a query embedded with v2 against documents embedded with v1.</p>
+<p>Process:</p>
+<ol><li><strong>Version everything</strong> — store the model name/version with each vector or index.</li><li><strong>Re-embed the whole corpus</strong> into a <strong>new index</strong> in the background (blue-green).</li><li><strong>Evaluate</strong> the new index on your golden set and shadow real traffic.</li><li><strong>Switch atomically</strong> (an alias or config flag) — queries and documents both use the new model.</li><li>Keep the old index for quick <strong>rollback</strong>, then delete it.</li></ol>
+<p>Also watch for <strong>data drift</strong> — new topics or terminology — by monitoring retrieval metrics and similarity score distributions over time.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>What are multi-modal embeddings, and how are they generated?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multimodal</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Multi-modal embeddings put <strong>different data types — text, images, audio, video — into one shared vector space</strong>, so a text query like "red running shoes" can find matching images.</p>
+<p>How: models like <strong>CLIP/SigLIP</strong> train an image encoder and a text encoder together with <strong>contrastive learning</strong> on hundreds of millions of image–caption pairs: matching pairs are pulled together, mismatched pairs pushed apart. Newer models extend this to more modalities and to whole document pages (ColPali-style).</p>
+<p>Uses: image search by text, visual product search, multimodal RAG, content moderation, deduplicating media.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>How do you index and query multi-tenant data in a vector database?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tenancy</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Three patterns:</p>
+<ul><li><strong>Shared index + tenant ID filter</strong> — every vector has <code>tenant_id</code>; every query has a mandatory filter. Efficient for many small tenants; make sure the DB supports fast pre-filtering, and enforce the filter in the server code, never trust the client.</li><li><strong>Namespace / partition / collection per tenant</strong> — logical isolation, easy deletion of a tenant, better performance per tenant. Works for hundreds to thousands of tenants (check DB limits).</li><li><strong>Separate index or cluster per tenant</strong> — strongest isolation for large or regulated customers; most expensive.</li></ul>
+<p>Many systems combine them: big tenants get their own namespace, small tenants share. Also handle per-tenant encryption, deletion (GDPR), and noisy-neighbour limits.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>What is quantization of embeddings, and how does it reduce storage costs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Quantization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Quantization stores each vector with <strong>fewer bits</strong>:</p>
+<ul><li><strong>float32 → float16</strong> — 2× smaller, nearly no loss.</li><li><strong>Scalar int8</strong> — 4× smaller, typically ~1% recall loss.</li><li><strong>Binary</strong> — 1 bit per dimension, 32× smaller; very fast Hamming distance; bigger quality loss, but works well with large modern embeddings.</li><li><strong>Product quantization</strong> — compresses by learned codebooks, 10–60×.</li></ul>
+<p>Standard trick: <strong>search with the compressed vectors, then re-score the top ~100 with full-precision</strong> vectors (kept on disk). You get most of the memory savings with almost all the quality.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>How do you benchmark and evaluate embedding model quality?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Evaluation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Public benchmarks</strong> — MTEB / MMTEB for a first shortlist (retrieval, clustering, classification, by language).</li><li><strong>Your own retrieval eval</strong> — a set of real queries with labelled relevant documents (from logs, experts, or LLM-generated then human-checked).</li><li><strong>Metrics</strong> — recall@k (did the right document appear in the top k?), MRR (how high?), nDCG@k (graded relevance).</li><li><strong>End-to-end</strong> — measure the downstream RAG answer quality too, since that's what users feel.</li><li><strong>Slices</strong> — short vs long queries, languages, jargon-heavy topics.</li><li>Also benchmark <strong>latency, throughput and cost</strong> per million embeddings.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>What is the role of metadata in vector databases?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Metadata</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Metadata is the structured data stored with each vector: source, document ID, title, URL, author, date, language, product, tenant, permissions, chunk position.</p>
+<p>It's used for:</p>
+<ul><li><strong>Filtering</strong> — search only this tenant, this product, documents after 2024, documents the user is allowed to see.</li><li><strong>Boosting / ranking</strong> — prefer recent or authoritative sources.</li><li><strong>Citations</strong> — show where the answer came from.</li><li><strong>Updates and deletes</strong> — find all chunks of a document.</li><li><strong>Debugging and analytics.</strong></li></ul>
+<p>Design it upfront and index the filter fields — retrofitting metadata means re-ingesting everything.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>How do you handle large-scale vector search with billions of vectors?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Scale</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Compression</strong> — IVF-PQ or binary/int8 quantization so indexes fit in memory; re-rank with full vectors from disk or SSD.</li><li><strong>Disk-based ANN</strong> — DiskANN/SPANN style indexes that keep most data on SSD.</li><li><strong>Sharding</strong> across many nodes, with queries fanned out and results merged; <strong>replicas</strong> for throughput.</li><li><strong>Partitioning</strong> by tenant, region or time, so most queries hit a small part.</li><li><strong>GPU acceleration</strong> (FAISS GPU, cuVS) for indexing and high-QPS search.</li><li><strong>Tiering</strong> — hot data in RAM, cold on disk.</li><li>Plan ingestion throughput and index rebuilds — building a billion-vector index takes serious time.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>What is hybrid search (combining keyword search with vector search)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Search</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Hybrid search runs <strong>lexical search (BM25 or learned sparse vectors)</strong> and <strong>dense vector search</strong> in parallel and merges the results.</p>
+<p>Merging:</p>
+<ul><li><strong>Reciprocal Rank Fusion</strong> — <code>score = Σ 1 / (k + rank)</code> across result lists. No score normalisation needed; robust default.</li><li><strong>Weighted sum</strong> of normalised scores, with a tunable alpha.</li></ul>
+<p>Why: dense vectors catch meaning and paraphrases; keywords catch exact terms — product codes, names, error strings, new jargon. Together they fix each other's blind spots, and it consistently improves recall in real systems. Adding a reranker after hybrid search is the standard high-quality setup.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#2BB3C0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>How do you fine-tune an embedding model for a specific domain?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Fine-tune</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Build training pairs</strong> — (query, relevant passage) from search logs, FAQs, or LLM-generated questions for each chunk of your documents (checked by humans on a sample).</li><li><strong>Mine hard negatives</strong> — passages the current model ranks high but are wrong.</li><li><strong>Train</strong> with a contrastive loss (MultipleNegativesRankingLoss in sentence-transformers) starting from a good base model; a few thousand pairs already help.</li><li><strong>Evaluate</strong> on a held-out set — recall@k, nDCG — against the base model.</li><li><strong>Re-embed</strong> the corpus with the new model and version it.</li></ol>
+<p>Cheaper alternatives first: hybrid search, a reranker, or query expansion often close most of the gap.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv" data-fold-noun="scenario">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 6 QS</span><h2>Scenarios: how do you fix it?</h2><p>Vector search problems in production.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>Your vector database for RAG is consuming too much memory. How do you reduce it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Quantize</strong> — int8 (4× smaller), binary (32×) or PQ, with full-precision re-scoring of the top results from disk.</li><li><strong>Smaller dimensions</strong> — Matryoshka truncation or a smaller model, if evals allow.</li><li><strong>Disk-based / memory-mapped indexes</strong> (DiskANN, on-disk HNSW, mmap in Qdrant/Milvus).</li><li><strong>Tune HNSW</strong> — lower <code>M</code> reduces graph memory.</li><li><strong>Clean the data</strong> — remove duplicate and junk chunks; don't index boilerplate.</li><li><strong>Don't store payloads in RAM</strong> — keep the text in object storage or a DB, only IDs in the index.</li><li><strong>Tier</strong> cold tenants or old data to cheaper storage.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>Your vector database cannot scale to millions of embeddings. How do you fix the bottleneck?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Scale</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>First find the actual bottleneck: memory, CPU at query time, ingestion speed, or filters.</p>
+<ul><li><strong>Right index</strong> — move from flat to HNSW/IVF.</li><li><strong>Shard and replicate</strong> — horizontal scaling; or move to a DB built for it (Milvus, Qdrant cluster, Vespa, OpenSearch).</li><li><strong>Quantization</strong> to fit more in memory.</li><li><strong>Batch ingestion</strong> — bulk inserts, async indexing, build offline and swap.</li><li><strong>Efficient filtering</strong> — index payload fields; use partitions instead of huge filtered searches.</li><li><strong>pgvector specifics</strong> — HNSW index, enough <code>maintenance_work_mem</code>, partitioning, or a dedicated vector store when Postgres becomes the bottleneck.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>Your new embedding model has different dimensions from the existing vectors in production. How do you handle the mismatch?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Migration</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>You can't mix them — different dimensions mean different spaces, and even the same dimension from another model isn't comparable.</p>
+<ol><li><strong>Create a new index/collection</strong> with the new dimension.</li><li><strong>Re-embed all documents</strong> in the background (batching, rate limits, cache for unchanged chunks).</li><li><strong>Dual-write</strong> new and updated documents to both indexes during the migration.</li><li><strong>Evaluate</strong> the new index and shadow-test with real queries.</li><li><strong>Cut over</strong> queries to the new model + index together via an alias or flag.</li><li>Keep the old index for <strong>rollback</strong>, then retire it.</li></ol>
+<p>Projection layers to map between spaces exist but lose quality — only a stopgap.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>Your vector search returns irrelevant results despite high similarity scores. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Relevance</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>High similarity doesn't mean relevance — scores are relative, and some models give everything 0.8+.</p>
+<ul><li><strong>Check the basics</strong> — same model and normalisation for queries and documents? Right metric? Query/passage prefixes applied?</li><li><strong>Look at the chunks</strong> — boilerplate, headers or very short chunks often match everything; clean them out.</li><li><strong>Add hybrid search</strong> for keywords and a <strong>reranker</strong> for real relevance.</li><li><strong>Use metadata filters</strong> to remove obviously wrong scopes.</li><li><strong>Calibrate thresholds</strong> on your eval data instead of using raw scores, or use the reranker's score for cut-offs.</li><li><strong>Better or fine-tuned embedding model</strong> for the domain.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>You deployed a new embedding model, and search quality crashed overnight. How do you handle embedding drift?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Drift</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Immediate: <strong>roll back</strong> — switch queries back to the old model/index (this is why you keep it).</p>
+<p>Likely cause: queries embedded with the new model were compared against documents embedded with the old one, or the re-index was partial.</p>
+<p>Prevention:</p>
+<ul><li><strong>Version stamps</strong> on indexes and an explicit check that query-model = index-model.</li><li><strong>Blue-green re-indexing</strong>: build fully, evaluate on the golden set, shadow traffic, then flip an alias.</li><li><strong>Canary rollout</strong> with retrieval metrics and user feedback monitored.</li><li><strong>Automated eval gate</strong> in the deployment pipeline that blocks a release if recall@k drops.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>Your semantic search fails for short queries. How do you improve it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Queries</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Short queries ("VPN", "refund") carry little meaning for an embedding model.</p>
+<ul><li><strong>Hybrid search</strong> — keywords do well on short queries.</li><li><strong>Query expansion</strong> — an LLM or synonym list expands to a fuller query; HyDE writes a hypothetical answer to embed.</li><li><strong>Use context</strong> — conversation history, the user's product or role to rewrite the query.</li><li><strong>Autocomplete and suggestions</strong> to help users write better queries.</li><li><strong>Fine-tune the embedding model</strong> with short-query examples from your logs.</li><li><strong>Reranker</strong> to sort out the noisy candidates.</li></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-rag.html" data-pages="ai-rag.html" data-img="images/courses/course-3.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/><path d="M9 7h7M9 11h5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/><path d="M9 7h7M9 11h5"/></svg></span><span class="tk-q">43 Qs</span><span class="tk-n">COURSE 3</span></span>
+<span class="tk-cb"><span class="tk-h">RAG</span><span class="tk-d">Retrieval-augmented generation end to end: chunking, hybrid search, re-ranking, GraphRAG, evaluation and production fixes.</span>
+<span class="tk-chips"><span>Chunking</span><span>Hybrid search</span><span>Rerank</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>43 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-agents.html" data-pages="ai-agents.html" data-img="images/courses/course-4.jpg" style="--c:#1D6FD1">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg></span><span class="tk-q">61 Qs</span><span class="tk-n">COURSE 5</span></span>
+<span class="tk-cb"><span class="tk-h">AI Agents</span><span class="tk-d">Agent loops, tools, MCP, A2A, memory, context and harness engineering, multi-agent design and agent safety.</span>
+<span class="tk-chips"><span>Tools</span><span>MCP</span><span>Memory</span><span>Harness</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>61 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="ai-finetune.html" data-pages="ai-finetune.html" data-img="images/courses/course-5.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="tk-q">35 Qs</span><span class="tk-n">COURSE 6</span></span>
+<span class="tk-cb"><span class="tk-h">Fine-Tuning</span><span class="tk-d">SFT, LoRA, QLoRA, RLHF, DPO, RLVR, reward models, data prep, model merging and GPU memory math.</span>
+<span class="tk-chips"><span>LoRA</span><span>DPO</span><span>RLVR</span><span>Data</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>35 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-prompt.html" data-pages="ai-prompt.html" data-img="images/courses/course-10.jpg" style="--c:#A86BE0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">COURSE 2</span></span>
+<span class="tk-cb"><span class="tk-h">Prompt Engineering</span><span class="tk-d">Few-shot, chain-of-thought, ReAct, structured output, prompt injection and production prompt design.</span>
+<span class="tk-chips"><span>CoT</span><span>JSON output</span><span>Injection</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-llmops.html" data-pages="ai-llmops.html" data-img="images/courses/course-8.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg></span><span class="tk-q">53 Qs</span><span class="tk-n">COURSE 7</span></span>
+<span class="tk-cb"><span class="tk-h">LLMOps &amp; Production</span><span class="tk-d">Serving engines, prefill vs decode, caching, quantization, observability, guardrails, cost and resilience in production.</span>
+<span class="tk-chips"><span>vLLM</span><span>Caching</span><span>Observability</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>53 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-rag.html" style="--c:#378ADD"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>RAG</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-agents.html" style="--c:#1D6FD1"><span><small>Next course · 61 Qs</small><b>AI Agents</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

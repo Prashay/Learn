@@ -242,6 +242,34 @@ html body .tk-parts .t-practice-section.tk-part[data-part="quick"] {
 }
 html body .tk-prep .tk-qi.is-rev { border-left: 3px solid #BA7517; }
 
+/* Hide section: the Advanced part folds down to its header (remembered on every topic page) */
+.tk-part.is-collapsed:not(.is-forced) > :not(.t-practice-header):not(.tk-fold-note),
+.tk-part.is-collapsed:not(.is-forced) .tk-qi,
+.tk-part.is-collapsed:not(.is-forced) .t-toggle-all-btn { display: none !important; }
+.tk-fold-note { display: none; }
+.tk-part.is-collapsed:not(.is-forced) .tk-fold-note {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; padding: 12px 14px; border-radius: 14px;
+  border: 1px dashed rgba(168, 107, 224, .4); background: linear-gradient(135deg, rgba(168, 107, 224, .07), transparent 60%);
+  font-size: .86rem; color: var(--tk-t2) !important;
+}
+html body .tk-fold-note button {
+  font: inherit; font-weight: 700; font-size: .82rem; border: 0; background: none; padding: 0; cursor: pointer;
+  color: #8a4fc4 !important; text-decoration: underline; text-underline-offset: 3px;
+}
+html[data-theme="dark"] body .tk-fold-note button { color: #cba6f2 !important; }
+html body .tk-part .t-practice-actions .tk-fold-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 999px; cursor: pointer;
+  font-family: inherit; font-size: .76rem; font-weight: 600; line-height: 1.65;
+  border: 1px solid rgba(168, 107, 224, .45); background: rgba(168, 107, 224, .10); color: #8a4fc4 !important;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+html[data-theme="dark"] body .tk-part .t-practice-actions .tk-fold-btn { color: #cba6f2 !important; }
+html body .tk-part .t-practice-actions .tk-fold-btn:hover { background: rgba(168, 107, 224, .18); transform: translateY(-1px); }
+.tk-part .t-practice-actions:has(.tk-fold-btn) { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tk-fold-btn .tk-fold-ic { display: inline-block; transition: transform .25s; }
+.tk-part.is-collapsed:not(.is-forced) .tk-fold-btn .tk-fold-ic { transform: rotate(-90deg); }
+.tk-part.is-collapsed:not(.is-forced) .t-practice-header { opacity: .85; }
+
 /* Read: every answer open, no show / hide buttons */
 html body .tk-page.is-read .tk-qi .t-sol-body { display: block; animation: none; }
 .tk-page.is-read .tk-qi .t-sol-toggle-btn, .tk-page.is-read .tk-part .t-toggle-all-btn { display: none; }
@@ -283,3 +311,58 @@ html body .tk-nx b { font-size: 1rem; color: var(--t-text) !important; }
 .tk-sec-q { margin-top: 40px; }
 .tk-trackq .t-practice-section.tk-prep:first-child { margin-top: 6px; }
 .tk-sec-linked { margin-top: 44px; }
+
+/* ---------- AI track (ai.html + ai-*.html, built by tools/build_ai_pages.py) ---------- */
+/* answers: readable lists, a one-line takeaway, code and tables */
+.tk-ans p { margin: 0 0 10px; line-height: 1.7; }
+.tk-ans ul, .tk-ans ol { margin: 0 0 12px; padding-left: 1.3em; line-height: 1.65; }
+.tk-ans li { margin: 3px 0; }
+.tk-ans li > ul { margin: 4px 0 2px; }
+.tk-ans li::marker { color: var(--c); }
+html body .tk-ans code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .86em; padding: 1px 6px; border-radius: 6px;
+  background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--t-text) !important; }
+html body .tk-ans p.tk-tldr {
+  position: relative; margin: 14px 0 4px; padding: 11px 14px 11px 42px; border-radius: 12px; font-weight: 600; line-height: 1.55;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%);
+  border: 1px solid color-mix(in srgb, var(--c) 32%, transparent); color: var(--t-text) !important;
+}
+.tk-ans p.tk-tldr::before { content: "💡"; position: absolute; left: 13px; top: 10px; font-size: 1rem; }
+html body .tk-ans pre.tk-code {
+  position: relative; margin: 8px 0 14px; padding: 30px 14px 12px; border-radius: 12px; overflow-x: auto;
+  background: #0d0d10 !important; border: 1px solid rgba(255, 255, 255, .08); font-size: .82rem; line-height: 1.6;
+}
+html body .tk-ans pre.tk-code code { padding: 0; background: none; color: #e4e4e7 !important; font-size: inherit; white-space: pre; }
+.tk-ans pre.tk-code::before { content: attr(data-lang); position: absolute; left: 14px; top: 8px; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .45); }
+.tk-ans .tk-tbl { overflow-x: auto; margin: 6px 0 14px; border-radius: 12px; border: 1px solid var(--tk-line-hi); }
+.tk-ans table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+html body .tk-ans th { text-align: left; padding: 9px 12px; font-weight: 700; background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--t-text) !important; }
+html body .tk-ans td { padding: 8px 12px; border-top: 1px solid var(--tk-line); vertical-align: top; color: var(--tk-t2) !important; }
+
+/* track page: 5-phase path and grouped course grids */
+.tk-phases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+html body a.tk-phase {
+  position: relative; display: flex; flex-direction: column; gap: 3px; height: 100%; padding: 14px 14px 13px; border-radius: 16px; text-decoration: none !important;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 14%, transparent), var(--tk-surface) 65%); border: 1px solid color-mix(in srgb, var(--c) 30%, var(--tk-line));
+  transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), border-color .3s; animation: tkUp .5s both;
+}
+html body a.tk-phase:hover { transform: translateY(-3px); border-color: var(--c); }
+.tk-phase i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px; font-style: normal; font-weight: 800; font-size: .82rem; color: #fff; background: var(--c); box-shadow: 0 0 16px -4px var(--c); }
+html body .tk-phase b { font-size: .95rem; color: var(--t-text) !important; }
+html body .tk-phase small { font-size: .76rem; line-height: 1.35; color: var(--tk-t2) !important; }
+html body .tk-phase em { margin-top: auto; padding-top: 6px; font-style: normal; font-size: .72rem; font-weight: 600; color: var(--tk-t3) !important; }
+.tk-grp { display: flex; align-items: baseline; gap: 10px; margin: 26px 2px 12px; scroll-margin-top: 90px; }
+.tk-grp span { font-size: .74rem; font-weight: 800; letter-spacing: .1em; color: var(--c) !important; }
+html body .tk-grp small { font-size: .8rem; color: var(--tk-t3) !important; }
+.tk-grp::after { content: ""; flex: 1; height: 1px; background: var(--tk-line); }
+@media (max-width: 900px) { .tk-phases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .tk-phases { grid-template-columns: 1fr 1fr; } .tk-phases li:last-child { grid-column: 1 / -1; } }
+/* while filtering, hide phase headings whose grid has no matching course */
+.tk-grp:not(:has(+ .tk-grid .tk-cc:not([hidden]))), .tk-grid-ai:not(:has(.tk-cc:not([hidden]))) { display: none; }
+/* inside the interactive code runner the language picker already names the language */
+html body .tk-ans pre.tk-code.compiler-enhanced { padding-top: 12px; }
+.tk-ans pre.tk-code.compiler-enhanced::before { content: none; }
+@media (max-width: 560px) {
+  .tk-ans table { font-size: .78rem; }
+  html body .tk-ans th, html body .tk-ans td { padding: 7px 9px; }
+  html body .tk-ans pre.tk-code { font-size: .76rem; }
+}

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>Evaluation &amp; Testing · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Eval-driven development, LLM-as-judge, RAG and agent evals, red teaming, benchmarks, statistics and fairness audits." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#C2913A">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">Evaluation &amp; Testing</span></nav>
+<span class="tk-tag">COURSE 9 OF 15 · SHIP · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">Evaluation &amp; Testing<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">If you can't measure it you can't ship it — how to define "good", build eval sets, trust your judges, and catch regressions before users do.</p>
+<div class="tk-stats">
+<div><b>36</b><span>questions</span></div>
+<div><b>32 · 4</b><span>core · scenarios</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 36</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>36</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>32</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Scenarios<em>4</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 36 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 32 QS</span><h2>Evaluation foundations</h2><p>Why evals matter, and the metrics and methods you'll use.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>AI Agent Evaluation</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Agents</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Agent evaluation checks whether an agent <strong>completes tasks correctly, safely and efficiently</strong> across many runs.</p>
+<p>What to measure:</p>
+<ul><li><strong>Task success</strong> — the end state is correct (tests pass, ticket resolved, DB updated correctly), ideally verified by code.</li><li><strong>Trajectory quality</strong> — right tools, sensible order, no harmful or pointless actions, correct parameters.</li><li><strong>Efficiency</strong> — steps, tokens, cost, wall-clock time.</li><li><strong>Robustness</strong> — success rate over repeated runs (pass^k: did it succeed *every* time?), with varied inputs and tool failures.</li><li><strong>Safety</strong> — policy violations, actions needing approval, injection resistance.</li></ul>
+<p>How: realistic tasks in sandboxed environments, simulated users for conversational agents, LLM judges for open-ended outcomes, and production trace review.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>LLM Evaluation</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>LLM evaluation measures how well a model or LLM application performs <strong>for its intended use</strong>.</p>
+<p>Two levels:</p>
+<ul><li><strong>Model evaluation</strong> — general capabilities via benchmarks (knowledge, reasoning, coding, safety). Useful for choosing a model.</li><li><strong>Application evaluation</strong> — your system on your tasks: does the support bot give correct, grounded, polite answers? This is what matters for shipping.</li></ul>
+<p>Methods:</p>
+<ul><li><strong>Reference-based</strong> — exact match, F1, BLEU/ROUGE, embedding similarity.</li><li><strong>Programmatic checks</strong> — schema valid, code runs, contains required fields.</li><li><strong>LLM-as-judge</strong> with rubrics.</li><li><strong>Human evaluation</strong> for nuance and calibration.</li><li><strong>Online signals</strong> — user feedback, task completion, A/B tests.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>AI Agent Observability</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Observability</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Agent observability means you can <strong>reconstruct and inspect everything an agent did</strong> — and why.</p>
+<p>Capture:</p>
+<ul><li>A <strong>trace tree</strong> per task: each model call (prompt, response, reasoning summary), each tool call (inputs, outputs, errors, latency), sub-agent spawns, memory reads/writes, human approvals.</li><li><strong>State changes</strong> and the plan/to-do list over time.</li><li><strong>Cost and tokens</strong> per step and per task.</li><li><strong>Outcome labels</strong> — success/failure, user feedback, eval scores.</li></ul>
+<p>Use it to: debug failures (where did it go wrong?), spot loops and wasted steps, find costly tools, detect safety issues, and turn real failures into test cases. Tools: LangSmith, Langfuse, Arize Phoenix, Braintrust, OpenTelemetry GenAI spans.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>What is evaluation-driven development for AI applications?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Process</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>It's TDD for AI: <strong>build the eval before the feature</strong>, and let eval results drive every change.</p>
+<ol><li>Define what good looks like (criteria, examples).</li><li>Build an eval set — realistic inputs, edge cases, expected outputs or rubrics.</li><li>Get a baseline (simple prompt, current system).</li><li>Make one change (prompt, model, retrieval, tool) → re-run evals → keep it only if scores improve without regressions in cost, latency or safety.</li><li>Every production bug becomes a new eval case.</li></ol>
+<p>Why: LLM behaviour is non-deterministic and changes are surprising — a "better" prompt often breaks other cases. Evals turn vibes into evidence and let you upgrade models confidently.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Why is AI only as good as our definition of done?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Process</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Because the model <strong>optimises for whatever you measure or specify</strong>, and fills gaps with its own assumptions. If "done" means "the code compiles", an agent will happily ship code that compiles but doesn't solve the problem. If your eval rewards long answers, you get long answers.</p>
+<p>A good definition of done:</p>
+<ul><li>is <strong>specific and checkable</strong> — tests that pass, required fields present, policy criteria met;</li><li>covers <strong>quality, safety, cost and latency</strong>, not just one dimension;</li><li>includes <strong>edge cases</strong> and what *not* to do.</li></ul>
+<p>For agents especially, a weak definition of done leads to premature "success" claims. Clear acceptance criteria — for prompts, evals and agent stop conditions — are what make AI outputs trustworthy.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>How do you evaluate LLM outputs? What metrics do you use?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Metrics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Pick metrics that match the task:</p>
+<ul><li><strong>Classification/extraction</strong> — accuracy, precision/recall/F1, exact match, field-level accuracy, schema validity.</li><li><strong>Generation with references</strong> — BLEU/ROUGE (weak), BERTScore/embedding similarity, LLM-judge comparison to reference.</li><li><strong>Open-ended generation</strong> — LLM-as-judge rubrics: correctness, helpfulness, completeness, tone, conciseness; pairwise preference win rate.</li><li><strong>RAG</strong> — context precision/recall, faithfulness, answer relevance, citation accuracy.</li><li><strong>Code</strong> — pass@k on unit tests, compile rate.</li><li><strong>Safety</strong> — refusal rate on harmful prompts, over-refusal on benign ones, toxicity.</li><li><strong>Operational</strong> — latency, cost per request.</li></ul>
+<p>Combine automated metrics with periodic human review to keep them honest.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>Explain BLEU, ROUGE, and BERTScore. When would you use each?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Metrics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>BLEU</strong> — n-gram <strong>precision</strong> of the output against reference(s), with a brevity penalty. Designed for <strong>machine translation</strong>.</li><li><strong>ROUGE</strong> — n-gram <strong>recall</strong> (ROUGE-1/2) and longest common subsequence (ROUGE-L) against references. Designed for <strong>summarisation</strong>.</li><li><strong>BERTScore</strong> — matches tokens using <strong>contextual embeddings</strong> instead of exact words, so paraphrases score well. Better correlation with human judgement for generation.</li></ul>
+<p>When to use: cheap regression signals when you have reference outputs and the task has fairly constrained answers. Limits: all three reward surface similarity, not correctness — a fluent, wrong answer can score well, and a correct answer phrased differently can score poorly. For modern LLM apps, use them as secondary metrics beside LLM-judge and task-specific checks.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>What is G-Eval, and how does it use LLMs for evaluation?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Judges</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>G-Eval is a framework for using an LLM as an evaluator with <strong>better reliability</strong>:</p>
+<ol><li>Give the LLM the <strong>task and criteria</strong> (e.g. coherence for summaries).</li><li>Have it <strong>auto-generate evaluation steps</strong> (chain-of-thought) for those criteria.</li><li>Ask it to score the output (e.g. 1–5) following those steps.</li><li>Instead of taking the single score, compute a <strong>probability-weighted score</strong> using the token probabilities of each possible score — giving finer, less tied scores.</li></ol>
+<p>It correlated better with human judgements than older metrics on summarisation and dialogue. It's implemented in tools like DeepEval. Limits are the same as any LLM judge: bias, cost, and the need to validate against humans.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>What is LLM-as-a-judge evaluation, and what are its limitations?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Judges</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>You use a strong LLM to <strong>grade outputs</strong> — with a rubric (score 1–5 on correctness), as a binary check (is this answer supported by the context?), or as a <strong>pairwise comparison</strong> (which answer is better?).</p>
+<p>Why it's popular: scales to thousands of cases cheaply, handles open-ended quality that string metrics can't.</p>
+<p>Limitations:</p>
+<ul><li><strong>Biases</strong> — position bias (prefers the first answer), verbosity bias (prefers longer), self-preference (prefers its own model family's style).</li><li><strong>Inconsistency</strong> across runs and prompt wording.</li><li><strong>Limited expertise</strong> — may not catch subtle domain errors.</li><li><strong>Cost</strong> at scale.</li></ul>
+<p>Mitigations: specific rubrics with examples, binary/low-cardinality scales, swap positions in pairwise tests, use a different model family as judge, and <strong>calibrate against human labels</strong> regularly (measure agreement).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>How do you conduct human evaluation for AI systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Human</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Define clear rubrics</strong> — criteria, scales, and examples for each score; train raters with calibration rounds.</li><li><strong>Choose the right raters</strong> — domain experts for medical/legal; representative users for UX quality.</li><li><strong>Sample smartly</strong> — stratify by topic, difficulty and risk; include edge cases and LLM-judge disagreements.</li><li><strong>Blind and randomise</strong> — raters don't know which model produced which output; randomise order.</li><li><strong>Multiple raters per item</strong> and measure inter-annotator agreement (Cohen's/Krippendorff's alpha).</li><li><strong>Pairwise comparisons</strong> are often more reliable than absolute scores.</li><li><strong>Tooling</strong> — annotation UI (Label Studio, Argilla, vendor platforms) that captures reasons, not just scores.</li><li>Use results to <strong>calibrate automated judges</strong> and to fix failure categories.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>What is red teaming, and how do you red team an LLM application?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Red team</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Red teaming is <strong>deliberately attacking your own system</strong> to find harmful, insecure or embarrassing behaviour before real users and attackers do.</p>
+<p>How I'd run it:</p>
+<ol><li><strong>Scope and threat model</strong> — what could go wrong for *this* app: harmful content, data leakage, prompt injection, unauthorised actions, bias, brand damage.</li><li><strong>Mix of attackers</strong> — internal experts, diverse testers (languages, cultures), domain experts; plus <strong>automated attacks</strong> (tools like PyRIT, Garak, promptfoo; LLMs generating adversarial prompts).</li><li><strong>Techniques</strong> — jailbreaks, role-play, encoding tricks, multi-turn escalation, indirect injection via documents/web pages, tool misuse.</li><li><strong>Log and categorise</strong> findings by severity.</li><li><strong>Fix and retest</strong> — guardrails, prompts, permissions; add attacks to the regression suite.</li><li>Repeat before each major release and continuously.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>How do you detect and measure hallucinations in LLM outputs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Hallucination</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Detection methods:</strong></p>
+<ul><li><strong>Groundedness checks</strong> (with context, e.g. RAG) — split the answer into claims and verify each against the sources with an NLI model or LLM judge.</li><li><strong>Reference comparison</strong> — compare to known correct answers on an eval set.</li><li><strong>Self-consistency</strong> — sample several answers; inconsistent facts across samples suggest hallucination (SelfCheckGPT).</li><li><strong>Uncertainty signals</strong> — low token probabilities or semantic entropy.</li><li><strong>External verification</strong> — check facts against a knowledge base or search.</li></ul>
+<p><strong>Metrics:</strong> hallucination rate (% of answers with any unsupported claim), claim-level precision, citation accuracy. Track them per topic in offline evals and on sampled production traffic.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>What is adversarial testing for AI systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Adversarial</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Adversarial testing feeds the system <strong>inputs designed to make it fail</strong>, to measure robustness and security.</p>
+<p>For LLM apps:</p>
+<ul><li><strong>Prompt injection and jailbreaks</strong> — direct and indirect (in documents, emails, web pages).</li><li><strong>Perturbations</strong> — typos, slang, other languages, odd formatting, very long or empty inputs.</li><li><strong>Edge-case logic</strong> — contradictory instructions, ambiguous requests, trick questions.</li><li><strong>Tool and agent attacks</strong> — malicious tool outputs, attempts to trigger dangerous actions.</li><li><strong>Multimodal attacks</strong> — text hidden in images, adversarial audio.</li></ul>
+<p>Automate it: generate adversarial variants with LLMs and frameworks, run them in CI, track attack success rate over time. It's the "unit tests for the bad days".</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>How do you build a regression test suite for AI applications?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Regression</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Collect cases</strong> — core happy paths, edge cases, past production failures, safety/adversarial prompts. Each with an expected output or a grading rubric.</li><li><strong>Use deterministic checks where possible</strong> — schema, required keywords, exact labels, code tests — and LLM judges for the rest.</li><li><strong>Tag cases</strong> by feature, risk and difficulty to see which area regressed.</li><li><strong>Run on every change</strong> to prompts, models, retrieval or tools; a fast smoke subset on each PR and the full suite nightly/pre-release.</li><li><strong>Thresholds and comparisons</strong> against the current production baseline, with tolerance for noise (multiple runs).</li><li><strong>Keep it alive</strong> — add new failures weekly; retire obsolete cases.</li><li>Tools: promptfoo, DeepEval, Braintrust, LangSmith, or pytest-based harnesses.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>What are benchmark suites (MMLU, HumanEval, GSM8K), and how do you interpret them?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Benchmarks</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>MMLU</strong> — multiple-choice questions across 57 subjects; measures broad knowledge. (MMLU-Pro is a harder version.)</li><li><strong>HumanEval</strong> — 164 Python problems checked by unit tests; measures basic code generation (pass@1).</li><li><strong>GSM8K</strong> — grade-school maths word problems; measures multi-step arithmetic reasoning.</li></ul>
+<p>How to interpret:</p>
+<ul><li>They're <strong>coarse signals</strong> for comparing models, not proof a model fits your use case.</li><li>Many are <strong>saturated</strong> — top models score 90%+, so differences are noise.</li><li><strong>Contamination</strong> can inflate scores.</li><li>Prompting setup (few-shot, CoT) changes results — compare like with like.</li><li>Prefer newer, harder and task-relevant benchmarks (GPQA, SWE-bench, LiveCodeBench, agentic benchmarks) — and your own eval set above all.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>What is benchmark contamination, and how do you guard against it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Benchmarks</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Contamination is when <strong>benchmark questions (or answers) ended up in the training data</strong>, so the model scores high by memory rather than ability. It's easy with web-scale data because benchmarks are published online.</p>
+<p>Guarding against it:</p>
+<ul><li><strong>Detection</strong> — n-gram overlap between training data and test sets; check if the model can complete test questions verbatim or knows the canary strings; compare performance on paraphrased versions.</li><li><strong>Fresh/dynamic benchmarks</strong> — LiveBench, LiveCodeBench use questions created after the model's cut-off.</li><li><strong>Private held-out sets</strong> — keep your own eval sets private and out of anything used for training or prompt examples.</li><li><strong>Decontaminate</strong> your fine-tuning data against your eval sets.</li><li>Treat unusually big benchmark jumps with suspicion.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>How do you evaluate a RAG system end-to-end?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RAG</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Measure each stage and the whole:</p>
+<ul><li><strong>Retrieval</strong> — on a labelled set of question → relevant documents: recall@k, precision@k, MRR/nDCG. Did the right chunks get retrieved and ranked high?</li><li><strong>Context use</strong> — context precision (how much of the context is relevant), context recall (does the context contain everything needed?).</li><li><strong>Generation</strong> — faithfulness/groundedness (claims supported by context), answer relevance, correctness vs reference answers, citation accuracy.</li><li><strong>Behaviour</strong> — correct abstention on unanswerable questions.</li><li><strong>End-to-end</strong> — latency, cost, user feedback and task success in production.</li></ul>
+<p>Tools: RAGAS, TruLens, DeepEval, or custom LLM-judge prompts. Build the golden set from real user questions, including multi-hop and unanswerable ones.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>How do you evaluate the quality of AI agents?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Agents</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Outcome-based tasks</strong> in a reproducible sandbox, with automated checks of the final state (files, DB rows, API calls made).</li><li><strong>Success rate over many runs</strong> — agents are stochastic; report pass@1 and consistency (pass^k).</li><li><strong>Trajectory evaluation</strong> — did it pick the right tools and parameters, avoid unnecessary steps, follow policies? Use reference trajectories or LLM judges.</li><li><strong>Efficiency</strong> — steps, tokens, cost, time per task.</li><li><strong>Safety</strong> — attempts at forbidden actions, handling of injected instructions, asking for confirmation when required.</li><li><strong>User-facing quality</strong> — for conversational agents, simulated users and human ratings.</li><li><strong>Production</strong> — trace review, task completion, escalation and error rates.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>How would you evaluate an autonomous coding agent? Why can SWE-bench pass rates be misleading?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Coding</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>How I'd evaluate:</strong></p>
+<ul><li>A benchmark of <strong>real tasks from our own repos</strong> (past issues with the actual fixing PR's tests), run in sandboxes.</li><li>Metrics: tests pass, plus <strong>code review quality</strong> (human or LLM rubric: correctness beyond tests, readability, minimal diff, no unrelated changes), cost and time per task, safety (no destructive commands).</li><li><strong>Production signals</strong> — PR acceptance rate, revert rate, review comments per PR, developer satisfaction.</li></ul>
+<p><strong>Why SWE-bench can mislead:</strong></p>
+<ul><li><strong>Contamination</strong> — issues and fixes from popular public repos may be in training data.</li><li><strong>Weak tests</strong> — passing the hidden tests doesn't guarantee a correct or good fix; some patches overfit tests.</li><li><strong>Narrow distribution</strong> — mostly Python, a handful of repos, bug-fix tasks; your codebase differs.</li><li><strong>Scaffold dependence</strong> — scores reflect the harness as much as the model.</li><li><strong>Saturation and variance</strong> — small differences are often noise.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>What is the difference between offline and online evaluation for AI systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Online</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Offline evaluation</strong> — run the system on a <strong>fixed eval dataset</strong> before release. Reproducible, safe, comparable across versions; good for regression testing. But it only covers what you thought to include.</li><li><strong>Online evaluation</strong> — measure on <strong>real production traffic</strong>: user feedback, task completion, A/B tests, LLM-judge scores on sampled traces, guardrail triggers. Captures real-world distribution and user value, but it's noisy, slower and happens after exposure.</li></ul>
+<p>You need both: offline gates prevent known regressions; online monitoring catches unknown failures — and those failures become new offline cases.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>How do you measure factual consistency in LLM outputs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Factuality</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Factual consistency = the output <strong>doesn't contradict its source</strong> (a document, retrieved context or known facts).</p>
+<ul><li><strong>Claim decomposition + verification</strong> — split the output into atomic claims, check each against the source with an NLI model or LLM judge (FActScore-style). Score = % of supported claims.</li><li><strong>NLI-based metrics</strong> — SummaC, AlignScore for summarisation.</li><li><strong>QA-based metrics</strong> — generate questions from the output, answer them from the source, compare (QAGS/QuestEval).</li><li><strong>Knowledge-grounded checks</strong> — for world facts, verify against a knowledge base or search.</li><li>Focus on high-risk content: <strong>names, numbers, dates</strong>.</li></ul>
+<p>Validate the metric against human judgements on a sample before trusting it.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>How do you evaluate multi-turn conversation quality?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Conversation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Evaluate the <strong>whole conversation</strong>, not just single replies:</p>
+<ul><li><strong>Task completion</strong> — did the user's goal get achieved, and in how many turns?</li><li><strong>Context retention</strong> — does it remember earlier details, handle references ("that one"), and stay consistent?</li><li><strong>Coherence and relevance</strong> per turn.</li><li><strong>Handling topic shifts, clarifications and corrections.</strong></li><li><strong>Tone and safety</strong> throughout, including escalation attempts across turns.</li></ul>
+<p>Methods:</p>
+<ul><li><strong>Simulated users</strong> — an LLM plays a user with a goal and persona; run many conversations and judge the transcripts.</li><li><strong>Conversation-level rubrics</strong> for LLM judges and human raters.</li><li><strong>Production signals</strong> — drop-off rate, escalation rate, repeated questions, satisfaction surveys.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>What is the role of golden datasets in AI evaluation?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Datasets</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A golden dataset is a <strong>curated, trusted set of inputs with expected outputs (or grading criteria)</strong> that represents what your system must get right.</p>
+<p>Its role:</p>
+<ul><li><strong>Baseline and regression testing</strong> — every prompt or model change is measured against it.</li><li><strong>Model and vendor comparison</strong> on your actual use case.</li><li><strong>Calibrating automated judges</strong> against trusted labels.</li><li><strong>Release gates</strong> — minimum scores to ship.</li></ul>
+<p>Good golden sets: realistic (from real usage), diverse (topics, difficulty, edge cases, adversarial), <strong>expert-verified</strong>, versioned, kept <strong>private</strong> (to avoid contamination) and continuously updated with production failures. Quality over quantity — 200 excellent cases beat 5,000 sloppy ones.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>How do you build an eval set when there is no labelled ground truth and domain experts are expensive?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Datasets</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Start from real traffic</strong> — sample real queries (or realistic ones from stakeholders) to get the input distribution right.</li><li><strong>Generate candidate answers and labels with strong LLMs</strong> — then have experts <strong>review and correct</strong> rather than write from scratch (much cheaper).</li><li><strong>Use reference-free criteria</strong> — rubrics, groundedness to source documents, format checks — which don't need gold answers.</li><li><strong>Pairwise comparison</strong> — experts pick the better of two outputs; faster than writing ideal answers.</li><li><strong>Prioritise expert time</strong> on high-risk and disagreement cases (active learning).</li><li><strong>Synthetic data</strong> — generate questions from your documents for RAG evals.</li><li><strong>Bootstrap with user signals</strong> — thumbs down, edits, escalations become labelled cases.</li><li>Start small (50–100 cases) and grow it.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>How do you implement continuous evaluation for production AI systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Continuous</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Sample production traces</strong> continuously (e.g. 1–5%, more for high-risk flows).</li><li><strong>Run automated evaluators</strong> asynchronously on them — groundedness, relevance, format validity, safety, task success proxies.</li><li><strong>Collect user signals</strong> — feedback buttons, regenerations, edits, escalations, conversions.</li><li><strong>Dashboards and alerts</strong> on score drops, drift in topics or output length, and spikes in guardrail triggers.</li><li><strong>Human review queues</strong> for low scores and random samples, to catch what judges miss.</li><li><strong>Close the loop</strong> — failures become regression test cases; trends inform prompt/model updates.</li><li><strong>Re-run offline suites</strong> on a schedule to catch silent provider model changes.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>How do you evaluate bias in AI model outputs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Bias</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Define fairness for the use case</strong> — which groups, which harms (unequal accuracy, stereotyping, unequal refusal rates, different tone or recommendations).</li><li><strong>Counterfactual testing</strong> — same prompt with only the demographic attribute changed (name, gender, ethnicity, age) and compare outputs or decisions.</li><li><strong>Group metrics</strong> for decision systems — selection rates (adverse impact ratio / 4/5ths rule), false positive/negative rates per group (equalised odds), calibration per group.</li><li><strong>Benchmarks</strong> — BBQ, BOLD, CrowS-Pairs, WinoBias for language models; plus domain-specific sets.</li><li><strong>Intersectional slices</strong> — not just one attribute at a time.</li><li><strong>Human review</strong> by diverse raters for subtle stereotyping.</li><li>Track over time, not just at launch.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>How do you compare two models or prompts in a statistically rigorous way?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Stats</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Same eval set</strong> for both, large enough — small sets give noisy differences.</li><li><strong>Paired comparison</strong> — compare per example (A vs B on the same input) rather than overall averages; use paired tests (McNemar for pass/fail, paired t-test or Wilcoxon for scores).</li><li><strong>Bootstrap confidence intervals</strong> for the difference in scores; only claim a win if the interval excludes zero.</li><li><strong>Multiple samples per input</strong> to account for non-determinism.</li><li><strong>Pairwise judge evaluation with position swapping</strong> to remove bias; report win rate with CIs.</li><li><strong>Avoid p-hacking</strong> — decide metrics upfront; correct for multiple comparisons when testing many variants.</li><li><strong>Check practical significance</strong> — a tiny significant gain may not justify a higher cost.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>How do you evaluate the robustness of an LLM application across input variations?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Robustness</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Create <strong>perturbed versions</strong> of eval inputs and measure how much performance changes:</p>
+<ul><li><strong>Surface variations</strong> — typos, casing, punctuation, extra whitespace.</li><li><strong>Paraphrases</strong> — same meaning, different words.</li><li><strong>Language and dialect</strong> variations, code-switching.</li><li><strong>Format changes</strong> — bullet lists vs paragraphs, different document layouts.</li><li><strong>Order changes</strong> — shuffled examples or retrieved chunks.</li><li><strong>Length extremes</strong> — very short and very long inputs.</li><li><strong>Distractors</strong> — irrelevant information added.</li></ul>
+<p>Metrics: performance drop vs the original, and <strong>consistency</strong> (same answer across variants). Large drops show brittleness to fix with better prompts, data or fine-tuning.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>What are the key differences between evaluating traditional ML vs LLM applications?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Process</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<div class="tk-tbl"><table><thead><tr><th></th><th>Traditional ML</th><th>LLM applications</th></tr></thead><tbody><tr><td>Output</td><td>A label or number</td><td>Open-ended text, code, actions</td></tr><tr><td>Ground truth</td><td>Labelled test set</td><td>Often no single right answer</td></tr><tr><td>Metrics</td><td>Accuracy, F1, AUC, RMSE</td><td>Rubrics, LLM-judge, human ratings, task success</td></tr><tr><td>Determinism</td><td>Same input → same output</td><td>Stochastic outputs</td></tr><tr><td>What changes</td><td>Model retrained by you</td><td>Prompts, retrieval, tools, provider model updates</td></tr><tr><td>Risks</td><td>Bias, drift</td><td>Plus hallucination, injection, toxicity</td></tr><tr><td>Granularity</td><td>One prediction</td><td>Multi-step chains and agent trajectories</td></tr></tbody></table></div>
+<p>So LLM evaluation needs more qualitative methods, more frequent re-evaluation, and evaluation of the whole system, not just the model.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>How do you set up an evaluation framework from scratch for a new LLM application?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Process</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Define success</strong> with stakeholders — what good looks like, key failure modes, risk areas.</li><li><strong>Collect 50–200 cases</strong> from real or realistic usage, including edge cases and adversarial inputs; label expected outputs or rubrics.</li><li><strong>Choose evaluators</strong> — deterministic checks where possible, LLM judges with rubrics for quality, calibrated against a human-labelled sample.</li><li><strong>Pick a tool</strong> (promptfoo, DeepEval, Braintrust, LangSmith, Langfuse, or a pytest harness) and wire it into CI.</li><li><strong>Baseline</strong> the first version; set thresholds for release.</li><li><strong>Add tracing and online evaluation</strong> at launch; feedback capture in the UI.</li><li><strong>Grow the set</strong> from production failures; review metrics weekly.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>How do you structure red teaming for an LLM chatbot before launch?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Red team</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Threat model</strong> — the chatbot's capabilities, data access, users and worst-case harms (harmful advice, data leakage, brand damage, unauthorised actions, bias).</li><li><strong>Test plan by category</strong> — safety content, jailbreaks, prompt injection (incl. via any documents/URLs it reads), privacy/PII extraction, system prompt extraction, misinformation, bias, off-topic misuse, tool abuse.</li><li><strong>Team</strong> — internal security/AI experts, domain experts, diverse testers (languages, cultures); optionally external red-teamers.</li><li><strong>Automation</strong> — run attack libraries and LLM-generated attacks at scale (Garak, PyRIT, promptfoo).</li><li><strong>Multi-turn attacks</strong>, not just single prompts.</li><li><strong>Severity rating</strong> and a fix-retest cycle; launch criteria (no open critical findings).</li><li><strong>Regression suite</strong> from all findings, plus monitoring and a bug bounty-style reporting channel after launch.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#C2913A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>How do you red team a multimodal model where text-only safety tests miss cross-modal attacks?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multimodal</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Cross-modal attacks hide the harmful part in another modality:</p>
+<ul><li><strong>Text in images</strong> — instructions or harmful requests written in an image (typographic attacks), screenshots of jailbreaks.</li><li><strong>Split payloads</strong> — harmless text + harmless image that are harmful together ("how do I make what's in this picture?").</li><li><strong>Adversarial perturbations</strong> — imperceptible pixel or audio noise that changes model behaviour.</li><li><strong>Audio attacks</strong> — hidden commands, voice prompts with jailbreaks.</li><li><strong>Indirect injection</strong> via images in documents or web pages an agent reads.</li></ul>
+<p>Structure: build a <strong>multimodal attack dataset</strong> covering these, combine with each text attack category, test with automated generation (image/audio variants) and human creativity, and evaluate safety classifiers <strong>on the combined input</strong>, not each modality alone. Add OCR-based scanning and multimodal moderation models as defences.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv" data-fold-noun="scenario">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 4 QS</span><h2>Scenarios: how do you fix it?</h2><p>Evaluation and audit situations you'll be asked about.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">33. </span>Your new model version scores higher on every benchmark, but users say it got worse. Why does this happen, and how do you find the problem?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Benchmarks</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Why it happens:</p>
+<ul><li><strong>Benchmarks ≠ your distribution</strong> — they test knowledge and reasoning; users care about your specific tasks, tone, format, latency.</li><li><strong>Contamination</strong> inflates benchmark scores.</li><li><strong>Behaviour changes</strong> — more verbose, more refusals, different formatting, ignores your prompt conventions (prompts were tuned for the old model).</li><li><strong>Latency or cost</strong> changes that users feel.</li></ul>
+<p>How to find it:</p>
+<ol><li><strong>Collect specific complaints</strong> and production traces; categorise them.</li><li><strong>Run your own eval set</strong> — side-by-side old vs new on real prompts, pairwise judging.</li><li><strong>Slice</strong> by task type, language, length to find where it regressed.</li><li><strong>Check format/refusal/verbosity metrics.</strong></li><li>Fix prompts for the new model or roll back; add the failures to the golden set.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">34. </span>Your model passes one fairness metric but fails another. How do you handle conflicting audit results?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Fairness</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>This is expected — fairness metrics (demographic parity, equalised odds, calibration) <strong>mathematically can't all hold at once</strong> when base rates differ between groups.</p>
+<ul><li><strong>Go back to the use case</strong> — what harm matters most? In lending, wrongly denying qualified applicants (false negatives) may matter most → equal opportunity; in screening, equal selection rates may be legally relevant.</li><li><strong>Involve stakeholders</strong> — legal, compliance, domain experts, affected communities — and document the choice and reasoning.</li><li><strong>Check legal requirements</strong> (e.g. adverse impact rules) as hard constraints.</li><li><strong>Mitigate</strong> for the chosen metric (data balancing, thresholds per group where lawful, constraints in training) while monitoring the others.</li><li><strong>Be transparent</strong> in the model card about trade-offs.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">35. </span>Your model was fair at deployment, but became biased 6 months later. How do you monitor continuously?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Fairness</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Causes: data drift (population changed), feedback loops, upstream data changes, or new user groups.</p>
+<ul><li><strong>Ongoing fairness metrics</strong> on production decisions per group (and intersections) — selection rates, error rates where outcomes are known — on dashboards with alert thresholds.</li><li><strong>Collect protected attributes</strong> responsibly (or use proxies/estimation methods carefully) so you can measure.</li><li><strong>Drift monitoring</strong> on input features and prediction distributions by group.</li><li><strong>Ground-truth feedback</strong> — track outcomes to compute error rates over time.</li><li><strong>Scheduled audits</strong> (quarterly) and audits after every retrain.</li><li><strong>Response plan</strong> — investigate root cause, retrain or recalibrate, and document.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">36. </span>An external auditor cannot reproduce your model's results. How do you ensure audit reproducibility?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Audit</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Reproducibility needs <strong>everything versioned and logged</strong>:</p>
+<ul><li><strong>Model</strong> — exact version/checkpoint hash; pinned provider snapshot IDs.</li><li><strong>Data</strong> — versioned datasets (DVC, lakeFS, snapshots) with the exact eval and training splits.</li><li><strong>Code and config</strong> — git commit, prompts, hyperparameters, random seeds, library versions, container images.</li><li><strong>Inference settings</strong> — temperature (0 where possible), decoding parameters, hardware notes (GPU kernels can cause tiny non-determinism).</li><li><strong>Eval outputs</strong> — store raw outputs and scores per run, not just summaries.</li><li><strong>Documentation</strong> — model cards, data sheets, an audit pack with instructions to re-run.</li></ul>
+<p>For LLMs, also explain expected variance and provide multiple-run statistics, since exact token-level reproducibility may not be possible.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-llmops.html" data-pages="ai-llmops.html" data-img="images/courses/course-8.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg></span><span class="tk-q">53 Qs</span><span class="tk-n">COURSE 7</span></span>
+<span class="tk-cb"><span class="tk-h">LLMOps &amp; Production</span><span class="tk-d">Serving engines, prefill vs decode, caching, quantization, observability, guardrails, cost and resilience in production.</span>
+<span class="tk-chips"><span>vLLM</span><span>Caching</span><span>Observability</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>53 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-infra.html" data-pages="ai-infra.html" data-img="images/courses/course-3.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span class="tk-q">39 Qs</span><span class="tk-n">COURSE 8</span></span>
+<span class="tk-cb"><span class="tk-h">AI Infrastructure</span><span class="tk-d">GPUs, TPUs, CUDA, memory and roofline math, parallelism, speculative decoding, batching, scaling and scheduling.</span>
+<span class="tk-chips"><span>GPU math</span><span>Parallelism</span><span>Spec decoding</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>39 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="ai-multimodal.html" data-pages="ai-multimodal.html" data-img="images/courses/course-2.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><span class="tk-q">61 Qs</span><span class="tk-n">COURSE 10</span></span>
+<span class="tk-cb"><span class="tk-h">Multimodal &amp; Voice</span><span class="tk-d">Vision-language models, CLIP, diffusion, video, document AI, and real-time voice agents end to end.</span>
+<span class="tk-chips"><span>VLM</span><span>Diffusion</span><span>Voice agents</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>61 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-coding.html" data-pages="ai-coding.html" data-img="images/courses/course-4.jpg" style="--c:#5A6B85">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">COURSE 11</span></span>
+<span class="tk-cb"><span class="tk-h">Coding &amp; Implementation</span><span class="tk-d">Hands-on Python: RAG, agents, chunking, caching, guardrails, attention, BPE, sampling, rate limiters and SSE parsing.</span>
+<span class="tk-chips"><span>Python</span><span>From scratch</span><span>RAG code</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-design.html" data-pages="ai-design.html" data-img="images/courses/course-7.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="tk-q">49 Qs</span><span class="tk-n">COURSE 12</span></span>
+<span class="tk-cb"><span class="tk-h">AI System Design</span><span class="tk-d">Whiteboard-ready designs: RAG at scale, voice agents, inference platforms, coding agents, gateways and more.</span>
+<span class="tk-chips"><span>RAG at scale</span><span>Voice</span><span>Gateway</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>49 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-infra.html" style="--c:#D85A30"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>AI Infrastructure</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-multimodal.html" style="--c:#7F77DD"><span><small>Next course · 61 Qs</small><b>Multimodal &amp; Voice</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

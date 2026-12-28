@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>AI Infrastructure · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="GPUs, TPUs, CUDA, memory and roofline math, parallelism, speculative decoding, batching, scaling and scheduling." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#D85A30">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">AI Infrastructure</span></nav>
+<span class="tk-tag">COURSE 8 OF 15 · SHIP · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">AI Infrastructure &amp; Scalability<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">The hardware and systems underneath — from how a GPU multiplies matrices to serving 70B models at scale.</p>
+<div class="tk-stats">
+<div><b>39</b><span>questions</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 39</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>39</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 39 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 10 QS</span><h2>Hardware &amp; the maths</h2><p>GPUs, accelerators, kernels, and back-of-envelope memory and speed estimates.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>How do you improve inference speed in production LLM deployments?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Speed</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Work through the layers:</p>
+<ul><li><strong>Model</strong> — smaller or distilled model, MoE, quantization (FP8/INT4) so decode reads fewer bytes.</li><li><strong>Decoding</strong> — speculative decoding (draft model, EAGLE, Medusa, n-gram), multi-token prediction.</li><li><strong>Serving engine</strong> — vLLM/SGLang/TensorRT-LLM with continuous batching, paged KV cache, FlashAttention, CUDA graphs.</li><li><strong>Caching</strong> — prefix/prompt caching for shared system prompts and documents.</li><li><strong>Scheduling</strong> — chunked prefill, priority queues, prefill-decode disaggregation at scale.</li><li><strong>Parallelism</strong> — tensor parallelism for latency on big models.</li><li><strong>Application</strong> — shorter prompts, fewer output tokens, streaming, parallel calls.</li><li><strong>Hardware</strong> — newer GPUs with more memory bandwidth (H200/B200).</li></ul>
+<p>Always measure TTFT, inter-token latency and throughput before and after each change.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>LLM optimization techniques</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Optimization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Grouped by what they attack:</p>
+<ul><li><strong>Memory/bandwidth</strong> — quantization of weights, activations and KV cache; GQA/MLA architectures; KV-cache paging and compression.</li><li><strong>Compute</strong> — FlashAttention, fused kernels, CUDA graphs, torch.compile/TensorRT compilation.</li><li><strong>Sequential bottleneck</strong> — speculative decoding, Medusa/EAGLE, multi-token prediction, lookahead decoding.</li><li><strong>Utilisation</strong> — continuous batching, chunked prefill, disaggregated prefill/decode.</li><li><strong>Redundant work</strong> — prefix caching, response/semantic caching.</li><li><strong>Model size</strong> — distillation, pruning, MoE, smaller fine-tuned models.</li><li><strong>System</strong> — model routing (cheap models for easy requests), autoscaling, right-sized hardware.</li><li><strong>Prompt-side</strong> — shorter contexts, compression, output length limits.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>How do you select GPUs for LLM inference?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">GPU</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Key questions:</p>
+<ol><li><strong>Memory capacity</strong> — weights + KV cache + overhead must fit. 70B FP16 (~140 GB) needs 2×80 GB, or 1×141 GB H200, or FP8/INT4 on fewer GPUs.</li><li><strong>Memory bandwidth</strong> — decode speed is roughly bandwidth-bound: H100 ~3.35 TB/s, H200 ~4.8 TB/s, B200 ~8 TB/s; L4/A10 much lower.</li><li><strong>Compute and precision support</strong> — FP8 (Hopper+), FP4 (Blackwell) for faster, cheaper inference.</li><li><strong>Interconnect</strong> — NVLink for tensor parallelism across GPUs; PCIe-only cards scale poorly for large models.</li><li><strong>Cost per token</strong> — benchmark real throughput at your latency SLO and divide by the hourly price; older/cheaper GPUs (A100, L40S, L4) can win for small models.</li><li><strong>Availability and ecosystem</strong> — cloud supply, AMD MI300X (192 GB memory) with ROCm support, TPUs, Inferentia/Trainium.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>How does a GPU work for Deep Learning?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">GPU</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A GPU is built for <strong>massive parallelism</strong>: thousands of simple cores grouped into <strong>Streaming Multiprocessors (SMs)</strong>, each running many threads at once (in groups of 32 called warps).</p>
+<p>Why it fits deep learning: neural networks are mostly <strong>matrix multiplications</strong>, which split into many independent multiply-add operations. Modern NVIDIA GPUs add <strong>Tensor Cores</strong> — units that do small matrix multiplies in one step at low precision (FP16, BF16, FP8, FP4), giving huge throughput.</p>
+<p>Memory hierarchy matters as much as compute:</p>
+<ul><li><strong>HBM</strong> — large (80–192 GB) and high-bandwidth (TB/s), but slower than on-chip memory.</li><li><strong>L2 cache, shared memory/SRAM and registers</strong> — tiny but very fast.</li></ul>
+<p>Fast kernels (like FlashAttention) keep data in on-chip memory as long as possible, because moving data from HBM is often the real bottleneck.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>How do CUDA Kernels work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">CUDA</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A CUDA kernel is a function that runs on the GPU <strong>in parallel across many threads</strong>. You launch it with a <strong>grid of thread blocks</strong>; each thread computes its index and handles a piece of the data (e.g. one element or a tile of a matrix).</p>
+<p>Key concepts:</p>
+<ul><li><strong>Thread hierarchy</strong> — threads → warps (32 threads executing in lockstep) → blocks (share fast <strong>shared memory</strong> and can synchronise) → grid.</li><li><strong>Memory</strong> — global memory (HBM, slow), shared memory (fast, per block), registers (fastest).</li><li><strong>Performance tricks</strong> — coalesced memory access, tiling data into shared memory, avoiding warp divergence, maximising occupancy, using tensor cores.</li><li><strong>Kernel launch overhead</strong> — many small kernels are slow, so frameworks <strong>fuse</strong> operations into one kernel and use <strong>CUDA graphs</strong> to cut launch costs.</li></ul>
+<p>Higher-level options: Triton (Python-like kernels), CUTLASS, cuBLAS/cuDNN libraries.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>How does a Google TPU work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">TPU</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A TPU (Tensor Processing Unit) is Google's custom chip specialised for neural network maths.</p>
+<ul><li>The core is a <strong>systolic array</strong> (Matrix Multiply Unit) — a grid of multiply-accumulate units (e.g. 128×128) where data flows rhythmically between neighbours, so each value is reused many times without going back to memory. Very efficient for large matrix multiplications.</li><li><strong>Vector and scalar units</strong> handle activations, normalisation, etc.</li><li><strong>HBM</strong> for weights and activations; BF16 as a native format.</li><li><strong>Compiled execution</strong> — programs are compiled with <strong>XLA</strong> (from JAX, TensorFlow, PyTorch/XLA) into optimised static graphs.</li><li><strong>Pods</strong> — thousands of TPUs connected with a fast inter-chip interconnect (ICI) in torus topologies, plus optical switching, for large-scale training.</li></ul>
+<p>Trade-offs: excellent performance per watt and at scale; less flexible than GPUs, and only available in Google Cloud.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>How does an LPU work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">LPU</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The LPU (Language Processing Unit) is Groq's chip, designed for <strong>very fast, low-latency inference</strong>.</p>
+<p>Key ideas:</p>
+<ul><li><strong>Deterministic, compiler-scheduled execution</strong> — the compiler plans every operation and data movement ahead of time; there are no caches or dynamic scheduling surprises, so latency is predictable.</li><li><strong>Large on-chip SRAM instead of HBM</strong> — weights live in very fast on-chip memory, removing the memory-bandwidth bottleneck that limits GPU decode. But each chip holds only a few hundred MB, so a large model is spread across <strong>hundreds of chips</strong> connected in a tightly synchronised network.</li></ul>
+<p>Result: very high tokens per second per user (excellent for decode-heavy, latency-sensitive workloads). Trade-offs: many chips per model, less flexibility for training or very large contexts.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>How does an NPU work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">NPU</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>An NPU (Neural Processing Unit) is an <strong>AI accelerator built into phones, laptops and edge devices</strong> (Apple Neural Engine, Qualcomm Hexagon, Intel/AMD NPUs).</p>
+<p>How it works:</p>
+<ul><li>Arrays of <strong>multiply-accumulate units</strong> optimised for low-precision maths (INT8, INT4, FP16) — the core operations of neural networks.</li><li><strong>On-chip memory</strong> close to compute to reduce data movement, which is what costs energy.</li><li>Designed for <strong>performance per watt</strong> rather than raw speed — running AI features continuously without draining the battery.</li></ul>
+<p>Used for: on-device LLMs (small quantized models), speech recognition, camera processing, background blur, wake words. Developers reach it via frameworks like Core ML, ONNX Runtime, Qualcomm AI Engine, or OS-level AI APIs. Limits: memory and supported operators — models often need conversion and quantization.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>Estimate the GPU memory needed to serve a 70B model (weights, KV cache, activations). Does it fit on a single 80 GB GPU?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory math</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Weights:</strong></p>
+<ul><li>FP16/BF16: <code>70B × 2 bytes = 140 GB</code> → <strong>doesn't fit</strong> on one 80 GB GPU.</li><li>FP8/INT8: ~70 GB → barely fits, leaving ~10 GB for everything else.</li><li>INT4: ~35–40 GB → fits with room to spare.</li></ul>
+<p><strong>KV cache</strong> (Llama-3-70B: 80 layers, 8 KV heads, head dim 128, FP16): <code>2 × 80 × 8 × 128 × 2 bytes ≈ 0.33 MB per token</code>. 32k tokens of total context in flight ≈ <strong>10.5 GB</strong>; 100k tokens ≈ 33 GB.</p>
+<p><strong>Activations and overhead</strong> — a few GB (CUDA context, temporary buffers, CUDA graphs).</p>
+<p><strong>Verdict:</strong></p>
+<ul><li>FP16: needs 2×80 GB (tensor parallel) at minimum, more for real batch sizes.</li><li>FP8 on one H100: fits, but very little KV-cache room → small batches or short contexts.</li><li>INT4 on one 80 GB GPU: fits with ~35 GB for KV cache — workable.</li><li>Or a single H200 (141 GB) with FP8 for comfortable headroom.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>Do the roofline math: how many tokens/sec can one H100 produce for a 70B model at batch size 1?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Roofline</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>At batch size 1, decode is <strong>memory-bandwidth-bound</strong>: each token requires reading <strong>all the weights</strong> once.</p>
+<ul><li>H100 SXM bandwidth ≈ <strong>3.35 TB/s</strong>.</li><li>FP16 weights: 140 GB (they don't actually fit on one 80 GB H100, but as a theoretical bound): <code>3.35 TB/s ÷ 140 GB ≈ 24 tokens/s</code>.</li><li>FP8 weights (70 GB, fits): <code>3.35 ÷ 70 ≈ 48 tokens/s</code> upper bound.</li><li>INT4 (~35 GB): <code>≈ 95 tokens/s</code> upper bound.</li></ul>
+<p>In practice you get perhaps <strong>60–80% of that</strong> due to KV-cache reads, kernel overhead and imperfect bandwidth use — so roughly 30–40 tokens/s for FP8.</p>
+<p>The compute side is far from limiting: a token needs ~<code>2 × 70B = 140 GFLOPs</code>; the H100 offers ~1,000 TFLOPs dense FP16, so compute would allow thousands of tokens/s. That gap is why <strong>batching</strong> (many sequences share one weight read) and <strong>speculative decoding</strong> improve throughput so much.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core2">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 16 QS</span><h2>Distributed training &amp; serving</h2><p>Parallelism, memory tricks, batching and decoding speed-ups.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>What is model parallelism vs data parallelism in distributed training?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Parallelism</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Data parallelism</strong> — each GPU holds a <strong>full copy of the model</strong> and processes a different slice of the batch. After the backward pass, gradients are <strong>averaged across GPUs</strong> (all-reduce). Simple and scales well — as long as the model fits on one GPU.</li><li><strong>Model parallelism</strong> — the <strong>model itself is split</strong> across GPUs because it doesn't fit on one. Types:</li><li><strong>Tensor parallelism</strong> — split individual layers' matrices across GPUs.</li><li><strong>Pipeline parallelism</strong> — put different layers on different GPUs.</li><li><strong>Expert parallelism</strong> — spread MoE experts across GPUs.</li></ul>
+<p>Large-scale training combines them ("3D parallelism"), and sharded data parallelism (ZeRO/FSDP) blurs the line by splitting optimizer states, gradients and weights across data-parallel workers.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>What is tensor parallelism, and how does it help serve large models?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Parallelism</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Tensor parallelism <strong>splits each layer's weight matrices across GPUs</strong>. For example (Megatron-style), in the MLP the first matrix is split by columns and the second by rows, so each GPU computes part of the result and a single <strong>all-reduce</strong> combines them. Attention is split by heads.</p>
+<p>For serving, it helps because:</p>
+<ul><li>A model too big for one GPU (70B FP16) can be spread over 2, 4 or 8 GPUs.</li><li><strong>Latency drops</strong> — each GPU reads only its share of weights per token, so memory bandwidth effectively adds up.</li><li>More total memory for the KV cache.</li></ul>
+<p>Cost: communication after every layer, so it needs fast interconnect (<strong>NVLink</strong> within a node). It's typically limited to one node (≤8 GPUs); beyond that, add pipeline parallelism.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>What is pipeline parallelism?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Parallelism</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Pipeline parallelism splits the model <strong>by layers into stages</strong>, each on a different GPU (or node) — layers 1–20 on GPU 0, 21–40 on GPU 1, and so on. Activations flow from stage to stage.</p>
+<p>Problem: naive execution leaves GPUs idle while waiting for others (the <strong>pipeline bubble</strong>). Fix: split each batch into <strong>micro-batches</strong> so stages work on different micro-batches simultaneously, with schedules like <strong>GPipe</strong> or <strong>1F1B</strong> (one-forward-one-backward), and interleaved stages to shrink bubbles further.</p>
+<p>Pros: only point-to-point communication between neighbouring stages, so it works across nodes with slower links. Cons: bubbles, more complex scheduling, and memory imbalance between stages. In inference, it raises throughput but doesn't reduce single-request latency the way tensor parallelism does.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>What is mixed precision training, and why is it used?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Training</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Mixed precision trains with <strong>16-bit (FP16 or BF16) for most computation</strong> while keeping critical parts in FP32:</p>
+<ul><li>Forward and backward passes, activations and gradients in 16-bit → <strong>2× less memory</strong> and much faster maths on tensor cores.</li><li>An <strong>FP32 master copy of weights</strong> for updates (small updates would vanish in 16-bit).</li><li><strong>Loss scaling</strong> with FP16 to prevent tiny gradients from underflowing to zero. <strong>BF16</strong> has the same exponent range as FP32, so it usually doesn't need loss scaling — that's why it's the default on modern hardware.</li><li>Sensitive ops (softmax, norms, loss) often computed in FP32.</li></ul>
+<p>Newer systems push further with <strong>FP8 training</strong> (Hopper/Blackwell, used for DeepSeek-V3) with careful per-tensor/per-block scaling.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>What is gradient checkpointing, and how does it trade compute for memory?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Training</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>During training, the backward pass needs the <strong>activations</strong> from the forward pass. Storing all of them for every layer uses a lot of memory — often more than the weights for long sequences.</p>
+<p>Gradient (activation) checkpointing <strong>stores only some activations</strong> (e.g. at the boundary of each Transformer block) and <strong>recomputes the others during the backward pass</strong> when they're needed.</p>
+<p>Trade-off: roughly <strong>one extra forward pass</strong> of compute (~20–30% slower training) in exchange for a large memory saving — often allowing much bigger batch sizes or longer sequences. Selective checkpointing recomputes only cheap-to-recompute but memory-heavy parts (like attention internals) to get most of the saving at lower cost.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>How does continuous batching improve LLM inference throughput?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Batching</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Static batching</strong> waits to fill a batch, then runs until <strong>every</strong> sequence finishes. Short answers sit idle waiting for the longest one, and new requests wait for the whole batch — wasting GPU time and adding latency.</p>
+<p><strong>Continuous (in-flight) batching</strong> schedules at the <strong>iteration level</strong>: after every decode step, finished sequences leave the batch and waiting requests join immediately. The GPU always works on a full batch of active sequences.</p>
+<p>Since decode is memory-bandwidth-bound, a bigger batch shares each weight read across more sequences, so throughput rises dramatically — often several times higher than static batching — while latency for short requests stays low. It's paired with <strong>paged KV cache</strong> (to fit many sequences) and <strong>chunked prefill</strong> (to mix new prompts into the running batch).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>What is speculative decoding, and how does it speed up inference?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Speculative</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Decode is slow because each token needs a full pass of the big model, but that pass is memory-bound — the GPU has spare compute. Speculative decoding uses that spare compute:</p>
+<ol><li>A small, fast <strong>draft model</strong> guesses the next <strong>k tokens</strong> (say 4–8).</li><li>The big <strong>target model</strong> checks all k guesses <strong>in one forward pass</strong> (parallel, like prefill).</li><li>Accept the longest prefix of guesses that matches what the target would have produced (with a rejection-sampling rule that keeps the output distribution <strong>exactly the same</strong>), plus one token from the target.</li></ol>
+<p>If the draft is right most of the time, you get several tokens per big-model pass → <strong>2–3× faster</strong> generation with identical quality. Gains depend on acceptance rate: great for predictable text (code, structured output), smaller for creative text and at large batch sizes where compute is no longer idle.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>How does Medusa (multi-head speculative decoding) work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Speculative</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Medusa avoids a separate draft model. It adds several <strong>extra decoding heads</strong> on top of the target model's last hidden state: head 1 predicts the token after next, head 2 the one after that, and so on.</p>
+<p>Each step:</p>
+<ol><li>The heads propose multiple candidates for the next few positions.</li><li>Candidates are combined into a <strong>tree</strong> of possible continuations.</li><li><strong>Tree attention</strong> verifies all branches in a single forward pass of the base model.</li><li>The longest accepted path is kept.</li></ol>
+<p>Pros: no draft model to host or keep in sync; heads are cheap to train (base model can stay frozen). Typical speed-ups ~2–3×. Cons: heads predict from a single hidden state without seeing the intermediate tokens, so accuracy for far positions is limited — EAGLE improves on this.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>How does EAGLE (feature-level speculative decoding) work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Speculative</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>EAGLE drafts at the <strong>feature level</strong> rather than the token level. A lightweight draft network (about one Transformer layer) takes the target model's <strong>second-to-last-layer hidden features</strong> plus the token sampled so far, and autoregressively predicts the <strong>next features</strong>, which are turned into token guesses using the target's own output head.</p>
+<p>Why it works better: features are smoother and more predictable than tokens, and feeding the actual sampled token resolves the uncertainty that Medusa's independent heads can't. EAGLE-2 adds <strong>dynamic draft trees</strong> based on confidence; EAGLE-3 uses features from multiple layers and scales training better.</p>
+<p>Result: high acceptance rates and some of the best speed-ups (often 3–4×+), with the output distribution unchanged. Supported in vLLM, SGLang and TensorRT-LLM.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>What is N-gram Speculation in LLMs, and how does it speed up generation?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Speculative</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>N-gram speculation (prompt lookup decoding) drafts tokens <strong>without any model</strong>: it looks at the last few generated tokens, searches for the same <strong>n-gram in the prompt (or earlier output)</strong>, and proposes the tokens that followed it there as the draft. The target model verifies them in one pass, as in normal speculative decoding.</p>
+<p>When it works well: outputs that <strong>copy from the input</strong> — summarisation with quotes, code editing (rewriting a file with small changes), RAG answers citing context, extraction. Speed-ups of 2×+ in those cases at almost zero cost.</p>
+<p>When it doesn't: creative or novel text with little overlap — drafts get rejected and you gain nothing (but lose little). Easy to enable in vLLM and other engines.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>What is Multi-Token Prediction (MTP), and how does it speed up inference?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">MTP</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>MTP trains the model to predict <strong>several future tokens</strong> at each position, not just the next one, using extra prediction heads or small sequential modules (as in DeepSeek-V3).</p>
+<p>Two benefits:</p>
+<ul><li><strong>Training</strong> — a denser learning signal; the model learns to plan ahead a bit, which can improve quality (especially for code).</li><li><strong>Inference</strong> — the extra heads act as a <strong>built-in draft model</strong> for speculative decoding: predict the next few tokens, verify with the main model in one pass, accept the matching ones. DeepSeek reported high acceptance for the second token, giving around 1.8× faster decoding.</li></ul>
+<p>Unlike Medusa (heads added after training), MTP heads are trained together with the model, so drafts are better aligned.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>What is KV cache, and how do you manage memory for it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">KV cache</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The KV cache stores the <strong>key and value vectors of all previous tokens</strong> in every layer, so each new token only computes attention for itself instead of re-processing the whole sequence. It makes decoding fast but uses memory that grows with <strong>batch size × sequence length × layers × KV heads</strong>.</p>
+<p>Managing it:</p>
+<ul><li><strong>PagedAttention</strong> — allocate in blocks to avoid fragmentation and enable sharing.</li><li><strong>Prefix caching</strong> — reuse KV for shared prompt prefixes.</li><li><strong>Quantize</strong> the cache (FP8/INT4).</li><li><strong>Architectures</strong> with smaller caches — GQA, MLA, sliding-window layers.</li><li><strong>Eviction and offloading</strong> — move cold blocks to CPU/SSD; evict finished or low-priority sequences; preemption and recomputation when memory runs out.</li><li><strong>Admission control</strong> — limit concurrent long-context requests based on free KV memory.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>What is Paged Attention?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">KV cache</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>PagedAttention (introduced with vLLM) manages the KV cache like an operating system manages virtual memory.</p>
+<p>Before it, systems reserved a <strong>contiguous chunk for the maximum possible length</strong> of each request — wasting 60–80% of memory through over-allocation and fragmentation.</p>
+<p>With PagedAttention:</p>
+<ul><li>The KV cache is split into <strong>fixed-size blocks</strong> (e.g. 16 tokens each).</li><li>Each sequence has a <strong>block table</strong> mapping its logical positions to physical blocks anywhere in GPU memory.</li><li>Blocks are allocated <strong>on demand</strong> as the sequence grows.</li><li>Blocks can be <strong>shared</strong> between sequences (common prefixes, parallel sampling, beam search) with copy-on-write.</li><li>The attention kernel reads keys/values through the block table.</li></ul>
+<p>Result: near-zero waste, many more concurrent sequences per GPU, and 2–4× higher throughput.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>How does GGUF work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Formats</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>GGUF is the <strong>single-file model format</strong> used by llama.cpp (and tools built on it, like Ollama and LM Studio).</p>
+<p>What's inside:</p>
+<ul><li>A <strong>header with metadata</strong> — architecture, hyperparameters, tokenizer vocabulary and merges, chat template, quantization info — so one file is everything needed to run the model.</li><li>The <strong>tensors</strong>, usually <strong>quantized</strong> in block formats: Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3/Q2 variants, and IQ (importance-matrix) types. "K-quants" use blocks/super-blocks with their own scales, and mixed precision across tensors.</li><li>Data is aligned for <strong>memory-mapping</strong>, so loading is fast and the OS can page weights in.</li></ul>
+<p>Why people use it: easy distribution, runs on CPUs, Apple Silicon and consumer GPUs, and choice of quality/size trade-offs (Q4_K_M is a popular sweet spot).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>How do you optimize inference for edge and mobile deployment?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Edge</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Pick small models</strong> — 0.5–4B parameter SLMs, distilled for the task.</li><li><strong>Quantize</strong> aggressively — INT8/INT4 weights (GGUF, Core ML, ExecuTorch, ONNX/QNN formats), ideally with quantization-aware fine-tuning.</li><li><strong>Use the NPU/GPU</strong> via platform runtimes (Core ML, ExecuTorch, MLC LLM, LiteRT/MediaPipe, ONNX Runtime, Qualcomm AI Hub).</li><li><strong>Reduce memory</strong> — memory-mapped weights, shared base model with small LoRA adapters per feature, short context and KV cache limits.</li><li><strong>Speed</strong> — speculative decoding with a tiny draft, static shapes, prefix caching for repeated prompts.</li><li><strong>Energy and thermals</strong> — limit sustained heavy use; batch background tasks when charging.</li><li><strong>Hybrid</strong> — fall back to the cloud for hard requests.</li><li><strong>Test on real devices</strong> across low-end hardware.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>What is model quantization (INT8, INT4, FP16, BF16), and how does it affect quality?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Quantization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<div class="tk-tbl"><table><thead><tr><th>Format</th><th>Bytes/param</th><th>Notes</th></tr></thead><tbody><tr><td>FP32</td><td>4</td><td>Training master weights; rarely used for inference</td></tr><tr><td>FP16</td><td>2</td><td>Standard inference; narrow range, can overflow</td></tr><tr><td>BF16</td><td>2</td><td>Same range as FP32, less precision — training/inference default</td></tr><tr><td>FP8</td><td>1</td><td>Hopper/Blackwell; near-lossless with good scaling</td></tr><tr><td>INT8</td><td>1</td><td>Near-lossless for weights; activations need outlier handling</td></tr><tr><td>INT4</td><td>0.5</td><td>Weight-only (GPTQ/AWQ/GGUF); small quality drop, big memory saving</td></tr></tbody></table></div>
+<p>Quality impact: FP16/BF16 ≈ no loss; FP8/INT8 usually &lt; 1% on benchmarks; INT4 typically a few % on hard tasks (reasoning, maths, code, long context are most sensitive); below 4 bits degrades quickly without special methods. Larger models tolerate quantization better. Always evaluate on your own tasks.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core3">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 13 QS</span><h2>Operating AI infrastructure</h2><p>Scaling, scheduling, memory sharing, costs and metrics.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>How do you implement auto-scaling for AI workloads?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Scaling</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Scale on the right signals</strong> — not CPU. Use queue depth, number of in-flight requests, KV-cache utilisation, GPU utilisation, and latency SLOs (TTFT/ITL).</li><li><strong>Account for slow startup</strong> — GPU nodes and model loading take minutes. Keep a <strong>warm buffer</strong> of replicas, pre-pull images, cache model weights on local disk/fast storage, and scale <strong>predictively</strong> for known daily patterns.</li><li><strong>Kubernetes tooling</strong> — KEDA or custom metrics with HPA, Karpenter/cluster autoscaler for GPU nodes, KServe or Ray Serve for model-aware scaling.</li><li><strong>Scale to zero</strong> only for rarely used models (with accepted cold-start delay).</li><li><strong>Separate pools</strong> — interactive vs batch, so batch jobs scale independently.</li><li><strong>Spot/preemptible GPUs</strong> for batch work with checkpointing.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>What is the role of load balancing in AI serving infrastructure?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Load balancing</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Load balancing spreads requests across model replicas, but LLM traffic needs <strong>smarter</strong> balancing than round-robin:</p>
+<ul><li><strong>Requests vary hugely</strong> — a 100-token chat vs a 100k-token document. Balance on <strong>load</strong> (queue length, active tokens, KV-cache usage), not request count.</li><li><strong>Cache-aware routing</strong> — send requests with the same prefix (system prompt, conversation) to the replica that already has it in its prefix cache; huge TTFT and throughput gains.</li><li><strong>Session affinity</strong> for multi-turn conversations.</li><li><strong>Model/LoRA-aware routing</strong> — route to replicas that have the right model or adapter loaded.</li><li><strong>Health and failover</strong> across replicas, zones and providers.</li></ul>
+<p>Tools: Envoy/Gateway API inference extensions, llm-d, vLLM/SGLang routers, NVIDIA Dynamo, AI gateways.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>How do you manage GPU memory for serving multiple models?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Know the budget</strong> — weights + KV cache + overhead per model; set memory fractions per engine (<code>gpu_memory_utilization</code>).</li><li><strong>Multi-LoRA serving</strong> — one base model with many small adapters loaded on demand (vLLM, LoRAX, S-LoRA) instead of many full models.</li><li><strong>Quantize</strong> to fit more models.</li><li><strong>GPU partitioning</strong> — NVIDIA MIG (hardware partitions) or MPS for small models sharing a GPU.</li><li><strong>Dynamic loading/unloading</strong> — LRU of models in GPU memory; keep popular ones resident, swap rare ones (with CPU-memory staging to speed reloads).</li><li><strong>Dedicated pools</strong> for large/high-traffic models; shared pools for the long tail.</li><li><strong>Monitor</strong> per-model memory, evictions and cold-load latency.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>What is model sharding, and when would you use it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Sharding</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Model sharding means <strong>splitting a model's weights (and possibly optimizer states/KV cache) across multiple devices or nodes</strong>, so each holds only part of it.</p>
+<p>Forms:</p>
+<ul><li><strong>Tensor parallel</strong> sharding (split matrices), <strong>pipeline</strong> sharding (split layers), <strong>expert</strong> sharding (MoE experts on different GPUs).</li><li><strong>ZeRO/FSDP</strong> sharding of parameters, gradients and optimizer states in training.</li><li>Sharding checkpoint files for storage and loading.</li></ul>
+<p>Use it when:</p>
+<ul><li>The model <strong>doesn't fit</strong> in one device's memory (70B+ in FP16, very large MoE models).</li><li>You need <strong>lower latency</strong> (tensor parallelism spreads bandwidth across GPUs).</li><li>Training large models where optimizer states would be too big.</li></ul>
+<p>Cost: inter-device communication, so you need fast interconnects and careful layout.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>How do you implement request queuing and priority scheduling for AI services?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Scheduling</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Admission control</strong> at the gateway — reject or queue when capacity (tokens/s, KV memory) is exhausted, rather than overloading replicas.</li><li><strong>Multiple priority queues</strong> — e.g. interactive paid &gt; interactive free &gt; batch/background. Higher priority requests are scheduled first; lower ones may be <strong>preempted</strong> (KV cache swapped or recomputed) in engines that support it.</li><li><strong>Fairness</strong> — per-tenant quotas or weighted fair queuing so one customer can't monopolise capacity.</li><li><strong>Deadlines</strong> — drop or degrade requests that would miss their SLO anyway.</li><li><strong>Length-aware scheduling</strong> — separate very long prompts or route them to dedicated capacity.</li><li><strong>Durable queues</strong> (Kafka/SQS/Redis Streams) for async jobs, with retries and dead-letter queues.</li><li><strong>Visibility</strong> — expose queue position or estimated wait time to clients.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>What are the cost trade-offs between self-hosted and API-based AI inference?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cost</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>API-based:</strong></p>
+<ul><li>No infrastructure; pay per token; access to frontier models; instant scaling.</li><li>Costs grow linearly with volume; less control over data, latency and model changes; rate limits.</li></ul>
+<p><strong>Self-hosted:</strong></p>
+<ul><li>Pay for GPUs whether busy or not — cheap <strong>only at high, steady utilisation</strong>.</li><li>Control over data, latency, customisation (fine-tuning), and no per-token markup.</li><li>Hidden costs: MLOps engineers, on-call, upgrades, capacity planning, idle time.</li><li>Usually limited to open-weight models, which may be weaker than frontier APIs.</li></ul>
+<p>Rule of thumb: start with APIs; consider self-hosting for high-volume narrow tasks where a smaller open model is good enough, for strict data requirements, or when the API bill clearly exceeds GPU + team costs at realistic utilisation.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">33. </span>How do you handle cold start latency for serverless AI deployments?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cold start</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Cold start = provisioning a GPU container, pulling the image, <strong>loading model weights</strong> (often GBs) and warming up — tens of seconds to minutes.</p>
+<ul><li><strong>Keep minimum warm instances</strong> for latency-sensitive endpoints.</li><li><strong>Faster weight loading</strong> — weights on fast local NVMe or in-region object storage, <code>safetensors</code> with memory mapping, streaming loaders, pre-sharded checkpoints, snapshot/restore of GPU state where the platform supports it.</li><li><strong>Smaller images</strong> and pre-pulled base images.</li><li><strong>Quantized/smaller models</strong> load faster.</li><li><strong>Predictive pre-warming</strong> for known traffic patterns.</li><li><strong>Graceful UX</strong> — queue the request with progress, or serve from a fallback model/API while the instance warms.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">34. </span>How do you implement model caching to reduce redundant computations?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Caching</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Several layers:</p>
+<ul><li><strong>KV/prefix caching</strong> inside the serving engine — reuse attention states for shared prefixes (system prompts, documents, conversation history); cache-aware routing to maximise hits.</li><li><strong>Response caching</strong> — exact-match cache keyed on (model, prompt, parameters) for deterministic requests.</li><li><strong>Semantic caching</strong> — reuse answers for semantically similar queries above a similarity threshold.</li><li><strong>Embedding caching</strong> — store embeddings of unchanged content.</li><li><strong>Intermediate results</strong> — cache retrieval results, tool outputs, and precomputed features.</li><li><strong>Weight caching</strong> — keep model weights on local disk/host memory to avoid re-downloading on scale-up.</li></ul>
+<p>Include model/prompt versions in keys, set TTLs, and monitor hit rates and staleness.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">35. </span>What is the difference between synchronous and asynchronous inference, and when do you use each?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Async</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Synchronous</strong> — the client sends a request and <strong>waits</strong> for the response on the same connection (often streamed). Use for interactive features: chat, autocomplete, voice, anything where a user is waiting and responses take seconds.</li><li><strong>Asynchronous</strong> — the client submits a <strong>job</strong>, gets an ID immediately, and the result arrives later via polling, webhook or notification. Use for long or bulk tasks: document processing, batch classification, video generation, deep research, nightly jobs.</li></ul>
+<p>Async benefits: smoothing load with queues, using cheaper batch APIs and spot GPUs, retrying failures safely, and not holding connections open. Many systems combine both: sync for the interactive path, async for heavy follow-up work.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">36. </span>What is FSDP (Fully Sharded Data Parallel), and how does it differ from DeepSpeed ZeRO?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Training</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Both implement the same core idea: in data-parallel training, <strong>don't replicate everything on every GPU</strong> — shard the optimizer states, gradients and parameters across GPUs, and gather parameters just in time for each layer's computation.</p>
+<ul><li><strong>DeepSpeed ZeRO</strong> (Microsoft) defines stages: <strong>ZeRO-1</strong> shards optimizer states, <strong>ZeRO-2</strong> adds gradients, <strong>ZeRO-3</strong> adds parameters. Also offers <strong>ZeRO-Offload/Infinity</strong> to CPU/NVMe. Configured via a DeepSpeed config; a separate library.</li><li><strong>PyTorch FSDP</strong> is PyTorch's native implementation, roughly equivalent to <strong>ZeRO-3</strong> (full sharding), with options like hybrid sharding (shard within a node, replicate across nodes). FSDP2 offers per-parameter sharding and better composability with tensor parallelism and <code>torch.compile</code>.</li></ul>
+<p>Choice: FSDP for native PyTorch integration; DeepSpeed for its offloading and extra features. Both are widely used via Hugging Face Accelerate.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">37. </span>What are TTFT, TPOT, and throughput, and how do they trade against each other?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Metrics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>TTFT</strong> (time to first token) — from request to first output token; dominated by queueing and <strong>prefill</strong>. Matters for responsiveness.</li><li><strong>TPOT / ITL</strong> (time per output token / inter-token latency) — time between tokens during decode; determines streaming speed.</li><li><strong>Throughput</strong> — total tokens (or requests) per second the system produces across all users.</li></ul>
+<p>Trade-offs:</p>
+<ul><li><strong>Bigger batches</strong> raise throughput (weights read once for many sequences) but increase TPOT for each user, and queueing raises TTFT.</li><li><strong>Prioritising prefill</strong> of new requests improves TTFT but stalls ongoing decodes (worse TPOT); chunked prefill or disaggregation balance this.</li><li><strong>Tensor parallelism</strong> lowers latency but costs more GPUs per replica.</li></ul>
+<p>You choose an operating point with SLOs (e.g. TTFT p95 &lt; 1 s, TPOT &lt; 50 ms) and maximise <strong>goodput</strong> — throughput that meets those SLOs.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">38. </span>How do you monitor and profile LLM inference in production (TTFT, inter-token latency, GPU utilization)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Monitoring</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Metrics</strong> (engines like vLLM/SGLang expose Prometheus metrics):</p>
+<ul><li>Latency — TTFT, ITL/TPOT, end-to-end, queue time; p50/p95/p99 per model and route.</li><li>Throughput — requests/s, prompt and generation tokens/s.</li><li>Capacity — running/waiting requests, <strong>KV-cache usage</strong>, preemptions, prefix cache hit rate.</li><li>GPU — utilisation, memory, SM activity, power and temperature (DCGM exporter).</li><li>Errors — timeouts, OOMs, rejected requests.</li></ul>
+<p><strong>Dashboards and alerts</strong> on SLOs (Grafana).</p>
+<p><strong>Profiling</strong> for deeper issues — PyTorch profiler / Nsight Systems to find slow kernels, CPU bottlenecks (tokenization, scheduling), or communication overhead in tensor parallel setups.</p>
+<p><strong>Request tracing</strong> (OpenTelemetry) linking app-level traces to inference metrics, plus load tests to know capacity limits.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#D85A30">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">39. </span>What is model routing at the infrastructure level, and how do you route requests based on complexity and cost?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Routing</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Model routing sends each request to the <strong>cheapest model that can handle it well</strong>, instead of sending everything to the biggest model.</p>
+<p>How:</p>
+<ul><li><strong>Rules</strong> — by feature, customer tier, input length, or required capability (vision, long context).</li><li><strong>Classifier routers</strong> — a small model predicts difficulty or required capability from the prompt (trained on data where you know which model succeeded; e.g. RouteLLM-style).</li><li><strong>Cascades</strong> — try a small model first; check confidence/validation (schema valid, judge score, self-reported uncertainty); escalate to a larger model if needed.</li><li><strong>Semantic routing</strong> — embedding similarity to route categories.</li></ul>
+<p>Infrastructure: implement in the gateway, log routing decisions, and evaluate the quality vs cost curve — good routers can cut cost by 50%+ with little quality loss. Also route for availability (fallbacks) and latency (nearest region, least loaded replica).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-llmops.html" data-pages="ai-llmops.html" data-img="images/courses/course-8.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg></span><span class="tk-q">53 Qs</span><span class="tk-n">COURSE 7</span></span>
+<span class="tk-cb"><span class="tk-h">LLMOps &amp; Production</span><span class="tk-d">Serving engines, prefill vs decode, caching, quantization, observability, guardrails, cost and resilience in production.</span>
+<span class="tk-chips"><span>vLLM</span><span>Caching</span><span>Observability</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>53 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-eval.html" data-pages="ai-eval.html" data-img="images/courses/course-9.jpg" style="--c:#C2913A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><span class="tk-q">36 Qs</span><span class="tk-n">COURSE 9</span></span>
+<span class="tk-cb"><span class="tk-h">Evaluation &amp; Testing</span><span class="tk-d">Eval-driven development, LLM-as-judge, RAG and agent evals, red teaming, benchmarks, statistics and fairness audits.</span>
+<span class="tk-chips"><span>LLM-judge</span><span>Golden sets</span><span>Red team</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>36 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="ai-multimodal.html" data-pages="ai-multimodal.html" data-img="images/courses/course-2.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><span class="tk-q">61 Qs</span><span class="tk-n">COURSE 10</span></span>
+<span class="tk-cb"><span class="tk-h">Multimodal &amp; Voice</span><span class="tk-d">Vision-language models, CLIP, diffusion, video, document AI, and real-time voice agents end to end.</span>
+<span class="tk-chips"><span>VLM</span><span>Diffusion</span><span>Voice agents</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>61 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-coding.html" data-pages="ai-coding.html" data-img="images/courses/course-4.jpg" style="--c:#5A6B85">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">COURSE 11</span></span>
+<span class="tk-cb"><span class="tk-h">Coding &amp; Implementation</span><span class="tk-d">Hands-on Python: RAG, agents, chunking, caching, guardrails, attention, BPE, sampling, rate limiters and SSE parsing.</span>
+<span class="tk-chips"><span>Python</span><span>From scratch</span><span>RAG code</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-finetune.html" data-pages="ai-finetune.html" data-img="images/courses/course-5.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="tk-q">35 Qs</span><span class="tk-n">COURSE 6</span></span>
+<span class="tk-cb"><span class="tk-h">Fine-Tuning</span><span class="tk-d">SFT, LoRA, QLoRA, RLHF, DPO, RLVR, reward models, data prep, model merging and GPU memory math.</span>
+<span class="tk-chips"><span>LoRA</span><span>DPO</span><span>RLVR</span><span>Data</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>35 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-llmops.html" style="--c:#BA7517"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>LLMOps &amp; Production</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-eval.html" style="--c:#C2913A"><span><small>Next course · 36 Qs</small><b>Evaluation &amp; Testing</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

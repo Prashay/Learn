@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>LLMOps &amp; Production · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Serving engines, prefill vs decode, caching, quantization, observability, guardrails, cost and resilience in production." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#BA7517">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">LLMOps &amp; Production</span></nav>
+<span class="tk-tag">COURSE 7 OF 15 · SHIP · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">LLMOps &amp; Production AI<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">Running LLM features for real users — fast, observable, affordable and still standing when a provider goes down.</p>
+<div class="tk-stats">
+<div><b>53</b><span>questions</span></div>
+<div><b>41 · 12</b><span>core · scenarios</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 53</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>53</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>41</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Scenarios<em>12</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 53 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 8 QS</span><h2>Inference fundamentals</h2><p>What happens on the GPU, and why it shapes every production decision.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>How does Prompt Caching work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Caching</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>When many requests share the same <strong>prefix</strong> — a long system prompt, tool definitions, a document — the server computes the KV cache for that prefix once, <strong>stores it</strong>, and reuses it for later requests that start with the exact same tokens. Only the new suffix needs prefill.</p>
+<p>Effects: much lower <strong>time to first token</strong> and big discounts on cached input tokens from providers (often ~90% cheaper for cache reads).</p>
+<p>How to use it well:</p>
+<ul><li><strong>Static content first</strong>, dynamic content (user question) last.</li><li>Keep the prefix <strong>byte-identical</strong> — a timestamp at the top breaks the cache.</li><li>Mark cache breakpoints where the API requires it; mind the cache TTL (minutes by default).</li><li>Self-hosted: vLLM/SGLang prefix caching, plus cache-aware routing so requests land on the replica that holds the prefix.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Prefill vs Decode</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Inference</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>LLM inference has two phases:</p>
+<ul><li><strong>Prefill</strong> — process the whole input prompt in <strong>one parallel pass</strong>, building the KV cache. Lots of tokens at once → big matrix multiplications → GPU compute is well used. Its duration sets <strong>TTFT</strong>.</li><li><strong>Decode</strong> — generate output <strong>one token at a time</strong>, each step reading all the weights and the KV cache to produce a single token. Little compute per step, lots of memory reading. Sets <strong>time per output token</strong> (inter-token latency).</li></ul>
+<p>Why it matters: they stress the GPU differently, so serving systems batch, schedule and even separate them (chunked prefill, disaggregation) to keep both latency and throughput good.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Why is prefill compute-bound and decode memory-bandwidth-bound?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Inference</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>It's about <strong>arithmetic intensity</strong> — maths done per byte read from memory.</p>
+<ul><li><strong>Prefill</strong>: you load each weight matrix once and multiply it by <strong>thousands of prompt tokens</strong> at the same time. Lots of FLOPs per byte → limited by the GPU's compute (tensor cores).</li><li><strong>Decode</strong>: for each new token you still have to load <strong>all the weights</strong> (and the KV cache), but you only multiply them by <strong>one token</strong> per sequence. Very few FLOPs per byte → limited by memory bandwidth. A 70B model in FP16 means reading ~140 GB of weights per step.</li></ul>
+<p>That's why <strong>batching</strong> helps decode so much: one weight read serves many sequences. It's also why quantization speeds up decode — fewer bytes to read.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>What is chunked prefill, and why does it improve tail latency under mixed traffic?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Inference</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Without it, when a request with a huge prompt arrives, its prefill can occupy the GPU for hundreds of milliseconds, and <strong>every ongoing decode stalls</strong> — users see their streaming answers freeze. That shows up as bad p99 inter-token latency.</p>
+<p>Chunked prefill splits long prefills into <strong>chunks</strong> (say 512–2048 tokens) and runs each chunk <strong>in the same batch as ongoing decode steps</strong>. Decodes keep flowing every iteration; the long prompt just finishes over several steps.</p>
+<p>Result: smoother token streams and better tail latency with mixed short/long traffic, and better GPU utilisation because compute-heavy prefill chunks fill the gaps left by memory-bound decode. The trade-off is a slightly longer TTFT for the very long prompt. It's on by default in modern vLLM.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>What is Prefill-Decode Disaggregation, and when does it pay off?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Inference</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Disaggregation runs prefill and decode on <strong>separate GPU pools</strong>. A prefill node computes the KV cache, <strong>transfers it</strong> over a fast interconnect to a decode node, which then generates tokens. Each pool can use different GPU types, parallelism and batch sizes, and they scale independently.</p>
+<p>Pays off when:</p>
+<ul><li><strong>Large scale</strong> — many GPUs, steady high traffic.</li><li><strong>Long prompts</strong> (RAG, agents, documents) where prefill interference hurts decode latency.</li><li><strong>Strict SLOs</strong> on both TTFT and inter-token latency.</li><li>You have <strong>fast networking</strong> (NVLink/InfiniBand/RDMA) for KV transfers.</li></ul>
+<p>Doesn't pay off for small deployments or short prompts — the KV transfer overhead and operational complexity outweigh the gains. Systems: DistServe, Mooncake, NVIDIA Dynamo, llm-d, SGLang and vLLM disaggregated modes.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>What is model quantization?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Quantization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Quantization stores weights (and sometimes activations and the KV cache) with <strong>fewer bits</strong> — e.g. from 16-bit floats to 8-bit or 4-bit.</p>
+<p>Benefits:</p>
+<ul><li><strong>Less memory</strong> — a 70B model goes from ~140 GB (FP16) to ~35–40 GB (4-bit), so it fits on fewer GPUs.</li><li><strong>Faster decode</strong> — decode is memory-bound, so reading fewer bytes per token speeds it up.</li><li><strong>Lower cost</strong> — more requests per GPU.</li></ul>
+<p>Common formats: INT8 and <strong>FP8</strong> (near-lossless on modern GPUs), 4-bit weight-only methods like <strong>GPTQ, AWQ</strong>, GGUF quantizations for llama.cpp. Trade-off: some quality loss, larger at lower bits, small models and reasoning/maths tasks are most sensitive. Always evaluate on your tasks.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>Explain post-training quantization (PTQ) vs quantization-aware training (QAT). What breaks when you push weights to 2-4 bits?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Quantization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>PTQ</strong> — quantize an already-trained model, usually with a small <strong>calibration dataset</strong> to choose scales (GPTQ, AWQ, SmoothQuant). Cheap and fast; great at 8-bit, decent at 4-bit.</li><li><strong>QAT</strong> — simulate quantization <strong>during training/fine-tuning</strong> (fake-quant with straight-through gradients) so the model learns to be robust to it. More expensive, but much better at very low bits.</li></ul>
+<p>What breaks at 2–4 bits:</p>
+<ul><li><strong>Outlier weights and activations</strong> — a few large values dominate the range, so everything else gets crushed into few levels. Methods like AWQ (protect salient weights), SmoothQuant and rotation tricks (QuaRot/SpinQuant) address this.</li><li><strong>Reasoning, maths, code and long-context accuracy</strong> degrade first — perplexity can look fine while hard tasks fail.</li><li><strong>Small models</strong> suffer more than big ones.</li><li>At 2 bits, PTQ usually collapses; you need QAT or specialised methods.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>How does Token Streaming work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Inference</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Instead of waiting for the whole answer, the server <strong>sends each token (or small group) as soon as it's generated</strong>.</p>
+<ul><li><strong>Model server</strong> produces tokens step by step and pushes them into a stream.</li><li><strong>Transport</strong> — usually <strong>Server-Sent Events (SSE)</strong> over HTTP (<code>text/event-stream</code>), sometimes WebSockets or gRPC streams. Each event carries a delta.</li><li><strong>Client</strong> appends deltas to the UI as they arrive; a final event signals completion with usage stats.</li></ul>
+<p>Why it matters: total time is the same, but <strong>perceived latency</strong> drops from seconds to a few hundred ms. Details to handle: tool-call deltas, partial JSON, cancellation when the user stops, and proxies/load balancers that buffer responses (disable buffering).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core2">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 33 QS</span><h2>Running LLM apps</h2><p>Serving, monitoring, guardrails, cost and release practice.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>Explain the AI product lifecycle from ideation to production.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Lifecycle</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Problem framing</strong> — the user problem, success metric, and whether AI is even needed.</li><li><strong>Feasibility prototype</strong> — quick prompt with a frontier model on real examples.</li><li><strong>Eval set first</strong> — collect representative cases and define what "good" means.</li><li><strong>Build</strong> — prompts, RAG, tools, guardrails; iterate against evals; choose model by quality/cost/latency.</li><li><strong>Pre-launch</strong> — red-teaming, safety and privacy review, load tests, cost estimates.</li><li><strong>Launch gradually</strong> — internal → beta → percentage rollout behind feature flags.</li><li><strong>Operate</strong> — monitoring of quality, latency, cost; user feedback; incident playbooks.</li><li><strong>Improve continuously</strong> — production failures become eval cases; prompt/model updates through CI.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>What is LLMOps, and how does it differ from traditional MLOps?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">LLMOps</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>LLMOps is the practice of <strong>building, deploying and operating LLM applications</strong> reliably.</p>
+<p>Differences from classic MLOps:</p>
+<ul><li><strong>Less training, more integration</strong> — usually you adapt a foundation model with prompts, RAG and maybe fine-tuning, instead of training models from scratch.</li><li><strong>New artifacts to version</strong> — prompts, retrieval indexes, tool definitions, guardrail configs.</li><li><strong>Evaluation is harder</strong> — open-ended outputs, so LLM-as-judge, rubrics and human review instead of just accuracy.</li><li><strong>Cost model</strong> — pay per token; cost and latency need constant management.</li><li><strong>New risks</strong> — hallucination, prompt injection, data leakage, unsafe content.</li><li><strong>Provider dependency</strong> — model versions change under you; need fallbacks.</li><li><strong>Observability</strong> — tracing multi-step chains and agents, not just a single prediction.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>How do you serve LLMs in production?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Serving</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Two broad choices:</p>
+<ul><li><strong>Managed APIs</strong> (OpenAI, Anthropic, Bedrock, Vertex, Azure) — fastest path; you manage prompts, routing, limits and cost.</li><li><strong>Self-hosted</strong> — a serving engine (<strong>vLLM, SGLang, TensorRT-LLM, TGI</strong>) on GPUs, usually on Kubernetes (KServe, Ray Serve, llm-d).</li></ul>
+<p>Production setup for self-hosting:</p>
+<ul><li>Continuous batching, paged KV cache, prefix caching, quantization, tensor parallelism for large models.</li><li>OpenAI-compatible API behind a <strong>gateway</strong> with auth, rate limits and routing.</li><li><strong>Autoscaling</strong> on queue length/KV usage, warm replicas (model loading is slow).</li><li>Monitoring TTFT, inter-token latency, throughput, GPU utilisation, errors.</li><li>Canary deployments for new model versions.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>How do you monitor LLM applications in production?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Monitoring</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Watch four groups of signals:</p>
+<ul><li><strong>Operational</strong> — request rate, error rate (by provider and code), latency (TTFT, total, p50/p95/p99), rate-limit hits, timeouts.</li><li><strong>Cost</strong> — tokens in/out per request, cost per feature/tenant/user, cache hit rate.</li><li><strong>Quality</strong> — online evaluators on sampled traffic (groundedness, relevance, format validity), user feedback (thumbs, edits, regenerations), task success metrics, refusal rate.</li><li><strong>Safety</strong> — guardrail triggers, PII detections, jailbreak attempts, flagged content.</li></ul>
+<p>Plus <strong>drift</strong>: changes in input topics, output length or quality scores over time. Alerts on SLO breaches, and dashboards that link straight to traces for investigation.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>What is LLM observability?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Observability</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>LLM observability is being able to <strong>see inside each request</strong> and understand <strong>why</strong> the system produced an output — not just that it was slow or failed.</p>
+<p>It means capturing, per request:</p>
+<ul><li>the full <strong>trace</strong> — every step: retrieval queries and results, prompts as rendered, model calls, tool calls with inputs/outputs, guardrail decisions;</li><li><strong>metadata</strong> — model, prompt version, user/tenant, latency and tokens per step, cost;</li><li><strong>evaluations and feedback</strong> attached to traces.</li></ul>
+<p>Tools: Langfuse, LangSmith, Arize Phoenix, Helicone, Datadog/Honeycomb with OpenTelemetry GenAI conventions.</p>
+<p>It's how you debug "why did it say that?", find slow or expensive steps, and turn bad production traces into eval cases. Handle PII carefully — redact or restrict access to logged prompts.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>What are guardrails for LLMs, and how do you implement them?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Guardrails</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Guardrails are <strong>checks around the model</strong> that enforce safety, policy and quality, independent of the prompt.</p>
+<p>Where they sit:</p>
+<ul><li><strong>Input</strong> — prompt injection/jailbreak detection, PII detection/redaction, topic restrictions, length limits.</li><li><strong>Output</strong> — content moderation, PII/secret leakage checks, groundedness checks against sources, schema validation, brand/policy rules.</li><li><strong>Action</strong> — tool-call validation, permissions, approval for high-risk actions.</li></ul>
+<p>Implementation: classifiers (moderation APIs, Llama Guard, Prompt Guard), regex/rules for PII and secrets, LLM-as-judge checks for nuanced policies, frameworks like NeMo Guardrails or Guardrails AI. Run cheap checks inline and expensive ones async where latency matters, and tune thresholds against false positives.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>How do you implement content filtering for AI outputs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Safety</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Define the policy</strong> — categories (hate, violence, sexual, self-harm, harassment, illegal advice) with severity levels and what to do for each.</li><li><strong>Classify outputs</strong> — moderation APIs or open classifiers (Llama Guard, ShieldGemma), with category scores and thresholds per product.</li><li><strong>Actions</strong> — block and show a safe message, regenerate with a stricter prompt, redact parts, or send to human review.</li><li><strong>Streaming</strong> — check in windows as tokens stream, or buffer sentences, so harmful text isn't shown before the check.</li><li><strong>Context-aware</strong> — a medical app and a kids' app need different thresholds.</li><li><strong>Measure</strong> false positives and negatives on a labelled set; review edge cases regularly.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>How do you estimate the cost of running an AI-powered feature in production?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cost</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Build a simple model:</p>
+<p><code>cost/month = requests/month × (input tokens × input price + output tokens × output price)</code> + extras.</p>
+<p>Steps:</p>
+<ol><li><strong>Measure real token counts</strong> from a prototype: system prompt, retrieved context, history, output. Agents: tokens per *task*, including all steps.</li><li><strong>Volume</strong> — users × usage per user, with peak factors.</li><li><strong>Extras</strong> — embeddings, vector DB, reranking, guardrail calls, eval/judge calls, logging storage.</li><li><strong>Discounts</strong> — prompt caching hit rate, batch API for offline parts.</li><li><strong>Scenarios</strong> — low/expected/high usage; cost per user and per successful outcome.</li></ol>
+<p>Compare with value (time saved, revenue) and set budgets and alerts.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>How do you optimize LLM inference costs in production?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cost</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Right-size models</strong> — route easy requests to small models; reserve the big ones for hard tasks.</li><li><strong>Prompt caching</strong> — static prefix first.</li><li><strong>Cut tokens</strong> — shorter prompts, fewer retrieved chunks, compact history, limit output length.</li><li><strong>Caching</strong> — exact and semantic response caches.</li><li><strong>Batch APIs</strong> for offline workloads (~50% off).</li><li><strong>Fine-tune a small model</strong> for high-volume narrow tasks.</li><li><strong>Self-host</strong> at high steady volume: quantization, continuous batching, high GPU utilisation, spot GPUs for batch.</li><li><strong>Measure</strong> cost per feature and per outcome to find the biggest wins.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>How do you implement A/B testing for LLM systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Experimentation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Offline first</strong> — compare variants (prompt, model, retrieval setting) on the eval set; only promising ones go to production.</li><li><strong>Randomise by user</strong> (not request) so each user has a consistent experience; use feature flags.</li><li><strong>Metrics</strong> — task success, user feedback, conversion/retention, plus guardrail metrics: latency, cost per request, safety flags.</li><li><strong>Online LLM-judge scores</strong> on sampled traffic from both arms.</li><li><strong>Sample size and duration</strong> — LLM outputs are noisy; run long enough for significance.</li><li><strong>Log variant IDs</strong> in traces for analysis.</li><li>Watch for novelty effects and segment differences (languages, power users).</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>What is CI/CD for AI applications, and how does it differ from traditional CI/CD?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">CI/CD</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Same idea — automated checks before release — but:</p>
+<ul><li><strong>Tests are statistical</strong> — you run an <strong>eval suite</strong> and compare scores against a baseline with thresholds, not just pass/fail unit tests.</li><li><strong>More things trigger a pipeline</strong> — prompt changes, model version changes, retrieval/index changes, guardrail configs, not just code.</li><li><strong>Non-determinism</strong> — run multiple samples, use tolerances.</li><li><strong>Cost</strong> — eval runs cost tokens; use tiered suites (fast smoke set on every PR, full suite nightly or before release).</li><li><strong>Safety gates</strong> — red-team and safety eval suites must pass.</li><li><strong>Progressive delivery</strong> — canaries and online monitoring of quality, with automated rollback.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>How do you version and manage prompts in production?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Prompts</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Treat prompts as code</strong> — stored in version control or a prompt registry (Langfuse, LangSmith, PromptLayer), with IDs and versions.</li><li><strong>Separate from application code</strong> so they can be updated and rolled back independently — but still reviewed.</li><li><strong>Templates with typed variables</strong>.</li><li><strong>Every change runs the eval suite</strong>; record scores per version.</li><li><strong>Deploy by label</strong> (<code>production</code>, <code>staging</code>) and roll out gradually behind flags.</li><li><strong>Log the prompt version</strong> with every request so outputs are traceable.</li><li><strong>Pin model versions</strong> alongside prompts — a prompt is only "tested" for a specific model.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>What is model versioning, and how do you handle model rollbacks?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Versioning</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Model versioning means every model you serve — a provider snapshot (<code>gpt-4o-2024-08-06</code>), a fine-tuned checkpoint, or a self-hosted build — has a <strong>unique, immutable identifier</strong> and recorded metadata: training data, config, eval results.</p>
+<p>Practices:</p>
+<ul><li><strong>Pin explicit versions</strong> in production; never point at "latest" aliases.</li><li>A <strong>model registry</strong> (MLflow, cloud registries) for your own models.</li><li>Release via <strong>canary/blue-green</strong>: new version gets a small share of traffic with monitoring.</li><li><strong>Rollback</strong> = switch the alias/flag back to the previous version; keep it deployed (warm) until the new one is proven.</li><li>Version the <strong>combination</strong>: model + prompt + retrieval config + guardrails.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>How do you implement rate limiting and throttling for LLM APIs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Rate limits</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Measure in tokens</strong>, not just requests: tokens per minute per user/tenant/API key, plus requests per minute and concurrent requests.</li><li><strong>Token bucket</strong> in Redis at the gateway; estimate input tokens up front, reserve expected output, and reconcile actual usage after.</li><li><strong>Tiers</strong> — different limits per plan; priority for interactive over batch traffic.</li><li><strong>Throttle gracefully</strong> — queue briefly, then return <code>429</code> with <code>Retry-After</code>; clients use exponential backoff with jitter.</li><li><strong>Protect upstream</strong> — stay under provider limits with your own global limiter so one tenant can't exhaust the shared quota.</li><li><strong>Monitor</strong> rejections and near-limit tenants.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>How do you handle model updates and migrations without downtime?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Deploy</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Run both side by side</strong> — deploy the new model alongside the old one.</li><li><strong>Evaluate offline</strong> on your suite, then <strong>shadow traffic</strong> (new model gets copies of real requests, responses not shown) to compare quality, latency and cost.</li><li><strong>Canary rollout</strong> — 1% → 10% → 50% → 100%, with automated checks and fast rollback.</li><li><strong>Adapt prompts</strong> per model — prompts often need tuning for a new model; keep model-specific prompt versions.</li><li><strong>Self-hosted</strong> — rolling updates with readiness checks; warm new replicas before shifting traffic (model loading takes minutes).</li><li><strong>Embedding model changes</strong> need a full re-index with an alias switch.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>What is the role of feature flags in AI deployments?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Flags</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Feature flags let you change AI behaviour <strong>without redeploying</strong>:</p>
+<ul><li><strong>Gradual rollouts</strong> of new models, prompts or features to a percentage of users.</li><li><strong>A/B tests</strong> — assign variants consistently.</li><li><strong>Kill switches</strong> — instantly turn off a misbehaving AI feature or fall back to a non-AI path.</li><li><strong>Targeting</strong> — enable for internal users, beta customers or specific regions first.</li><li><strong>Model routing</strong> — switch providers or models during an incident.</li></ul>
+<p>Good practice: log the flag state with each trace, keep flag configs versioned, and remove stale flags so behaviour stays understandable.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>How do you implement logging and tracing for LLM applications?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Logging</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Use tracing with spans</strong> — one trace per user request; spans for retrieval, each LLM call, each tool call, guardrails. <strong>OpenTelemetry</strong> with GenAI semantic conventions, or tools like Langfuse/LangSmith.</li><li><strong>Capture per span</strong> — model, prompt version, rendered prompt (or a reference), output, tokens, latency, cost, errors, and key parameters.</li><li><strong>Correlate</strong> — trace ID across services and in user-facing error reports; link user feedback to the trace.</li><li><strong>Privacy</strong> — redact PII before storing, restrict access, set retention periods; for sensitive apps log metadata only.</li><li><strong>Sampling</strong> — full traces for errors and a sample of successes to control storage cost.</li><li>Make traces searchable by user, tenant, feature and outcome.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>How do you handle PII and sensitive data in LLM inputs and outputs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Privacy</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Minimise</strong> — don't send data the task doesn't need.</li><li><strong>Detect and redact/pseudonymise</strong> before the LLM call (Presidio, cloud DLP, regex + NER), and re-insert real values after if needed.</li><li><strong>Vendor controls</strong> — enterprise agreements with zero data retention and no training on your data; region selection for residency; or self-hosted models for the most sensitive data.</li><li><strong>Output scanning</strong> for PII or secrets leakage.</li><li><strong>Logs</strong> — redact, encrypt, restrict access, short retention.</li><li><strong>Access control</strong> in RAG so users only retrieve what they're allowed to see.</li><li><strong>Compliance</strong> — GDPR/HIPAA requirements, DPAs, user rights (deletion).</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>What is a gateway pattern for LLM API management?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Gateway</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>An LLM gateway is a <strong>central proxy</strong> that every application calls instead of calling providers directly. It handles cross-cutting concerns in one place:</p>
+<ul><li><strong>Unified API</strong> across providers and self-hosted models.</li><li><strong>Key management</strong> — provider keys never leave the gateway.</li><li><strong>Routing, retries, fallbacks</strong> and load balancing.</li><li><strong>Rate limits, quotas and budgets</strong> per team.</li><li><strong>Caching.</strong></li><li><strong>Guardrails</strong> — PII redaction, policy checks.</li><li><strong>Logging, cost attribution and audit.</strong></li></ul>
+<p>Benefits: consistent governance, easy provider switching, visibility into usage. Risks: it's a critical dependency — make it highly available and low-latency. Examples: LiteLLM, Portkey, Kong AI Gateway, cloud-native gateways.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>How do you implement streaming responses for real-time AI applications?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Streaming</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Backend</strong>: call the model with <code>stream=true</code>, read deltas, and forward them to the client — <strong>SSE</strong> is the simplest for one-way text; <strong>WebSockets</strong> for two-way (voice, collaborative apps).</li><li><strong>Proxies</strong>: disable response buffering (nginx <code>X-Accel-Buffering: no</code>), set long timeouts, keep connections alive.</li><li><strong>Frontend</strong>: render incrementally (markdown rendering that tolerates partial text), show a stop button.</li><li><strong>Cancellation</strong>: when the client disconnects, cancel the upstream request to stop paying for tokens.</li><li><strong>Structured output</strong>: stream partial JSON with incremental parsers, or stream text and validate at the end.</li><li><strong>Guardrails</strong>: moderate in chunks, or buffer sentences before display.</li><li><strong>Errors mid-stream</strong>: send an error event the UI can show.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>How does vLLM work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Engines</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>vLLM is a high-throughput open-source inference engine. Its key ideas:</p>
+<ul><li><strong>PagedAttention</strong> — the KV cache is split into fixed-size <strong>blocks</strong> like virtual memory pages, allocated on demand, so there's almost no fragmentation and memory is shared (e.g. for common prefixes or parallel samples). More sequences fit in memory → bigger batches.</li><li><strong>Continuous batching</strong> — requests join and leave the running batch <strong>every iteration</strong>, instead of waiting for a whole batch to finish. GPU stays busy, latency stays low.</li><li><strong>Plus</strong> — prefix caching, chunked prefill, speculative decoding, quantization (FP8, AWQ, GPTQ), tensor/pipeline parallelism, multi-LoRA serving, structured output, and an OpenAI-compatible server.</li></ul>
+<p>It's the default choice for many self-hosted deployments because it's fast, broad in model support and easy to run.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>How does SGLang work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Engines</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>SGLang is a fast serving engine plus a frontend language for LLM programs.</p>
+<ul><li><strong>RadixAttention</strong> — keeps KV caches in a <strong>radix tree</strong> keyed by token prefixes, so any shared prefix across requests (system prompts, few-shot examples, multi-turn history, agent branches) is reused automatically, with LRU eviction.</li><li><strong>Cache-aware scheduling</strong> — orders requests to maximise prefix reuse.</li><li><strong>Fast structured output</strong> — compressed finite-state machines for JSON/regex constrained decoding.</li><li><strong>Strong performance features</strong> — continuous batching, speculative decoding, DP attention and expert parallelism for large MoE models (popular for DeepSeek-style models), disaggregated prefill/decode.</li></ul>
+<p>It shines for workloads with lots of shared prefixes: agents, multi-turn chat, few-shot pipelines and structured output.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>How does TensorRT-LLM work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Engines</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>TensorRT-LLM is NVIDIA's library for <strong>highly optimised LLM inference on NVIDIA GPUs</strong>.</p>
+<ul><li><strong>Compiled engines / optimised kernels</strong> — layer fusion, custom attention kernels, tuned GEMMs for each GPU architecture.</li><li><strong>Quantization</strong> — FP8, FP4 on Blackwell, INT8/INT4 (AWQ, SmoothQuant) with hardware-specific kernels.</li><li><strong>In-flight batching</strong> (continuous batching), paged KV cache, speculative decoding, tensor/pipeline/expert parallelism.</li><li>Usually served with <strong>Triton Inference Server</strong> or NVIDIA Dynamo.</li></ul>
+<p>Strengths: often the best raw throughput and latency on NVIDIA hardware. Trade-offs: NVIDIA-only, more complex setup, and new models sometimes arrive later than in vLLM/SGLang (though its PyTorch-based path has made this easier).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>How does llama.cpp run LLMs on everyday hardware?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Engines</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>llama.cpp is a C/C++ inference engine designed to run LLMs <strong>locally</strong> — laptops, desktops, phones, Raspberry Pis.</p>
+<ul><li><strong>Aggressive quantization</strong> in the <strong>GGUF</strong> format — 2- to 8-bit variants (e.g. Q4_K_M) shrink a 7B model to ~4 GB.</li><li><strong>Hand-optimised kernels</strong> for CPUs (AVX, NEON) and GPUs (Metal on Apple Silicon, CUDA, Vulkan, ROCm).</li><li><strong>Memory mapping</strong> so models load fast and can exceed RAM partly.</li><li><strong>Partial GPU offload</strong> — put as many layers as fit on the GPU, the rest on CPU.</li><li>Minimal dependencies; includes a server with an OpenAI-compatible API.</li></ul>
+<p>It's the engine under many local tools (Ollama, LM Studio). Great for privacy, offline use and development — not built for high-concurrency serving.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">33. </span>How does Ollama work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Engines</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Ollama is a friendly tool for <strong>running models locally</strong> — think "Docker for LLMs".</p>
+<ul><li><strong><code>ollama run llama3</code></strong> downloads a model (GGUF quantized) from its library and starts chatting.</li><li>Under the hood it uses <strong>llama.cpp</strong>-based inference with automatic GPU/CPU detection.</li><li>A <strong>Modelfile</strong> defines a model's base weights, parameters, system prompt and template — you can create custom variants.</li><li>It runs a <strong>local server</strong> with a REST API and OpenAI-compatible endpoints, loads models on demand and unloads idle ones.</li></ul>
+<p>Great for development, demos, privacy-sensitive local use and edge deployments. For high-throughput production serving, use vLLM/SGLang/TensorRT-LLM.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">34. </span>When would you choose vLLM vs SGLang vs TensorRT-LLM?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Engines</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>vLLM</strong> — the default for most teams: broad model and hardware support (NVIDIA, AMD, TPU, others), quick support for new models, big community, easy to run. Strong all-round performance.</li><li><strong>SGLang</strong> — workloads with <strong>heavy prefix sharing</strong> (agents, multi-turn, few-shot), lots of <strong>structured output</strong>, or large <strong>MoE models</strong> at scale. Often top throughput in those cases.</li><li><strong>TensorRT-LLM</strong> — you're all-in on <strong>NVIDIA</strong>, want maximum throughput/lowest latency at scale (especially with FP8/FP4 on Hopper/Blackwell), and can invest in the more complex build and ops.</li></ul>
+<p>Honest advice: benchmark the shortlisted engines on <strong>your model, your prompts and your traffic pattern</strong> — results vary more by workload than by marketing claims.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">35. </span>What are the key SLAs and metrics for production AI systems (latency, throughput, availability)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">SLAs</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Latency:</strong></p>
+<ul><li><strong>TTFT</strong> (time to first token) — responsiveness; e.g. p95 &lt; 1 s for chat.</li><li><strong>TPOT / ITL</strong> (time per output token) — streaming smoothness; e.g. &lt; 50 ms.</li><li><strong>End-to-end latency</strong> — for non-streaming and agent tasks, p50/p95/p99.</li></ul>
+<p><strong>Throughput:</strong> requests/s, output tokens/s per GPU and total; concurrency supported at SLO ("goodput").</p>
+<p><strong>Availability:</strong> uptime % (e.g. 99.9%), error rate, rate-limit rejections, fallback rate.</p>
+<p><strong>Quality and cost (equally important):</strong> eval/judge scores, user satisfaction, task success; cost per request/task; cache hit rate.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">36. </span>Cloud vs on-device Model Deployment for AI applications.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Deploy</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<div class="tk-tbl"><table><thead><tr><th></th><th>Cloud</th><th>On-device</th></tr></thead><tbody><tr><td>Model size</td><td>Any, including frontier</td><td>Small (1–8B), quantized</td></tr><tr><td>Quality</td><td>Highest</td><td>Good for focused tasks</td></tr><tr><td>Latency</td><td>Network + queue</td><td>No network; fast for small tasks</td></tr><tr><td>Privacy</td><td>Data leaves device</td><td>Data stays local</td></tr><tr><td>Cost</td><td>Per token / GPU</td><td>Free per use (user's hardware)</td></tr><tr><td>Offline</td><td>No</td><td>Yes</td></tr><tr><td>Updates</td><td>Instant</td><td>App/model downloads</td></tr></tbody></table></div>
+<p>Most real products go <strong>hybrid</strong>: on-device for private, simple, latency-sensitive tasks (autocomplete, summarising notifications), cloud for complex reasoning — with clear routing rules and user consent.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">37. </span>How do you implement fallback strategies when the primary model is unavailable or rate-limited?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Resilience</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Gateway-level fallback chains</strong> — e.g. primary model → same model in another region/provider → alternative model → cached/static response.</li><li><strong>Classify errors</strong> — 429/5xx/timeouts trigger retry or fallback; 4xx validation errors don't.</li><li><strong>Retries with backoff + jitter</strong>, bounded by a total time budget.</li><li><strong>Circuit breaker</strong> — after repeated failures, skip the primary for a cool-down period.</li><li><strong>Prompt variants per model</strong> and eval results for each fallback model, so quality is known.</li><li><strong>Queue</strong> non-urgent work instead of failing.</li><li><strong>Monitor fallback rate</strong> and run regular failover drills.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">38. </span>How do you implement structured output from LLMs reliably in production?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Structured</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Use native structured output</strong> (JSON Schema with strict mode) or tool calling — constrained decoding guarantees valid structure.</li><li>Self-hosted: grammar-constrained decoding (vLLM/SGLang with xgrammar/Outlines).</li><li><strong>Design schemas for the model</strong> — flat, clear names, descriptions, enums; allow <code>null</code>/"unknown" so the model isn't forced to invent values.</li><li><strong>Validate business rules</strong> after parsing (Pydantic/Zod) — dates, ranges, cross-field logic.</li><li><strong>Retry with the error</strong> on validation failure, then fall back or flag for review.</li><li><strong>Monitor</strong> parse failure and validation error rates per prompt/model version.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">39. </span>How do you handle long contexts efficiently in production (context compression, prefix caching)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Context</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Prefix/prompt caching</strong> — put long static content (documents, instructions) first so repeated calls reuse its KV cache.</li><li><strong>Retrieve instead of stuffing</strong> — send only relevant chunks.</li><li><strong>Compress context</strong> — summarise old conversation turns, extract key facts, drop irrelevant tool outputs; prompt-compression tools (LLMLingua-style) for long documents.</li><li><strong>Structure</strong> — key instructions at the start and end; avoid lost-in-the-middle.</li><li><strong>Serving side</strong> — chunked prefill, FP8 KV cache, models with GQA/MLA, KV offloading.</li><li><strong>Route</strong> long-context jobs to dedicated capacity so they don't hurt interactive latency.</li><li><strong>Measure</strong> quality at long lengths — more context isn't always better.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">40. </span>What is semantic routing, and how do you implement it in a multi-model system?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Routing</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Semantic routing sends each request to the <strong>best handler based on its meaning</strong> — a specific model, prompt, agent or tool — rather than fixed rules.</p>
+<p>Implementation options:</p>
+<ul><li><strong>Embedding similarity</strong> — embed example utterances for each route; embed the incoming query and pick the nearest route above a threshold (fast, cheap; e.g. semantic-router library).</li><li><strong>Classifier</strong> — a small trained model or fine-tuned SLM predicting route and complexity.</li><li><strong>LLM router</strong> — a cheap LLM call that outputs the route with structured output.</li></ul>
+<p>Typical routes: simple vs complex (small vs large model), domain (billing vs technical), language, safety-sensitive topics. Add a <strong>fallback route</strong>, log routing decisions, and evaluate routing accuracy and its effect on quality and cost.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">41. </span>How do you manage secrets and API keys securely in LLM applications?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Security</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Store in a secrets manager</strong> (Vault, AWS Secrets Manager, Azure Key Vault), never in code, prompts or client apps.</li><li><strong>Never put secrets in the model's context</strong> — the model can leak anything it sees. Tools fetch credentials server-side.</li><li><strong>Gateway pattern</strong> — only the gateway holds provider keys; apps get scoped internal tokens.</li><li><strong>Least privilege</strong> — separate keys per environment, service and team; scoped permissions.</li><li><strong>Rotation</strong> and short-lived credentials where possible.</li><li><strong>Scan</strong> repos, logs and traces for leaked keys; redact them in logs.</li><li><strong>Agents</strong> — sandboxes get no long-lived secrets; use per-task scoped tokens.</li><li><strong>Monitor usage</strong> per key for anomalies.</li></ul>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv" data-fold-noun="scenario">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 12 QS</span><h2>Scenarios: how do you fix it?</h2><p>Production incidents and how you'd work through them.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">42. </span>Your LLM API has latency spikes during peak hours. How do you stabilize it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Find out where the spike comes from — provider queueing, rate-limit retries, your own GPU saturation, or longer prompts at peak.</p>
+<ul><li><strong>Provider side</strong> — provisioned throughput / reserved capacity for the baseline; spread load across regions or providers; priority tiers.</li><li><strong>Self-hosted</strong> — autoscale on queue depth and KV-cache usage with warm replicas; chunked prefill; separate pools for long-context or batch jobs.</li><li><strong>Smooth the demand</strong> — queue and shed non-urgent work, move batch work off-peak, admission control.</li><li><strong>Reduce work per request</strong> — prompt caching, shorter context, response caching.</li><li><strong>Timeouts and hedged requests</strong> to cut tail latency.</li><li>Set p95/p99 SLO alerts so you see it early.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">43. </span>Your LLM endpoint's p99 latency doubled after a deploy with no model change. How do you diagnose it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>"No model change" means look at <strong>everything else that changed</strong>:</p>
+<ol><li><strong>Diff the deploy</strong> — prompt template, retrieval settings (more chunks?), new tools, guardrail calls, serving engine version, config flags (batch size, max tokens, chunked prefill), container/driver/CUDA versions.</li><li><strong>Compare traces before/after</strong> — which span got slower? Prefill (longer prompts), decode (more output tokens), retrieval, a new synchronous guardrail, network?</li><li><strong>Check token counts</strong> — a prompt change that adds 2k tokens or broke prefix caching (e.g. a timestamp at the top) is a classic culprit; check the cache hit rate.</li><li><strong>Serving metrics</strong> — queue time, batch sizes, KV-cache utilisation and preemptions, GPU utilisation.</li><li><strong>Roll back</strong> to confirm, then bisect changes.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">44. </span>Your LLM costs are too high in production. How do you reduce costs without degrading quality?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cost</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Find where the money goes</strong> — cost per feature, per endpoint, per tenant; input vs output tokens; agent loops.</li><li><strong>Quick wins</strong> — prompt caching, trimming prompts and retrieved context, capping output length, response caching.</li><li><strong>Model routing</strong> — small models for easy requests; evaluate on your eval set to prove quality holds.</li><li><strong>Batch API</strong> for anything not interactive.</li><li><strong>Fine-tune or distil</strong> a small model for the highest-volume narrow task.</li><li><strong>Self-host</strong> if volume is high and steady.</li><li><strong>Guard quality</strong> — every change runs through evals and is A/B tested; track cost per successful outcome, not just cost per call.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">45. </span>Your application is hitting LLM provider rate limits during peak hours. How do you handle it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Rate limits</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Request higher limits</strong> or buy <strong>provisioned throughput</strong> for predictable load.</li><li><strong>Spread load</strong> — multiple deployments/regions/accounts (within terms), and a second provider as overflow.</li><li><strong>Client-side limiter</strong> at the gateway so you stay under limits smoothly instead of bursting into 429s.</li><li><strong>Prioritise</strong> — interactive requests first; queue background jobs; shift batch work off-peak or to the batch API.</li><li><strong>Reduce tokens per request</strong> — caching and shorter prompts lower TPM usage.</li><li><strong>Retry properly</strong> — exponential backoff with jitter and respecting <code>Retry-After</code>.</li><li><strong>Degrade gracefully</strong> — smaller fallback model when the main one is saturated.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">46. </span>Your application depends on one LLM provider. How do you switch providers without downtime?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Providers</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Abstract the provider</strong> — a gateway or SDK layer (LiteLLM-style) so app code doesn't call one vendor directly.</li><li><strong>Port and tune prompts</strong> for the new model; tool schemas and structured output may need adjustments.</li><li><strong>Evaluate</strong> the new provider on your eval suite — quality, latency, cost, safety.</li><li><strong>Shadow traffic</strong> — send copies of real requests to the new provider and compare.</li><li><strong>Canary rollout</strong> via flags — 1% → 100%, monitoring quality and errors, with instant rollback.</li><li><strong>Keep both</strong> configured afterwards as mutual fallbacks.</li><li>Check contracts: data processing terms, regions, rate limits.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">47. </span>Your AI system handles 100 requests/sec but crashes at 5000. How do you scale for concurrent requests?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Scale</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>First find <strong>what</strong> breaks — app servers, connection pools, the vector DB, provider rate limits, GPU memory, or something like synchronous calls blocking threads.</p>
+<ul><li><strong>Async I/O everywhere</strong> — LLM calls are long-lived; use async servers and non-blocking HTTP clients; tune connection pools.</li><li><strong>Stateless, horizontally scaled app tier</strong> behind load balancers with autoscaling.</li><li><strong>Queues</strong> to buffer bursts and decouple slow work; backpressure and admission control instead of crashing.</li><li><strong>Provider capacity</strong> — at 5000 rps you need provisioned throughput, multiple providers/regions, and token-aware rate limiting.</li><li><strong>Self-hosted</strong> — more replicas, continuous batching, KV-cache-aware routing, quantization.</li><li><strong>Caching</strong> to absorb repeated requests.</li><li><strong>Load test</strong> to find the next bottleneck before users do.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">48. </span>A traffic spike brings down your AI system. How do you handle peak traffic?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Scale</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Protect the system first</strong> — rate limiting, load shedding (reject low-priority requests early with a friendly message), circuit breakers, and timeouts so failures don't cascade.</li><li><strong>Queues</strong> for anything that can wait; return "processing" and notify later.</li><li><strong>Autoscaling with headroom</strong> — scale on queue depth; pre-warm before known peaks (launches, sales); GPUs scale slowly, so keep warm spare capacity.</li><li><strong>Overflow capacity</strong> — burst to a second provider or region.</li><li><strong>Caching</strong> for repeated questions during spikes (e.g. a viral topic).</li><li><strong>Graceful degradation</strong> — smaller model, shorter answers, disable expensive features.</li><li>Post-incident: load tests at 2–3× expected peak.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">49. </span>One LLM provider outage took down your entire system. How do you eliminate single points of failure?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Resilience</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Multi-provider / multi-region</strong> model access through a gateway with health checks and automatic failover.</li><li><strong>Tested fallback prompts</strong> and eval results for each backup model.</li><li><strong>Circuit breakers</strong> so a hanging provider doesn't tie up all your threads.</li><li><strong>Timeouts</strong> on every call.</li><li><strong>Degraded modes</strong> — cached answers, non-AI fallbacks, queueing.</li><li><strong>Review other SPOFs</strong> — vector DB, gateway itself, embedding service, auth — replicate them too.</li><li><strong>Failover drills</strong> (chaos testing) so you know it works before the next outage.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">50. </span>Your multi-LLM pipeline fails when one model in the chain breaks. How do you handle orchestration failure?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Orchestration</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Per-step retries and fallbacks</strong> — each step has its own retry policy and backup model.</li><li><strong>Validate between steps</strong> — schema checks so bad output is caught at its source, not three steps later.</li><li><strong>Checkpoint state</strong> after each step (durable workflow engine: Temporal, LangGraph checkpointer) so you resume from the failed step, not the start.</li><li><strong>Idempotent steps</strong> — safe to retry.</li><li><strong>Partial results</strong> — return what's available and mark what failed, if the product allows.</li><li><strong>Dead-letter queue</strong> for jobs that keep failing, with alerts.</li><li><strong>Tracing</strong> to pinpoint the failing step quickly.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">51. </span>Your AI pipeline has zero visibility into which step is failing. How do you add observability?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Observability</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Instrument with tracing</strong> — OpenTelemetry or an LLM observability tool; one trace per request, a span per step (retrieval, each LLM call, tool calls, guardrails, post-processing).</li><li><strong>Record inputs/outputs, tokens, latency, model, prompt version and errors</strong> on each span (with PII redaction).</li><li><strong>Structured logs</strong> with the trace ID; propagate it across services and queues.</li><li><strong>Metrics and dashboards</strong> — success/error rates and latency per step.</li><li><strong>Step-level evaluators</strong> — e.g. retrieval relevance, output schema validity — so quality failures show up, not just exceptions.</li><li><strong>Alerts</strong> on error spikes per step, and link alerts to example traces.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">52. </span>You quantized your LLM, but accuracy dropped significantly. How do you minimize quantization loss?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Quantization</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Go less aggressive</strong> — FP8 or INT8 instead of INT4; weight-only instead of weight+activation.</li><li><strong>Better methods</strong> — AWQ or GPTQ instead of naive rounding; SmoothQuant or rotation-based methods (QuaRot/SpinQuant) for activation outliers.</li><li><strong>Better calibration data</strong> — representative of your real prompts (domain, language, length), not generic text.</li><li><strong>Smaller group sizes</strong> (e.g. 128 → 64) for finer scales.</li><li><strong>Mixed precision</strong> — keep sensitive layers (first/last layers, attention output, embeddings) in higher precision.</li><li><strong>Quantization-aware fine-tuning</strong> or QLoRA-style recovery training.</li><li><strong>Evaluate on your task-specific evals</strong>, not just perplexity — and consider a larger quantized model vs a smaller full-precision one.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">53. </span>One failing AI component can take down your entire platform. How do you design graceful degradation?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Resilience</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Isolate components</strong> — bulkheads (separate thread pools, queues and capacity per feature) so one slow AI feature can't exhaust shared resources.</li><li><strong>Timeouts and circuit breakers</strong> around every AI dependency.</li><li><strong>Make AI optional in the critical path</strong> — the core product (checkout, login, search) must work without AI; AI features enhance it.</li><li><strong>Fallback behaviours</strong> per feature — cached results, simpler model, rule-based logic, or hiding the feature.</li><li><strong>Feature flags and kill switches</strong> to disable a component instantly.</li><li><strong>Clear user messaging</strong> when a feature is degraded.</li><li><strong>Test it</strong> — chaos experiments that disable each AI dependency.</li></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-infra.html" data-pages="ai-infra.html" data-img="images/courses/course-3.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span class="tk-q">39 Qs</span><span class="tk-n">COURSE 8</span></span>
+<span class="tk-cb"><span class="tk-h">AI Infrastructure</span><span class="tk-d">GPUs, TPUs, CUDA, memory and roofline math, parallelism, speculative decoding, batching, scaling and scheduling.</span>
+<span class="tk-chips"><span>GPU math</span><span>Parallelism</span><span>Spec decoding</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>39 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-eval.html" data-pages="ai-eval.html" data-img="images/courses/course-9.jpg" style="--c:#C2913A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><span class="tk-q">36 Qs</span><span class="tk-n">COURSE 9</span></span>
+<span class="tk-cb"><span class="tk-h">Evaluation &amp; Testing</span><span class="tk-d">Eval-driven development, LLM-as-judge, RAG and agent evals, red teaming, benchmarks, statistics and fairness audits.</span>
+<span class="tk-chips"><span>LLM-judge</span><span>Golden sets</span><span>Red team</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>36 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="ai-multimodal.html" data-pages="ai-multimodal.html" data-img="images/courses/course-2.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><span class="tk-q">61 Qs</span><span class="tk-n">COURSE 10</span></span>
+<span class="tk-cb"><span class="tk-h">Multimodal &amp; Voice</span><span class="tk-d">Vision-language models, CLIP, diffusion, video, document AI, and real-time voice agents end to end.</span>
+<span class="tk-chips"><span>VLM</span><span>Diffusion</span><span>Voice agents</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>61 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-coding.html" data-pages="ai-coding.html" data-img="images/courses/course-4.jpg" style="--c:#5A6B85">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">COURSE 11</span></span>
+<span class="tk-cb"><span class="tk-h">Coding &amp; Implementation</span><span class="tk-d">Hands-on Python: RAG, agents, chunking, caching, guardrails, attention, BPE, sampling, rate limiters and SSE parsing.</span>
+<span class="tk-chips"><span>Python</span><span>From scratch</span><span>RAG code</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-finetune.html" data-pages="ai-finetune.html" data-img="images/courses/course-5.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="tk-q">35 Qs</span><span class="tk-n">COURSE 6</span></span>
+<span class="tk-cb"><span class="tk-h">Fine-Tuning</span><span class="tk-d">SFT, LoRA, QLoRA, RLHF, DPO, RLVR, reward models, data prep, model merging and GPU memory math.</span>
+<span class="tk-chips"><span>LoRA</span><span>DPO</span><span>RLVR</span><span>Data</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>35 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-finetune.html" style="--c:#1D9E75"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>Fine-Tuning</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-infra.html" style="--c:#D85A30"><span><small>Next course · 39 Qs</small><b>AI Infrastructure</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

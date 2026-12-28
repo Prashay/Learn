@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>AI System Design · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Whiteboard-ready designs: RAG at scale, voice agents, inference platforms, coding agents, gateways and more." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#E24B4A">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">AI System Design</span></nav>
+<span class="tk-tag">COURSE 12 OF 15 · LEAD · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">AI System Design<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">End-to-end designs you can draw on a whiteboard in 35 minutes — requirements, components, the hard parts, and the trade-offs you'd call out.</p>
+<div class="tk-stats">
+<div><b>49</b><span>questions</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 49</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>49</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 49 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 27 QS</span><h2>Assistants, RAG &amp; agents</h2><p>Designs built around retrieval, memory and agent loops.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>Design a Real-Time Voice AI Agent</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Voice</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Requirements:</strong> natural conversation, &lt; ~800 ms voice-to-voice latency, interruptions (barge-in), tool use, phone + web.</p>
+<p><strong>Pipeline (cascaded):</strong></p>
+<ol><li><strong>Transport</strong> — WebRTC (web) or SIP/telephony, streaming audio both ways.</li><li><strong>VAD + turn detection</strong> — detect speech start/end; a semantic end-of-turn model so you don't cut people off.</li><li><strong>Streaming ASR</strong> — partial transcripts as the user speaks.</li><li><strong>LLM</strong> — streaming tokens, short responses, tools (calendar, CRM) with filler phrases while tools run.</li><li><strong>Streaming TTS</strong> — start speaking from the first sentence.</li></ol>
+<p><strong>Alternative:</strong> a <strong>speech-to-speech</strong> model (realtime APIs) — lower latency and more natural prosody, less control and harder to debug.</p>
+<p><strong>Hard parts:</strong> latency budget per stage, barge-in (stop TTS instantly, cancel the LLM), echo cancellation, noisy audio, accents. <strong>Ops:</strong> per-stage latency metrics, call recordings with consent, fallback to a human.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Design ChatGPT: Training to Serving (End to End)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Platform</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Training side:</strong></p>
+<ul><li><strong>Data</strong> — web crawl, code, books, licensed data → dedupe, quality filters, safety filters, tokenization.</li><li><strong>Pre-training</strong> — thousands of GPUs, 3D parallelism (data/tensor/pipeline), checkpointing, loss monitoring.</li><li><strong>Post-training</strong> — SFT on demonstrations, preference tuning (RLHF/DPO), RL with verifiable rewards for reasoning, safety training.</li><li><strong>Evals</strong> — capability, safety and red-teaming gates before release.</li></ul>
+<p><strong>Serving side:</strong></p>
+<ul><li><strong>Clients</strong> → API gateway (auth, rate limits) → <strong>orchestrator</strong> (conversation history, system prompt, tools: search, code interpreter, files, memory).</li><li><strong>Safety</strong> — input/output moderation.</li><li><strong>Inference fleet</strong> — continuous batching, KV cache paging, prefix caching, speculative decoding, model routing.</li><li><strong>Streaming</strong> via SSE; conversation storage; feedback (thumbs) back into training data.</li></ul>
+<p><strong>Call out:</strong> GPU capacity planning, multi-region, cost per conversation, and model rollout with canaries.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Design a RAG System (Chat with Your Documents)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RAG</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Ingestion:</strong> upload/connectors → parse (layout-aware, OCR) → chunk (structure-aware, ~400 tokens, contextual headers) → embed → vector + keyword index with metadata (doc, page, owner, ACLs). Async via a queue; status shown to the user.</p>
+<p><strong>Query:</strong></p>
+<ol><li>Rewrite the question using chat history.</li><li>Hybrid search (BM25 + vectors) with permission filters → top 50.</li><li>Cross-encoder re-rank → top 5–8.</li><li>LLM answers with <strong>citations</strong>; "not found" if nothing relevant.</li><li>Stream the answer; show source snippets.</li></ol>
+<p><strong>Quality:</strong> golden Q&amp;A set; track context recall, faithfulness, answer relevance; user feedback. <strong>Scale and cost:</strong> caching, prompt caching, smaller models for rewriting. <strong>Edge cases:</strong> tables, scanned PDFs, document deletion (remove chunks), huge files.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>Design an enterprise RAG assistant over 10M documents with per-user permissions.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RAG</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Ingestion at scale:</strong> connectors (SharePoint, Confluence, Drive, Jira) with incremental sync/webhooks; a queue + worker fleet for parsing and GPU batch embedding; ~10M docs → ~100M+ chunks.</p>
+<p><strong>Index:</strong> sharded vector DB with quantization (int8/PQ) + a keyword index (OpenSearch); metadata includes <strong>ACL groups</strong> and document IDs.</p>
+<p><strong>Permissions (the crux):</strong></p>
+<ul><li>Sync ACLs from source systems; store allowed users/groups on each chunk.</li><li>At query time, resolve the user's groups (from the IdP) and apply a <strong>pre-filter</strong> in search — forbidden chunks are never retrieved.</li><li>Handle permission changes quickly (ACL sync events); for highly sensitive sources, re-check with the source at query time.</li></ul>
+<p><strong>Query path:</strong> query rewrite → hybrid search with ACL filter → re-rank → generate with citations.</p>
+<p><strong>Also:</strong> tenant/department routing, freshness SLAs, audit logs of what was shown to whom, eval sets per department, cost per query targets.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Design Memory for a Personal AI Assistant</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Types:</strong> profile facts (name, preferences), episodic memories (past conversations, events), and procedural (how the user likes things done).</p>
+<p><strong>Write path:</strong> after each conversation, an LLM extracts candidate memories ("prefers vegetarian food") with confidence and source; dedupe/merge against existing memories; resolve conflicts (newer wins, or ask); store in a DB + vector index.</p>
+<p><strong>Read path:</strong> at each turn, retrieve relevant memories by similarity + recency + importance; always include a small core profile; keep it within a token budget.</p>
+<p><strong>Lifecycle:</strong> decay or summarise old memories, periodic consolidation, expiry for time-bound facts.</p>
+<p><strong>Trust and privacy:</strong> users can view, edit and delete memories; "incognito" mode; no sensitive categories stored without consent; encryption; never use memory across users.</p>
+<p><strong>Eval:</strong> recall of facts across sessions, wrong-memory rate, user corrections.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Design a Deep Research Agent</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Agents</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Goal:</strong> answer a complex question with a sourced report in minutes.</p>
+<p><strong>Flow:</strong></p>
+<ol><li><strong>Clarify</strong> scope with the user (optional).</li><li><strong>Plan</strong> — the lead agent breaks the question into sub-questions.</li><li><strong>Parallel research</strong> — sub-agents each search (web, internal docs), read pages, extract findings with citations, and return compact summaries.</li><li><strong>Reflect</strong> — the lead agent finds gaps or conflicts and launches more searches.</li><li><strong>Write</strong> — synthesise a structured report; a citation agent verifies each claim maps to a source.</li></ol>
+<p><strong>Infrastructure:</strong> search APIs, a scraping/reading service, document cache, long-running job runner with progress updates.</p>
+<p><strong>Controls:</strong> budget (tokens, searches, time), source quality ranking, dedup of sources, injection-safe page reading.</p>
+<p><strong>Eval:</strong> factual accuracy, citation precision, coverage vs expert reports, cost per report.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>Design a Multi-Agent Customer Support System</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Agents</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Components:</strong></p>
+<ul><li><strong>Router/triage agent</strong> — classifies intent, language, urgency, customer tier.</li><li><strong>Specialist agents</strong> — billing, technical, orders, account — each with its own tools and knowledge base, scoped to the authenticated customer.</li><li><strong>Policy/guardrail layer</strong> — refund limits, PII rules, action approvals.</li><li><strong>Escalation</strong> — to human agents with a summary, transcript and suggested next step; also triggered by sentiment, repeated failure, or user request.</li><li><strong>Shared state</strong> — the case record, so agents hand off without asking the customer again.</li></ul>
+<p><strong>Channels:</strong> chat, email, voice via a common conversation service.</p>
+<p><strong>Quality:</strong> resolution rate, CSAT, escalation rate, wrong-action rate; human review of samples; replaying tricky cases as evals.</p>
+<p><strong>Why multi-agent:</strong> separate tools and permissions per domain, smaller prompts. Keep a single orchestrator owning the conversation to avoid inconsistent answers.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>Design an On-Device AI Assistant</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Edge</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Constraints:</strong> limited RAM (a few GB), battery, thermal limits, offline use, privacy.</p>
+<p><strong>Model:</strong> a small model (1–4B) quantized to 4-bit, using the NPU/GPU (Core ML, Android AICore/NNAPI, llama.cpp/MLC); specialised LoRA adapters per feature (summarise, reply suggestions) swapped on one base.</p>
+<p><strong>Architecture:</strong></p>
+<ul><li>On-device: wake word, ASR, small LLM, on-device retrieval over personal data (messages, notes) with a local vector index.</li><li><strong>Hybrid routing</strong> — hard requests go to a cloud model with user consent and privacy protections; easy and private ones stay local.</li></ul>
+<p><strong>Hard parts:</strong> latency (first token), memory pressure (unload models), model updates over the air, evaluation across device types, battery budget.</p>
+<p><strong>Privacy:</strong> personal data never leaves the device by default; clear indicators when cloud is used.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>Design a Multimodal Search System (Text, Image, Video)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Search</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Indexing:</strong></p>
+<ul><li><strong>Images</strong> — multimodal embeddings (CLIP/SigLIP), plus captions and OCR text.</li><li><strong>Video</strong> — split into scenes/keyframes; embed frames; transcribe audio (ASR); generate scene descriptions; store timestamps.</li><li><strong>Text</strong> — text embeddings + keyword index.</li><li>Everything into a vector DB with metadata (type, timestamps, owner, rights).</li></ul>
+<p><strong>Query:</strong> text, image, or both → embed into the shared space → ANN search across modalities + keyword search on transcripts/captions → fuse results → re-rank (a multimodal reranker or LLM) → return items with jump-to-timestamp for video.</p>
+<p><strong>Scale:</strong> GPU batch pipelines for embedding video (expensive), quantized indexes, tiered storage.</p>
+<p><strong>Also:</strong> content safety filters, deduplication of near-identical media, evals per modality.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>Design an LLM Inference Platform (vLLM-as-a-Service)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Platform</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>API layer:</strong> OpenAI-compatible endpoints, auth, per-tenant quotas and rate limits (tokens/min), streaming.</p>
+<p><strong>Routing:</strong> model registry; route to the right model pool; <strong>prefix/KV-cache-aware routing</strong> so requests with the same prompt prefix hit the same replica.</p>
+<p><strong>Serving:</strong> vLLM/SGLang replicas with continuous batching, paged KV cache, prefix caching, quantization, tensor parallelism for big models; <strong>multi-LoRA</strong> serving for fine-tuned variants.</p>
+<p><strong>Scheduling and scaling:</strong> autoscale on queue depth and KV-cache usage (not CPU); priority classes (interactive vs batch); admission control; warm pools because model loading takes minutes.</p>
+<p><strong>Ops:</strong> TTFT/TPOT/throughput dashboards, GPU utilisation, per-tenant metering and billing, canary model rollouts, multi-region capacity.</p>
+<p><strong>Cost levers:</strong> batching, quantization, spot GPUs for batch, right-sizing GPUs per model.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>Design an LLM Evaluation Platform</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Evaluation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Core objects:</strong> datasets (versioned test cases), evaluators (exact match, code checks, LLM-as-judge rubrics, human review), runs (model + prompt + config), results.</p>
+<p><strong>Flows:</strong></p>
+<ul><li><strong>Offline</strong> — run eval suites on every prompt/model change in CI; compare against the baseline with statistical significance; block regressions.</li><li><strong>Online</strong> — sample production traces, run evaluators asynchronously, monitor quality drift, collect user feedback.</li><li><strong>Human review</strong> — annotation queues for disagreements and low-confidence judge results; calibrate judges against humans.</li></ul>
+<p><strong>Infrastructure:</strong> a job runner with rate-limit-aware parallelism, result store, dashboards with slice analysis (by topic, language), trace links for debugging.</p>
+<p><strong>Important:</strong> judge versioning, cost control (judges cost tokens), and making it easy to turn a production failure into a test case.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>Design a Text-to-Image Generation Service (Midjourney-like)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">GenAI</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Flow:</strong> prompt → <strong>safety check</strong> on the prompt → optional <strong>prompt enhancement</strong> by an LLM → queue → <strong>diffusion model</strong> on GPU workers (e.g. 4 variations) → safety check on images → upscaling → store in object storage → CDN → user.</p>
+<p><strong>Key components:</strong></p>
+<ul><li><strong>Job queue</strong> with priorities (paid vs free, fast vs relaxed modes) since generation takes seconds.</li><li><strong>GPU worker pool</strong> — batching, model kept warm in memory, distilled/few-step models for speed, autoscaling.</li><li><strong>Progress updates</strong> via WebSocket (show intermediate previews).</li><li><strong>Variations / edits / upscales</strong> reuse seeds and latents.</li></ul>
+<p><strong>Safety:</strong> prompt classifiers, image classifiers (NSFW, violence, real people), watermarking/C2PA metadata, abuse monitoring.</p>
+<p><strong>Cost:</strong> GPU-seconds per image is the main metric; caching popular results, step reduction, quotas.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>Design a Music Generation Service (Suno-like)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">GenAI</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Inputs:</strong> a text prompt (style, mood), optional lyrics, length.</p>
+<p><strong>Pipeline:</strong></p>
+<ol><li><strong>LLM</strong> writes or structures lyrics and a song plan (verse, chorus).</li><li><strong>Music model</strong> — usually a Transformer over <strong>audio tokens</strong> from a neural audio codec, or a diffusion model, conditioned on style text and lyrics; generates vocals and instruments together or as stems.</li><li><strong>Decode</strong> tokens to waveform; mastering/post-processing.</li><li>Stream a preview early; store the final audio on a CDN.</li></ol>
+<p><strong>System:</strong> GPU job queue (songs take tens of seconds), priority tiers, extend/remix features that reuse previous tokens.</p>
+<p><strong>Hard parts:</strong> copyright — training data licensing, blocking prompts naming real artists, detecting outputs too similar to existing songs, voice-clone misuse; plus audio watermarking and content ID.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>Design a Video Generation Service (Sora-like)</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">GenAI</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Model:</strong> a <strong>diffusion Transformer</strong> over spatio-temporal latent patches (video compressed by a VAE), conditioned on text (and optionally an image or video). Extremely compute-heavy.</p>
+<p><strong>System:</strong></p>
+<ul><li><strong>Prompt pipeline</strong> — safety check, LLM prompt expansion into a detailed description.</li><li><strong>Async job queue</strong> — generation takes minutes; priority tiers and quotas.</li><li><strong>Distributed GPU inference</strong> — large models sharded across GPUs; sequence parallelism for long clips.</li><li><strong>Progressive delivery</strong> — low-res preview first, then upscale and frame interpolation.</li><li><strong>Storage/CDN</strong> for large outputs.</li></ul>
+<p><strong>Safety:</strong> strict prompt and output filtering (real people, violence, minors), C2PA provenance and watermarks, abuse detection.</p>
+<p><strong>Cost:</strong> GPU-minutes per second of video; pricing and quotas must reflect that. Caching and smaller "draft" models help.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>Design an AI Coding Agent.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Coding</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Interfaces:</strong> IDE plugin, CLI, or a background agent that opens PRs from tickets.</p>
+<p><strong>Core loop:</strong> understand task → explore the repo (search, read files) → plan → edit → <strong>run tests/linters/build</strong> → fix failures → summarise and open a PR.</p>
+<p><strong>Components:</strong></p>
+<ul><li><strong>Tools</strong> — file read/write/diff-edit, code search (grep + semantic index), shell in a <strong>sandbox</strong>, test runner, git.</li><li><strong>Context management</strong> — repo map, project instructions file, compaction, sub-agents for exploration.</li><li><strong>Safety</strong> — sandboxed execution, permission prompts for risky commands, no production credentials, human review before merge.</li></ul>
+<p><strong>Quality:</strong> benchmarks (SWE-bench-style on your own repos), pass rates, PR acceptance rate, revert rate.</p>
+<p><strong>Scale:</strong> many concurrent sandboxes (containers/micro-VMs), caching of dependency installs, cost per task tracking.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>Design a code generation and review system.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Coding</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Generation:</strong> IDE completion (small fast model, low latency, fill-in-the-middle) + chat/agent for larger changes, with repository context retrieval.</p>
+<p><strong>Review bot on every PR:</strong></p>
+<ol><li>Fetch the diff + relevant surrounding code + team guidelines.</li><li>Run <strong>static analysis, tests, security scanners</strong> first (deterministic findings).</li><li>LLM reviews for bugs, security, readability, missing tests — with <strong>file/line anchors</strong>.</li><li><strong>Filter and rank</strong> findings — confidence scores, dedupe, suppress nitpicks; post only high-value comments.</li><li>Learn from feedback — 👍/👎 and "resolved" signals tune what's posted.</li></ol>
+<p><strong>Guardrails:</strong> the bot never merges; it can suggest fixes as patches. Secrets never sent to external models without approval.</p>
+<p><strong>Metrics:</strong> precision of comments (how many acted on), bugs caught pre-merge, review time saved.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>Design a content moderation system using AI.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Safety</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Tiers:</strong></p>
+<ol><li><strong>Hash matching</strong> for known illegal content (PhotoDNA/perceptual hashes).</li><li><strong>Fast classifiers</strong> — small models for text, image, video categories (hate, violence, sexual, spam) — run on everything.</li><li><strong>LLM review</strong> for borderline cases with the full policy and context (multimodal models for images).</li><li><strong>Human moderators</strong> for appeals, low-confidence cases and high-severity categories.</li></ol>
+<p><strong>Design points:</strong> policy as versioned config; thresholds per category and region; pre-publish blocking for severe categories vs post-publish review for others; user reputation signals; queues prioritised by severity and reach.</p>
+<p><strong>Feedback loop:</strong> human decisions become training data; measure precision/recall per category; audit for bias across languages and dialects.</p>
+<p><strong>Scale:</strong> stream processing, latency targets per surface, moderator wellbeing tools (blurring).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>Design a real-time AI recommendation system.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Recsys</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Classic two-stage funnel, updated with real-time signals:</strong></p>
+<ol><li><strong>Candidate generation</strong> — two-tower embedding model (user tower, item tower) + ANN search, plus heuristics (trending, followed creators). Thousands of candidates in ms.</li><li><strong>Ranking</strong> — a heavier model (gradient boosting or deep ranker) using user, item and context features → top 50.</li><li><strong>Re-ranking</strong> — diversity, freshness, business rules, fairness.</li></ol>
+<p><strong>Real-time:</strong> event stream (Kafka) of clicks/views → streaming feature store updates (recent interests) within seconds; session-based models.</p>
+<p><strong>Where LLMs help:</strong> item understanding (generate tags/embeddings from descriptions), cold-start, conversational recommendation, explanations.</p>
+<p><strong>Ops:</strong> online A/B tests, metrics (CTR, watch time, long-term retention), feedback loops and filter bubbles.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>Design an AI-powered email assistant.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Assistant</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Features:</strong> triage/prioritise, summarise threads, draft replies in the user's style, extract tasks and meetings, search ("what did the vendor say about pricing?").</p>
+<p><strong>Architecture:</strong></p>
+<ul><li>Mail provider integration (Gmail/Graph APIs, push notifications) → ingestion → per-user encrypted index (vector + keyword).</li><li><strong>Classifier</strong> for priority and category on each new mail.</li><li><strong>LLM</strong> for summaries and drafts, using thread context, calendar availability and retrieved past emails; style learned from the user's sent mail.</li><li><strong>Actions</strong> (send, schedule) always require user confirmation.</li></ul>
+<p><strong>Security:</strong> emails are <strong>untrusted input</strong> — prompt injection risk is high. The model that reads emails shouldn't be able to send data out without approval; no auto-following links.</p>
+<p><strong>Privacy:</strong> per-user isolation, data retention controls, no training on user mail without consent.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>Design a medical diagnosis assistant using AI.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Healthcare</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Positioning:</strong> a <strong>clinical decision support</strong> tool for clinicians — it suggests, the doctor decides.</p>
+<p><strong>Inputs:</strong> symptoms, history, labs, imaging (via specialised models), EHR data through FHIR.</p>
+<p><strong>Core:</strong> RAG over <strong>trusted medical sources</strong> (guidelines, literature) with citations; structured differential diagnosis with likelihoods, red flags and suggested tests; specialised models for imaging.</p>
+<p><strong>Safety:</strong> conservative behaviour, uncertainty shown explicitly, urgent red-flag escalation, no autonomous treatment decisions, clinician sign-off.</p>
+<p><strong>Compliance:</strong> HIPAA/GDPR, PHI encryption, audit logs, data residency, regulatory pathways (medical device rules, e.g. FDA/MDR).</p>
+<p><strong>Evaluation:</strong> clinician-reviewed test cases, bias across demographics, prospective pilot studies, ongoing monitoring of overrides and errors.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>Design a fraud detection system powered by LLMs.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Fraud</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Don't replace the core:</strong> real-time scoring stays with fast ML models (gradient boosting, graph models) on transaction features — milliseconds and well-calibrated.</p>
+<p><strong>Where LLMs add value:</strong></p>
+<ul><li><strong>Unstructured signals</strong> — analyse messages, support chats, merchant descriptions, documents for scam patterns.</li><li><strong>Investigation copilot</strong> — summarise a flagged case, pull related accounts and transactions, draft the case report for analysts.</li><li><strong>Pattern discovery</strong> — cluster and explain new fraud schemes from analyst notes.</li><li><strong>Rule authoring</strong> — help analysts write and test new rules.</li></ul>
+<p><strong>Architecture:</strong> stream (Kafka) → feature store → real-time model → decision engine (approve/challenge/block) → case queue → LLM-assisted investigation.</p>
+<p><strong>Concerns:</strong> latency, explainability for regulators, adversarial adaptation, false-positive cost, PII handling.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>Design an AI-powered data extraction pipeline from unstructured documents.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Extraction</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Pipeline:</strong></p>
+<ol><li><strong>Ingest</strong> — email, upload, scanner → object storage → queue.</li><li><strong>Classify</strong> document type (invoice, contract, ID).</li><li><strong>Parse</strong> — OCR + layout analysis (tables, key-value regions).</li><li><strong>Extract</strong> with an LLM/VLM using a <strong>JSON schema per document type</strong> (structured output), with source locations per field.</li><li><strong>Validate</strong> — business rules (totals add up, dates valid, vendor exists), cross-checks against master data.</li><li><strong>Confidence routing</strong> — high confidence → auto-post; low confidence → <strong>human review UI</strong> with highlighted fields.</li><li><strong>Export</strong> to ERP/DB; corrections feed back into evals and few-shot examples.</li></ol>
+<p><strong>Metrics:</strong> field-level accuracy, straight-through processing rate, cost per document, latency.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>Design a Text-to-SQL system over a data warehouse with thousands of tables.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">SQL</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>The core problem:</strong> you can't put thousands of schemas in the prompt.</p>
+<p><strong>Design:</strong></p>
+<ol><li><strong>Metadata catalogue</strong> — table/column descriptions, sample values, join keys, popular queries, a <strong>semantic layer</strong> of certified metrics.</li><li><strong>Schema retrieval</strong> — embed table and column docs; retrieve the top relevant tables for the question (plus query-log based ranking).</li><li><strong>Generation</strong> — LLM writes SQL with the retrieved schema, few-shot examples of similar past queries, and business definitions.</li><li><strong>Validation</strong> — parse and lint, check against permissions, <code>EXPLAIN</code> for cost, row limits, read-only role.</li><li><strong>Execute and self-correct</strong> on errors; show the SQL and a plain-English explanation.</li><li><strong>Clarify</strong> ambiguous questions ("revenue — gross or net?").</li></ol>
+<p><strong>Eval:</strong> a question → correct-result set; execution accuracy, not string match. <strong>Governance:</strong> row/column-level security, audit logs.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>Design a personalized learning assistant.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">EdTech</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Learner model:</strong> tracks knowledge per concept (mastery estimates, e.g. Bayesian knowledge tracing), goals, pace and preferences.</p>
+<p><strong>Content:</strong> a curated, structured curriculum (concept graph with prerequisites) + RAG over course material, so explanations are grounded and accurate.</p>
+<p><strong>Tutor behaviour:</strong> Socratic — asks questions and gives hints instead of answers; adapts difficulty; generates practice questions and grades them with rubrics; spaced repetition for review.</p>
+<p><strong>Architecture:</strong> chat/tutor LLM + tools (quiz generator, grader, progress store) + analytics for teachers.</p>
+<p><strong>Safety and trust:</strong> age-appropriate content, no doing homework for students when policy says so, privacy for minors (COPPA/GDPR-K), human teacher oversight.</p>
+<p><strong>Measure:</strong> learning gains (pre/post tests), engagement, accuracy of explanations.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>Design an AI system for automated code migration.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Migration</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Example: Java 8 → 21, or AngularJS → React, across hundreds of repos.</p>
+<p><strong>Approach:</strong></p>
+<ol><li><strong>Analyse</strong> — inventory code, dependency graph, patterns to change; split into small units (files/modules).</li><li><strong>Deterministic first</strong> — use codemods/AST tools (OpenRewrite, jscodeshift) for mechanical changes.</li><li><strong>LLM agent for the rest</strong> — per unit: transform, compile, run tests, fix errors in a loop, in a sandbox.</li><li><strong>Verify</strong> — build, tests, static analysis, and behaviour comparison (golden outputs, shadow traffic) where tests are thin; generate tests before migrating if coverage is low.</li><li><strong>Batch PRs</strong> — small, reviewable PRs with explanations; humans review and merge.</li><li><strong>Track</strong> — dashboard of progress, failure categories; improve prompts/codemods from failures.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>Design an AI-powered legal document review system.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Legal</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Use cases:</strong> contract review against a playbook, clause extraction, due diligence over thousands of documents, risk flagging.</p>
+<p><strong>Pipeline:</strong> ingest → OCR/layout parsing → clause segmentation → <strong>clause classification and extraction</strong> (structured output) → compare against the firm's <strong>playbook</strong> (preferred positions, fallbacks) → risk scoring → redline suggestions with explanations and <strong>citations to the exact text</strong>.</p>
+<p><strong>Search:</strong> hybrid RAG over the document set and precedents for Q&amp;A.</p>
+<p><strong>Requirements:</strong> high accuracy and traceability — every finding links to source text; lawyer-in-the-loop review; confidentiality (private deployment, no training on client data, ethical walls between matters); audit trails.</p>
+<p><strong>Eval:</strong> lawyer-annotated test sets per clause type; precision/recall on risk flags.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>Design a conversational AI system with memory across sessions.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Memory layers:</strong></p>
+<ul><li><strong>Session</strong> — recent turns + rolling summary.</li><li><strong>User profile</strong> — stable facts and preferences (structured store).</li><li><strong>Episodic</strong> — summaries of past sessions, indexed for retrieval.</li></ul>
+<p><strong>Pipeline:</strong> at session end (or in the background), extract facts and a session summary → dedupe/update existing memories → store. At each new message, retrieve relevant memories (similarity + recency + importance) and inject a compact memory block into the prompt.</p>
+<p><strong>Design concerns:</strong> conflicting or outdated facts (timestamps, overwrite rules), wrong inferences (store source + confidence), user control (view/delete memories), privacy and retention, multi-device sync, and evaluation of "remembers correctly" vs "creepy" recall.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core2">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 8 QS</span><h2>Production design principles</h2><p>Latency, caching, cost, failover, availability and capacity.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>How do you design for latency vs quality trade-offs in AI systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Set budgets per use case</strong> — autocomplete needs &lt; 200 ms; a research report can take minutes. Design differently for each.</li><li><strong>Model routing/cascades</strong> — a small fast model first; escalate to a large or reasoning model only when needed (by classifier, confidence, or user choice).</li><li><strong>Streaming</strong> — show the first tokens quickly; perceived latency matters most.</li><li><strong>Parallelism</strong> — run retrieval, tools and sub-tasks concurrently.</li><li><strong>Caching</strong> — prompt caching, semantic caching, precomputation.</li><li><strong>Trim context</strong> — fewer tokens means faster prefill.</li><li><strong>Async for heavy work</strong> — background jobs with notifications.</li></ul>
+<p>Measure both sides: plot quality (eval score) against p95 latency and cost for each option, and pick the knee of the curve.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>How do you implement caching strategies for LLM applications?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Caching</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Layers:</p>
+<ul><li><strong>Prompt (prefix) caching</strong> — provider/server reuses the KV cache for a repeated prefix (system prompt, documents). Put static content first. Cuts cost and TTFT significantly.</li><li><strong>Exact-match response cache</strong> — hash of (model, prompt, params) → response. Great for deterministic, repeated calls (classification, extraction).</li><li><strong>Semantic cache</strong> — embed the query; return a cached answer if a previous query is similar enough. Needs careful thresholds and must never mix users' personal data.</li><li><strong>Embedding cache</strong> — don't re-embed unchanged text.</li><li><strong>Retrieval cache</strong> — cache search results for popular queries.</li><li><strong>Tool result cache</strong> — e.g. API lookups with TTLs.</li></ul>
+<p>Always include model/prompt version in cache keys and invalidate when sources change.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>How do you design rate limiting and cost management for AI APIs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cost</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Rate limiting:</strong></p>
+<ul><li>Limits on <strong>tokens per minute</strong> and requests per minute, per user, per tenant and per API key — not just request counts, because one request can be 100× bigger than another.</li><li>Token-bucket algorithm in a shared store (Redis); estimate tokens before the call, reconcile after.</li><li>Priority tiers and queues instead of hard rejects where possible; return <code>429</code> with <code>Retry-After</code>.</li></ul>
+<p><strong>Cost management:</strong></p>
+<ul><li><strong>Metering</strong> — record tokens and cost per request, user, feature and tenant.</li><li><strong>Budgets and alerts</strong> — per team/tenant with soft and hard caps.</li><li><strong>Routing</strong> to cheaper models, caching, batch APIs for offline work.</li><li><strong>Max output tokens</strong> and step limits for agents.</li><li>Dashboards showing cost per feature and per successful outcome.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>How do you handle failover and fallback strategies for AI systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Resilience</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Retries</strong> with exponential backoff and jitter for transient errors (timeouts, 5xx, 429), within a deadline.</li><li><strong>Fallback chain</strong> — primary model → same model in another region/provider (e.g. Azure OpenAI ↔ OpenAI, Bedrock ↔ Anthropic API) → a different model family → cached or rule-based response.</li><li><strong>Circuit breakers</strong> — stop sending traffic to a failing provider for a while.</li><li><strong>Prompt portability</strong> — keep prompts and eval results per model, since prompts don't transfer perfectly; test fallbacks regularly.</li><li><strong>Gateway</strong> — centralise routing, retries and health checks in one place.</li><li><strong>Graceful degradation</strong> — tell the user, offer reduced functionality, queue the request.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>How do you design an AI system for high availability and fault tolerance?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Availability</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>No single points of failure</strong> — multiple providers/regions for models, replicated vector DBs, stateless app servers behind load balancers.</li><li><strong>Health checks and circuit breakers</strong> at the gateway.</li><li><strong>Timeouts everywhere</strong> with budgets per step.</li><li><strong>Queues</strong> to absorb spikes and decouple components; idempotent workers with retries.</li><li><strong>Durable state</strong> — checkpoints for long-running agents/workflows (Temporal, DB).</li><li><strong>Self-hosted capacity</strong> — spare GPU headroom, multiple zones, warm standby.</li><li><strong>Degraded modes</strong> planned in advance.</li><li><strong>Chaos testing and game days</strong> — kill a provider and see what happens.</li><li>SLOs with alerting on error rate, latency and quality.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">33. </span>How do you design an AI system that gracefully degrades when the model is unavailable?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Degradation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Plan explicit degraded levels:</p>
+<ol><li><strong>Fallback model</strong> — smaller or different provider; maybe lower quality but working.</li><li><strong>Cached answers</strong> — for common questions (semantic cache, FAQ).</li><li><strong>Non-AI path</strong> — keyword search instead of AI answers, rules-based routing, templates, the original form/workflow.</li><li><strong>Queue and notify</strong> — accept the request, process later, tell the user.</li><li><strong>Human hand-off</strong> — route to support staff.</li></ol>
+<p>Make it visible: show a clear message ("AI suggestions are temporarily unavailable"), never fail silently or show broken output. Use <strong>feature flags</strong> to switch modes, and test them regularly.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">34. </span>What are the key considerations for multi-region deployment of AI systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Regions</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Data residency</strong> — EU data processed in the EU (GDPR), sector rules; affects which model endpoints and regions you can use.</li><li><strong>Model availability</strong> — not all models exist in all regions; GPU capacity differs by region.</li><li><strong>Latency</strong> — route users to the nearest region; streaming helps.</li><li><strong>Failover</strong> — cross-region fallback, but respect residency when failing over.</li><li><strong>Data replication</strong> — vector indexes and conversation stores replicated or partitioned per region; consistency choices.</li><li><strong>Consistency of behaviour</strong> — same model versions and prompts everywhere; coordinated rollouts.</li><li><strong>Cost</strong> — GPU prices and egress charges vary.</li><li><strong>Compliance and logging</strong> per jurisdiction.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">35. </span>How do you approach capacity planning for an AI system?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Capacity</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Model the workload</strong> — requests per second (average and peak), input and output tokens per request, concurrency, latency SLOs.</li><li><strong>For APIs</strong> — convert to tokens per minute and compare with provider rate limits; reserve capacity (provisioned throughput) for the baseline and burst to pay-as-you-go.</li><li><strong>For self-hosting</strong> — benchmark your model on your target GPU with realistic prompts: throughput (tokens/s) at your p95 latency target; KV-cache memory decides max concurrency.<ul><li><code>GPUs needed ≈ peak tokens/s ÷ tokens/s per GPU at SLO</code>, plus headroom (30–50%) and N+1 redundancy.</li></ul></li><li><strong>Plan for growth</strong> and for spikes (queues, autoscaling, but GPUs scale slowly).</li><li><strong>Revisit often</strong> — prompt changes and new features shift token counts a lot.</li></ol>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core3">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 14 QS</span><h2>More whiteboard designs</h2><p>Platforms and pipelines across industries.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">36. </span>Design an AI-powered search engine for an e-commerce platform.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Search</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Query understanding:</strong> spell correction, an LLM/classifier extracts intent and filters ("red running shoes under 5000" → category, color, price), synonyms, multilingual.</p>
+<p><strong>Retrieval:</strong> hybrid — keyword (BM25 on titles/attributes) + semantic embeddings (product text + images) → candidates.</p>
+<p><strong>Ranking:</strong> learning-to-rank model using relevance, popularity, conversion rate, personalisation, availability, margin; business rules (sponsored, out-of-stock demotion).</p>
+<p><strong>AI features:</strong> conversational shopping assistant, AI-generated product attributes from descriptions/images, visual search, "compare these" summaries.</p>
+<p><strong>Scale:</strong> low latency (&lt; 200 ms), a search index with real-time inventory and price updates, caching of popular queries.</p>
+<p><strong>Measure:</strong> search conversion, zero-result rate, CTR, A/B tests.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">37. </span>Design an AI gateway/proxy for managing LLM access across an organization.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Gateway</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>One central entry point for all LLM calls.</p>
+<p><strong>Features:</strong></p>
+<ul><li><strong>Unified API</strong> (OpenAI-compatible) over many providers and self-hosted models.</li><li><strong>Auth</strong> — SSO/API keys per team; provider keys stay in the gateway's secret store.</li><li><strong>Routing</strong> — model aliases, fallbacks, load balancing across regions/providers, semantic routing.</li><li><strong>Limits and budgets</strong> — tokens/min and spend caps per team.</li><li><strong>Caching</strong> — exact and semantic.</li><li><strong>Guardrails</strong> — PII redaction, prompt injection checks, content filters, allowed-model policies.</li><li><strong>Observability</strong> — logs, traces, token/cost per team and feature; audit trails.</li></ul>
+<p><strong>Design:</strong> stateless, horizontally scaled proxy with streaming support; config in a control plane; low added latency (&lt; ~20 ms). Tools: LiteLLM, Portkey, Kong/Envoy-based gateways, cloud gateways.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">38. </span>How do you design a RAG system that handles conflicting information across sources?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RAG</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Metadata for trust</strong> — source type, owner, authority level, effective date, version.</li><li><strong>Retrieval policy</strong> — prefer authoritative and current sources (boosting/filters); exclude deprecated documents.</li><li><strong>Detect conflicts</strong> — when top passages disagree on the same question (an LLM comparison step).</li><li><strong>Answer policy in the prompt</strong> — prefer the most authoritative/recent; if unclear, <strong>present both views with citations and dates</strong> rather than picking silently.</li><li><strong>Escalate</strong> — flag conflicts to content owners; track them as a data-quality metric.</li><li><strong>Evaluate</strong> with test questions known to have conflicting sources.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">39. </span>Design a multi-tenant AI chatbot platform where each business gets a custom chatbot.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Platform</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Tenant setup:</strong> each business uploads documents/URLs, configures persona, tone, allowed topics, tools (order lookup via their API), and branding; gets an embeddable widget.</p>
+<p><strong>Architecture:</strong></p>
+<ul><li><strong>Control plane</strong> — tenant configs, versioned prompts, connectors, billing.</li><li><strong>Ingestion</strong> per tenant → shared vector DB with <strong>tenant namespaces</strong> (or dedicated indexes for big customers).</li><li><strong>Runtime</strong> — a shared chat service loads tenant config; retrieval filtered strictly by tenant; LLM via gateway.</li><li><strong>Isolation</strong> — tenant ID enforced server-side on every query, per-tenant encryption keys, no cross-tenant caching.</li><li><strong>Limits</strong> — quotas and rate limits per tenant; noisy-neighbour protection.</li><li><strong>Analytics</strong> — per-tenant dashboards, unanswered questions, feedback.</li><li><strong>Safety</strong> — tenant-specific guardrails plus platform-wide abuse filters.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">40. </span>Design an AI meeting summarizer system for thousands of meetings daily.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Meetings</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Pipeline:</strong> recording/stream → object storage → queue → <strong>ASR with speaker diarization</strong> (GPU workers, batching) → transcript store → <strong>LLM summarisation</strong> (map-reduce for long meetings: summarise chunks, then merge) → structured output: summary, decisions, action items with owners and due dates → delivered by email/Slack/CRM.</p>
+<p><strong>Scale:</strong> thousands of meetings × ~1 hour audio → GPU fleet for ASR; autoscale on queue depth; prioritise recent meetings; SLA e.g. summary within 5 minutes of meeting end.</p>
+<p><strong>Quality:</strong> custom vocabulary (names, products), speaker attribution accuracy, factuality checks (action items must appear in transcript).</p>
+<p><strong>Privacy:</strong> consent and notice, retention policies, access limited to attendees, regional data storage.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">41. </span>Design an AI notification system that prioritizes instead of broadcasting.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Notifications</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Goal:</strong> fewer, more relevant notifications.</p>
+<p><strong>Pipeline:</strong> events (from many services) → <strong>scoring service</strong> → decision (send now / batch into digest / suppress) → channel selection (push, email, in-app) → delivery.</p>
+<p><strong>Scoring:</strong> a model predicts relevance/engagement per user and event, using features like user role, past interactions, urgency, sender importance, and time of day; LLMs can <strong>summarise or group</strong> related events ("5 comments on your PR").</p>
+<p><strong>Rules on top:</strong> must-send categories (security alerts), frequency caps, quiet hours, user preferences.</p>
+<p><strong>Feedback loop:</strong> opens, dismissals, mutes, unsubscribes train the model; A/B test against engagement and long-term retention, not just clicks.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">42. </span>Design an AI-powered anomaly detection system for cloud infrastructure.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Ops</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Data:</strong> metrics, logs, traces, events (deploys, config changes) streamed into a time-series store and log platform.</p>
+<p><strong>Detection:</strong></p>
+<ul><li><strong>Statistical/ML models</strong> per metric — seasonality-aware baselines (STL, Prophet-like), isolation forests, multivariate models — for fast, cheap detection.</li><li><strong>Log anomaly detection</strong> — clustering log templates, spotting new or spiking patterns.</li><li><strong>Correlation</strong> — group related anomalies across services using the dependency graph and deploy timeline.</li></ul>
+<p><strong>Where LLMs help:</strong> summarise an incident — what changed, which services, likely root cause, relevant log lines — and suggest runbook steps; natural-language queries over telemetry.</p>
+<p><strong>Design concerns:</strong> alert fatigue (dedupe, severity scoring), feedback from on-call engineers, explainability, and keeping automated remediation behind approvals.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">43. </span>Design an AI-powered document processing pipeline for financial institutions.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Finance</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Documents: loan applications, bank statements, KYC IDs, invoices, tax forms.</p>
+<p><strong>Pipeline:</strong> secure ingest → classify → OCR/layout → <strong>structured extraction</strong> with schemas → validation (cross-document consistency, checksums, totals, sanctions/KYC checks) → fraud signals (tampering detection, inconsistent fonts/metadata) → <strong>human review queue</strong> for low confidence and high-risk cases → downstream systems.</p>
+<p><strong>Requirements specific to finance:</strong></p>
+<ul><li>Audit trail — which model/version extracted what, with source coordinates.</li><li>Explainability and human accountability for decisions.</li><li>Data residency, encryption, private model deployment.</li><li>Model risk management (validation, monitoring, documentation).</li><li>Retention and regulatory compliance.</li></ul>
+<p><strong>Metrics:</strong> field accuracy, straight-through processing rate, time to decision.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">44. </span>Design an AI dynamic pricing engine.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Pricing</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Inputs:</strong> demand signals (traffic, conversion, seasonality), inventory, competitor prices, costs, customer segments, events.</p>
+<p><strong>Core:</strong></p>
+<ul><li><strong>Demand forecasting</strong> — models of how demand changes with price (elasticity) per product/segment.</li><li><strong>Optimisation</strong> — choose prices maximising revenue or margin under constraints (min/max price, max change per day, brand rules, legal limits).</li><li><strong>Experimentation</strong> — bandits or controlled tests to learn elasticity safely.</li></ul>
+<p><strong>Architecture:</strong> batch + streaming features → forecasting models → optimiser → price service with caching → storefront; full audit log of price changes.</p>
+<p><strong>Guardrails:</strong> price bounds, human approval for big moves, fairness and legal checks (no discriminatory pricing, price-gouging rules), monitoring of customer trust metrics.</p>
+<p>LLMs can help analysts explain price changes and simulate scenarios, but core pricing is forecasting + optimisation.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">45. </span>Design an AI resume screening system that handles 100K applications per week.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">HR</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Pipeline:</strong> application intake → parse resumes (PDF/DOCX → structured profile) → <strong>match</strong> against job requirements (must-haves vs nice-to-haves) → score with <strong>explanations</strong> → recruiter dashboard with shortlists.</p>
+<p><strong>Scale:</strong> ~600 an hour on average, bursty — queue + workers; cheap models for parsing, LLMs for nuanced matching only where needed.</p>
+<p><strong>Fairness (critical):</strong></p>
+<ul><li>Remove or mask protected attributes and proxies (names, photos, ages, addresses).</li><li>Evaluate for <strong>adverse impact</strong> across groups regularly; bias audits (NYC Local Law 144, EU AI Act treats hiring as high-risk).</li><li><strong>Humans make decisions</strong>; AI ranks and explains, never auto-rejects without review.</li><li>Candidate transparency and the ability to request human review.</li></ul>
+<p><strong>Quality:</strong> compare with recruiter decisions, track hire outcomes, collect recruiter feedback.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">46. </span>Design an AI voice assistant architecture.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Voice</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Pipeline:</strong></p>
+<ol><li><strong>Wake word</strong> detection on-device (tiny always-on model).</li><li><strong>Audio streaming</strong> to the cloud (or on-device for privacy).</li><li><strong>Streaming ASR</strong> → text.</li><li><strong>NLU / LLM</strong> — intent and slot extraction, or an LLM with tools (smart home, music, timers, search).</li><li><strong>Action execution</strong> via skills/integrations.</li><li><strong>Response generation</strong> → <strong>TTS</strong> streamed back.</li></ol>
+<p><strong>Key concerns:</strong> latency (&lt; 1 s), barge-in, multi-turn context, personalisation (voice profiles), offline fallback for basic commands, privacy (on-device wake word, clear indicators, opt-in recordings).</p>
+<p><strong>Modern alternative:</strong> speech-to-speech models for more natural conversation, with tool calling for actions.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">47. </span>Design a multi-agent workflow system where agents collaborate on complex tasks.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Agents</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Core components:</strong></p>
+<ul><li><strong>Orchestrator</strong> — plans the task, assigns sub-tasks to agents, tracks progress, combines results.</li><li><strong>Agent registry</strong> — roles, tools, models and permissions for each agent (researcher, coder, analyst, reviewer).</li><li><strong>Shared state store</strong> — task graph, artifacts, decisions; versioned.</li><li><strong>Message bus / task queue</strong> — async execution, retries, parallelism.</li><li><strong>Durable execution</strong> — checkpoints so workflows survive crashes and can wait for human approval.</li><li><strong>Guardrails</strong> — per-agent permissions, budgets, approval gates.</li><li><strong>Observability</strong> — trace the full tree of agent calls with cost per step.</li></ul>
+<p><strong>Design choices:</strong> structured hand-offs (schemas), a reviewer/verifier agent, limits on agent-to-agent chatter, and a single owner for final output to avoid inconsistencies.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">48. </span>Design a real-time AI transcription system for concurrent audio streams.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Transcription</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Ingest:</strong> WebRTC/WebSocket/SIP audio streams → <strong>stateful stream gateway</strong> (sticky sessions per stream).</p>
+<p><strong>Processing:</strong> VAD to skip silence → <strong>streaming ASR</strong> on GPU workers with batching across streams → partial and final transcripts → optional diarization, punctuation, translation → pushed to clients via WebSocket and stored.</p>
+<p><strong>Scale:</strong> thousands of concurrent streams; each GPU handles N streams; autoscale on active streams; graceful reconnects and buffering for network blips.</p>
+<p><strong>Latency:</strong> partials within a few hundred ms; endpointing tuned per use case.</p>
+<p><strong>Quality:</strong> custom vocabularies, language detection, accuracy (WER) monitoring per language/accent.</p>
+<p><strong>Privacy:</strong> encryption in transit and at rest, retention policies, regional processing.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#E24B4A">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">49. </span>Design an AI-powered live streaming content moderation system.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Safety</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Challenges:</strong> real-time, huge volume, video + audio + chat, and the stream is already live.</p>
+<p><strong>Pipeline:</strong></p>
+<ul><li><strong>Sample frames</strong> every few seconds → fast image classifiers (nudity, violence, weapons, self-harm) on GPU.</li><li><strong>Audio</strong> → streaming ASR → text classifiers for hate/threats; audio event detection.</li><li><strong>Chat</strong> → fast text classifiers + rate limits.</li><li><strong>Risk score per stream</strong> combining signals, creator history and audience size.</li></ul>
+<p><strong>Actions by severity:</strong> blur/delay, warn the creator, alert human moderators (priority queue with live preview), auto-terminate for highest-severity categories, hash matching for known illegal content.</p>
+<p><strong>Design points:</strong> a short broadcast delay for high-risk categories, escalating sampling rate when risk rises, regional policy differences, and appeals.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-safety.html" data-pages="ai-safety.html" data-img="images/courses/course-10.jpg" style="--c:#D4537E">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="tk-q">47 Qs</span><span class="tk-n">COURSE 13</span></span>
+<span class="tk-cb"><span class="tk-h">Safety &amp; Responsible AI</span><span class="tk-d">Hallucination, injection, guardrails, bias, privacy law, interpretability, EU AI Act, NIST RMF and incident response.</span>
+<span class="tk-chips"><span>Guardrails</span><span>Bias</span><span>EU AI Act</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>47 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-behavioral.html" data-pages="ai-behavioral.html" data-img="images/courses/course-5.jpg" style="--c:#3E9C8F">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.8.3 5 2.6 5 5.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.8.3 5 2.6 5 5.5"/></svg></span><span class="tk-q">22 Qs</span><span class="tk-n">COURSE 14</span></span>
+<span class="tk-cb"><span class="tk-h">Behavioral &amp; Leadership</span><span class="tk-d">How to talk about AI judgement, trade-offs, stakeholders, risk, ROI and your own projects like a Tech Lead.</span>
+<span class="tk-chips"><span>Trade-offs</span><span>Stakeholders</span><span>STAR</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>22 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="springai.html" data-pages="springai.html" data-img="images/courses/course-6.jpg" style="--c:#639922">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></span><span class="tk-q">10 Qs</span><span class="tk-n">COURSE 15</span></span>
+<span class="tk-cb"><span class="tk-h">Spring AI (Java)</span><span class="tk-d">ChatClient, structured output, RAG, tool calling and MCP with Spring Boot and Java 21.</span>
+<span class="tk-chips"><span>Spring AI</span><span>ChatClient</span><span>Java 21</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>10 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-coding.html" data-pages="ai-coding.html" data-img="images/courses/course-4.jpg" style="--c:#5A6B85">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">COURSE 11</span></span>
+<span class="tk-cb"><span class="tk-h">Coding &amp; Implementation</span><span class="tk-d">Hands-on Python: RAG, agents, chunking, caching, guardrails, attention, BPE, sampling, rate limiters and SSE parsing.</span>
+<span class="tk-chips"><span>Python</span><span>From scratch</span><span>RAG code</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-multimodal.html" data-pages="ai-multimodal.html" data-img="images/courses/course-2.jpg" style="--c:#7F77DD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><span class="tk-q">61 Qs</span><span class="tk-n">COURSE 10</span></span>
+<span class="tk-cb"><span class="tk-h">Multimodal &amp; Voice</span><span class="tk-d">Vision-language models, CLIP, diffusion, video, document AI, and real-time voice agents end to end.</span>
+<span class="tk-chips"><span>VLM</span><span>Diffusion</span><span>Voice agents</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>61 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-coding.html" style="--c:#5A6B85"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>Coding &amp; Implementation</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-safety.html" style="--c:#D4537E"><span><small>Next course · 47 Qs</small><b>Safety &amp; Responsible AI</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

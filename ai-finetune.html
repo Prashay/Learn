@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>Fine-Tuning · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="SFT, LoRA, QLoRA, RLHF, DPO, RLVR, reward models, data prep, model merging and GPU memory math." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#1D9E75">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">Fine-Tuning</span></nav>
+<span class="tk-tag">COURSE 6 OF 15 · ADAPT · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">Fine-Tuning &amp; Model Adaptation<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">When to change the weights, how to do it cheaply, and how to align a model without breaking it.</p>
+<div class="tk-stats">
+<div><b>35</b><span>questions</span></div>
+<div><b>30 · 5</b><span>core · scenarios</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 35</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>35</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>30</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Scenarios<em>5</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 35 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 8 QS</span><h2>Fine-tuning methods</h2><p>Full vs PEFT, LoRA and friends, and how training actually runs.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>What is fine-tuning, and when should you fine-tune an LLM?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Fine-tuning is <strong>continuing to train a pre-trained model</strong> on your own, smaller dataset so its weights adapt to a task, style or domain.</p>
+<p>Fine-tune when:</p>
+<ul><li>you need a <strong>consistent format, tone or behaviour</strong> that prompting can't reliably get;</li><li>a <strong>narrow, high-volume task</strong> (classification, extraction, routing) — a fine-tuned small model can match a big one at a fraction of the cost and latency;</li><li>prompts have become huge with examples and rules;</li><li>the model must learn <strong>domain language or skills</strong>.</li></ul>
+<p>Don't fine-tune to add <strong>facts that change</strong> — use RAG. And try prompting first; fine-tune once you have a clear eval showing the gap and a few hundred to thousands of good examples.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Explain the difference between full fine-tuning and parameter-efficient fine-tuning (PEFT).</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">PEFT</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Full fine-tuning</strong> updates <strong>every weight</strong>. Highest ceiling for big behaviour changes, but needs lots of GPU memory (weights + gradients + optimizer states), produces a full copy of the model per task, and risks more forgetting.</li><li><strong>PEFT</strong> freezes the base model and trains a <strong>small number of extra or selected parameters</strong> — LoRA, adapters, prefix/prompt tuning. Typically under 1% of parameters.</li></ul>
+<p>PEFT benefits: fits on far smaller GPUs, trains faster, adapters are a few MB to a few hundred MB, you can keep <strong>many task adapters</strong> on one base model, and forgetting is reduced. For most product fine-tuning, LoRA gets close to full fine-tuning quality.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>What is LoRA (Low-Rank Adaptation), and how does it work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">PEFT</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>LoRA freezes the original weight matrix <code>W</code> and learns a <strong>low-rank update</strong>: <code>W' = W + B·A</code>, where <code>A</code> is <code>r × d</code> and <code>B</code> is <code>d × r</code> with a small rank <code>r</code> (8–64). Only <code>A</code> and <code>B</code> are trained.</p>
+<p>Why it works: the change needed to adapt a model to a task seems to live in a low-dimensional space, so a rank-16 update captures most of it.</p>
+<p>Details:</p>
+<ul><li><code>B</code> starts at zero, so training begins exactly at the base model.</li><li>A scaling factor <code>alpha / r</code> controls update strength.</li><li>Usually applied to attention projections (Q, K, V, O) and often the MLP layers too.</li><li>At inference you can <strong>merge</strong> <code>BA</code> into <code>W</code> — zero extra latency — or keep adapters separate and swap them per request.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>What is QLoRA, and how does it enable fine-tuning on consumer hardware?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">PEFT</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>QLoRA = <strong>LoRA on top of a 4-bit quantized base model</strong>. The frozen base weights are stored in 4-bit <strong>NF4</strong> format (designed for normally distributed weights), while LoRA adapters train in bf16. Gradients flow through the dequantized weights into the adapters.</p>
+<p>Extra tricks: <strong>double quantization</strong> (quantizing the quantization constants) and <strong>paged optimizers</strong> that move optimizer states to CPU memory during spikes.</p>
+<p>Result: a 7B model's weights go from ~14 GB to ~4 GB, so you can fine-tune 7–13B models on a single 24 GB consumer GPU, and 65–70B on one 48–80 GB GPU, with quality close to 16-bit LoRA. Trade-off: slower training because of dequantization.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>How does fine-tuning work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Start from a pre-trained (often instruction-tuned) model.</strong></li><li><strong>Prepare data</strong> in the model's chat template: prompt → ideal response pairs.</li><li><strong>Train</strong> with the same next-token loss as pre-training, but usually <strong>only on the response tokens</strong> (the prompt is masked out of the loss).</li><li>Use a small <strong>learning rate</strong>, a few epochs, and either all weights (full) or adapters (LoRA).</li><li><strong>Evaluate</strong> on a held-out set and general benchmarks to check for regressions.</li><li><strong>Deploy</strong> — merged weights or base + adapter.</li></ol>
+<p>Each gradient step nudges the model to make your target responses more likely. Data quality matters far more than quantity: 1,000 excellent examples beat 50,000 noisy ones.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Explain Prefix Tuning and Prompt Tuning. How are they different from LoRA?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">PEFT</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Prompt tuning</strong> — learn a few <strong>soft prompt vectors</strong> (virtual tokens) prepended to the input embeddings. Only those vectors train. Tiny, but works well mainly on very large models.</li><li><strong>Prefix tuning</strong> — learn trainable prefix vectors added to the <strong>keys and values in every layer</strong>, so it influences attention throughout the network. More expressive than prompt tuning.</li></ul>
+<p>Difference from LoRA:</p>
+<ul><li>Prefix/prompt tuning <strong>add inputs</strong> the model attends to; LoRA <strong>modifies the weights</strong> themselves via low-rank updates.</li><li>Prefix methods eat into the context length and add a little inference cost; merged LoRA adds none.</li><li>LoRA is generally more stable and stronger across model sizes, which is why it became the default.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>What is adapter-based fine-tuning?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">PEFT</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Adapters are <strong>small bottleneck layers inserted inside each Transformer block</strong> — down-project to a small dimension, non-linearity, up-project, with a residual connection. The base model stays frozen; only the adapters train.</p>
+<p>Pros: small per-task modules, easy to swap and combine (AdapterFusion), less forgetting.</p>
+<p>Cons: unlike LoRA, adapters <strong>stay in the forward pass</strong>, so they add some inference latency and can't be merged into the base weights.</p>
+<p>Today "adapter" is often used loosely to mean any PEFT module, including LoRA.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>Explain the difference between pre-training, supervised fine-tuning (SFT), and preference optimization (RLHF/DPO).</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Pipeline</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Pre-training</strong> — next-token prediction on trillions of tokens of raw text. Learns language, knowledge and reasoning patterns. Output: a base model that continues text but doesn't follow instructions well. Most of the compute.</li><li><strong>SFT</strong> — train on curated <strong>instruction → ideal response</strong> examples (thousands to millions). Teaches the format of being an assistant: follow instructions, answer helpfully, use tools.</li><li><strong>Preference optimization</strong> — train on <strong>comparisons</strong> (A is better than B) via RLHF with PPO, or DPO and friends. Teaches finer judgement: more helpful, honest and harmless, better style, fewer refusals in the wrong places.</li></ol>
+<p>Modern pipelines add <strong>RL with verifiable rewards</strong> for reasoning, often with several rounds of these stages.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core2">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 10 QS</span><h2>Alignment &amp; reward models</h2><p>RLHF, DPO, reward models, RLAIF, Constitutional AI and RLVR.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>What is RLHF (Reinforcement Learning from Human Feedback), and how is it used to align LLMs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RLHF</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Three steps:</p>
+<ol><li><strong>SFT</strong> — fine-tune the base model on demonstrations.</li><li><strong>Reward model</strong> — humans compare pairs of model answers; train a model to predict which answer humans prefer.</li><li><strong>RL</strong> — optimise the SFT model with PPO to maximise the reward model's score, with a <strong>KL penalty</strong> to stay close to the SFT model (prevents reward hacking and gibberish).</li></ol>
+<p>Why it matters: it's hard to write down "a good answer", but easy for people to compare two. RLHF turned raw LLMs into helpful assistants (InstructGPT → ChatGPT).</p>
+<p>Downsides: expensive human labelling, complex and unstable training, and reward hacking. That's why DPO, RLAIF and verifiable rewards are now widely used alongside or instead of it.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>What is a reward model, and how is it trained?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RLHF</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A reward model takes a <strong>prompt + response</strong> and outputs a <strong>scalar score</strong> for how good it is. It's usually the LLM itself (or a smaller copy) with the output head replaced by a single-number head.</p>
+<p>Training:</p>
+<ul><li>Collect <strong>preference pairs</strong>: for a prompt, a chosen and a rejected answer (from human or AI labellers).</li><li>Use the <strong>Bradley–Terry</strong> loss: <code>−log σ(r(chosen) − r(rejected))</code> — push the chosen score above the rejected one.</li></ul>
+<p>Pitfalls: it learns shortcuts (longer answers score higher), and the policy will exploit its blind spots. Mitigations: diverse, high-quality data, length controls, ensembles and refreshing it with data from the current policy.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>What is the difference between a Process Reward Model (PRM) and an Outcome Reward Model (ORM)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RLHF</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>ORM</strong> scores only the <strong>final outcome</strong> — is the answer right? Simple and cheap to label (or check automatically), but gives sparse feedback: a correct answer reached by flawed reasoning gets full credit.</li><li><strong>PRM</strong> scores <strong>each intermediate step</strong> of the reasoning. Gives dense feedback, catches where the reasoning went wrong, and is great for guiding search (best-of-N, tree search) over reasoning paths.</li></ul>
+<p>Trade-off: PRMs need step-level labels — expensive from humans, noisy when generated automatically. Many recent reasoning models get far with outcome rewards that are <strong>verifiable</strong> (RLVR), while PRMs are used more for verification and search.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>What is Deep RL from Human Preferences, the paper that started RLHF?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RLHF</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>"Deep Reinforcement Learning from Human Preferences" (Christiano et al., 2017, OpenAI and DeepMind) showed you can train RL agents on tasks <strong>without a hand-written reward function</strong>. Humans watch short clips of two behaviours and pick the better one; a <strong>reward model</strong> learns from these comparisons; the agent is trained with RL on that learned reward.</p>
+<p>They taught simulated robots to do backflips and agents to play Atari games with feedback on less than 1% of the agent's interactions.</p>
+<p>Why it matters: it established the recipe — preferences → reward model → RL — that was later applied to language models (summarisation in 2020, InstructGPT in 2022) and became RLHF.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>Why did DPO displace PPO-based RLHF at many labs? When is online RL still better?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">DPO</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Why DPO spread:</strong></p>
+<ul><li>No separate reward model and no RL loop — just a supervised-style loss on preference pairs.</li><li>Stable, few hyperparameters, two models in memory instead of four.</li><li>Cheap and fast to iterate; easy for open-source teams.</li></ul>
+<p><strong>When online RL is still better:</strong></p>
+<ul><li><strong>Exploration</strong> — online methods learn from the policy's *own* current outputs; DPO only learns from a fixed dataset, so it can't discover better behaviours or fix new failure modes.</li><li><strong>Verifiable rewards</strong> (maths, code, tool use) — RL with GRPO/PPO can generate, check and improve endlessly. This is how reasoning models are trained.</li><li><strong>Distribution shift</strong> — as the policy changes, offline data gets stale.</li></ul>
+<p>In practice many pipelines use both: DPO-style for style/preferences, online RL for reasoning and agentic skills.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>What is instruction tuning, and why is it important for chat models?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">SFT</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Instruction tuning is SFT on a broad mix of <strong>(instruction, response)</strong> examples across many tasks — summarise this, write code, answer questions, refuse harmful requests.</p>
+<p>Why it matters: a base model just continues text. Ask it a question and it might continue with more questions. Instruction tuning teaches it to <strong>understand the request and respond as an assistant</strong> — and it <strong>generalises</strong> to instructions it never saw (FLAN, InstructGPT showed this).</p>
+<p>It's also where the chat template, multi-turn behaviour, tool-call format and basic safety behaviours are first learned, before preference tuning polishes them.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>What is RLAIF (RL from AI Feedback), and how does it differ from RLHF?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RLAIF</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>RLAIF replaces <strong>human labellers with an AI model</strong> that judges which response is better (or scores responses), guided by a rubric or principles. The rest of the pipeline — reward model and RL, or DPO — stays the same.</p>
+<p>vs RLHF:</p>
+<ul><li><strong>Cheaper and faster</strong> to scale to millions of comparisons.</li><li><strong>More consistent</strong> labels.</li><li>But it <strong>inherits the judge model's biases</strong> and blind spots, and can reinforce them.</li></ul>
+<p>In practice, labs mix: humans for hard or high-stakes judgements and to audit the AI judge, AI feedback for scale.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>What is Constitutional AI, and how does it differ from RLHF?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Constitutional</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Constitutional AI (Anthropic, 2022) aligns a model using a written set of <strong>principles (a "constitution")</strong> instead of large numbers of human harmlessness labels.</p>
+<p>Two phases:</p>
+<ol><li><strong>Supervised self-critique</strong> — the model answers, critiques its answer against a principle ("Is this harmful?"), revises it, and is fine-tuned on the revisions.</li><li><strong>RL from AI feedback</strong> — the model compares pairs of responses according to the principles; those AI preferences train the reward model used for RL.</li></ol>
+<p>Difference from RLHF: far fewer human labels for harmlessness, and the values are <strong>explicit and readable</strong> — you can inspect and change the constitution. Humans still provide helpfulness data and oversight.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>What is RLVR (Reinforcement Learning with Verifiable Rewards), and when does it beat a learned reward model?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RLVR</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>RLVR uses rewards that are <strong>checked by a program</strong>, not predicted by a model: the maths answer matches, the code passes unit tests, the output matches the schema, the proof verifies. Usually trained with GRPO or PPO.</p>
+<p>It beats a learned reward model when:</p>
+<ul><li>the task has an <strong>objective correctness check</strong> — maths, coding, logic, structured extraction, tool-use tasks with checkable end states;</li><li>you want to scale RL for a long time — learned rewards get <strong>hacked</strong>, while a correct verifier is hard to fool (though weak test suites can be gamed);</li><li>you need <strong>reasoning</strong> improvements — RLVR is how models like DeepSeek-R1 learned long chain-of-thought.</li></ul>
+<p>It doesn't work for subjective qualities like helpfulness or tone — those still need learned preferences.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>What is the difference between SFT (Supervised Fine-Tuning) and alignment training?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Alignment</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>SFT</strong> teaches by <strong>imitation</strong>: here's the prompt, here's the exact answer to produce. It's good at teaching format, skills and style, but the model only learns to copy demonstrations — it never sees what a *bad* answer looks like.</li><li><strong>Alignment training</strong> (RLHF, DPO, RLAIF, Constitutional AI) teaches by <strong>comparison or reward</strong>: which of these answers is better, more honest, safer? It shapes judgement and values — when to refuse, how to be helpful without being harmful, reducing sycophancy.</li></ul>
+<p>SFT is usually step one (and is also a form of alignment in the broad sense); preference-based training refines what SFT started.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core3">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 12 QS</span><h2>Data, training practice &amp; evaluation</h2><p>Datasets, hyperparameters, memory math, merging and distillation.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>How do you prepare a dataset for fine-tuning an LLM?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Data</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Define the task and success criteria</strong> — and build the eval set first.</li><li><strong>Collect</strong> real examples (logs, expert-written answers), plus synthetic data if needed.</li><li><strong>Clean</strong> — dedupe, remove PII and secrets, fix wrong answers, filter low quality.</li><li><strong>Format</strong> in the model's chat template, with system prompts matching production.</li><li><strong>Cover</strong> the real distribution: common cases, edge cases, refusals, multi-turn if needed; balance classes.</li><li><strong>Split</strong> train/validation/test with no leakage (dedupe across splits).</li><li><strong>Review</strong> a sample by hand — every bad example teaches the wrong thing.</li></ol>
+<p>Typical size: a few hundred to a few thousand high-quality examples for style/format; more for new skills.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>What is catastrophic forgetting, and how do you prevent it during fine-tuning?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Training</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Catastrophic forgetting is when fine-tuning on a narrow task <strong>erases general abilities</strong> — the model gets great at your task but worse at reasoning, following other instructions, or even basic chat.</p>
+<p>Prevention:</p>
+<ul><li><strong>LoRA/PEFT</strong> — base weights stay frozen.</li><li><strong>Low learning rate and few epochs.</strong></li><li><strong>Mix in general data</strong> (replay) — some general instruction data alongside the domain data.</li><li><strong>Regularise</strong> — a KL term to the original model.</li><li><strong>Evaluate general benchmarks</strong> after training, not just the target task.</li><li><strong>Model merging</strong> — interpolate with the base model to recover lost skills.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>When should you choose fine-tuning over RAG over prompt engineering?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Strategy</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Go in order of cost:</p>
+<ol><li><strong>Prompt engineering</strong> first — fast, cheap, reversible. Often enough.</li><li><strong>RAG</strong> when the model needs <strong>knowledge</strong> it doesn't have: private, large or frequently changing information, with citations and access control.</li><li><strong>Fine-tuning</strong> when the model needs to <strong>behave differently</strong>: consistent format/style, a specialised skill, domain language, or you want a <strong>smaller, cheaper model</strong> to do a narrow task well.</li></ol>
+<p>They combine: a fine-tuned model that's good at using retrieved context, with a solid prompt on top. The deciding question: is the gap about <strong>knowing</strong> (RAG) or <strong>doing</strong> (fine-tune)?</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>How do you evaluate a fine-tuned model's performance?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Evaluation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Task metrics on a held-out test set</strong> — accuracy/F1 for classification, exact match and schema validity for extraction, LLM-judge or human ratings for generation.</li><li><strong>Compare against baselines</strong> — the base model with your best prompt, and the frontier API model. Fine-tuning must beat them on quality or cost.</li><li><strong>Regression checks</strong> — general benchmarks (MMLU-style, instruction following, safety) to catch forgetting.</li><li><strong>Real-world slices</strong> — edge cases, languages, long inputs.</li><li><strong>Production signals</strong> — A/B test, user feedback, error rates.</li><li>Watch the <strong>validation loss</strong> during training for overfitting.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>What is synthetic data generation, and how do you use it for fine-tuning?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Data</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Synthetic data is <strong>training data generated by a model</strong> — usually a stronger "teacher" LLM — instead of collected from humans.</p>
+<p>How I'd use it:</p>
+<ul><li><strong>Seed with real examples</strong> and describe the task, personas, edge cases; generate varied inputs and high-quality outputs.</li><li><strong>Evolve difficulty</strong> — make questions harder or more diverse (Evol-Instruct style).</li><li><strong>Filter hard</strong> — validate with code (schema, tests), an LLM judge, dedupe, and remove near-copies of eval data.</li><li><strong>Mix with real data</strong> to stay anchored to the real distribution.</li><li><strong>Human spot-check</strong> a sample.</li></ul>
+<p>Risks: copying the teacher's errors and biases, low diversity, model collapse if used recursively, and <strong>licence terms</strong> that forbid training on some providers' outputs.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>What are the key hyperparameters for fine-tuning (learning rate, epochs, batch size, LoRA rank)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Training</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Learning rate</strong> — the most important. Full FT: ~1e-5 to 2e-5. LoRA: ~1e-4 to 2e-4. Use warm-up and cosine decay.</li><li><strong>Epochs</strong> — 1–3 for most SFT; more risks memorisation. Watch validation loss.</li><li><strong>Batch size</strong> — effective batch 16–128 via gradient accumulation; bigger is smoother but may need a higher LR.</li><li><strong>LoRA rank <code>r</code></strong> — 8–64. Higher means more capacity (useful for harder new skills), more memory. Often 16.</li><li><strong>LoRA alpha</strong> — commonly <code>alpha = r</code> or <code>2r</code>; it scales the update.</li><li><strong>Target modules</strong> — all linear layers usually beats attention-only.</li><li><strong>Max sequence length</strong> — match your data; packing short examples improves efficiency.</li></ul>
+<p>Tune LR first, then epochs; keep the rest at sensible defaults.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>Do the GPU memory math for full fine-tuning a 7B model in bf16 with Adam. Now with LoRA and QLoRA.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Full fine-tuning, mixed precision with Adam</strong> — about 16 bytes per parameter:</p>
+<ul><li>bf16 weights: 2 bytes</li><li>bf16 gradients: 2 bytes</li><li>fp32 master weights: 4 bytes</li><li>Adam momentum + variance (fp32): 8 bytes</li></ul>
+<p><code>7B × 16 bytes ≈ 112 GB</code>, <strong>plus activations</strong> — so it needs multiple 80 GB GPUs (or ZeRO/FSDP sharding).</p>
+<p><strong>LoRA</strong> (bf16 base, frozen):</p>
+<ul><li>Base weights: <code>7B × 2 = 14 GB</code></li><li>Adapters (~20–40M params) with grads and Adam: well under 1 GB</li><li>Plus activations → fits on a <strong>24–40 GB</strong> GPU.</li></ul>
+<p><strong>QLoRA</strong> (4-bit base):</p>
+<ul><li>Base weights: <code>7B × ~0.5 bytes ≈ 3.5–4 GB</code></li><li>Adapters as above + activations → fits on a <strong>12–16 GB</strong> GPU with gradient checkpointing.</li></ul>
+<p class="tk-tldr">Full FT ≈ 16 bytes/param; LoRA ≈ 2 bytes/param; QLoRA ≈ 0.5 bytes/param — plus activations.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>How do you fine-tune a model for a specific domain (legal, medical, finance)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Domain</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Decide what's missing</strong> — vocabulary and knowledge (→ continued pre-training or RAG), or task behaviour (→ SFT).</li><li><strong>Continued pre-training</strong> on large unlabelled domain text if the model doesn't understand the language well.</li><li><strong>SFT</strong> on expert-written or expert-reviewed task examples: contract clause extraction, clinical note summaries.</li><li><strong>Preference tuning</strong> with domain experts ranking answers — especially for safety and caution.</li><li><strong>Pair with RAG</strong> for up-to-date regulations and citations.</li><li><strong>Evaluate with experts</strong> and domain benchmarks; check general capability regressions.</li><li><strong>Compliance</strong> — PII/PHI handling, data licences, audit trails, and clear disclaimers in regulated fields.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>What is continual pre-training, and when would you use it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Pretraining</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Continual (continued) pre-training means <strong>more next-token training on large amounts of unlabelled text</strong> from a new domain or language — billions of tokens — before any instruction tuning.</p>
+<p>Use it when:</p>
+<ul><li>the domain language is very different (biomedical, legal, a specific programming language, a low-resource language);</li><li>the tokenizer and model handle the domain poorly;</li><li>you have lots of raw text but few labelled examples.</li></ul>
+<p>Considerations: expensive, risk of forgetting (mix in general data), and you usually need to redo instruction and preference tuning afterwards, or merge with the chat model. For many products, RAG + SFT is enough and much cheaper.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>How do you merge multiple LoRA adapters?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Merging</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Options:</p>
+<ul><li><strong>Serve them separately</strong> — keep one base model and load adapters per request (multi-LoRA serving in vLLM/LoRAX). Often the simplest; no merging needed.</li><li><strong>Linear merge</strong> — weighted sum of the adapters' <code>BA</code> updates, added to the base weights.</li><li><strong>Concatenation</strong> — stack the A and B matrices (rank grows), preserving each adapter more faithfully.</li><li><strong>TIES/DARE-style merging</strong> — trim small changes, resolve sign conflicts, then merge — reduces interference.</li></ul>
+<p>Then <strong>evaluate on every task</strong> each adapter was meant for; merged adapters can interfere and weaken each other, especially if tasks conflict.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>What is model merging, and how do methods like SLERP, TIES, and DARE work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Merging</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Model merging combines the <strong>weights</strong> of several fine-tuned models (from the same base) into one model <strong>without more training</strong>.</p>
+<ul><li><strong>Linear / task arithmetic</strong> — compute each model's "task vector" (fine-tuned minus base) and add a weighted sum to the base.</li><li><strong>SLERP</strong> — spherical interpolation between two models' weights; it follows the arc between them, keeping the weights' magnitude better than straight averaging. Only two models at a time.</li><li><strong>TIES</strong> — <strong>trim</strong> small changes (keep the top ~20%), <strong>elect</strong> a sign per parameter by majority, then average only the changes that agree. Reduces interference.</li><li><strong>DARE</strong> — randomly <strong>drop</strong> most delta parameters (say 90%) and <strong>rescale</strong> the rest; deltas are redundant, so this keeps quality and reduces conflicts. Often combined with TIES.</li></ul>
+<p>Used widely in open models to combine skills (code + chat + a language) cheaply. Always evaluate the result.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D9E75">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>What is knowledge distillation for fine-tuning, and what are the legal considerations?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Distillation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Distillation trains a smaller <strong>student</strong> on outputs of a stronger <strong>teacher</strong>: soft labels (logits) when you have them, or more commonly the teacher's generated answers and reasoning traces as SFT data.</p>
+<p>Legal and policy points:</p>
+<ul><li><strong>Terms of service</strong> — many commercial API providers <strong>prohibit using their outputs to train models that compete</strong> with them. Read the terms.</li><li><strong>Open-weight licences</strong> — some (e.g. certain Llama licence versions) have conditions on using outputs to train other models, naming or attribution requirements.</li><li><strong>Data rights</strong> — the prompts you send may contain copyrighted or personal data; that data's rights still apply.</li><li><strong>Document provenance</strong> of your training data for audits and regulations like the EU AI Act.</li></ul>
+<p>When in doubt, use teachers with permissive licences or your own models, and check with legal.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv" data-fold-noun="scenario">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 4 · 5 QS</span><h2>Scenarios: how do you fix it?</h2><p>Fine-tuning problems and trade-off calls.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>Your fine-tuned LLM produces factually wrong outputs due to training data quality issues. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Data</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Audit the data</strong> — sample wrong outputs, trace them to training examples (search for similar ones), and look for systematic errors: wrong labels, outdated facts, inconsistent answers.</li><li><strong>Clean and re-label</strong> — expert review, dedupe, remove contradictory examples; use an LLM judge to flag suspicious ones for humans.</li><li><strong>Retrain</strong> from the base model on the cleaned set rather than patching on top.</li><li><strong>Separate knowledge from behaviour</strong> — move facts into RAG; fine-tune on *how* to answer, using retrieved context.</li><li><strong>Add factuality evals</strong> to the release gate.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>You must choose between LoRA and full fine-tuning for a domain-specific assistant. How do you decide?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Strategy</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Default to <strong>LoRA</strong>, and move to full fine-tuning only with evidence:</p>
+<ul><li><strong>Size of the change</strong> — style, format, task behaviour → LoRA is enough. Deep new knowledge or a new language → full FT (or continued pre-training) may win.</li><li><strong>Data volume</strong> — thousands of examples → LoRA. Hundreds of thousands+ and big domain shift → full FT can use it better.</li><li><strong>Budget and hardware</strong> — full FT needs ~16 bytes/param of GPU memory plus ops complexity.</li><li><strong>Serving</strong> — many tenants/tasks on one base → LoRA adapters are much cheaper to host.</li><li><strong>Forgetting risk</strong> — lower with LoRA.</li></ul>
+<p>Best approach: run a quick LoRA baseline, compare on the eval set, and only escalate if there's a measurable gap worth the cost.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">33. </span>Your fine-tuned model memorized training data verbatim instead of learning patterns. How do you fix overfitting?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Overfitting</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Signs: training loss near zero, validation loss rising, outputs copying training answers.</p>
+<ul><li><strong>Fewer epochs</strong> and early stopping on validation loss.</li><li><strong>Lower learning rate</strong>, smaller LoRA rank, add dropout/weight decay.</li><li><strong>More and more diverse data</strong> — paraphrase prompts, vary answers; <strong>deduplicate</strong> (duplicates are memorised fastest).</li><li><strong>Check for leakage</strong> between train and test.</li><li><strong>Augment</strong> with synthetic variations.</li><li>If verbatim reproduction of sensitive data is the risk, remove that data and consider differential privacy.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">34. </span>Your fine-tuned LLM forgot its general capabilities after domain-specific fine-tuning. How do you fix catastrophic forgetting?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Forgetting</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Mix general data back in</strong> — 10–30% general instruction data in the training mix (replay).</li><li><strong>Switch to or tune LoRA</strong> — lower rank, fewer target modules.</li><li><strong>Lower LR and fewer epochs.</strong></li><li><strong>KL regularisation</strong> toward the original model.</li><li><strong>Merge with the base model</strong> (SLERP/linear interpolation) to trade a bit of domain gain for general ability.</li><li><strong>Route</strong> — use the specialised model only for domain requests and the general model for everything else.</li><li>Add general-capability benchmarks to the eval gate so it's caught before release.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">35. </span>Your RLHF preference data has low annotator agreement. How do you ensure data quality?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Data</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Clarify the guidelines</strong> — low agreement often means unclear criteria. Write a rubric with examples of tough cases; run calibration sessions.</li><li><strong>Measure agreement</strong> (Cohen's/Fleiss' kappa) per annotator and per task type; retrain or remove unreliable annotators.</li><li><strong>Gold questions</strong> with known answers mixed in to monitor quality.</li><li><strong>Multiple annotators per pair</strong> and aggregate; drop or down-weight pairs with no consensus, or allow "tie".</li><li><strong>Break down the judgement</strong> — rate helpfulness, accuracy and safety separately instead of one overall preference.</li><li><strong>Expert annotators</strong> for specialist domains.</li><li>Some disagreement is real (taste) — use methods robust to noisy labels and don't overfit to it.</li></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-llmops.html" data-pages="ai-llmops.html" data-img="images/courses/course-8.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg></span><span class="tk-q">53 Qs</span><span class="tk-n">COURSE 7</span></span>
+<span class="tk-cb"><span class="tk-h">LLMOps &amp; Production</span><span class="tk-d">Serving engines, prefill vs decode, caching, quantization, observability, guardrails, cost and resilience in production.</span>
+<span class="tk-chips"><span>vLLM</span><span>Caching</span><span>Observability</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>53 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-agents.html" data-pages="ai-agents.html" data-img="images/courses/course-4.jpg" style="--c:#1D6FD1">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg></span><span class="tk-q">61 Qs</span><span class="tk-n">COURSE 5</span></span>
+<span class="tk-cb"><span class="tk-h">AI Agents</span><span class="tk-d">Agent loops, tools, MCP, A2A, memory, context and harness engineering, multi-agent design and agent safety.</span>
+<span class="tk-chips"><span>Tools</span><span>MCP</span><span>Memory</span><span>Harness</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>61 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="ai-infra.html" data-pages="ai-infra.html" data-img="images/courses/course-3.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span class="tk-q">39 Qs</span><span class="tk-n">COURSE 8</span></span>
+<span class="tk-cb"><span class="tk-h">AI Infrastructure</span><span class="tk-d">GPUs, TPUs, CUDA, memory and roofline math, parallelism, speculative decoding, batching, scaling and scheduling.</span>
+<span class="tk-chips"><span>GPU math</span><span>Parallelism</span><span>Spec decoding</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>39 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-vectors.html" data-pages="ai-vectors.html" data-img="images/courses/course-6.jpg" style="--c:#2BB3C0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M6.5 17.5L18 6M18 6h-5M18 6v5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9" cy="6" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M6.5 17.5L18 6M18 6h-5M18 6v5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9" cy="6" r="1.5"/></svg></span><span class="tk-q">29 Qs</span><span class="tk-n">COURSE 4</span></span>
+<span class="tk-cb"><span class="tk-h">Vector DBs &amp; Embeddings</span><span class="tk-d">Embeddings, similarity metrics, HNSW, IVF, product quantization, multi-tenancy and scaling vector search.</span>
+<span class="tk-chips"><span>HNSW</span><span>PQ</span><span>Similarity</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>29 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-eval.html" data-pages="ai-eval.html" data-img="images/courses/course-9.jpg" style="--c:#C2913A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><span class="tk-q">36 Qs</span><span class="tk-n">COURSE 9</span></span>
+<span class="tk-cb"><span class="tk-h">Evaluation &amp; Testing</span><span class="tk-d">Eval-driven development, LLM-as-judge, RAG and agent evals, red teaming, benchmarks, statistics and fairness audits.</span>
+<span class="tk-chips"><span>LLM-judge</span><span>Golden sets</span><span>Red team</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>36 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-agents.html" style="--c:#1D6FD1"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>AI Agents</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-llmops.html" style="--c:#BA7517"><span><small>Next course · 53 Qs</small><b>LLMOps &amp; Production</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

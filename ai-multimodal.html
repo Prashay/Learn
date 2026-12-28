@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>Multimodal &amp; Voice · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Vision-language models, CLIP, diffusion, video, document AI, and real-time voice agents end to end." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#7F77DD">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">Multimodal &amp; Voice</span></nav>
+<span class="tk-tag">COURSE 10 OF 15 · SHIP · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">Multimodal AI &amp; Voice<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">Models that see, hear and speak — and the engineering it takes to make a voice agent feel natural at 800 milliseconds.</p>
+<div class="tk-stats">
+<div><b>61</b><span>questions</span></div>
+<div><b>24 · 31 · 6</b><span>core · deep dive · scenarios</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 61</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>61</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>24</em></button>
+<button type="button" data-tab="mid" aria-pressed="false">Deep dive<em>31</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Scenarios<em>6</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 61 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 11 QS</span><h2>Vision, audio &amp; generation</h2><p>How models handle images, audio, video and documents — and how they create them.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>What are Multimodal AI models, and how do they process different types of data?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Multimodal models take in (and/or produce) <strong>more than one type of data</strong> — text, images, audio, video — and reason across them.</p>
+<p>How they handle different data: each modality is turned into <strong>token-like embeddings</strong> the model can process together:</p>
+<ul><li><strong>Text</strong> → tokenizer → embeddings.</li><li><strong>Images</strong> → split into patches → a vision encoder (ViT) → embeddings, projected into the LLM's space.</li><li><strong>Audio</strong> → spectrogram → an audio encoder (or audio codec tokens) → embeddings.</li><li><strong>Video</strong> → frames sampled over time → image embeddings plus time information.</li></ul>
+<p>A Transformer then attends over all of them together, so it can answer "what's wrong in this chart?" or describe a sound. Natively multimodal models (GPT-4o, Gemini) are trained on mixed data from the start; others bolt encoders onto an existing LLM.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>How do vision-language models process images?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Vision</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A typical VLM (LLaVA, Qwen-VL, many commercial models) has three parts:</p>
+<ol><li><strong>Vision encoder</strong> — usually a ViT pre-trained with CLIP/SigLIP. The image is resized/tiled, cut into patches (e.g. 14×14 px), and each patch becomes an embedding.</li><li><strong>Projector / connector</strong> — an MLP or a resampler (Q-Former, Perceiver) that maps patch embeddings into the <strong>LLM's embedding space</strong>, sometimes compressing many patches into fewer tokens.</li><li><strong>LLM</strong> — reads the image tokens alongside text tokens and generates text.</li></ol>
+<p>Training: first align the projector on image–caption pairs, then instruction-tune the whole thing on visual Q&amp;A, charts, documents and conversations. High-resolution images are handled by <strong>tiling</strong> (dynamic resolution), which raises token count and cost.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>What is a Vision-Language-Action (VLA) model, and how does it work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Robotics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A VLA model takes <strong>camera images + a natural-language instruction</strong> ("pick up the red cup") and outputs <strong>robot actions</strong> — joint positions, end-effector movements, gripper commands.</p>
+<p>How: start from a vision-language model (so it already understands objects and language), then train it on large <strong>robot demonstration datasets</strong>. Actions are represented as <strong>discretised action tokens</strong> the model predicts like words (RT-2, OpenVLA), or via a separate <strong>action head</strong> using diffusion/flow matching for smooth continuous control (π0-style). Runs in a closed loop: observe → predict a short chunk of actions → execute → observe again.</p>
+<p>Why it matters: it brings web-scale knowledge to robots, so they generalise to new objects and instructions. Challenges: limited robot data, latency for real-time control, and safety.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>How do LLMs process audio or speech input?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Audio</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Three common approaches:</p>
+<ul><li><strong>Cascaded</strong> — a speech-to-text model (ASR) transcribes the audio, and the LLM reads the text. Simple and robust, but loses tone, emotion and non-speech sounds.</li><li><strong>Audio encoder + LLM</strong> — the waveform is turned into a log-mel <strong>spectrogram</strong>, an encoder (often Whisper's) produces audio embeddings, a projector maps them into the LLM's space, and the LLM reads them directly (Qwen-Audio, many voice models). The model can "hear" tone and sounds.</li><li><strong>Native audio tokens</strong> — a <strong>neural audio codec</strong> turns audio into discrete tokens that the model reads *and generates*, enabling speech-to-speech models (GPT-4o-style realtime, Moshi).</li></ul>
+<p>Key challenges: audio is long (many tokens per second), and streaming requires processing it in chunks.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>How do Image Embeddings work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Embeddings</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>An image embedding is a <strong>vector that captures what the image shows</strong>. A vision model (CNN like ResNet, or a ViT) processes the image and outputs a fixed-size vector, usually from a pooled layer or a [CLS] token.</p>
+<p>What the vector means depends on training:</p>
+<ul><li><strong>Classification-trained</strong> models capture visual categories.</li><li><strong>Self-supervised</strong> models (DINOv2) capture visual structure without labels — great for similarity and duplicates.</li><li><strong>Contrastive image–text</strong> models (CLIP, SigLIP) put images and text in the <strong>same space</strong>, so you can search images with text.</li></ul>
+<p>Uses: similar-image search, deduplication, clustering, visual product search, image classification with a small head, and multimodal RAG.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>How does CLIP work, and why is it important for multi-modal AI?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">CLIP</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>CLIP (OpenAI, 2021) trains an <strong>image encoder</strong> and a <strong>text encoder</strong> together on ~400M image–caption pairs from the web, using <strong>contrastive learning</strong>: in each batch, matching image–caption pairs should have high similarity, and all mismatched pairs low similarity.</p>
+<p>Result: a shared embedding space where an image and a sentence describing it end up close.</p>
+<p>Why it's important:</p>
+<ul><li><strong>Zero-shot classification</strong> — compare an image with "a photo of a {label}" for any label, no training.</li><li><strong>Text-to-image search</strong> and multimodal retrieval.</li><li><strong>Building block</strong> — vision encoders of many VLMs, and text conditioning in diffusion models (Stable Diffusion used CLIP text embeddings).</li><li>SigLIP improved it with a sigmoid loss that scales better.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>What are the key architectures for multi-modal models?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Architecture</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Dual encoders (contrastive)</strong> — separate image and text encoders with a shared space (CLIP, SigLIP). Great for retrieval and classification; no generation.</li><li><strong>Encoder + projector + LLM</strong> — a vision encoder plugged into an LLM via an MLP projector (LLaVA, Qwen-VL). Most common open VLM design.</li><li><strong>Cross-attention fusion</strong> — the LLM attends to visual features through inserted cross-attention layers (Flamingo, Llama 3.2 Vision).</li><li><strong>Query-based resamplers</strong> — learnable queries compress visual features into a few tokens (BLIP-2 Q-Former, Perceiver).</li><li><strong>Natively multimodal / early fusion</strong> — all modalities tokenised and trained together from scratch in one Transformer (Chameleon, Gemini/GPT-4o style), which can also generate images or audio.</li><li><strong>Diffusion models</strong> with text conditioning for generation.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>How does image generation work with diffusion models (Stable Diffusion, DALL-E, Flux)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Diffusion</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Training:</strong> take real images, add Gaussian noise in many steps until they're pure noise, and train a network to <strong>predict and remove the noise</strong> at any step, conditioned on the text caption.</p>
+<p><strong>Generation:</strong> start from random noise and <strong>denoise step by step</strong> (20–50 steps, fewer with distillation), with the text prompt steering each step via cross-attention or joint attention. <strong>Classifier-free guidance</strong> strengthens prompt adherence.</p>
+<p>Practical details:</p>
+<ul><li><strong>Latent diffusion</strong> (Stable Diffusion, Flux) runs in a compressed <strong>VAE latent space</strong>, not on pixels — much cheaper; a decoder turns the latent into the image.</li><li>Backbones moved from <strong>U-Nets</strong> to <strong>diffusion Transformers</strong> (SD3, Flux), often trained with <strong>flow matching</strong>.</li><li>Text understanding comes from strong text encoders (CLIP, T5).</li><li>Control: ControlNet, inpainting, image-to-image, LoRAs for styles.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>What is text-to-speech (TTS), and what models are used for it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">TTS</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>TTS turns text into natural-sounding speech.</p>
+<p>Pipeline: <strong>text normalisation</strong> (numbers, dates, abbreviations → words) → linguistic/phoneme features → <strong>acoustic model</strong> (text → spectrogram or audio tokens) → <strong>vocoder</strong> (→ waveform).</p>
+<p>Model generations:</p>
+<ul><li><strong>Neural two-stage</strong> — Tacotron 2 / FastSpeech + vocoders like WaveNet, HiFi-GAN.</li><li><strong>End-to-end</strong> — VITS.</li><li><strong>LLM-style codec models</strong> — predict neural audio codec tokens with a Transformer (VALL-E, XTTS, CosyVoice, many commercial voices), enabling zero-shot voice cloning and expressive speech.</li><li><strong>Diffusion/flow-matching TTS</strong> (F5-TTS, StyleTTS 2).</li></ul>
+<p>For real-time agents, what matters is <strong>streaming</strong> and low <strong>time-to-first-audio</strong> (ElevenLabs, Cartesia, OpenAI, Deepgram Aura, etc.).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>How does speech-to-text (Whisper) work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">ASR</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Whisper is an <strong>encoder-decoder Transformer</strong>:</p>
+<ol><li>Audio is resampled to 16 kHz, split into <strong>30-second windows</strong> and converted to a <strong>log-mel spectrogram</strong>.</li><li>The <strong>encoder</strong> (convolution layers + Transformer) turns the spectrogram into audio features.</li><li>The <strong>decoder</strong> generates text tokens autoregressively, cross-attending to the audio features. Special tokens control the task: language, transcribe vs translate, timestamps.</li></ol>
+<p>It was trained on ~680k hours (later more) of weakly supervised multilingual web audio, which makes it robust to accents and noise and good at many languages.</p>
+<p>Limits: 30-second windows aren't natively streaming, it can hallucinate text on silence or noise, and large versions are slow — hence faster variants (distil-whisper, faster-whisper, turbo).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>How do you make a Transformer-based ASR model work in streaming mode?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">ASR</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Offline models see the whole utterance; streaming needs output as audio arrives.</p>
+<ul><li><strong>Chunked processing</strong> — feed audio in small chunks (e.g. 160–640 ms) with <strong>limited look-ahead</strong>; use attention masks so the encoder only sees past + a little future context.</li><li><strong>Streaming-friendly architectures</strong> — CTC or <strong>RNN-Transducer</strong> heads with Conformer encoders, which emit tokens frame by frame (most production streaming ASR).</li><li><strong>Cache encoder states</strong> across chunks so you don't recompute the past.</li><li><strong>For Whisper-like models</strong> — local agreement policies: transcribe a growing buffer repeatedly, commit only text that stays stable across consecutive passes (whisper-streaming), and trim the buffer at sentence boundaries.</li><li><strong>Partial vs final results</strong> — show partial hypotheses quickly, finalise at endpoints detected by VAD.</li></ul>
+<p>Trade-off: smaller look-ahead = lower latency but slightly lower accuracy.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core2">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 13 QS</span><h2>Multimodal systems in production</h2><p>RAG, video, documents, fine-tuning, fusion and moderation.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>What is multi-modal RAG, and how does it differ from text-only RAG?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">RAG</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Multi-modal RAG retrieves and reasons over <strong>images, tables, charts, diagrams, audio or video</strong>, not just text.</p>
+<p>Differences:</p>
+<ul><li><strong>Indexing</strong> — you need to handle non-text content: caption images with a VLM, extract tables, transcribe audio/video, or embed images directly with multimodal embeddings; or embed <strong>whole page images</strong> (ColPali).</li><li><strong>Retrieval</strong> — text queries must match visual content (shared embedding space or text descriptions); sometimes image queries.</li><li><strong>Generation</strong> — a <strong>VLM</strong> reads retrieved images/pages directly, not just their text descriptions.</li><li><strong>Citations</strong> — point to a page, region or timestamp.</li></ul>
+<p>It's essential for documents where meaning lives in charts, diagrams and layouts (manuals, financial reports, slide decks).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>How do you build a system that processes both images and text?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Systems</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Define the task</strong> — classification, extraction, Q&amp;A, search, generation.</li><li><strong>Choose the approach:</strong><ul><li>a <strong>VLM API</strong> for flexible understanding (describe, extract to JSON, answer questions),</li><li><strong>specialised models</strong> (OCR, detection, classification) for cheap, fast, high-volume tasks,</li><li><strong>multimodal embeddings</strong> for search.</li></ul></li><li><strong>Preprocess</strong> — resize/tile images, OCR for text-heavy images, strip EXIF/PII where needed.</li><li><strong>Structured output</strong> — JSON schemas for extraction.</li><li><strong>Pipeline</strong> — storage for images (object store), queue for processing, results to DB/index.</li><li><strong>Evaluate</strong> per task with real images, including poor-quality ones.</li><li><strong>Optimise cost</strong> — image token costs add up; downscale when detail isn't needed.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>What are multi-modal embeddings, and how are they used for cross-modal search?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Embeddings</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Multi-modal embeddings map different data types — text, images, audio, video — into <strong>one shared vector space</strong> where related items are close, regardless of type. Models like CLIP/SigLIP, ImageBind and multimodal embedding APIs are trained contrastively on paired data.</p>
+<p>Cross-modal search:</p>
+<ul><li><strong>Text → image</strong> — "red sneakers on a white background" finds matching product photos.</li><li><strong>Image → text</strong> — find articles or captions for a photo.</li><li><strong>Image → image</strong> — visually similar products.</li><li><strong>Text → video moments</strong> — embed frames/clips and search with text.</li></ul>
+<p>Implementation: embed all items into a vector DB, embed the query with the matching encoder, ANN search, optionally re-rank with a VLM. Combine with metadata filters and keyword search for best results.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>How do you evaluate multi-modal AI systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Evaluation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Task-specific metrics</strong> — accuracy for VQA and classification, field accuracy for document extraction, recall@k for cross-modal retrieval, WER for speech, CER for OCR.</li><li><strong>Grounding/hallucination</strong> — does the description mention objects not in the image? (CHAIR-style metrics, human or VLM judges with the image).</li><li><strong>Generation quality</strong> — FID/CLIP score for images (with limits), human preference ratings, prompt adherence (e.g. GenEval-style checks).</li><li><strong>Benchmarks</strong> — MMMU, DocVQA, ChartQA, MathVista, Video-MME for capability comparison.</li><li><strong>Robustness</strong> — low-quality, rotated, cropped, noisy inputs; different languages in images.</li><li><strong>Safety</strong> — cross-modal attacks, harmful image generation.</li><li><strong>Latency and cost</strong> per input.</li></ul>
+<p>Always include your own real-world samples, since benchmarks rarely look like production data.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>What are the challenges of real-time multi-modal AI processing?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Realtime</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Latency</strong> — images, audio and video produce many tokens; encoding plus LLM generation must fit tight budgets.</li><li><strong>Bandwidth</strong> — streaming video/audio to the cloud; compression vs quality.</li><li><strong>Synchronisation</strong> — aligning audio, video frames and text in time.</li><li><strong>Compute cost</strong> — continuous processing of streams is expensive; you need sampling (frames per second), change detection, and smaller models.</li><li><strong>Streaming architectures</strong> — most models are built for complete inputs, not continuous streams.</li><li><strong>Context management</strong> — long sessions accumulate huge context; summarise or forget.</li><li><strong>Edge vs cloud</strong> — on-device for latency/privacy, cloud for heavy reasoning.</li><li><strong>Reliability</strong> — network jitter, packet loss, noisy sensors.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>How do you handle video understanding with AI?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Video</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Sample frames</strong> — fixed rate (e.g. 1 fps) or <strong>scene-change detection</strong> to pick keyframes; more frames for fast action.</li><li><strong>Process audio separately</strong> — ASR transcript with timestamps, sound events.</li><li><strong>Encode</strong> frames with a vision encoder; some video models add temporal modelling.</li><li><strong>Long videos</strong> — split into segments, describe or embed each, then summarise hierarchically, or index segments for retrieval ("find the moment where…").</li><li><strong>Use native video models</strong> (e.g. Gemini, Qwen-VL video modes) when they fit context and budget.</li><li><strong>Outputs with timestamps</strong> so users can jump to moments.</li></ul>
+<p>Trade-offs: more frames = better accuracy but much higher cost; choose based on the task (summarise a lecture vs detect a fast event).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>What is visual question answering (VQA)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">VQA</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>VQA is answering <strong>natural-language questions about an image</strong>: "How many people are wearing helmets?", "What does the warning sign say?", "Is the chart trending up?"</p>
+<p>It requires combining perception (objects, text, counts, spatial relations) with language understanding and reasoning. Classic datasets: VQAv2, GQA; specialised: TextVQA (reading text in images), DocVQA (documents), ChartQA (charts).</p>
+<p>Today it's done with <strong>vision-language models</strong> that take the image and question and generate an answer. Common weaknesses: counting, fine spatial reasoning, small text, and hallucinating details that aren't there.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>What is document understanding, and how do models parse documents with layouts?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Documents</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Document understanding extracts <strong>meaning and structure</strong> from documents — invoices, forms, contracts, reports — where layout matters: tables, columns, headers, key-value pairs, checkboxes.</p>
+<p>Approaches:</p>
+<ul><li><strong>OCR + layout models</strong> — OCR gets words with positions; models like <strong>LayoutLM</strong> combine text, 2D position and image features to classify fields and structure.</li><li><strong>Specialised parsers</strong> — Docling, Unstructured, Azure Document Intelligence, AWS Textract: layout detection, table structure recognition, reading order.</li><li><strong>OCR-free models</strong> — Donut, Nougat and modern <strong>VLMs</strong> read the page image directly and output markdown/JSON.</li><li><strong>Page-image retrieval</strong> (ColPali) for RAG on visual documents.</li></ul>
+<p>Production approach: layout-aware parsing to structured output, validation rules, confidence scores and human review for low-confidence fields.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>How do you fine-tune a vision-language model?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Fine-tune</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Data</strong> — image + instruction + target answer examples in the model's chat format (hundreds to thousands); cover your real image types (receipts, X-rays, product photos), with good labels.</li><li><strong>What to train:</strong><ul><li><strong>LoRA on the LLM</strong> (most common), maybe the projector too;</li><li>keep the <strong>vision encoder frozen</strong> unless your images are very different from natural images;</li><li><strong>QLoRA</strong> for memory savings.</li></ul></li><li><strong>Resolution</strong> — match the input size/tiling to what details matter; more tiles = more memory.</li><li><strong>Train</strong> with libraries like TRL, LLaMA-Factory, Unsloth or provider fine-tuning APIs.</li><li><strong>Evaluate</strong> on held-out images (task metrics, hallucination checks) and general benchmarks for regressions.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>What are the latency and cost considerations for multi-modal AI in production?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Production</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Image tokens are expensive</strong> — a high-res image can be hundreds to thousands of tokens; tiling multiplies it. Downscale when fine detail isn't needed; crop to regions of interest.</li><li><strong>Video</strong> — cost scales with frames; sample sparsely, use change detection.</li><li><strong>Audio</strong> — per-minute pricing for ASR/TTS; voice agents pay for ASR + LLM + TTS continuously.</li><li><strong>Preprocessing time</strong> — OCR, decoding media, uploading large files add latency.</li><li><strong>Model choice</strong> — small specialised models (OCR, classifiers) are far cheaper than VLM calls for simple tasks; cascade to a VLM only when needed.</li><li><strong>Caching</strong> — embeddings and descriptions of the same media.</li><li><strong>Batch processing</strong> for offline jobs; GPU-heavy generation (images/video) needs queues.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>How do you handle multi-modal content moderation?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Moderation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Per-modality classifiers</strong> — image (nudity, violence, weapons, gore), video (frame sampling + temporal context), audio (ASR + text classifiers, audio events), text.</li><li><strong>Hash matching</strong> for known illegal content (PhotoDNA, perceptual hashes) — mandatory for CSAM.</li><li><strong>Cross-modal understanding</strong> — memes and posts where image + text together are harmful even if each alone is fine; use multimodal models (VLMs, multimodal Llama Guard-style classifiers) on the combination.</li><li><strong>OCR</strong> to catch text in images used to evade text filters.</li><li><strong>Tiered pipeline</strong> — cheap classifiers on everything, VLM review for borderline, humans for appeals and highest-severity cases.</li><li><strong>Context and locale-aware thresholds</strong>, and continuous updates as abuse adapts.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>What is text-to-video generation, and what are the current state-of-the-art approaches?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Video gen</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Text-to-video models generate video clips from a text prompt (often also from an image or video).</p>
+<p>Current approaches:</p>
+<ul><li><strong>Latent diffusion Transformers</strong> — video is compressed by a <strong>3D/causal VAE</strong> into spatio-temporal latents, cut into patches, and a diffusion Transformer (trained with flow matching) denoises them, conditioned on text. This is the dominant design (Sora, Veo, Kling, Wan, HunyuanVideo, Runway).</li><li><strong>Native audio</strong> — newer models generate synchronised sound and speech along with video.</li><li><strong>Autoregressive / hybrid</strong> approaches that generate frame chunks sequentially for longer videos and real-time "world models".</li></ul>
+<p>Challenges: temporal consistency, physics, long durations, precise control (camera, characters), huge compute cost, and safety (deepfakes) — addressed with watermarking and provenance metadata.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>Explain Multimodal Fusion Techniques: Early Fusion vs Late Fusion.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Fusion</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Early fusion</strong> — combine modalities <strong>at the input or low-level feature stage</strong>, then process them jointly in one model (e.g. image patch tokens and text tokens in the same Transformer from the first layer). The model can learn fine-grained interactions between modalities. Needs aligned data and more compute.</li><li><strong>Late fusion</strong> — process each modality <strong>separately</strong> with its own model and combine the <strong>outputs</strong> (scores, predictions, high-level embeddings) at the end — e.g. average an image classifier's and a text classifier's scores. Simple, modular, robust when a modality is missing, but misses cross-modal interactions.</li><li><strong>Intermediate / hybrid fusion</strong> — combine at middle layers, e.g. cross-attention between encoders (most VLMs sit here or in early fusion).</li></ul>
+<p>Choose early/intermediate fusion when meaning depends on the combination (memes, VQA); late fusion when modalities are independent signals.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="mid" id="tq-mid">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 31 QS</span><h2>Voice agents</h2><p>Latency, turn-taking, prompts, speech quality, telephony and scale.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>Budget the end-to-end latency for a real-time voice agent (VAD, ASR, LLM, TTS, network). Where does the time go?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Target: about <strong>500–1000 ms</strong> from the user stopping speaking to hearing the first audio. A typical cascaded budget:</p>
+<div class="tk-tbl"><table><thead><tr><th>Stage</th><th>Typical</th></tr></thead><tbody><tr><td>Network (user → server, both ways)</td><td>50–150 ms</td></tr><tr><td>VAD / end-of-turn detection</td><td>200–500 ms (waiting to be sure they stopped)</td></tr><tr><td>ASR finalisation</td><td>50–200 ms (streaming)</td></tr><tr><td>LLM time to first token</td><td>150–500 ms</td></tr><tr><td>TTS time to first audio</td><td>75–250 ms</td></tr><tr><td>Audio buffering / playout</td><td>50–100 ms</td></tr></tbody></table></div>
+<p><strong>Where the time really goes:</strong> end-of-turn detection and LLM TTFT are usually the biggest. Levers: semantic turn detection with shorter silence timeouts, streaming everything, a fast LLM with short prompts and prompt caching, sentence-level TTS streaming, co-locating services in one region, and speculative generation.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>What is turn-taking in a voice AI agent, and how does it detect when the user has finished speaking?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Turn-taking</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Turn-taking is deciding <strong>when the user is done and the agent should speak</strong> — and when to stay quiet.</p>
+<p>Detection methods:</p>
+<ul><li><strong>VAD + silence timeout</strong> — voice activity detection (e.g. Silero VAD); if silence lasts &gt; N ms (300–800), end the turn. Simple, but cuts people off during pauses or waits too long.</li><li><strong>Semantic end-of-turn models</strong> — a small model looks at the transcript (and sometimes audio prosody) to judge if the utterance is complete: "My number is 555…" → not done; "That's all, thanks." → done. Allows shorter timeouts.</li><li><strong>Audio-native turn detectors</strong> using intonation and pitch.</li><li><strong>Context rules</strong> — longer timeouts when asking for numbers or addresses.</li></ul>
+<p>Good turn-taking also handles <strong>backchannels</strong> ("uh-huh") that shouldn't count as interruptions.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>How does sentence chunking reduce the latency of a voice agent?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Without chunking, TTS waits for the <strong>whole LLM response</strong> before speaking — seconds of silence.</p>
+<p>With sentence chunking, as LLM tokens stream in, you <strong>cut at sentence (or clause) boundaries</strong> and send each piece to TTS immediately. The agent starts speaking after the first sentence is generated, while the LLM keeps writing the rest, and TTS audio is queued for smooth playback.</p>
+<p>Details: chunk on punctuation but avoid splitting abbreviations or numbers ("Dr.", "3.5"); keep the first chunk short to reduce time-to-first-audio; use TTS that keeps prosody consistent across chunks (some streaming TTS APIs accept text incrementally).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>What is speculative (preemptive) LLM generation in a voice agent, and how does it reduce latency?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Instead of waiting until the turn is definitely over, the agent <strong>starts generating a response from the partial transcript</strong> while the user is still finishing or during the end-of-turn silence window.</p>
+<ul><li>If the final transcript matches (or the user really stopped), the response is <strong>already ready</strong> — saving the LLM's TTFT, often hundreds of milliseconds.</li><li>If the user keeps talking or the transcript changes meaningfully, <strong>discard</strong> the speculative response and regenerate.</li></ul>
+<p>Trade-offs: extra LLM calls (cost), and you must never <strong>play</strong> audio or run side-effect tools speculatively — only prepare text (and maybe TTS audio) until the turn is confirmed.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>What are filler phrases in a voice agent, and how do they hide the latency of a tool call?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Filler phrases are short utterances the agent says <strong>while waiting</strong> — "Let me check that for you…", "One moment while I pull up your order." — so the user isn't left in silence while a slow tool call or reasoning step runs.</p>
+<p>How: when the LLM emits a tool call (or a slow step starts), immediately play a filler (pre-generated or from a cached TTS set), run the tool in parallel, then continue with the real answer.</p>
+<p>Tips: vary them so they don't sound robotic, keep them short and context-aware, make the LLM say them itself in the same turn when possible ("Sure, let me look that up"), and avoid fillers for fast operations — unnecessary fillers make the agent sound slower.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>How do you handle a slow or long-running tool call in a voice agent?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tools</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Acknowledge immediately</strong> with a filler and set expectations: "This might take about 30 seconds."</li><li><strong>Run async</strong> — keep the conversation going (ask other questions, confirm details) while the tool runs, then interrupt politely when results arrive.</li><li><strong>Progress updates</strong> for long waits ("Still checking, nearly there").</li><li><strong>Timeouts and fallbacks</strong> — if it takes too long, offer a callback, SMS/email follow-up, or human transfer.</li><li><strong>Speed up the tool</strong> — caching, prefetching likely data at call start (e.g. customer's account from caller ID).</li><li><strong>Hold music/sounds</strong> are acceptable for very long waits in phone contexts.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>How is writing a system prompt for a voice agent different from writing one for a text chatbot?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Prompting</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Write for the ear</strong> — short sentences, conversational tone, one question at a time; no long lists.</li><li><strong>No visual formatting</strong> — no markdown, bullets, tables, emojis or URLs; they get read aloud weirdly.</li><li><strong>Spoken formats</strong> — say numbers, dates, prices and codes in speakable ways ("twelve thirty PM", spell confirmation codes in groups).</li><li><strong>Brevity</strong> — most turns 1–2 sentences; users can't skim audio.</li><li><strong>Handle ASR errors</strong> — tell the model the input is a transcription and may contain mistakes; confirm critical details.</li><li><strong>Turn management</strong> — when to pause, how to handle interruptions and silence ("Are you still there?").</li><li><strong>Persona and pacing</strong>, plus explicit instructions for fillers and transfers to humans.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>How does function calling (tool calling) work in a voice agent?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tools</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Same mechanism as text: the LLM receives tool definitions, and when needed outputs a structured call (e.g. <code>book_appointment(date, time)</code>); the app executes it and returns the result to the LLM, which then speaks the outcome.</p>
+<p>Voice-specific concerns:</p>
+<ul><li><strong>Latency</strong> — play a filler while the tool runs; keep tools fast.</li><li><strong>Confirm before acting</strong> — read back critical arguments ("So that's Tuesday the 14th at 3 PM, correct?") because ASR errors can corrupt parameters.</li><li><strong>Speech-to-speech models</strong> support tool calling too (realtime APIs), with the same patterns.</li><li><strong>Interruptions</strong> — if the user barges in during a tool call, decide whether to cancel or let it finish.</li><li><strong>Say results naturally</strong> — the LLM turns the JSON result into a short spoken sentence.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">33. </span>How do you reliably capture structured inputs like dates, phone numbers, and addresses in a voice agent?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Inputs</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Ask for one thing at a time</strong>, with format hints ("What's your date of birth — month, day and year?").</li><li><strong>ASR tuning</strong> — keyword boosting, number-friendly settings, or a specialised mode for digits.</li><li><strong>Longer end-of-turn timeouts</strong> while collecting numbers (people pause between digit groups).</li><li><strong>Normalise and validate</strong> with code — parse dates relative to today, validate phone formats, check addresses against an address API, Luhn/ID checks.</li><li><strong>Read back and confirm</strong> — repeat digits in groups; spell names letter by letter if needed.</li><li><strong>Allow corrections</strong> ("no, it's 5-5-5…") and DTMF keypad input on phone calls as a fallback.</li><li><strong>Slot filling with structured output</strong> — the LLM fills a schema; missing/invalid slots trigger re-asks.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">34. </span>What is SSML, and how do you use it to control how a voice agent speaks?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">TTS</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>SSML (Speech Synthesis Markup Language) is an XML standard for controlling TTS output. Common tags:</p>
+<ul><li><code>&lt;break time="300ms"/&gt;</code> — pauses.</li><li><code>&lt;prosody rate="slow" pitch="+5%" volume="soft"&gt;</code> — speed, pitch, volume.</li><li><code>&lt;emphasis&gt;</code> — stress a word.</li><li><code>&lt;say-as interpret-as="telephone|date|characters|cardinal"&gt;</code> — how to read numbers, dates, acronyms, letters.</li><li><code>&lt;phoneme alphabet="ipa" ph="..."&gt;</code> — exact pronunciation.</li><li><code>&lt;sub alias="World Health Organization"&gt;WHO&lt;/sub&gt;</code> — substitutions.</li></ul>
+<p>In a voice agent, the LLM or a post-processing step inserts SSML (e.g. read confirmation codes as characters, slow down for phone numbers). Support varies by TTS vendor, and many newer neural TTS models use their own controls or natural-language style prompts instead.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">35. </span>How do you make a TTS model pronounce names, brands, and acronyms correctly?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">TTS</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Pronunciation dictionary / lexicon</strong> — map tricky words to phonemes (IPA) or respellings ("Nguyen" → "win"); most TTS vendors support custom lexicons.</li><li><strong>SSML</strong> — <code>&lt;phoneme&gt;</code> for exact pronunciation, <code>&lt;say-as interpret-as="characters"&gt;</code> for acronyms spelled out (S-Q-L) vs read as words (NASA), <code>&lt;sub&gt;</code> for substitutions.</li><li><strong>Text normalisation before TTS</strong> — your own preprocessing rules for brands, units, product codes.</li><li><strong>Respelling tricks</strong> in plain text when SSML isn't supported.</li><li><strong>Test lists</strong> of all important names and brands, reviewed by native speakers; regression-test when changing TTS provider or voice.</li><li>For custom voices, include these words in fine-tuning data.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">36. </span>How do you control the emotion, speed, and speaking style of a TTS voice?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">TTS</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Vendor parameters</strong> — speed/rate, stability, style intensity, emotion settings (many APIs expose these).</li><li><strong>SSML prosody</strong> — rate, pitch, volume, pauses, emphasis.</li><li><strong>Natural-language style instructions</strong> — newer models accept prompts like "speak warmly and calmly, a bit slower" or inline emotion tags.</li><li><strong>Reference audio</strong> — expressive zero-shot models copy the emotion and pace of a reference clip.</li><li><strong>Context-aware selection</strong> — the LLM tags each response with an intended tone (empathetic, upbeat, serious), mapped to TTS settings.</li><li><strong>Fine-tune</strong> on recordings in the desired style for consistent brand voice.</li></ul>
+<p>Keep it subtle and consistent — over-emotional voices sound fake in customer service.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">37. </span>How do you fine-tune a TTS model on a custom voice, and when would you use zero-shot voice cloning instead?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">TTS</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Fine-tuning a custom voice:</strong></p>
+<ul><li>Record <strong>high-quality data</strong> — typically 30 minutes to several hours from a professional voice actor (with consent and contract), in a quiet studio, covering varied sentences and the target styles.</li><li>Clean and align audio with transcripts; normalise loudness; segment.</li><li>Fine-tune a base TTS model (or use a vendor's professional voice cloning) and evaluate with listening tests (MOS), intelligibility (ASR WER) and speaker similarity.</li></ul>
+<p><strong>Zero-shot cloning</strong> — a few seconds to a minute of reference audio, no training.</p>
+<p>When to use which:</p>
+<ul><li><strong>Fine-tune</strong> for a flagship brand voice needing consistent quality, robust pronunciation, emotional range and long-form stability.</li><li><strong>Zero-shot</strong> for fast prototypes, many voices, personalisation, or when data is limited.</li></ul>
+<p>Always require <strong>explicit consent</strong> and protect against voice impersonation misuse.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">38. </span>How do you reduce hallucinations like skipped words, repeated words, and strange sounds in a TTS model?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">TTS</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>These are common with autoregressive (LLM-style) TTS models, especially on long or unusual text.</p>
+<ul><li><strong>Normalise input text</strong> — expand numbers, abbreviations, symbols; remove odd characters and emojis.</li><li><strong>Shorter chunks</strong> — synthesise sentence by sentence; long inputs drift.</li><li><strong>Sampling settings</strong> — lower temperature/top-p; repetition controls.</li><li><strong>Model choice</strong> — non-autoregressive or flow-matching models with explicit alignment are more stable; vendors' "stability" settings.</li><li><strong>Automated QA</strong> — run ASR on the generated audio and compare with the input text (WER); regenerate on mismatch; detect silence/noise anomalies.</li><li><strong>Fine-tuning data quality</strong> — clean, accurately transcribed audio without background noise or mismatches.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">39. </span>How do you improve ASR accuracy on domain-specific words like product names, medicine names, and people's names?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">ASR</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Keyword/phrase boosting</strong> (contextual biasing) — pass a list of expected terms to the ASR at request time; most cloud ASR APIs support it.</li><li><strong>Prompting</strong> — Whisper-style models accept an initial prompt with the vocabulary.</li><li><strong>Custom language models / vocabularies</strong> offered by vendors.</li><li><strong>Post-correction</strong> — fuzzy matching of transcript words against your catalogue (phonetic matching like Double Metaphone), or an LLM correction step with the catalogue as context.</li><li><strong>Context from the session</strong> — the caller's name and order details from CRM fed into biasing.</li><li><strong>Fine-tune</strong> the ASR model on domain audio when volume justifies it.</li><li><strong>Confirm</strong> critical terms in the dialogue.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">40. </span>How do you fine-tune an ASR model like Whisper on a new domain or accent?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">ASR</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Collect data</strong> — tens to hundreds of hours of real audio from the target domain/accent with accurate transcripts (human-transcribed or corrected machine transcripts); include real noise and channel conditions (phone audio at 8 kHz if that's production).</li><li><strong>Prepare</strong> — segment into ≤30 s clips aligned with text, normalise text consistently, split train/validation/test by speaker.</li><li><strong>Train</strong> — fine-tune with Hugging Face Transformers (Seq2Seq trainer) or LoRA for efficiency; low learning rate; augment with noise, speed and volume changes.</li><li><strong>Avoid forgetting</strong> — mix in general data; watch performance on general test sets.</li><li><strong>Evaluate</strong> — WER/CER on held-out domain and accent sets, plus specific term accuracy.</li><li><strong>Deploy</strong> with optimised inference (faster-whisper/CTranslate2, quantization).</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">41. </span>How do you make a voice agent work well with different accents and noisy environments?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Robustness</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Choose robust ASR</strong> — evaluate vendors on your users' accents and conditions (WER per accent group).</li><li><strong>Noise handling</strong> — noise suppression and echo cancellation on the client (WebRTC AEC, Krisp-style models), good VAD that ignores background speech.</li><li><strong>Fine-tune or bias</strong> ASR for common accents and vocabulary.</li><li><strong>Design for errors</strong> — confirm important information, allow rephrasing, offer DTMF or SMS links for complex inputs.</li><li><strong>Tune turn detection</strong> — noise can trigger false barge-ins; require minimum speech duration or use semantic checks.</li><li><strong>LLM robustness</strong> — tell it the transcript may contain errors and to ask for clarification instead of guessing.</li><li><strong>Monitor</strong> by region and accent; review failed calls.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">42. </span>How do you handle a user who switches languages in the middle of a call in a voice agent?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Language</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Multilingual ASR with language identification</strong> — detect language per utterance (or use a model that handles code-switching like Hindi-English mixes).</li><li><strong>LLM instructions</strong> — "Reply in the language the user is currently speaking", with language detection results passed as context.</li><li><strong>Switch TTS voice/language</strong> dynamically — ideally a multilingual voice that keeps the same persona across languages.</li><li><strong>Confirm preference</strong> if unclear ("Would you like to continue in Spanish?").</li><li><strong>Keep business data language-neutral</strong> — IDs, dates, slots stored in canonical form.</li><li><strong>Evaluate</strong> code-switching scenarios specifically; some languages need specialised ASR models.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">43. </span>How do you detect the user's emotion and make a voice agent respond with the right tone?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Emotion</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Detect:</strong></p>
+<ul><li><strong>Acoustic signals</strong> — speech emotion recognition models using pitch, energy, speaking rate (or audio-native LLMs that hear tone).</li><li><strong>Text sentiment</strong> from the transcript.</li><li><strong>Conversation signals</strong> — repeated requests, interruptions, words like "frustrated", "cancel".</li></ul>
+<p><strong>Respond:</strong></p>
+<ul><li>Pass the detected state to the LLM ("caller sounds frustrated") so it adapts wording — acknowledge, apologise, be concise.</li><li>Adjust <strong>TTS style</strong> — calmer, slower, warmer.</li><li><strong>Escalate</strong> to a human when frustration is high or persistent.</li></ul>
+<p>Be careful: emotion detection is error-prone across cultures and individuals, so use it as a soft signal, not for consequential decisions — and the EU AI Act restricts emotion recognition in some contexts (e.g. workplaces).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">44. </span>How do you handle speech recognition (ASR) errors in a voice agent?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">ASR</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Use confidence scores</strong> — low-confidence words or utterances trigger clarification ("Sorry, did you say fifteen or fifty?").</li><li><strong>Tell the LLM</strong> the input is a noisy transcript; let it infer intent from context and ask when uncertain.</li><li><strong>Use N-best hypotheses</strong> where available.</li><li><strong>Confirm critical slots</strong> (amounts, dates, names, account numbers) by reading them back.</li><li><strong>Validate against known data</strong> — match spoken names/products to the catalogue or CRM.</li><li><strong>Offer alternatives</strong> — DTMF keypad, sending an SMS link for typed input.</li><li><strong>Track errors</strong> — review misrecognised calls to improve biasing lists and models.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">45. </span>How do you handle barge-in (user interruptions) in a voice agent?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Barge-in</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Keep listening while speaking</strong> — full-duplex audio with <strong>echo cancellation</strong> so the agent's own voice isn't detected as the user.</li><li><strong>Detect real interruptions</strong> — VAD plus a minimum duration or semantic check so coughs and "uh-huh" don't stop the agent.</li><li><strong>Stop fast</strong> — immediately stop TTS playback (flush audio buffers), cancel ongoing LLM generation and pending TTS.</li><li><strong>Update context</strong> — record what was actually spoken before the interruption (truncate the assistant message to the played portion), so the LLM knows what the user heard.</li><li><strong>Respond to the new input.</strong></li></ol>
+<p>Configurable per situation: some messages (legal disclaimers) may be non-interruptible.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">46. </span>Cascaded ASR + LLM + TTS vs native speech-to-speech models: what are the trade-offs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Architecture</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<div class="tk-tbl"><table><thead><tr><th></th><th>Cascaded (ASR → LLM → TTS)</th><th>Native speech-to-speech</th></tr></thead><tbody><tr><td>Latency</td><td>Higher (stages add up) — 700 ms–1.5 s</td><td>Lower — few hundred ms possible</td></tr><tr><td>Naturalness</td><td>Loses tone/emotion; prosody from text</td><td>Hears and expresses emotion, laughter, natural turn-taking</td></tr><tr><td>Control</td><td>Choose best model per stage; inspect transcripts</td><td>Fewer knobs; harder to debug</td></tr><tr><td>LLM quality</td><td>Use any text LLM, including the strongest</td><td>Limited to the available speech models</td></tr><tr><td>Tools and guardrails</td><td>Easy on text in the middle</td><td>Supported, but less mature</td></tr><tr><td>Cost</td><td>Often cheaper, mix-and-match</td><td>Audio tokens often pricier</td></tr></tbody></table></div>
+<p>Many production systems are still cascaded for control and reliability; speech-to-speech wins for natural consumer conversations. Hybrids exist (speech-in, text-out-then-TTS).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">47. </span>What is the difference between half-duplex and full-duplex voice agents?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Duplex</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Half-duplex</strong> — only one side talks at a time, like a walkie-talkie. The agent stops listening while speaking (or ignores input), and the user must wait for it to finish. Simpler, no echo issues, but feels robotic and can't handle interruptions.</li><li><strong>Full-duplex</strong> — both sides can speak and listen <strong>simultaneously</strong>, like a real phone call. The agent keeps listening while talking, supports barge-in, backchannels ("mm-hmm") and natural overlaps. Needs echo cancellation, interruption handling and more complex state management.</li></ul>
+<p>Modern voice agents aim for full-duplex; research models (e.g. Moshi) even model both audio streams together.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">48. </span>WebRTC vs WebSocket for a voice agent: which would you use, and why?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Transport</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>WebRTC</strong> — built for real-time media: runs over <strong>UDP</strong>, handles <strong>jitter buffers, packet loss concealment, echo cancellation, noise suppression</strong>, codecs like Opus, NAT traversal. Best for <strong>browser/mobile clients over the public internet</strong>, where network quality varies.</li><li><strong>WebSocket</strong> — runs over <strong>TCP</strong>: simple, works everywhere, easy to implement, but TCP retransmissions cause <strong>head-of-line blocking</strong> — a lost packet delays everything after it, adding latency spikes on poor networks. You also build buffering and audio processing yourself.</li></ul>
+<p>My choice: <strong>WebRTC from client to server</strong> for user-facing audio (often via a platform like LiveKit, Daily or a realtime API), and <strong>WebSockets for server-to-server</strong> streams (e.g. your server to an ASR/TTS provider within a data centre) where the network is reliable.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">49. </span>What is the difference between SIP and RTP?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Telephony</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>SIP (Session Initiation Protocol)</strong> — the <strong>signalling</strong> protocol: sets up, modifies and ends calls. It handles "call this number", ringing, answer, hang-up, transfers, and negotiates media parameters (codecs, ports) using SDP. It doesn't carry the voice.</li><li><strong>RTP (Real-time Transport Protocol)</strong> — carries the <strong>actual audio (media)</strong> packets over UDP, with sequence numbers and timestamps for ordering and timing. RTCP accompanies it for quality statistics; SRTP is the encrypted version.</li></ul>
+<p>In a voice agent: a telephony provider or SIP trunk connects the phone network to your system via SIP; your media server receives the RTP audio stream and feeds it to ASR, and sends TTS audio back over RTP.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">50. </span>Why does speech recognition perform worse on phone calls, and how do you improve it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Telephony</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Why:</p>
+<ul><li><strong>Narrowband audio</strong> — traditional telephony uses 8 kHz sampling (300–3400 Hz), cutting high frequencies that help distinguish consonants (s, f, th).</li><li><strong>Codec compression</strong> (G.711, G.729, AMR) and packet loss add artefacts.</li><li><strong>Noise</strong> — mobile callers in cars, streets; speakerphones; echo.</li><li>Many ASR models are trained mostly on wideband (16 kHz+) audio.</li></ul>
+<p>Improve:</p>
+<ul><li>Use <strong>telephony-specific ASR models</strong> (8 kHz trained) or fine-tune on phone audio.</li><li><strong>Wideband/HD voice</strong> where the carrier supports it (Opus, G.722).</li><li><strong>Noise suppression</strong> carefully (it can also harm ASR).</li><li><strong>Keyword boosting</strong>, confirmations and DTMF fallbacks for critical data.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">51. </span>How do you detect whether an outbound call was answered by a human or a voicemail?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Telephony</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>This is <strong>AMD (answering machine detection)</strong>:</p>
+<ul><li><strong>Timing and audio patterns</strong> — a human usually says a short "Hello?" then pauses; voicemail greetings are long continuous speech, then a <strong>beep</strong>. Classic AMD uses speech duration and silence patterns.</li><li><strong>Beep detection</strong> — detect the tone that marks the start of recording, to time a voicemail message.</li><li><strong>ASR + classifier/LLM</strong> — transcribe the first seconds and classify ("You've reached… please leave a message" → voicemail).</li><li><strong>Carrier/telephony provider AMD</strong> features (Twilio, others) with tunable settings.</li></ul>
+<p>Trade-offs: speed vs accuracy — waiting longer improves accuracy but creates awkward silence for real humans. Then branch: talk to the human, or leave a voicemail after the beep (complying with calling regulations).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">52. </span>How do you evaluate a voice AI agent? What metrics do you track?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Evaluation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Conversation outcomes:</strong> task completion / containment rate (resolved without a human), transfer rate, call duration, repeat-call rate, CSAT.</p>
+<p><strong>Latency:</strong> voice-to-voice response time (p50/p95), time to first audio, tool-call latency.</p>
+<p><strong>Speech quality:</strong></p>
+<ul><li>ASR: WER overall and on key entities (names, numbers).</li><li>TTS: naturalness (MOS), pronunciation errors.</li></ul>
+<p><strong>Conversational behaviour:</strong> interruptions handled correctly, false barge-ins, people cut off mid-sentence, long silences, talk-over.</p>
+<p><strong>Correctness:</strong> slot accuracy, correct tool calls, policy compliance, hallucinations.</p>
+<p><strong>Methods:</strong> simulated callers (LLM-driven voice bots with personas, accents, noise) at scale, LLM judges on transcripts, human review of recordings, and production dashboards.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">53. </span>How do you implement guardrails in a real-time voice agent without adding latency?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Guardrails</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Run checks in parallel</strong> with generation — start TTS immediately, run the output classifier on each sentence before it's played; since TTS streams sentence by sentence, checks fit in the gap.</li><li><strong>Fast models</strong> — small classifiers or regex for PII/profanity (a few ms) inline; heavier LLM checks async for monitoring.</li><li><strong>Input checks during ASR</strong> — classify partial transcripts while the user speaks.</li><li><strong>Constrain upfront</strong> — strong system prompt, limited tools, policy enforced in tool code (e.g. refund limits), which costs no latency.</li><li><strong>Pre-approved responses</strong> for sensitive situations (crisis, legal) instead of free generation.</li><li><strong>Kill switch</strong> — stop audio playback mid-sentence if a later check fails.</li><li><strong>Post-call review</strong> for deeper compliance checks.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">54. </span>How do you scale a voice agent to handle thousands of concurrent calls?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Scale</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Stateless orchestration workers</strong> — each call is a session pinned to one worker (stateful during the call), with horizontal autoscaling based on active calls.</li><li><strong>Media infrastructure</strong> — SIP trunks and media servers (or platforms like LiveKit, Twilio, Daily) that handle thousands of concurrent RTP/WebRTC streams.</li><li><strong>Provider capacity</strong> — ASR, LLM and TTS concurrency limits; reserved capacity, multiple providers or self-hosted models for scale and cost.</li><li><strong>Regional deployment</strong> — place workers near users and providers to minimise latency.</li><li><strong>Back-pressure</strong> — queues and "all agents busy" fallbacks when capacity runs out.</li><li><strong>Observability</strong> — per-call traces, latency per stage, error rates.</li><li><strong>Load testing</strong> with simulated callers before peaks.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="mid" style="--c:#7F77DD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">55. </span>What drives the cost per minute of a voice agent, and how do you reduce it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cost</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Cost drivers per minute:</strong></p>
+<ul><li><strong>ASR</strong> — per audio minute (streaming).</li><li><strong>LLM</strong> — tokens per turn; the whole conversation history is resent each turn, so cost grows with call length.</li><li><strong>TTS</strong> — per character/minute of generated audio (often the biggest).</li><li><strong>Telephony</strong> — carrier minutes, SIP trunking, phone numbers.</li><li><strong>Infrastructure</strong> — media servers, orchestration, recording storage.</li></ul>
+<p><strong>Reduce:</strong></p>
+<ul><li>Prompt caching and trimming/summarising conversation history.</li><li>Smaller/faster LLMs for routine turns; route complex ones up.</li><li>Shorter responses (less TTS).</li><li>Cache common TTS phrases (greetings, fillers).</li><li>Self-host ASR/TTS at high volume.</li><li>Avoid processing silence (VAD gating).</li><li>Negotiate volume pricing.</li></ul>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv" data-fold-noun="scenario">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 4 · 6 QS</span><h2>Scenarios: how do you fix it?</h2><p>Vision and generation problems you'll be asked to debug.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">56. </span>Your vision-language model generates factually incorrect image descriptions. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Hallucination</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Higher resolution / tiling</strong> — many errors come from the model not seeing small details; crop regions of interest.</li><li><strong>Better prompting</strong> — ask it to describe only what's clearly visible, say "unclear" otherwise, and list objects before describing.</li><li><strong>Grounding tools</strong> — OCR for text, object detectors for counts and presence; give their outputs to the VLM.</li><li><strong>Lower temperature</strong> and structured output for extraction tasks.</li><li><strong>Verification step</strong> — a second pass checks each claim against the image (or with detectors).</li><li><strong>Stronger model</strong> or <strong>fine-tune</strong> on your image domain with accurate descriptions, including examples of saying "not visible".</li><li><strong>Measure</strong> object hallucination rate on a labelled set.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">57. </span>Your VLM answers single-image questions but fails on multi-page documents. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Documents</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Retrieve the right pages first</strong> — index pages (text via OCR + page images with ColPali-style embeddings) and send only the relevant pages to the VLM.</li><li><strong>Parse documents into structured text</strong> (markdown with tables) and use text RAG for most questions; send page images only where layout/visuals matter.</li><li><strong>Page-level processing</strong> — extract per page, then combine (map-reduce) for questions spanning pages.</li><li><strong>Label pages</strong> in the prompt (page numbers) so the model can reference and cite them.</li><li><strong>Resolution budget</strong> — too many pages at high resolution exceeds context; trade pages vs detail.</li><li><strong>Use long-context document-capable models</strong> for moderate page counts.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">58. </span>Your multimodal LLM ignores the image and generates descriptions from text alone. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Grounding</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>This is <strong>language prior dominance</strong> — the model answers from what's typical given the text, not from the image.</p>
+<ul><li><strong>Check the pipeline</strong> — is the image actually being sent, at adequate resolution, in the right message position and format? (A surprisingly common bug.)</li><li><strong>Prompt</strong> — put the image before the question; explicitly ask it to base the answer on visual evidence ("describe what you see, then answer").</li><li><strong>Remove leading text</strong> — misleading captions or filenames in the prompt bias the answer.</li><li><strong>Evaluate with counterfactual images</strong> — same question, different image; answers should change.</li><li><strong>Fine-tune</strong> with examples where the text prior is wrong and only the image gives the answer; preference tuning against hallucinated answers.</li><li>Try a model with stronger visual grounding.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">59. </span>Your diffusion model ignores precise control requirements in text prompts. How do you improve controllability?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Diffusion</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Better text encoder / model</strong> — models with strong text encoders (T5, LLM-based) and DiT architectures follow prompts much better (counts, positions, text rendering).</li><li><strong>Prompt engineering</strong> — clear, specific, ordered descriptions; prompt expansion by an LLM; negative prompts.</li><li><strong>Guidance scale</strong> tuning — higher CFG improves adherence (too high hurts quality).</li><li><strong>Structural control</strong> — ControlNet/T2I-Adapter with edge maps, depth, poses, segmentation; layout-to-image with bounding boxes; regional prompting.</li><li><strong>Image-conditioning</strong> — IP-Adapter for style/subject references; inpainting for local edits.</li><li><strong>Fine-tuning</strong> — LoRA/DreamBooth for specific subjects or styles.</li><li><strong>Verify and retry</strong> — check outputs with a VLM or detector, regenerate failures.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">60. </span>Your diffusion model generates sharp but repetitive images. How do you balance quality vs diversity?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Diffusion</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Lower the guidance scale</strong> — high CFG increases sharpness and prompt adherence but reduces diversity; use moderate values or guidance schedules (e.g. lower guidance early or late, interval guidance).</li><li><strong>Vary seeds and prompts</strong> — prompt variations, random style/composition modifiers.</li><li><strong>Sampler choice</strong> — stochastic samplers (ancestral, SDE) add diversity vs deterministic ones (DDIM).</li><li><strong>Check fine-tuning</strong> — overfit LoRAs/fine-tunes and preference-tuned models (aesthetic RLHF/DPO) can collapse diversity ("mode collapse"); reduce strength or retrain with diverse data.</li><li><strong>Diversity metrics</strong> — measure (e.g. pairwise LPIPS, recall metrics) alongside quality (FID/human preference) to find the balance.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">61. </span>Your diffusion model takes too long per image. How do you speed up sampling?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Diffusion</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Fewer steps</strong> — better solvers (DPM-Solver++, Euler) give good results in 20–30 steps instead of 50+.</li><li><strong>Distilled models</strong> — consistency models, LCM, adversarial diffusion distillation (SDXL-Turbo, Flux schnell), rectified flow distillation: 1–4 steps.</li><li><strong>Hardware optimisation</strong> — FP16/BF16 or FP8, TensorRT/torch.compile, FlashAttention, batching requests.</li><li><strong>Caching</strong> — reuse computations across steps (DeepCache, FasterCache-style feature caching).</li><li><strong>Smaller resolution + upscaler</strong> — generate smaller, then upscale.</li><li><strong>Smaller/pruned models</strong> for drafts; full model only for final renders.</li><li><strong>Infrastructure</strong> — keep models warm on GPU, queue with batching, scale GPUs with demand.</li></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-llmops.html" data-pages="ai-llmops.html" data-img="images/courses/course-8.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg></span><span class="tk-q">53 Qs</span><span class="tk-n">COURSE 7</span></span>
+<span class="tk-cb"><span class="tk-h">LLMOps &amp; Production</span><span class="tk-d">Serving engines, prefill vs decode, caching, quantization, observability, guardrails, cost and resilience in production.</span>
+<span class="tk-chips"><span>vLLM</span><span>Caching</span><span>Observability</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>53 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-infra.html" data-pages="ai-infra.html" data-img="images/courses/course-3.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span class="tk-q">39 Qs</span><span class="tk-n">COURSE 8</span></span>
+<span class="tk-cb"><span class="tk-h">AI Infrastructure</span><span class="tk-d">GPUs, TPUs, CUDA, memory and roofline math, parallelism, speculative decoding, batching, scaling and scheduling.</span>
+<span class="tk-chips"><span>GPU math</span><span>Parallelism</span><span>Spec decoding</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>39 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="ai-eval.html" data-pages="ai-eval.html" data-img="images/courses/course-9.jpg" style="--c:#C2913A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><span class="tk-q">36 Qs</span><span class="tk-n">COURSE 9</span></span>
+<span class="tk-cb"><span class="tk-h">Evaluation &amp; Testing</span><span class="tk-d">Eval-driven development, LLM-as-judge, RAG and agent evals, red teaming, benchmarks, statistics and fairness audits.</span>
+<span class="tk-chips"><span>LLM-judge</span><span>Golden sets</span><span>Red team</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>36 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-coding.html" data-pages="ai-coding.html" data-img="images/courses/course-4.jpg" style="--c:#5A6B85">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">COURSE 11</span></span>
+<span class="tk-cb"><span class="tk-h">Coding &amp; Implementation</span><span class="tk-d">Hands-on Python: RAG, agents, chunking, caching, guardrails, attention, BPE, sampling, rate limiters and SSE parsing.</span>
+<span class="tk-chips"><span>Python</span><span>From scratch</span><span>RAG code</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-design.html" data-pages="ai-design.html" data-img="images/courses/course-7.jpg" style="--c:#E24B4A">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="tk-q">49 Qs</span><span class="tk-n">COURSE 12</span></span>
+<span class="tk-cb"><span class="tk-h">AI System Design</span><span class="tk-d">Whiteboard-ready designs: RAG at scale, voice agents, inference platforms, coding agents, gateways and more.</span>
+<span class="tk-chips"><span>RAG at scale</span><span>Voice</span><span>Gateway</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>49 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-eval.html" style="--c:#C2913A"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>Evaluation &amp; Testing</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-coding.html" style="--c:#5A6B85"><span><small>Next course · 32 Qs</small><b>Coding &amp; Implementation</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

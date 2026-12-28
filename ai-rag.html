@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>RAG · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Retrieval-augmented generation end to end: chunking, hybrid search, re-ranking, GraphRAG, evaluation and production fixes." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#378ADD">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">RAG</span></nav>
+<span class="tk-tag">COURSE 3 OF 15 · BUILD · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/><path d="M9 7h7M9 11h5"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">Retrieval-Augmented Generation<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">How to give a model the right knowledge at the right moment — and what to do when retrieval quietly goes wrong.</p>
+<div class="tk-stats">
+<div><b>43</b><span>questions</span></div>
+<div><b>31 · 12</b><span>core · scenarios</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 43</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>43</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>31</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Scenarios<em>12</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 43 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 9 QS</span><h2>RAG pipeline basics</h2><p>What RAG is, how the pieces fit, and how to cut documents up.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>What is Retrieval-Augmented Generation (RAG), and why is it important?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>RAG means <strong>fetching relevant information at query time and putting it in the prompt</strong> so the model answers from that, not only from what it memorised during training.</p>
+<p>Why it matters:</p>
+<ul><li><strong>Fresh and private knowledge</strong> — your policies, tickets, docs — without retraining.</li><li><strong>Fewer hallucinations</strong> — the model has evidence to work from.</li><li><strong>Citations</strong> — you can show where each answer came from, which builds trust.</li><li><strong>Access control</strong> — you retrieve only what this user is allowed to see.</li><li><strong>Cheap to update</strong> — re-index a document instead of fine-tuning.</li></ul>
+<p class="tk-tldr">Fine-tuning teaches a model how to behave; RAG tells it what's true right now.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>Explain the architecture of a basic RAG system.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Two pipelines:</p>
+<p><strong>Indexing (offline)</strong></p>
+<ol><li>Load documents (PDFs, wiki, tickets).</li><li>Parse and clean them, then <strong>chunk</strong> into passages.</li><li><strong>Embed</strong> each chunk and store vectors + text + metadata in a vector store.</li></ol>
+<p><strong>Query (online)</strong></p>
+<ol><li>Embed the user's question (often after rewriting it).</li><li><strong>Retrieve</strong> the top-k similar chunks (vector, or hybrid with keyword search), apply metadata filters.</li><li>Optionally <strong>re-rank</strong> them.</li><li>Build a prompt: instructions + retrieved chunks + question.</li><li>The LLM <strong>generates</strong> an answer with citations.</li></ol>
+<p>Around it: caching, guardrails, logging and an evaluation loop.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>What are the key components of a RAG pipeline?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Ingestion &amp; parsing</strong> — connectors, PDF/HTML parsing, OCR, table extraction.</li><li><strong>Chunker</strong> — splits text into retrievable units.</li><li><strong>Embedding model</strong> — turns chunks and queries into vectors.</li><li><strong>Index / vector store</strong> — plus a keyword index for hybrid search, and metadata.</li><li><strong>Retriever</strong> — query rewriting, search, filters.</li><li><strong>Re-ranker</strong> — sharper ordering of the top candidates.</li><li><strong>Prompt builder</strong> — fits context into a token budget with source IDs.</li><li><strong>Generator LLM</strong>.</li><li><strong>Post-processing</strong> — citation checks, guardrails.</li><li><strong>Evaluation &amp; observability</strong> — retrieval and answer quality metrics, traces.</li></ul>
+<p>In my experience most quality problems come from the first three, not the LLM.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>What are chunking strategies, and how do you choose the right chunk size?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Chunking</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Strategies range from simple to smart: fixed-size tokens, recursive splitting on separators (paragraph → sentence), document-structure aware (headings, sections, code functions), semantic (split where meaning shifts), and parent-child.</p>
+<p>Choosing size is a trade-off:</p>
+<ul><li><strong>Small chunks (100–300 tokens)</strong> — precise matches, but can lose context ("it increased by 20%" — what did?).</li><li><strong>Large chunks (800–1500)</strong> — more context, but embeddings get blurry and you waste prompt tokens.</li></ul>
+<p>My default: <strong>structure-aware, ~300–600 tokens, 10–15% overlap</strong>, keep the section title in each chunk. Then <strong>tune with an eval set</strong> — measure recall@k for a few sizes; the right size depends on your documents and questions.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>Compare fixed-size chunking, semantic chunking, and recursive chunking.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Chunking</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<div class="tk-tbl"><table><thead><tr><th></th><th>How it works</th><th>Good</th><th>Bad</th></tr></thead><tbody><tr><td>Fixed-size</td><td>Cut every N tokens, with overlap</td><td>Simple, fast, predictable</td><td>Cuts mid-sentence, mid-table</td></tr><tr><td>Recursive</td><td>Try to split on <code>\n\n</code>, then <code>\n</code>, then sentences, until under N</td><td>Respects natural boundaries; great default</td><td>Still unaware of meaning</td></tr><tr><td>Semantic</td><td>Embed sentences, start a new chunk where similarity drops</td><td>Chunks follow topics</td><td>Slower, costly, variable sizes, gains often small</td></tr></tbody></table></div>
+<p>In practice, <strong>recursive + document structure</strong> (headings, markdown, code blocks) gets you most of the benefit. Semantic chunking is worth testing on long, unstructured text like transcripts.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>What is Contextual Retrieval, and how does it improve RAG?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Chunking</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A chunk often makes no sense alone: "Revenue grew 3% over the previous quarter" — which company, which quarter? Contextual Retrieval (from Anthropic) fixes that at <strong>indexing time</strong>: for each chunk, an LLM writes a short <strong>context sentence</strong> using the whole document ("This chunk is from ACME's Q2 2024 report, section on revenue") and prepends it before embedding and BM25 indexing.</p>
+<p>Results reported: retrieval failures cut by roughly a third, and by about half when combined with hybrid search and re-ranking.</p>
+<p>Cost: one LLM call per chunk at index time — affordable with prompt caching, since the full document is the same for every chunk.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>What is parent-child chunking, and how does it improve retrieval?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Chunking</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>You index <strong>small child chunks</strong> for precise matching, but each points to a <strong>larger parent</strong> (a section or page). At query time you search the children, then send the <strong>parent</strong> to the LLM.</p>
+<p>Why it works: small chunks make sharp embeddings, so retrieval finds the exact spot; the parent gives the model the surrounding context it needs to answer properly.</p>
+<p>Variants: "sentence window" retrieval (return a few sentences around the match), and auto-merging (if several children of one parent match, send the parent once). Watch the token budget — parents can be big, so de-duplicate them.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>What are embedding models, and how do they convert text to vectors?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Embeddings</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>An embedding model is usually a <strong>Transformer encoder</strong> that reads the text and outputs one fixed-size vector (e.g. 768 or 1536 numbers), typically by pooling token outputs (mean or CLS) and normalising.</p>
+<p>It's trained with <strong>contrastive learning</strong>: pairs that mean the same thing (question ↔ answer passage) are pulled together, unrelated pairs pushed apart. So "How do I reset my password?" ends up near "Steps to change your login credentials", even with no shared words.</p>
+<p>At search time you embed the query with the same model and compare vectors with cosine similarity or dot product.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>How do you choose an embedding model for your RAG system?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Embeddings</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Benchmark on your own data</strong>, not just MTEB. Build 100–200 query → correct-passage pairs and measure recall@k / nDCG.</li><li><strong>Domain and language</strong> — multilingual? code? legal/medical? Some models are far better in specific domains.</li><li><strong>Max input length</strong> — must fit your chunk size.</li><li><strong>Dimensions and storage</strong> — 3072-dim vectors cost more memory than 768; Matryoshka models let you truncate.</li><li><strong>Latency and cost</strong> — API vs self-hosted; query embedding sits in your critical path.</li><li><strong>Licensing and data privacy</strong> — can the documents leave your network?</li><li><strong>Stability</strong> — switching later means re-embedding everything, so pick carefully and version it.</li></ul>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core2">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 22 QS</span><h2>Search, ranking &amp; advanced RAG</h2><p>Getting the right passages to the top, and smarter retrieval patterns.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>Explain Agentic RAG.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Agentic</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>In classic RAG, retrieval happens <strong>once</strong>, before generation, with a fixed query. In Agentic RAG, an <strong>agent decides</strong> how to retrieve:</p>
+<ul><li>whether retrieval is needed at all,</li><li>which source or tool to use (vector store, SQL, web, API),</li><li>how to rewrite or split the question,</li><li>whether the results are good enough, or it should search again.</li></ul>
+<p>It loops — retrieve, read, reflect, retrieve more — until it can answer. That makes it much better for multi-hop and ambiguous questions.</p>
+<p>Trade-offs: more LLM calls, higher latency and cost, and less predictable behaviour, so you need step limits, tracing and evals. I'd use classic RAG for simple FAQ-style lookups and agentic RAG for research-style questions.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>What is BM25, and how does it work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Search</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>BM25 is the classic <strong>keyword ranking</strong> function behind search engines like Elasticsearch. It scores a document for a query by summing, per query term:</p>
+<ul><li><strong>Term frequency</strong> — more occurrences help, but with <strong>saturation</strong> (the 10th mention adds little), controlled by <code>k1</code>.</li><li><strong>Inverse document frequency</strong> — rare words ("Kafka") matter more than common ones ("the").</li><li><strong>Length normalisation</strong> — long documents don't win just by being long, controlled by <code>b</code>.</li></ul>
+<p>Why it still matters in RAG: it's excellent at <strong>exact matches</strong> — product codes, error messages, names, acronyms — exactly where embeddings are weak. It's fast, needs no training and is easy to explain.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>What is hybrid search, and why is it better than pure vector search?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Search</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Hybrid search runs <strong>keyword search (BM25) and vector search together</strong> and merges the results, usually with <strong>Reciprocal Rank Fusion</strong> (score = Σ 1/(k + rank)) or a weighted score.</p>
+<p>Why it wins:</p>
+<ul><li>Vectors catch <strong>meaning</strong> — paraphrases, synonyms.</li><li>Keywords catch <strong>exact terms</strong> — "ERR_4012", "JIRA-1234", people's names, new jargon the embedding model never saw.</li></ul>
+<p>Each covers the other's blind spot, so recall goes up consistently across most benchmarks. Most vector databases (Weaviate, Qdrant, Elastic, OpenSearch, pgvector + full-text) support it natively. It's my default for production RAG.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>What is re-ranking, and how does it improve RAG retrieval quality?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Ranking</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Retrieval is a <strong>two-stage</strong> process:</p>
+<ol><li>A fast retriever (vector/hybrid) pulls, say, the top 50–100 candidates. Fast but coarse.</li><li>A <strong>re-ranker</strong> — usually a <strong>cross-encoder</strong> — reads the query and each candidate <strong>together</strong> and scores relevance precisely. You keep the top 3–8.</li></ol>
+<p>Why it helps: bi-encoder embeddings compress each text separately, so they miss fine details; a cross-encoder sees query and passage side by side, so it catches "this passage mentions the term but doesn't actually answer it".</p>
+<p>Cost: adds tens to a few hundred ms. Usually one of the biggest quality wins per hour of effort in a RAG system.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>What is ColBERT, and how does late interaction retrieval work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Ranking</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>ColBERT keeps <strong>one vector per token</strong> instead of one per document. At query time:</p>
+<ul><li>each query token vector finds its <strong>most similar</strong> token in the document (MaxSim),</li><li>those maxima are <strong>summed</strong> to get the score.</li></ul>
+<p>That's "late interaction": query and document are encoded separately (so document vectors can be precomputed, like a bi-encoder), but compared at token level (so it captures fine-grained matches, closer to a cross-encoder).</p>
+<p>Trade-off: much more storage — one vector per token. ColBERTv2 and PLAID compress and speed this up; ColPali applies the same idea to page images. Great as a retriever or a fast re-ranker.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>Compare reranker architectures: cross-encoder, ColBERT, and LLM-based rerankers.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Ranking</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<div class="tk-tbl"><table><thead><tr><th></th><th>How</th><th>Quality</th><th>Speed / cost</th></tr></thead><tbody><tr><td>Cross-encoder</td><td>Encode query+doc together, output a score</td><td>High</td><td>Moderate; ~50–100 docs feasible</td></tr><tr><td>ColBERT</td><td>Token-level MaxSim on precomputed vectors</td><td>Good–high</td><td>Fast; big storage</td></tr><tr><td>LLM reranker</td><td>Prompt an LLM to score or sort passages (pointwise/listwise)</td><td>Highest on complex reasoning</td><td>Slowest, most expensive</td></tr></tbody></table></div>
+<p>Typical setup: hybrid retrieval → cross-encoder (Cohere Rerank, bge-reranker) → top 5. Use an LLM reranker only when relevance needs real reasoning and latency allows.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>How do you handle multi-document and multi-hop questions in RAG?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Retrieval</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Multi-hop: "Who is the manager of the team that owns service X?" needs one fact to find the next.</p>
+<ul><li><strong>Query decomposition</strong> — split into sub-questions, retrieve for each, combine.</li><li><strong>Iterative retrieval</strong> — retrieve, read, generate the next query from what you learned (agentic RAG, IRCoT).</li><li><strong>Knowledge graph</strong> — model entities and relationships so hops become graph traversal (GraphRAG).</li><li><strong>Bigger, smarter context</strong> — retrieve more candidates and re-rank, use parent chunks.</li></ul>
+<p>For multi-document comparison ("compare policy A and B"), retrieve per document with filters so each one is represented, instead of letting one document dominate the top-k.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>What is the "lost in the middle" problem in RAG systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Context</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>LLMs pay most attention to the <strong>beginning and end</strong> of the context and tend to miss information placed in the <strong>middle</strong>. In RAG, if you stuff 20 chunks in and the key one lands at position 11, the model may ignore it.</p>
+<p>Fixes:</p>
+<ul><li><strong>Send fewer, better chunks</strong> — re-rank and keep the top 3–8.</li><li><strong>Order deliberately</strong> — best chunks first (or at both ends).</li><li><strong>Compress</strong> — strip irrelevant sentences from chunks.</li><li>Put the <strong>question and instructions after</strong> the context so they're near the end.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>How do you evaluate a RAG system? Explain faithfulness, relevance, and context precision/recall.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Evaluation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Evaluate <strong>retrieval</strong> and <strong>generation</strong> separately, so you know which half failed.</p>
+<p>Retrieval:</p>
+<ul><li><strong>Context recall</strong> — did we retrieve the passages needed to answer? (needs ground truth)</li><li><strong>Context precision</strong> — how much of what we retrieved is actually relevant, and is the good stuff ranked high?</li></ul>
+<p>Generation:</p>
+<ul><li><strong>Faithfulness / groundedness</strong> — is every claim in the answer supported by the retrieved context? This catches hallucination.</li><li><strong>Answer relevance</strong> — does the answer address the question?</li><li><strong>Answer correctness</strong> — against a reference answer, when you have one.</li></ul>
+<p>Tools: RAGAS, TruLens, DeepEval, or your own LLM-as-judge prompts, on a golden set of 100–300 real questions, run in CI and monitored on sampled production traffic.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>Explain Self-RAG. How does the model decide when to retrieve?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Advanced</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Self-RAG trains a model to emit special <strong>reflection tokens</strong> that control retrieval and critique its own output:</p>
+<ul><li><strong>Retrieve?</strong> — before (or during) generation, the model predicts whether retrieval would help. Simple chit-chat → no retrieval; factual question → retrieve.</li><li><strong>IsRel</strong> — is each retrieved passage relevant?</li><li><strong>IsSup</strong> — is the generated segment supported by the passage?</li><li><strong>IsUse</strong> — is the overall answer useful?</li></ul>
+<p>It can generate candidates for several passages in parallel and pick the best using those scores. The practical takeaway — even without the special training — is adaptive retrieval plus self-checking, which you can approximate with a router and a groundedness check.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>What is GraphRAG, and when would you use it over traditional RAG?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Advanced</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>GraphRAG builds a <strong>knowledge graph</strong> from your documents: an LLM extracts entities and relationships, then groups them into communities and writes <strong>summaries</strong> for each community. Queries can use the graph locally (around specific entities) or globally (across community summaries).</p>
+<p>Use it when questions are about <strong>relationships and the big picture</strong>:</p>
+<ul><li>"What are the main themes across these 5,000 reports?"</li><li>"How is supplier X connected to the delayed projects?"</li></ul>
+<p>Classic vector RAG struggles there because no single chunk holds the answer. Downsides: expensive indexing (lots of LLM calls), harder to keep updated, more moving parts. Start with vector/hybrid RAG; add a graph when evals show relationship or global questions failing.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>Vectorless RAG</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Advanced</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Vectorless RAG retrieves context <strong>without embeddings and a vector database</strong>. Common forms:</p>
+<ul><li><strong>Keyword / BM25 search</strong> alone — surprisingly strong for technical docs.</li><li><strong>Structured lookup</strong> — SQL, APIs, knowledge graphs.</li><li><strong>LLM-navigated retrieval</strong> — the model reads a table of contents or a document tree and decides which sections to open (e.g. PageIndex-style reasoning over a document's structure), or uses <code>grep</code>/file tools like coding agents do.</li><li><strong>Long context</strong> — load whole documents and let the model find things.</li></ul>
+<p>Why people like it: no chunking or embedding drift, exact matches, easier explainability. Trade-off: more LLM calls or slower search on big corpora. Coding agents show it works well when the content has strong structure.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>How do you handle structured data (tables, SQL databases) in a RAG pipeline?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Data</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Don't embed a database row by row and hope. Better approaches:</p>
+<ul><li><strong>Text-to-SQL</strong> — give the LLM the schema (and sample rows / column descriptions), let it write a query, run it read-only, then answer from the results. Validate and limit queries.</li><li><strong>Tables inside documents</strong> — parse them as tables (keep headers), store as markdown/HTML, and add a natural-language summary of each table for embedding.</li><li><strong>Route</strong> — a router decides between unstructured search and SQL, or uses both.</li><li><strong>Semantic layer</strong> — expose curated metrics/views instead of raw tables to reduce wrong joins.</li></ul>
+<p>Security: read-only credentials, row-level permissions, query timeouts.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>What are the common failure modes of RAG systems, and how do you debug them?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Debugging</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Failure points, in order of the pipeline:</p>
+<ol><li><strong>Missing content</strong> — the answer isn't in the index.</li><li><strong>Bad parsing / chunking</strong> — tables mangled, chunks lose context.</li><li><strong>Retrieval miss</strong> — the right chunk exists but isn't in top-k.</li><li><strong>Ranking</strong> — it's retrieved but buried.</li><li><strong>Context overflow</strong> — too much noise, lost in the middle.</li><li><strong>Generation</strong> — the model ignores context, hallucinates, or answers in the wrong format.</li></ol>
+<p>Debugging: trace every request (query, rewritten query, retrieved chunks with scores, final prompt, answer). For a bad answer, check: is the answer in the corpus? in the retrieved set? in the final prompt? Each "no" points to the stage to fix. Then add the case to the eval set.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>How do you handle document updates and maintain freshness in a RAG system?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Freshness</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Incremental ingestion</strong> — change detection (timestamps, content hashes, CDC or webhooks from the source system) so only changed documents are re-parsed and re-embedded.</li><li><strong>Upserts and deletes by document ID</strong> — delete all old chunks of a document before inserting new ones, so stale chunks don't linger.</li><li><strong>Metadata</strong> — <code>updated_at</code>, <code>version</code>, <code>effective_date</code>; filter or boost by recency.</li><li><strong>TTL / scheduled re-crawls</strong> for sources without change events.</li><li><strong>Monitoring</strong> — index lag, failed ingestions, and freshness test questions.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>How do you optimize RAG for latency in production?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Measure each stage first. Then:</p>
+<ul><li><strong>Retrieval</strong> — ANN index (HNSW) tuned for recall vs speed, metadata filters that shrink the search, keep the index in memory.</li><li><strong>Embedding</strong> — cache query embeddings, use a smaller/faster model, host it close to the app.</li><li><strong>Re-ranking</strong> — fewer candidates (e.g. 30 not 100), a smaller cross-encoder, or skip for easy queries.</li><li><strong>Generation</strong> — fewer, tighter chunks; smaller model where possible; <strong>stream</strong> the answer; prompt caching for the static instructions.</li><li><strong>Parallelise</strong> — run vector and keyword search concurrently; decompose queries in parallel.</li><li><strong>Cache</strong> — semantic cache for repeated questions.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>What is the role of metadata filtering in RAG systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Filtering</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Metadata filters restrict the search to chunks that match structured attributes: <code>department = HR</code>, <code>product = X</code>, <code>year &gt;= 2024</code>, <code>language = de</code>, <code>tenant_id = 42</code>, <code>allowed_groups contains user's group</code>.</p>
+<p>Why it matters:</p>
+<ul><li><strong>Precision</strong> — semantic search alone can't tell the 2022 policy from the 2025 one.</li><li><strong>Security</strong> — access control and multi-tenancy are implemented as filters.</li><li><strong>Speed</strong> — smaller search space.</li></ul>
+<p>You can extract filters from the user's question with an LLM ("self-query"). Make sure the vector DB applies filters <strong>during</strong> the ANN search (pre-filtering), not after — post-filtering can leave you with zero results.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>Compare RAG vs fine-tuning. When would you use each?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Strategy</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<div class="tk-tbl"><table><thead><tr><th></th><th>RAG</th><th>Fine-tuning</th></tr></thead><tbody><tr><td>Best for</td><td>Knowledge: facts, docs, changing data</td><td>Behaviour: style, format, task skill, domain language</td></tr><tr><td>Updates</td><td>Re-index in minutes</td><td>Retrain</td></tr><tr><td>Citations</td><td>Yes</td><td>No</td></tr><tr><td>Access control</td><td>Per user</td><td>None — everything is in the weights</td></tr><tr><td>Hallucination</td><td>Reduced with grounding</td><td>Can still invent facts</td></tr></tbody></table></div>
+<p>Rule of thumb: <strong>RAG for what the model should know, fine-tuning for how it should act.</strong> They combine well — fine-tune a model to use retrieved context better or follow your output format, and keep facts in RAG.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>Long context windows keep getting cheaper. When should you use retrieval (RAG) vs putting everything in the context window?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Strategy</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Long context</strong> wins when:</p>
+<ul><li>the corpus is small (fits comfortably, say &lt; a few hundred pages),</li><li>the task needs the <strong>whole</strong> thing (summarise, compare, find contradictions),</li><li>you can <strong>prompt-cache</strong> it and reuse it across many questions.</li></ul>
+<p><strong>RAG</strong> wins when:</p>
+<ul><li>the corpus is large or growing (millions of docs),</li><li>you need <strong>per-user access control</strong> and citations,</li><li>latency and cost per query matter — 1M tokens per question is slow and pricey,</li><li>quality: models still degrade on very long inputs.</li></ul>
+<p>Many systems mix them: retrieve generously (whole documents or big sections) and let a long-context model reason over them.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>What is query transformation in RAG (HyDE, query decomposition, step-back prompting)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Query</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The user's raw question is often a poor search query. Transformations:</p>
+<ul><li><strong>Rewriting</strong> — fix typos, expand acronyms, resolve "it" from chat history.</li><li><strong>HyDE</strong> — have the LLM write a <strong>hypothetical answer</strong>, and embed that instead of the question; answers look more like documents than questions do.</li><li><strong>Query decomposition</strong> — break a complex question into sub-questions and retrieve for each.</li><li><strong>Step-back prompting</strong> — ask a more general question first ("What are the rules for parental leave?" before "Can I take leave in month 3?") to retrieve background principles.</li><li><strong>Multi-query</strong> — generate several paraphrases and fuse the results.</li></ul>
+<p>Each adds an LLM call, so use them where evals show retrieval misses.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>How do you implement citation and source attribution in RAG?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Citations</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li>Give every chunk an <strong>ID and metadata</strong> (doc title, URL, page, section).</li><li>Put the IDs in the prompt: <code>[S1] …text…</code>.</li><li>Instruct the model to cite IDs after each claim — or use structured output with <code>{claim, source_ids}</code>, or a provider's native citations feature.</li><li><strong>Validate</strong> — the cited IDs must exist in the retrieved set; optionally verify each claim against its source with an NLI model or LLM judge.</li><li><strong>Render</strong> — map IDs to clickable links/page numbers in the UI.</li></ol>
+<p>Track a "citation accuracy" metric in evals; models sometimes cite the wrong chunk confidently.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#378ADD">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>How do you scale a RAG system to millions of documents?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Scale</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Ingestion</strong> — distributed, idempotent pipelines (queues, batch workers), incremental updates, batch embedding on GPUs.</li><li><strong>Index</strong> — a vector DB that shards and replicates (Milvus, Qdrant, Weaviate, Elastic, Vespa), HNSW or IVF-PQ with quantization to cut memory.</li><li><strong>Partition</strong> — by tenant, domain or date, and use metadata filters to search a smaller slice.</li><li><strong>Two-stage retrieval</strong> — cheap broad search, then re-rank a small set.</li><li><strong>Caching</strong> — embeddings, frequent queries.</li><li><strong>Ops</strong> — monitor recall on a fixed eval set as the index grows, plan re-embedding migrations, and track cost per query.</li></ul>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv" data-fold-noun="scenario">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 12 QS</span><h2>Scenarios: how do you fix it?</h2><p>RAG problems you'll meet in production, and how to reason about them.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>Your RAG system is hallucinating despite having the right context. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Grounding</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>First confirm the right context was really in the <strong>final prompt</strong> (not truncated). Then:</p>
+<ul><li><strong>Stronger grounding instructions</strong> — "Answer only from the sources; if not covered, say so," with examples.</li><li><strong>Less noise</strong> — fewer, re-ranked chunks; strip irrelevant parts; put the best chunk first.</li><li><strong>Require citations</strong> per claim and reject uncited claims.</li><li><strong>Lower temperature.</strong></li><li><strong>Groundedness check</strong> after generation (NLI or LLM judge); regenerate or abstain if unsupported.</li><li><strong>Model choice</strong> — some models are much more faithful to context; test a stronger one.</li><li>If the model keeps using parametric memory that contradicts your docs, say explicitly that the documents override general knowledge.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">33. </span>Your RAG chunk overlap causes redundant results. How do you reduce redundancy?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Dedup</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Reduce overlap</strong> — 10–15% is usually enough; 50% overlap guarantees near-duplicates.</li><li><strong>Merge adjacent hits</strong> — if chunks 4 and 5 of the same document are both retrieved, merge them into one span.</li><li><strong>MMR (Maximal Marginal Relevance)</strong> — pick results that are relevant <strong>and</strong> different from those already chosen.</li><li><strong>Parent-child retrieval</strong> — return the shared parent once.</li><li><strong>Diversity per document</strong> — cap chunks per source.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">34. </span>Your RAG retrieval is too slow with a large knowledge base. How do you speed it up?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Profile</strong> — is it embedding the query, ANN search, filters, re-ranking, or network?</li><li><strong>Index tuning</strong> — HNSW <code>ef_search</code>/<code>M</code>, or IVF <code>nprobe</code>; trade a bit of recall for speed.</li><li><strong>Quantization</strong> — PQ/scalar/binary quantization so the index fits in RAM; re-score top results with full vectors.</li><li><strong>Partition and filter</strong> — search only the relevant tenant/domain shard.</li><li><strong>Scale out</strong> — shards and replicas.</li><li><strong>Cheaper re-ranking</strong> — fewer candidates or a distilled re-ranker.</li><li><strong>Caching</strong> — query embeddings and popular results.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">35. </span>Your RAG system returns duplicate results. How do you deduplicate?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Dedup</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Duplicates usually come from the data — the same document in SharePoint and Confluence, many versions, copied boilerplate.</p>
+<ul><li><strong>At ingestion</strong> — hash exact duplicates; use <strong>MinHash/SimHash</strong> or embedding similarity to catch near-duplicates; keep one canonical copy and record its aliases.</li><li><strong>Version handling</strong> — index only the latest version (or mark old ones).</li><li><strong>Strip boilerplate</strong> — headers, footers, disclaimers that make chunks look alike.</li><li><strong>At query time</strong> — drop results above a similarity threshold to an already-chosen result, or use MMR.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">36. </span>Your RAG system needs per-user access control on internal documents. How do you implement it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Security</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Capture permissions at ingestion</strong> — store ACLs (allowed users/groups) as metadata on every chunk, synced from the source system.</li><li><strong>Filter at query time</strong> — resolve the user's identity and groups, and apply them as a <strong>pre-filter</strong> in the vector search, so forbidden chunks are never retrieved — not filtered from the LLM's answer afterwards.</li><li><strong>Keep permissions fresh</strong> — sync ACL changes quickly; for very sensitive data, re-check permission against the source at query time.</li><li><strong>Tenant isolation</strong> — separate indexes or namespaces for different customers.</li><li><strong>Audit</strong> — log which chunks were shown to whom.</li><li>Never rely on the prompt ("don't reveal HR data") for security.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">37. </span>Your RAG system fails on domain-specific jargon. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Domain</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Hybrid search</strong> — BM25 catches exact jargon the embedding model doesn't understand.</li><li><strong>Query expansion</strong> — a glossary or synonym map (acronym → full term), or LLM-based expansion.</li><li><strong>Better embeddings</strong> — a domain-specific model, or <strong>fine-tune</strong> the embedding model on your query–passage pairs (a few thousand pairs help a lot).</li><li><strong>Contextual chunks</strong> — add definitions and section context to chunks.</li><li><strong>Glossary in the prompt</strong> so the LLM interprets terms correctly when answering.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">38. </span>Your text-only RAG system now needs to handle images and tables. How do you extend it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multimodal</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Better parsing</strong> — layout-aware parsers (Docling, Unstructured, Azure Document Intelligence) that extract tables as structured markdown/HTML and images separately.</li><li><strong>Describe images</strong> — a vision model writes a caption/description for each figure; index that text, link it to the image.</li><li><strong>Tables</strong> — store the table plus an LLM summary; embed the summary, give the full table to the LLM.</li><li><strong>Multimodal embeddings</strong> or <strong>ColPali-style page retrieval</strong> — embed page images directly, which keeps layout.</li><li><strong>Multimodal generation</strong> — send the retrieved image itself to a vision-capable LLM.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">39. </span>Your RAG knowledge base gets updated frequently and needs versioning. How do you manage it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Versioning</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Store version metadata</strong> on every chunk: document ID, version, effective dates, status (draft/published/archived).</li><li><strong>Default to the latest</strong> published version via filters; allow "as of date" queries when the business needs history (contracts, policies).</li><li><strong>Atomic swaps</strong> — build the new version's chunks, then switch, then delete the old ones, so users never see a half-indexed document.</li><li><strong>Index snapshots / aliases</strong> for bigger changes like a new embedding model — build the new index side by side and flip an alias.</li><li><strong>Log the versions</strong> used in each answer for audit and reproducibility.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">40. </span>Your RAG system fails on multi-hop questions that require combining multiple facts. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multi-hop</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Decompose</strong> the question into sub-questions; retrieve and answer each; feed answers into the next step.</li><li><strong>Iterative / agentic retrieval</strong> — let the model search again based on what it found.</li><li><strong>Increase recall</strong> — retrieve more candidates per hop, then re-rank.</li><li><strong>Entity linking / knowledge graph</strong> for relationship-heavy domains.</li><li><strong>Use a reasoning model</strong> for the final synthesis.</li><li>Build a <strong>multi-hop eval set</strong> so you can see which hop fails.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">41. </span>Your enterprise RAG system returns contradictory answers from different source documents. How do you resolve conflicts?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Conflicts</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Source authority ranking</strong> — official policy beats a wiki page beats a Slack export. Store source type as metadata and boost or filter.</li><li><strong>Recency</strong> — prefer the newest effective version.</li><li><strong>Show the conflict</strong> — when sources disagree, the model should say so and cite both, not silently pick one.</li><li><strong>Clean the corpus</strong> — deprecate old documents; flag contradictions for content owners (the RAG system becomes a data-quality tool).</li><li>Instruct the model how to resolve conflicts explicitly in the prompt.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">42. </span>Your RAG system returns outdated answers from an evolving knowledge base. How do you keep it current?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Freshness</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Event-driven ingestion</strong> — webhooks/CDC from the source so updates land within minutes.</li><li><strong>Delete stale chunks</strong> — re-index by document ID; check for orphaned chunks.</li><li><strong>Recency signals</strong> — <code>updated_at</code> metadata, recency boosts or filters, effective-date logic.</li><li><strong>Cache invalidation</strong> — semantic or answer caches must expire when sources change.</li><li><strong>Freshness monitoring</strong> — index lag dashboards and canary questions whose answers change.</li><li>Show the <strong>source date</strong> in citations so users can judge.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">43. </span>Your RAG system struggles with PDF documents containing tables and layouts. How do you fix PDF parsing?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Parsing</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Use a layout-aware parser</strong> instead of plain text extraction: Docling, Unstructured, LlamaParse, Azure Document Intelligence, AWS Textract, or a vision LLM.</li><li><strong>OCR</strong> for scanned PDFs.</li><li><strong>Handle reading order</strong> for multi-column layouts and strip headers/footers.</li><li><strong>Tables as tables</strong> — markdown/HTML with headers repeated per chunk; never split a table mid-row.</li><li><strong>Page-image retrieval</strong> (ColPali) for very visual documents.</li><li><strong>Evaluate parsing</strong> separately on a sample of tricky PDFs — garbage in, garbage retrieved.</li></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-vectors.html" data-pages="ai-vectors.html" data-img="images/courses/course-6.jpg" style="--c:#2BB3C0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M6.5 17.5L18 6M18 6h-5M18 6v5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9" cy="6" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M6.5 17.5L18 6M18 6h-5M18 6v5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9" cy="6" r="1.5"/></svg></span><span class="tk-q">29 Qs</span><span class="tk-n">COURSE 4</span></span>
+<span class="tk-cb"><span class="tk-h">Vector DBs &amp; Embeddings</span><span class="tk-d">Embeddings, similarity metrics, HNSW, IVF, product quantization, multi-tenancy and scaling vector search.</span>
+<span class="tk-chips"><span>HNSW</span><span>PQ</span><span>Similarity</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>29 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-agents.html" data-pages="ai-agents.html" data-img="images/courses/course-4.jpg" style="--c:#1D6FD1">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg></span><span class="tk-q">61 Qs</span><span class="tk-n">COURSE 5</span></span>
+<span class="tk-cb"><span class="tk-h">AI Agents</span><span class="tk-d">Agent loops, tools, MCP, A2A, memory, context and harness engineering, multi-agent design and agent safety.</span>
+<span class="tk-chips"><span>Tools</span><span>MCP</span><span>Memory</span><span>Harness</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>61 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="ai-prompt.html" data-pages="ai-prompt.html" data-img="images/courses/course-10.jpg" style="--c:#A86BE0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="tk-q">32 Qs</span><span class="tk-n">COURSE 2</span></span>
+<span class="tk-cb"><span class="tk-h">Prompt Engineering</span><span class="tk-d">Few-shot, chain-of-thought, ReAct, structured output, prompt injection and production prompt design.</span>
+<span class="tk-chips"><span>CoT</span><span>JSON output</span><span>Injection</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>32 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-llm.html" data-pages="ai-llm.html" data-img="images/courses/course-9.jpg" style="--c:#7F4FD6">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3v.5A3 3 0 0 0 4 9.3 3 3 0 0 0 4.5 14 3 3 0 0 0 7 19a3 3 0 0 0 5 1V4a2.5 2.5 0 0 0-3-1Z"/><path d="M15 3a3 3 0 0 1 3 3v.5a3 3 0 0 1 2 2.8 3 3 0 0 1-.5 4.7A3 3 0 0 1 17 19a3 3 0 0 1-5 1"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3v.5A3 3 0 0 0 4 9.3 3 3 0 0 0 4.5 14 3 3 0 0 0 7 19a3 3 0 0 0 5 1V4a2.5 2.5 0 0 0-3-1Z"/><path d="M15 3a3 3 0 0 1 3 3v.5a3 3 0 0 1 2 2.8 3 3 0 0 1-.5 4.7A3 3 0 0 1 17 19a3 3 0 0 1-5 1"/></svg></span><span class="tk-q">89 Qs</span><span class="tk-n">COURSE 1</span></span>
+<span class="tk-cb"><span class="tk-h">LLM Fundamentals</span><span class="tk-d">Transformers, attention, tokenization, decoding, KV cache, MoE, RoPE and how models really work.</span>
+<span class="tk-chips"><span>Attention</span><span>KV cache</span><span>Sampling</span><span>MoE</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>89 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-finetune.html" data-pages="ai-finetune.html" data-img="images/courses/course-5.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="tk-q">35 Qs</span><span class="tk-n">COURSE 6</span></span>
+<span class="tk-cb"><span class="tk-h">Fine-Tuning</span><span class="tk-d">SFT, LoRA, QLoRA, RLHF, DPO, RLVR, reward models, data prep, model merging and GPU memory math.</span>
+<span class="tk-chips"><span>LoRA</span><span>DPO</span><span>RLVR</span><span>Data</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>35 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-prompt.html" style="--c:#A86BE0"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>Prompt Engineering</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-vectors.html" style="--c:#2BB3C0"><span><small>Next course · 29 Qs</small><b>Vector DBs &amp; Embeddings</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

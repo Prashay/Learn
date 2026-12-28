@@ -29,10 +29,66 @@
     });
   });
 
+  /* ---------- Hide section (Advanced): one switch for every topic page ---------- */
+  var FOLD_KEY = "learn_advhide_v1";
+  var folds = Array.prototype.slice.call(root.querySelectorAll('.tk-part[data-part="adv"]'));
+  function setFold(on, save) {
+    folds.forEach(function (p) {
+      p.classList.toggle("is-collapsed", on);
+      var b = p.querySelector(".tk-fold-btn");
+      if (b) {
+        b.setAttribute("aria-expanded", String(!on));
+        b.querySelector(".tk-fold-t").textContent = on ? "Show section" : "Hide section";
+      }
+    });
+    if (save) { try { if (on) localStorage.setItem(FOLD_KEY, "1"); else localStorage.removeItem(FOLD_KEY); } catch (e) {} }
+  }
+  folds.forEach(function (p, i) {
+    var n = p.querySelectorAll(".tk-qi").length;
+    if (!p.id) p.id = "tq-adv-" + i;
+    var acts = p.querySelector(".t-practice-actions");
+    if (!acts) {
+      acts = document.createElement("div");
+      acts.className = "t-practice-actions";
+      (p.querySelector(".t-practice-header") || p).appendChild(acts);
+    }
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tk-btn tk-fold-btn";
+    b.setAttribute("aria-controls", p.id);
+    b.innerHTML = '<span class="tk-fold-ic" aria-hidden="true">▾</span><span class="tk-fold-t">Hide section</span>';
+    b.addEventListener("click", function () {
+      var on = !p.classList.contains("is-collapsed");
+      setFold(on, true);
+      if (on) {
+        var top = p.getBoundingClientRect().top;
+        if (top < 0) window.scrollTo({ top: top + window.scrollY - 150 });
+      }
+    });
+    acts.insertBefore(b, acts.firstChild);
+    var note = document.createElement("p");
+    note.className = "tk-fold-note";
+    var noun = p.getAttribute("data-fold-noun") || "advanced question";
+    note.innerHTML = "<span>" + n + " " + noun + (n === 1 ? "" : "s") + " hidden.</span>";
+    var show = document.createElement("button");
+    show.type = "button";
+    show.textContent = "Show them";
+    show.addEventListener("click", function () { setFold(false, true); });
+    note.appendChild(show);
+    var head = p.querySelector(".t-practice-header");
+    if (head && head.parentNode === p) head.insertAdjacentElement("afterend", note); else p.insertBefore(note, p.firstChild);
+  });
+  var folded = false;
+  try { folded = localStorage.getItem(FOLD_KEY) === "1"; } catch (e) {}
+  setFold(folded, false);
+  window.addEventListener("storage", function (e) { if (e.key === FOLD_KEY) setFold(e.newValue === "1", false); });
+
   /* ---------- tabs + filter ---------- */
   var tab = "all", input = document.getElementById("tq-filter");
   function apply() {
     var q = input ? input.value.trim().toLowerCase() : "", shown = 0;
+    // a search or the Advanced tab still finds advanced questions while the section is hidden
+    folds.forEach(function (p) { p.classList.toggle("is-forced", !!q || tab === "adv"); });
     items.forEach(function (it) {
       var inTab = tab === "all" || (tab === "rev" ? it.classList.contains("is-rev") : it.getAttribute("data-part") === tab);
       var hit = inTab && (!q || it.textContent.toLowerCase().indexOf(q) >= 0);
@@ -71,6 +127,8 @@
   function goTo(it) {
     if (!it) return;
     if (tab !== "all" && it.hidden) { root.querySelector('[data-tab="all"]').click(); }
+    var fp = it.closest(".tk-part.is-collapsed");
+    if (fp && !fp.classList.contains("is-forced")) fp.classList.add("is-forced");
     var body = it.querySelector(".t-sol-body"), btn = it.querySelector(".t-sol-toggle-btn");
     if (!root.classList.contains("is-read") && body && !body.classList.contains("open") && btn) btn.click();
     window.scrollTo({ top: it.getBoundingClientRect().top + window.scrollY - 150, behavior: "smooth" });

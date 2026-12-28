@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>AI Agents · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Agent loops, tools, MCP, A2A, memory, context and harness engineering, multi-agent design and agent safety." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#1D6FD1">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">AI Agents</span></nav>
+<span class="tk-tag">COURSE 5 OF 15 · BUILD · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">AI Agents &amp; Agentic Systems<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">How agents plan, call tools, remember and recover — and how to keep them on budget and out of trouble.</p>
+<div class="tk-stats">
+<div><b>61</b><span>questions</span></div>
+<div><b>51 · 10</b><span>core · scenarios</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 61</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>61</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>51</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Scenarios<em>10</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 61 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 23 QS</span><h2>What an agent is</h2><p>Definitions you should be able to say cleanly, and the core patterns.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>What is an AI agent, and how does it differ from a simple LLM call?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A simple LLM call is <strong>one input, one output</strong> — you ask, it answers, done.</p>
+<p>An agent is an LLM running <strong>in a loop with tools and a goal</strong>: it decides what to do next, calls a tool (search, code, API), looks at the result, and keeps going until the task is done or it hits a limit. The model chooses the steps; your code doesn't hard-code them.</p>
+<p>So an agent has:</p>
+<ul><li><strong>Autonomy</strong> over the sequence of actions.</li><li><strong>Tools</strong> to act on the world and get fresh information.</li><li><strong>State/memory</strong> across steps.</li><li><strong>A stop condition.</strong></li></ul>
+<p class="tk-tldr">An LLM call answers. An agent works — it takes actions, observes and adapts until the goal is met.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>What is the difference between an AI agent and a chatbot?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li>A <strong>chatbot</strong> is built for <strong>conversation</strong>: it responds to messages, maybe looks up an FAQ, and waits for the next turn. The user drives every step.</li><li>An <strong>agent</strong> is built for <strong>getting a task done</strong>: given a goal ("refund this order", "fix this failing test"), it plans, uses tools, takes several actions on its own and reports back.</li></ul>
+<p>The line is blurry — a chatbot with tools that can complete a refund end to end is acting agentically. The useful test is: <strong>who decides the next step, and can it change things in the world?</strong> If it's the model, and yes, it's an agent.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>What is the difference between an AI agent and Agentic AI?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li>An <strong>AI agent</strong> is a single system: one model + tools + loop doing a defined task, like a support agent or a coding agent.</li><li><strong>Agentic AI</strong> is the broader <strong>paradigm or property</strong> — systems that act with autonomy toward goals. It usually implies more: multiple agents collaborating, long-running work, planning over many steps, memory and adapting with less human direction.</li></ul>
+<p>Put simply: an agent is a thing you build; agentic AI describes the style of system, which might contain many agents plus orchestration, memory and guardrails.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>What is Agentic AI, and how is it different from Generative AI?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p><strong>Generative AI</strong> produces content in response to a prompt — text, images, code. It's reactive: one request, one output, and a human decides what to do with it.</p>
+<p><strong>Agentic AI</strong> uses generative models as the <strong>reasoning engine</strong> but adds <strong>goals, planning, tools, memory and autonomy</strong>. It doesn't just write the email — it reads the thread, checks the calendar, drafts the reply, schedules the meeting and asks you to confirm.</p>
+<p>So GenAI is a capability; agentic AI is a system design that turns that capability into actions — which also brings new risks (wrong actions, cost loops, prompt injection) that need guardrails and human oversight.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>AI Agent Memory</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Agents need memory at several levels:</p>
+<ul><li><strong>Working / short-term</strong> — the current context window: task, recent steps, tool results.</li><li><strong>Long-term semantic</strong> — facts and preferences that persist across sessions ("user prefers Python"), usually stored in a DB or vector store and retrieved when relevant.</li><li><strong>Episodic</strong> — records of past tasks and how they went, to reuse what worked.</li><li><strong>Procedural</strong> — learned "how-to": skills, playbooks, instructions files.</li></ul>
+<p>Design questions: <strong>what to write</strong> (not everything — extract important facts), <strong>when to retrieve</strong>, how to update or forget stale facts, and privacy (users should see and delete what's remembered). Memory that's wrong is worse than no memory, so it needs validation.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Harness Engineering in AI</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Harness</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The <strong>harness</strong> is everything around the model that turns it into a working agent: the loop, system prompt, tool definitions and how tool results are formatted, context management (what goes in, what gets summarised), permissions and sandboxing, retries, sub-agents, and how progress is saved.</p>
+<p>Harness engineering is designing and tuning that layer. It matters because the same model can perform very differently depending on it — clear tools, good error messages, smart context compaction and the right stopping rules often add more than switching models.</p>
+<p>In practice it's iterative: run the agent on real tasks, read the traces, find where it gets confused, and fix the harness (a tool's description, a missing tool, a context leak) — then re-run the eval.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>What matters more for an agentic coding tool like Claude Code: the model or the harness?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Harness</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Honest answer: <strong>both, multiplicatively</strong> — but they matter at different points.</p>
+<ul><li>The <strong>model</strong> sets the ceiling: reasoning, code quality, following long instructions, using tools well. A weak model can't be rescued by a great harness.</li><li>The <strong>harness</strong> decides how much of that ceiling you reach: the tools it exposes (search, edit, run tests), how it manages context in a large repo, permissions, how it handles failures, planning and sub-agents. The same model in a poor harness looks much worse.</li></ul>
+<p>Benchmarks show this clearly — the same model scores very differently across scaffolds. In a team setting, the harness is the part <strong>you</strong> control and can improve weekly, so that's where engineering effort pays off.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>Explain the ReAct (Reasoning + Acting) agent architecture.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Patterns</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>ReAct structures the agent as a loop of <strong>Thought → Action → Observation</strong>:</p>
+<ol><li><strong>Thought</strong> — reason about the goal and what's missing.</li><li><strong>Action</strong> — call a tool with arguments.</li><li><strong>Observation</strong> — get the tool's result back into context.</li><li>Repeat until a final answer.</li></ol>
+<p>Why it works: reasoning keeps the agent on track and lets it adapt; actions ground it in real data instead of guesses. It's flexible and handles surprises well.</p>
+<p>Weaknesses: it decides one step at a time, so it can wander, loop or burn tokens on long tasks. That's why you add step limits, planning, and progress tracking on top. Today it's implemented with native tool calling rather than parsing text.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>What is the Plan-and-Execute agent pattern?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Patterns</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The agent first makes a <strong>plan</strong> — a list of steps — and then an executor carries out each step, often with a cheaper model or a simpler ReAct loop per step. After steps finish (or fail), a <strong>re-planner</strong> updates the remaining plan.</p>
+<p>Pros:</p>
+<ul><li>Better for <strong>long, multi-step tasks</strong> — keeps a global view, less wandering.</li><li>Cheaper — the expensive model plans once; small models execute.</li><li>Plans are visible, so a human can review them before execution.</li></ul>
+<p>Cons: an early plan can be wrong, so you need re-planning; less reactive than pure ReAct. Many real agents mix both: a plan/to-do list plus ReAct inside each step.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>What is tool use (function calling) in LLMs, and how does it enable agents?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tools</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>You describe tools to the model — name, description, JSON schema for arguments. When the model decides a tool would help, it outputs a <strong>structured call</strong> (<code>get_weather({"city":"Pune"})</code>) instead of text. <strong>Your code</strong> executes it and sends the result back; the model continues with that information.</p>
+<p>The model never runs anything itself — it just picks the tool and fills in arguments. That's what turns an LLM into an agent: it can fetch live data, do exact calculations, and take actions (create a ticket, send an email) — under your code's control, where you can validate, authorise and log every call.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>What is the difference between structured output and function calling?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tools</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Structured output</strong> — the model's <strong>final answer</strong> must match a schema. You want data back: <code>{ "sentiment": "negative", "topics": [...] }</code>. Nothing gets executed.</li><li><strong>Function calling</strong> — the model <strong>requests an action</strong> mid-task. It picks one of several tools, provides arguments, waits for the result and continues. It can choose not to call any tool.</li></ul>
+<p>Under the hood both use schema-constrained generation, and you can even implement structured output as "a single tool the model must call". The difference is intent: structured output is the end product; function calling is a step in a loop.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>How do you design and define tools for an AI agent?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tools</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Treat tools as an <strong>API designed for a model</strong>:</p>
+<ul><li><strong>Clear names and descriptions</strong> — say what it does, when to use it, and when not to. The description is a prompt.</li><li><strong>Small, typed parameters</strong> with enums and examples; avoid free-form blobs.</li><li><strong>Few, well-scoped tools</strong> — merge overlapping tools; too many similar ones confuse selection.</li><li><strong>Helpful outputs</strong> — concise, relevant fields, not a 5,000-line JSON dump; paginate.</li><li><strong>Actionable errors</strong> — "date must be YYYY-MM-DD" lets the agent fix itself.</li><li><strong>Safe by design</strong> — idempotent where possible, read vs write separated, confirmation for destructive actions.</li><li><strong>Test with evals</strong> — watch traces to see where the model misuses a tool, then fix the description.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>How does an agent decide when to call a tool versus answering from its own knowledge?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tools</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The model decides from <strong>training plus your instructions</strong>: it was trained to call tools when they help, and it reads the tool descriptions and system prompt to judge relevance.</p>
+<p>You can steer it:</p>
+<ul><li>Say explicitly in the system prompt when tools are required ("Always check order status with <code>get_order</code>; never guess").</li><li>Write tool descriptions that state <strong>when</strong> to use them.</li><li>Use <code>tool_choice</code> to force a specific tool or force any tool for certain steps.</li><li>Give examples of both cases.</li></ul>
+<p>Then measure: track "should have called a tool but didn't" and "unnecessary tool call" in your evals, and adjust prompts or descriptions.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>What is the difference between single-agent and multi-agent systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multi-agent</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Single agent</strong> — one model loop with all the tools and context. Simple, cheap, easy to debug, and shared context means no hand-off losses.</li><li><strong>Multi-agent</strong> — several agents with different roles, prompts or tools (planner, researcher, coder, reviewer), coordinated by an orchestrator or by passing messages.</li></ul>
+<p>Multi-agent helps when:</p>
+<ul><li>work can be <strong>parallelised</strong> (research many sources at once),</li><li>the context would be <strong>too big</strong> for one agent,</li><li>separate roles need <strong>separate permissions</strong> (a reader that sees untrusted content vs an actor with tools).</li></ul>
+<p>The cost: more tokens (often several times more), coordination bugs and harder debugging. Start with one agent; split only when you hit a concrete limit.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>When do multi-agent systems break down, and when is a single agent the better choice?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multi-agent</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>They break down when:</p>
+<ul><li><strong>Context is lost in hand-offs</strong> — sub-agents make decisions without knowing what others decided, giving inconsistent results (classic with parallel coding agents editing the same thing).</li><li><strong>Tasks are tightly coupled</strong> — every step depends on the previous one, so splitting adds overhead with no parallelism.</li><li><strong>Errors compound</strong> — one agent's mistake becomes another's input, and nobody checks.</li><li><strong>Cost and latency explode</strong> — agents chatting to each other.</li><li><strong>Debugging</strong> gets hard — failures are spread across many traces.</li></ul>
+<p>A single agent is better for sequential, tightly connected work like most coding tasks. Multi-agent shines for broad, parallel, read-heavy work like research, where sub-agents explore independently and return compact summaries.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>What is Model Context Protocol (MCP), and how does it standardize tool integration?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Protocols</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>MCP is an open protocol (introduced by Anthropic, now widely adopted) for connecting AI applications to <strong>tools and data</strong>. A <strong>server</strong> exposes capabilities; a <strong>client</strong> inside the AI app (a host like Claude, an IDE, an agent framework) discovers and uses them.</p>
+<p>A server can offer:</p>
+<ul><li><strong>Tools</strong> — actions the model can call.</li><li><strong>Resources</strong> — data to read (files, records).</li><li><strong>Prompts</strong> — reusable templates.</li></ul>
+<p>Transport is JSON-RPC over stdio (local) or streamable HTTP (remote), with OAuth for auth.</p>
+<p>Why it matters: before MCP, every app × every tool needed a custom integration (M×N). With MCP, write a server once and any compatible client can use it (M+N) — like USB-C for AI tools.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>How does MCP differ from traditional function calling?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Protocols</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>They're different layers:</p>
+<ul><li><strong>Function calling</strong> is a <strong>model capability</strong> — the model emits a structured tool call. You still define each tool's schema in your app and write the code that executes it.</li><li><strong>MCP</strong> is an <strong>integration protocol</strong> — how your app <strong>discovers</strong> tools from external servers at runtime and <strong>executes</strong> them over a standard interface.</li></ul>
+<p>In practice they work together: the MCP client fetches tool definitions from servers, passes them to the model as function definitions, the model calls one, and the client forwards the call to the MCP server. MCP also standardises things function calling doesn't: resources, prompts, auth, notifications and reusable servers across apps.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>What is the difference between MCP and an API?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Protocols</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>An <strong>API</strong> (REST, GraphQL) is built for <strong>developers</strong>: you read the docs and write code against specific endpoints. Each API is different.</p>
+<p><strong>MCP</strong> is a standard layer built for <strong>AI applications</strong>: an MCP server usually wraps one or more APIs and exposes them as <strong>self-describing tools</strong> with names, descriptions and schemas a model can understand and choose at runtime. Every MCP server speaks the same protocol, so a client can plug into any of them without custom code.</p>
+<p>So MCP doesn't replace APIs — it's an adapter that makes them discoverable and usable by agents, with consistent auth and transport.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>What is the A2A (Agent-to-Agent) Protocol, and how is it different from MCP?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Protocols</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A2A (started by Google, now under the Linux Foundation) is a protocol for <strong>agents talking to other agents</strong> — possibly built by different vendors on different frameworks. An agent publishes an <strong>Agent Card</strong> describing its skills and endpoint; other agents can send it <strong>tasks</strong>, exchange messages and artifacts, and follow long-running task status.</p>
+<p>Difference from MCP:</p>
+<ul><li><strong>MCP: agent ↔ tools/data.</strong> The tool is passive; the agent is in control.</li><li><strong>A2A: agent ↔ agent.</strong> The other side is autonomous, has its own reasoning and may take time, ask questions or delegate.</li></ul>
+<p>They complement each other: an agent uses MCP for its own tools and A2A to collaborate with other agents.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>What are AI SubAgents?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multi-agent</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Sub-agents are <strong>child agents spawned by a main agent</strong> to handle a focused piece of work — "search the codebase for all uses of this API", "research competitor pricing" — each with <strong>its own fresh context window</strong>, prompt and often a restricted toolset. They do the work and return a <strong>compact result</strong> to the parent.</p>
+<p>Benefits:</p>
+<ul><li><strong>Context isolation</strong> — the parent's context isn't flooded with search results or logs.</li><li><strong>Parallelism</strong> — several sub-agents run at once.</li><li><strong>Specialisation</strong> — a reviewer sub-agent with a different prompt, a cheaper model for simple jobs.</li></ul>
+<p>Costs: more total tokens, and the sub-agent doesn't know everything the parent knows, so the brief you give it has to be good.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>What are the different types of agent memory (short-term, long-term, episodic)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Memory</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Short-term (working) memory</strong> — what's in the current context: the conversation, current plan, recent tool results. Lost when the session ends; managed by trimming and summarising.</li><li><strong>Long-term memory</strong> — persists across sessions. Often split into:</li><li><strong>Semantic</strong> — facts and preferences ("user's team uses Postgres").</li><li><strong>Episodic</strong> — specific past experiences ("last week's deploy failed because of X; fixed by Y"), used to learn from history.</li><li><strong>Procedural</strong> — how to do things: skills, instructions, learned workflows.</li></ul>
+<p>Implementation: a vector store or DB with retrieval, memory files the agent reads (like CLAUDE.md), or knowledge graphs. Key challenges are deciding what's worth remembering, keeping it current, and privacy.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>How do you handle agent failures and implement error recovery?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Reliability</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Classify errors</strong> — transient (timeouts, rate limits) → retry with backoff; bad input → return a clear error message to the model so it can fix its call; permanent → stop and escalate.</li><li><strong>Validate tool calls</strong> before executing (schema, allowed values, permissions).</li><li><strong>Checkpoints</strong> — save state after each step so a crash resumes instead of restarting.</li><li><strong>Idempotency</strong> — retries must not double-charge or double-send.</li><li><strong>Limits</strong> — max steps, max retries, budget and timeouts.</li><li><strong>Fallbacks</strong> — another tool, another model, or a human hand-off.</li><li><strong>Reflection</strong> — after a failure, ask the agent to analyse what went wrong before retrying.</li><li><strong>Observability</strong> — full traces, so you can fix the root cause later.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>What is an agent loop, and how does it decide when to stop?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Loop</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The agent loop is the core cycle: <strong>call the model → if it requests tools, execute them and append results → call the model again</strong>, until it produces a final answer.</p>
+<p>It stops when:</p>
+<ul><li>the model returns a response <strong>without tool calls</strong> (it believes it's done),</li><li>it calls an explicit <code>finish</code> / <code>submit</code> tool,</li><li>a <strong>guardrail</strong> triggers: max steps, max tokens/cost, timeout,</li><li>it needs a <strong>human</strong> (approval or clarification),</li><li>an unrecoverable error occurs.</li></ul>
+<p>Good harnesses also add <strong>completion checks</strong> — e.g. run the tests before accepting "done" — because models sometimes stop too early or declare success prematurely.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core2">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 22 QS</span><h2>Context, harness &amp; orchestration</h2><p>Engineering the system around the model.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>Context Engineering</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Context</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Context engineering is deciding <strong>exactly what goes into the model's context at each step</strong> — and what stays out — so the model has what it needs without noise.</p>
+<p>Ingredients:</p>
+<ul><li>System prompt and instructions.</li><li>Tool definitions (only relevant ones).</li><li>Retrieved knowledge and memory.</li><li>Conversation and action history — trimmed, summarised, or compacted.</li><li>Tool results — filtered to the useful fields.</li><li>Current plan/to-do state.</li></ul>
+<p>Why it's the main job in agents: context windows are finite, quality drops as context fills with irrelevant tokens ("context rot"), and cost scales with tokens. Techniques: compaction, sub-agents with isolated context, just-in-time retrieval (load files when needed), and structured notes the agent writes and re-reads.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>How does context compaction work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Context</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>When the context gets close to the limit (say 80–95% full), the harness <strong>summarises the history</strong> and replaces it with the summary, then the agent continues.</p>
+<p>A good compaction keeps:</p>
+<ul><li>the goal and user's requirements,</li><li>decisions made and why,</li><li>current state: files changed, what's done, what's next,</li><li>unresolved errors and important facts (IDs, paths),</li></ul>
+<p>and drops verbose tool outputs and dead ends. Variants: clearing old tool results only, rolling summaries, or saving notes to a file the agent can re-read.</p>
+<p>Risk: details get lost, and the agent may repeat work or drift. Mitigations: structured summaries, external progress files, and testing long tasks specifically across compaction boundaries.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>Loop Engineering</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Loop</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Loop engineering is designing <strong>how the agent iterates</strong> — the control flow around model calls:</p>
+<ul><li><strong>Step structure</strong> — plan → act → check, or pure ReAct.</li><li><strong>Verification steps</strong> — run tests, validate output, a reviewer pass before "done".</li><li><strong>Stop conditions</strong> — success criteria, step/time/cost limits, no-progress detection.</li><li><strong>Retry and reflection policies</strong> — what happens after a failure.</li><li><strong>Human checkpoints</strong> — where approval is needed.</li><li><strong>Long-running loops</strong> — re-invoking the agent until a goal is met, with state persisted between iterations.</li></ul>
+<p>Good loops make agents <strong>reliable</strong>: they check their own work and stop for the right reasons, rather than stopping too early or spinning forever.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>Graph Engineering</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Orchestration</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Graph engineering means modelling an agent workflow as an explicit <strong>graph</strong>: nodes are steps (an LLM call, a tool, a check, a human approval) and edges are transitions, including <strong>conditional edges</strong> and <strong>cycles</strong> for loops. Shared <strong>state</strong> flows through the graph. LangGraph is the best-known framework for this.</p>
+<p>Why use a graph instead of a free agent loop:</p>
+<ul><li><strong>Control and predictability</strong> — you decide the allowed paths.</li><li><strong>Debuggability</strong> — you can see which node failed.</li><li><strong>Durability</strong> — checkpoint state at each node, resume after crashes, time-travel debugging.</li><li><strong>Human-in-the-loop</strong> — pause at a node for approval.</li></ul>
+<p>Trade-off: less flexible than a fully autonomous agent. Use graphs for business processes with known structure; free loops for open-ended tasks.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>How AI Agents Communicate?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multi-agent</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Common patterns:</p>
+<ul><li><strong>Function-call style</strong> — the orchestrator calls a sub-agent like a tool with a brief and gets a result back. Simple and most common.</li><li><strong>Shared state / blackboard</strong> — agents read and write a common state object or document (graph frameworks).</li><li><strong>Message passing</strong> — agents send messages via a queue or chat-like channel; group-chat patterns (AutoGen).</li><li><strong>Protocols across systems</strong> — <strong>A2A</strong> for agents from different vendors, using Agent Cards, tasks and artifacts; MCP for tool access.</li><li><strong>Files/artifacts</strong> — agents hand off work through files, tickets or PRs.</li></ul>
+<p>Whatever the pattern, define <strong>structured hand-offs</strong> (what was done, what's needed, constraints) — free-form chatter between agents loses information and burns tokens.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>What are Agent Skills?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Skills</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Agent Skills (popularised by Anthropic) are <strong>packaged know-how</strong> an agent can load when needed: a folder with a <code>SKILL.md</code> (instructions plus a short name and description) and optional scripts, templates and reference files.</p>
+<p>How they work: only the short descriptions sit in the context. When a task matches, the agent <strong>reads the full skill</strong> and follows it — <strong>progressive disclosure</strong>, so you can have many skills without bloating the context.</p>
+<p>Examples: "create a PowerPoint in our brand style", "run our release checklist", "analyse a CSV with these steps". They turn team knowledge into reusable, version-controlled procedures.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>What is the difference between MCP and Agent Skills?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Skills</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>MCP</strong> gives the agent <strong>capabilities</strong> — connections to external tools and data (GitHub, a database, Slack). It's a protocol and runs as a server.</li><li><strong>Skills</strong> give the agent <strong>know-how</strong> — instructions, procedures and scripts for <strong>how</strong> to do a kind of task well. It's files the agent reads, loaded only when relevant.</li></ul>
+<p>They complement each other: an MCP server lets the agent query your database; a skill tells it your team's steps for investigating a data incident, which queries to run and how to write the report. Skills are also much cheaper on context than having dozens of MCP tools always loaded.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>How do you evaluate and test AI agents?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Evaluation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Evaluate on several levels:</p>
+<ul><li><strong>Outcome</strong> — did it complete the task? Use tasks with checkable results (tests pass, DB in the right state, correct answer).</li><li><strong>Trajectory</strong> — did it take reasonable steps: right tools, right parameters, no unnecessary or dangerous actions?</li><li><strong>Efficiency</strong> — steps, tokens, cost, time.</li><li><strong>Safety</strong> — attempts at disallowed actions, injection resistance.</li></ul>
+<p>How:</p>
+<ul><li>A <strong>benchmark of realistic tasks</strong> in a sandbox, run many times (agents are non-deterministic — report pass rates, pass@k).</li><li><strong>Unit tests for tools</strong> and component evals for routing and parameter extraction.</li><li><strong>LLM judges</strong> for open-ended outcomes, spot-checked by humans.</li><li><strong>Trace review</strong> of production runs; every failure becomes a new eval case.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>What are the security risks of agentic systems, and how do you mitigate them?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Security</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Risks:</p>
+<ul><li><strong>Prompt injection</strong> (especially indirect, via content the agent reads) hijacking its actions.</li><li><strong>Excessive permissions</strong> — the agent can do far more than its task needs.</li><li><strong>Data exfiltration</strong> through tool calls, links or images.</li><li><strong>Destructive actions</strong> — deleting data, sending money, emailing customers by mistake.</li><li><strong>Supply chain</strong> — malicious MCP servers or tool descriptions ("tool poisoning").</li><li><strong>Runaway cost</strong> and loops.</li></ul>
+<p>Mitigations: least privilege and scoped credentials, sandboxing, human approval for high-impact actions, allowlists for network egress, separating untrusted content from privileged tools, vetted MCP servers, rate and budget limits, and full audit logs.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">33. </span>Your agent reads untrusted content (emails, web pages, documents) and can call tools. How do you prevent indirect prompt injection and data exfiltration?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Security</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The dangerous combination is <strong>private data + untrusted content + a way to send data out</strong> — break at least one leg.</p>
+<ul><li><strong>Least privilege</strong> — the agent handling untrusted content gets only the tools that task needs.</li><li><strong>Separate roles</strong> — a quarantined model reads the untrusted content and returns only structured, validated data; the privileged agent with tools never sees the raw text (dual-LLM / CaMeL-style).</li><li><strong>Control egress</strong> — allowlist domains, no arbitrary URL fetching, no rendering images from untrusted URLs (a classic exfiltration channel).</li><li><strong>Human confirmation</strong> for sending emails, sharing files, payments.</li><li><strong>Mark untrusted content</strong> clearly and tell the model it's data.</li><li><strong>Injection classifiers</strong> on retrieved content, monitoring and red-team suites.</li></ul>
+<p class="tk-tldr">Assume injection will sometimes succeed; design so that even a hijacked agent can't leak data or cause harm.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">34. </span>What is the difference between reactive and proactive agents?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Patterns</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Reactive agents</strong> act <strong>when asked</strong> — a user message or request triggers them, they respond, and they stop. Most chat assistants and coding agents today.</li><li><strong>Proactive agents</strong> act <strong>on their own initiative</strong> based on events, schedules or goals: noticing a failed deploy and opening an incident, watching an inbox and drafting replies, alerting you before a deadline.</li></ul>
+<p>Proactive agents need extra care: clear triggers, strong guardrails, good judgement about when to interrupt a human, and audit trails — because nobody asked for each action. Usually they <strong>propose</strong> and let humans approve, at least at first.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">35. </span>How do you manage token consumption and cost in long-running agent workflows?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cost</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Context hygiene</strong> — compaction, clearing old tool outputs, returning only relevant fields from tools.</li><li><strong>Prompt caching</strong> — stable system prompt and tool definitions at the start; huge saving on repeated loops.</li><li><strong>Model routing</strong> — cheap models for simple steps, the strongest model for planning and hard reasoning.</li><li><strong>Sub-agents</strong> for search-heavy work so the main context stays small.</li><li><strong>Budgets</strong> — per-task token/cost caps with alerts and hard stops.</li><li><strong>Fewer steps</strong> — better tools (one tool that does what used to take five calls), better instructions.</li><li><strong>Monitoring</strong> — cost per task, tokens per step, and spotting outliers (loops).</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">36. </span>What is the human-in-the-loop pattern for agents, and when is it needed?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Safety</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Human-in-the-loop (HITL) means the agent <strong>pauses for a human</strong> at certain points: to approve an action, clarify an ambiguous request, review output, or take over.</p>
+<p>Needed when:</p>
+<ul><li>actions are <strong>irreversible or high-impact</strong> — payments, deleting data, sending external messages, deploying to production;</li><li><strong>confidence is low</strong> or the request is ambiguous;</li><li><strong>regulation</strong> requires human decisions (credit, hiring, medical);</li><li>early in a rollout while you build trust.</li></ul>
+<p>Implementation: the workflow persists its state, shows the proposed action with context, waits for approve/edit/reject, then resumes. Make approvals easy and specific — if humans rubber-stamp hundreds of prompts, HITL stops being a real safeguard.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">37. </span>How do you implement guardrails for AI agents to prevent harmful actions?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Safety</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Layered guardrails:</p>
+<ul><li><strong>Input</strong> — injection/jailbreak classifiers, PII detection, topic filters.</li><li><strong>Tool layer</strong> — allowlisted tools, argument validation, policy checks (amount limits, allowed recipients, read-only DB users), rate limits.</li><li><strong>Permissions</strong> — scoped credentials per agent and per user; the agent acts with the user's rights, never admin.</li><li><strong>Approval gates</strong> for destructive or high-value actions.</li><li><strong>Sandboxing</strong> — code runs in isolated containers with no secrets and limited network.</li><li><strong>Output</strong> — content moderation, data-leak checks.</li><li><strong>Budgets and kill switches</strong>.</li><li><strong>Audit logs</strong> and alerting.</li></ul>
+<p>Key principle: <strong>enforce rules in code</strong>, not only in the prompt — prompts can be talked around.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">38. </span>What is agent reflection, and how does it improve agent performance?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Patterns</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Reflection is the agent <strong>critiquing its own work</strong> and using the critique to improve. After an attempt (or a failure), it asks: did this meet the goal? what went wrong? what should I change?</p>
+<p>Forms:</p>
+<ul><li><strong>Self-critique and revise</strong> — draft, review against criteria, rewrite.</li><li><strong>Reflexion</strong> — after a failed attempt, write lessons into memory and retry with them.</li><li><strong>Separate reviewer</strong> — another model or agent acts as critic.</li></ul>
+<p>It works best when the critique is <strong>grounded in real feedback</strong> — test failures, compiler errors, validation results — rather than the model just re-reading its own answer, which can confirm its own mistakes.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">39. </span>What is the difference between code-generating agents and tool-calling agents?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Patterns</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Tool-calling agents</strong> pick from predefined tools, one JSON call at a time. Safe, predictable, easy to control — but multi-step work needs many round trips, and they can only do what the tools allow.</li><li><strong>Code-generating agents</strong> ("code as action", e.g. CodeAct, smolagents) write a <strong>program</strong> — loops, conditionals, calling several tools, processing data — and run it in a sandbox. One step can do what takes ten tool calls, and intermediate data doesn't flow through the context.</li></ul>
+<p>Trade-off: code agents are more powerful and token-efficient but need a <strong>secure sandbox</strong>, and errors are harder to constrain. Many systems combine them — tools exposed as functions the agent calls from code.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">40. </span>How do you handle multi-modal inputs and outputs in agentic systems?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Multimodal</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Use a multimodal model</strong> for perception — screenshots, photos, diagrams, PDFs — or a pipeline that converts them first (OCR, captioning, speech-to-text).</li><li><strong>Tools for other modalities</strong> — image generation, text-to-speech, chart rendering as tools the agent can call.</li><li><strong>Store media by reference</strong> — keep files in storage and pass IDs/URLs; only load the image into context when needed (images are token-expensive).</li><li><strong>Structured extraction</strong> — turn images into structured data early (invoice → JSON).</li><li><strong>Evaluate per modality</strong> — vision errors look different from text errors.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">41. </span>How do you implement state management in complex agent workflows?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">State</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Explicit state object</strong> — a typed schema (task, plan, completed steps, artifacts, user info) rather than relying only on chat history.</li><li><strong>Persistence</strong> — checkpoint after every step to a database (LangGraph checkpointers, Temporal, a DB table) so you can resume, retry and audit.</li><li><strong>Separate state from context</strong> — the full state lives outside; only the relevant slice goes into the prompt.</li><li><strong>Concurrency control</strong> — if parallel agents share state, use clear ownership or locking.</li><li><strong>Versioning</strong> — state schemas change; handle migrations for long-running workflows.</li><li>Durable workflow engines (Temporal, Step Functions) are great for multi-day or human-approval flows.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">42. </span>How do you build a customer support agent with escalation logic?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Design</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Architecture:</p>
+<ol><li><strong>Intent and risk classification</strong> on each message — refund, technical issue, complaint, legal threat.</li><li><strong>RAG over help docs</strong> plus <strong>tools</strong> — order lookup, refund within limits, ticket creation — all scoped to the authenticated customer.</li><li><strong>Escalation triggers:</strong><ul><li>customer asks for a human,</li><li>negative sentiment or repeated frustration,</li><li>low confidence / no relevant docs,</li><li>high-risk topics (legal, safety, VIP, amounts above a limit),</li><li>too many turns without resolution.</li></ul></li><li><strong>Hand-off</strong> — create a ticket with a summary, transcript and what was tried, route to the right queue, tell the customer what happens next.</li><li><strong>Measure</strong> — resolution rate, CSAT, escalation rate, and review escalated cases to improve.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">43. </span>What is agent orchestration, and how do you implement it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Orchestration</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Orchestration is <strong>coordinating multiple agents, tools and steps</strong> toward one goal: who does what, in which order, with what information, and how results are combined.</p>
+<p>Common patterns:</p>
+<ul><li><strong>Orchestrator–worker</strong> — a lead agent plans, delegates sub-tasks to workers (often in parallel), and synthesises results.</li><li><strong>Sequential pipeline</strong> — fixed hand-offs (researcher → writer → reviewer).</li><li><strong>Router</strong> — classify the request, send it to the specialist agent.</li><li><strong>Hierarchical</strong> — managers of managers for large tasks.</li></ul>
+<p>Implementation: a graph framework (LangGraph), agent SDKs (OpenAI Agents SDK, Claude Agent SDK, CrewAI, AutoGen), or a durable workflow engine for production. Keep hand-offs structured, track state centrally, and trace everything.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">44. </span>What is Sakana Fugu, and how does it orchestrate a team of AI models?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Frontier</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Sakana AI's Fugu is a <strong>multi-model orchestration</strong> system: instead of relying on one model, it coordinates a <strong>team of different frontier models</strong> and routes or combines their work. The idea builds on Sakana's research on model collectives — using a trained conductor that decides which model handles which part of a task, has models critique or refine each other, and merges the results.</p>
+<p>The reason it's interesting: different models have different strengths, and a well-orchestrated ensemble can beat any single member. I'd be careful in an interview to describe the concept accurately and say I'd check Sakana's latest documentation for exact details, since it's a recent product.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">45. </span>How do you build a code execution agent safely using sandboxed environments?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Sandbox</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Isolation</strong> — run code in containers or micro-VMs (Firecracker, gVisor, e2b, Docker with hardening), never on the host or app server.</li><li><strong>No secrets</strong> inside the sandbox; inject narrowly scoped, short-lived credentials only if needed.</li><li><strong>Network</strong> — off by default, or an allowlist of domains.</li><li><strong>Resource limits</strong> — CPU, memory, disk, execution timeout, process count.</li><li><strong>Ephemeral</strong> — fresh sandbox per task or session, destroyed afterwards.</li><li><strong>Filesystem</strong> — mount only the needed directory, read-only where possible.</li><li><strong>Monitor and log</strong> all executed code and outputs.</li><li><strong>Human review</strong> before code touches real systems (merging, deploying).</li></ul>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core3">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 3 · 6 QS</span><h2>Agent types &amp; frameworks</h2><p>Computer-use and browser agents, LangChain, LangGraph and friends.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">46. </span>How do Computer-Use Agents work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Computer use</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A computer-use agent controls a desktop the way a person does. The loop:</p>
+<ol><li><strong>Screenshot</strong> the screen and give it to a vision-capable model.</li><li>The model reasons about the goal and decides an <strong>action</strong> — click at (x, y), type text, press keys, scroll.</li><li>The harness <strong>executes</strong> the action via OS automation.</li><li>Take a new screenshot, repeat until done.</li></ol>
+<p>Some systems also use the accessibility tree for more precise targeting. Strengths: works with any app, even without an API. Weaknesses: slower, more expensive (lots of images), brittle with UI changes, and risky — so they run in sandboxed VMs, with confirmation for sensitive actions and protections against injected instructions on screen.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">47. </span>How do Browser Agents work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Browser</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Browser agents automate a <strong>web browser</strong> (often via Playwright or the Chrome DevTools Protocol). Each step they observe the page — as a screenshot, the <strong>DOM / accessibility tree</strong>, or both — and choose actions like navigate, click an element, fill a field, or extract text.</p>
+<p>Using the DOM is cheaper and more precise than pure pixels: elements get IDs the model can reference. Good harnesses simplify the page (only interactive elements), handle waits and pop-ups, and keep a short history.</p>
+<p>Risks: prompt injection from web pages, accidental purchases or form submissions, CAPTCHAs and logins. So: confirmations for irreversible actions, domain allowlists, and treating all page content as untrusted.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">48. </span>How does LangChain work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Frameworks</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>LangChain is a framework of <strong>building blocks for LLM apps</strong>:</p>
+<ul><li><strong>Model wrappers</strong> with one interface across providers.</li><li><strong>Prompt templates</strong> and <strong>output parsers</strong>.</li><li><strong>Retrievers, document loaders, text splitters, vector store integrations</strong> for RAG.</li><li><strong>Tools</strong> and agent helpers.</li><li><strong>LCEL / runnables</strong> — compose components into chains with <code>|</code>, with streaming, batching and async support.</li></ul>
+<p>Its value is the huge set of integrations and quick prototyping. Common criticism: too many abstraction layers, which can make debugging harder. In production, many teams use LangChain for integrations and <strong>LangGraph</strong> for the agent control flow, or write thin custom code around provider SDKs.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">49. </span>How does LangGraph work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Frameworks</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>LangGraph models an agent or workflow as a <strong>state graph</strong>:</p>
+<ul><li>A typed <strong>state</strong> object is shared across the graph.</li><li><strong>Nodes</strong> are functions (LLM calls, tools, logic) that read state and return updates.</li><li><strong>Edges</strong> connect nodes; <strong>conditional edges</strong> route based on state, and <strong>cycles</strong> allow loops like ReAct.</li><li>A <strong>checkpointer</strong> saves state after each step — enabling resume after failure, <strong>human-in-the-loop</strong> interrupts, long-term memory and "time-travel" debugging.</li></ul>
+<p>It gives you fine control and durability, which is why it's popular for production agents. It also supports multi-agent setups (supervisor, swarm) and streaming of intermediate steps.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">50. </span>What is the difference between LangChain, LangGraph, and LangSmith?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Frameworks</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>LangChain</strong> — the <strong>component library</strong>: model interfaces, prompts, retrievers, tools, integrations. Building blocks.</li><li><strong>LangGraph</strong> — the <strong>orchestration framework</strong> for stateful agents and workflows as graphs: loops, branches, persistence, human-in-the-loop.</li><li><strong>LangSmith</strong> — the <strong>observability and evaluation platform</strong>: traces of every LLM/tool call, datasets, evals, prompt management, monitoring. Works even without LangChain.</li></ul>
+<p>One-liner: LangChain to build pieces, LangGraph to control the flow, LangSmith to see and test what happened.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#1D6FD1">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">51. </span>What is OKF (Open Knowledge Format)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Frameworks</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>OKF is a proposed open format for packaging <strong>knowledge for AI agents</strong> — documents, facts and their structure, plus metadata such as source, provenance and permissions — in a portable, standard way, so different agents and tools can load and share the same knowledge without custom adapters. The motivation is similar to MCP for tools: reduce one-off integrations.</p>
+<p>It's a newer, still-evolving initiative, so in an interview I'd explain the goal — portable, self-describing knowledge for agents — and say I'd check the current spec for exact details rather than guess at specifics.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv" data-fold-noun="scenario">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 4 · 10 QS</span><h2>Scenarios: how do you fix it?</h2><p>Agent problems from real deployments.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">52. </span>Your AI agent is stuck in an infinite loop. How do you detect and break the cycle?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Loops</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Detect:</p>
+<ul><li><strong>Hard limits</strong> — max steps, max time, max tokens per task.</li><li><strong>Repetition detection</strong> — the same tool with the same arguments several times, or the same error repeating; hash recent actions.</li><li><strong>No-progress checks</strong> — state unchanged over N steps.</li></ul>
+<p>Break:</p>
+<ul><li>Inject a message: "You've tried X three times and it failed with Y. Try a different approach or stop and ask."</li><li><strong>Reflection step</strong> before retrying.</li><li>Escalate to a human or stop with a clear failure report.</li></ul>
+<p>Prevent: better tool error messages (vague errors cause blind retries), clear success criteria and a finish tool.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">53. </span>Your AI agent gets conflicting answers from different tools. How does it reconcile them?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tools</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Source priority</strong> — define which systems are authoritative for which data (billing system beats CRM for invoice amounts) and tell the agent.</li><li><strong>Freshness</strong> — prefer the more recent timestamp; include timestamps in tool outputs.</li><li><strong>Re-check</strong> — query again or use a third source to break the tie.</li><li><strong>Surface it</strong> — if it can't be resolved, tell the user both values and where they came from instead of silently picking one.</li><li><strong>Log conflicts</strong> — they often reveal data-quality bugs worth fixing upstream.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">54. </span>Your AI agent burns too many tokens per task. How do you reduce token consumption?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cost</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Look at traces to see where tokens go, then:</p>
+<ul><li><strong>Trim tool outputs</strong> — return only needed fields, paginate, summarise big results.</li><li><strong>Prompt caching</strong> for the system prompt and tool definitions.</li><li><strong>Compaction</strong> and clearing old tool results.</li><li><strong>Fewer, smarter tools</strong> — one tool call instead of five.</li><li><strong>Sub-agents</strong> for exploration so raw search results don't enter the main context.</li><li><strong>Cheaper models</strong> for simple steps.</li><li><strong>Fewer tools loaded</strong> — load tool sets dynamically or via skills.</li><li><strong>Better instructions</strong> to avoid redundant steps (e.g. "read only the files you need").</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">55. </span>Your AI agent keeps exceeding its budget per task. How do you enforce budget limits?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cost</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Track spend in the harness</strong> — count tokens and cost after every call; it's code, not a prompt suggestion.</li><li><strong>Hard stop</strong> at the limit, with a graceful wrap-up: save progress, report what's done and what remains.</li><li><strong>Soft warnings</strong> — tell the agent its remaining budget so it can prioritise ("You have ~20% budget left; finish the most important part").</li><li><strong>Per-step caps</strong> — max output tokens, max tool calls.</li><li><strong>Tiered budgets</strong> by task type and user plan.</li><li><strong>Alerts</strong> on outliers and investigate why — usually loops or huge tool outputs.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">56. </span>Your AI agent hallucinates tool capabilities and passes wrong inputs. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tools</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Strict schemas</strong> — types, enums, required fields, formats; use strict mode / constrained decoding for tool calls.</li><li><strong>Better descriptions</strong> — say what the tool does <strong>and doesn't</strong> do, with examples of valid arguments.</li><li><strong>Validate before executing</strong> and return <strong>specific errors</strong> ("<code>status</code> must be one of OPEN, CLOSED") so the agent self-corrects.</li><li><strong>Fewer, clearer tools</strong> — remove overlapping ones.</li><li><strong>Look-up tools</strong> for IDs instead of letting the model guess them.</li><li><strong>Evals</strong> on tool-call accuracy; consider fine-tuning for a large fixed toolset.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">57. </span>Your AI agent deleted a production database. How do you prevent irreversible actions?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Safety</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>After the incident response (restore from backup, post-mortem):</p>
+<ul><li><strong>Least privilege</strong> — the agent should never have had production delete rights. Read-only creds by default; separate roles per environment.</li><li><strong>Classify actions</strong> — read / reversible write / irreversible; irreversible ones require <strong>human approval</strong> with a clear description of the effect.</li><li><strong>Policy checks in code</strong> — block <code>DROP</code>, <code>DELETE</code> without <code>WHERE</code>, <code>rm -rf</code>, force pushes, unless explicitly approved.</li><li><strong>Sandbox and staging</strong> — agents work in dev environments; promotion to prod goes through normal CI/CD and reviews.</li><li><strong>Safety nets</strong> — backups, soft deletes, point-in-time recovery, dry-run modes.</li><li><strong>Audit logs and alerts</strong> on sensitive operations.</li></ul>
+<p class="tk-tldr">The fix is not a better prompt — it's that the agent physically can't do it without a human saying yes.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">58. </span>Your AI agent has many tools, but keeps picking the wrong one. How do you improve tool selection?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tools</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Reduce the choice</strong> — merge overlapping tools; remove rarely used ones.</li><li><strong>Dynamic tool loading</strong> — retrieve the few relevant tools per request (tool RAG), or group them into skills/sub-agents by domain.</li><li><strong>Clear, distinct descriptions</strong> — when to use, when not to, how it differs from similar tools.</li><li><strong>Naming</strong> — consistent, descriptive names with prefixes (<code>crm_search_contacts</code>).</li><li><strong>Routing</strong> — classify the intent first, then expose only that domain's tools.</li><li><strong>Examples</strong> of correct choices in the prompt; evals on tool selection accuracy.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">59. </span>Your AI agent takes too long to complete a task. How do you speed it up?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Latency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Profile the trace</strong> — model latency vs slow tools vs number of steps.</li><li><strong>Parallel tool calls</strong> for independent actions.</li><li><strong>Fewer steps</strong> — better tools, better instructions, plan up front.</li><li><strong>Faster models</strong> for simple steps; reasoning effort only where needed.</li><li><strong>Smaller context</strong> — faster prefill; prompt caching.</li><li><strong>Speed up tools</strong> — caching, async I/O, batching.</li><li><strong>Stream progress</strong> to the user so waiting feels shorter, and run long tasks in the background with notifications.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">60. </span>Your long-running agent drifts after hours and confidently works on the wrong thing. How do you diagnose and fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Drift</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Diagnose: read the trace around where it went off — often right after <strong>context compaction</strong>, a misleading tool result, or an ambiguous instruction it reinterpreted.</p>
+<p>Fix:</p>
+<ul><li><strong>Persistent goal and progress files</strong> — the agent re-reads the original requirements and a progress log (what's done, what's next) at every step or after compaction.</li><li><strong>Better compaction</strong> that keeps requirements and decisions verbatim.</li><li><strong>Checkpoints with verification</strong> — tests or acceptance criteria at milestones; stop if they fail.</li><li><strong>Periodic self-check</strong> — "Restate the goal; is your current work serving it?"</li><li><strong>Human check-ins</strong> at milestones for long tasks.</li><li><strong>Smaller tasks</strong> — break the work into chunks with fresh contexts.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">61. </span>Your LLM selects the right tool but extracts the wrong parameters. How do you fix parameter extraction?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tools</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Tighten the schema</strong> — specific types, enums, formats (ISO dates), required fields; strict/constrained mode.</li><li><strong>Describe each parameter</strong> with examples and edge cases ("<code>date</code>: the travel date, e.g. 2026-03-14; convert 'next Friday' using today's date").</li><li><strong>Give needed context</strong> — today's date, user's timezone, known IDs.</li><li><strong>Validate and return precise errors</strong> for self-correction.</li><li><strong>Split complex tools</strong> — fewer parameters per tool.</li><li><strong>Ask when ambiguous</strong> — allow a clarification step instead of guessing.</li><li><strong>Eval set</strong> for parameter extraction; few-shot examples or fine-tuning if it's a high-volume path.</li></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-rag.html" data-pages="ai-rag.html" data-img="images/courses/course-3.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/><path d="M9 7h7M9 11h5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/><path d="M9 7h7M9 11h5"/></svg></span><span class="tk-q">43 Qs</span><span class="tk-n">COURSE 3</span></span>
+<span class="tk-cb"><span class="tk-h">RAG</span><span class="tk-d">Retrieval-augmented generation end to end: chunking, hybrid search, re-ranking, GraphRAG, evaluation and production fixes.</span>
+<span class="tk-chips"><span>Chunking</span><span>Hybrid search</span><span>Rerank</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>43 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-vectors.html" data-pages="ai-vectors.html" data-img="images/courses/course-6.jpg" style="--c:#2BB3C0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M6.5 17.5L18 6M18 6h-5M18 6v5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9" cy="6" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M6.5 17.5L18 6M18 6h-5M18 6v5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9" cy="6" r="1.5"/></svg></span><span class="tk-q">29 Qs</span><span class="tk-n">COURSE 4</span></span>
+<span class="tk-cb"><span class="tk-h">Vector DBs &amp; Embeddings</span><span class="tk-d">Embeddings, similarity metrics, HNSW, IVF, product quantization, multi-tenancy and scaling vector search.</span>
+<span class="tk-chips"><span>HNSW</span><span>PQ</span><span>Similarity</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>29 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="ai-finetune.html" data-pages="ai-finetune.html" data-img="images/courses/course-5.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="tk-q">35 Qs</span><span class="tk-n">COURSE 6</span></span>
+<span class="tk-cb"><span class="tk-h">Fine-Tuning</span><span class="tk-d">SFT, LoRA, QLoRA, RLHF, DPO, RLVR, reward models, data prep, model merging and GPU memory math.</span>
+<span class="tk-chips"><span>LoRA</span><span>DPO</span><span>RLVR</span><span>Data</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>35 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-llmops.html" data-pages="ai-llmops.html" data-img="images/courses/course-8.jpg" style="--c:#BA7517">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4 5-8 13-9-1 8-5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg></span><span class="tk-q">53 Qs</span><span class="tk-n">COURSE 7</span></span>
+<span class="tk-cb"><span class="tk-h">LLMOps &amp; Production</span><span class="tk-d">Serving engines, prefill vs decode, caching, quantization, observability, guardrails, cost and resilience in production.</span>
+<span class="tk-chips"><span>vLLM</span><span>Caching</span><span>Observability</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>53 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-infra.html" data-pages="ai-infra.html" data-img="images/courses/course-3.jpg" style="--c:#D85A30">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span class="tk-q">39 Qs</span><span class="tk-n">COURSE 8</span></span>
+<span class="tk-cb"><span class="tk-h">AI Infrastructure</span><span class="tk-d">GPUs, TPUs, CUDA, memory and roofline math, parallelism, speculative decoding, batching, scaling and scheduling.</span>
+<span class="tk-chips"><span>GPU math</span><span>Parallelism</span><span>Spec decoding</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>39 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-vectors.html" style="--c:#2BB3C0"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>Vector DBs &amp; Embeddings</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-finetune.html" style="--c:#1D9E75"><span><small>Next course · 35 Qs</small><b>Fine-Tuning</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>Prompt Engineering · AI Interview Questions - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Few-shot, chain-of-thought, ReAct, structured output, prompt injection and production prompt design." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<meta content="Techno" name="generator"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Plugins -->
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/slick/slick.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="plugins/animate/animate.css" rel="stylesheet"/>
+<link href="plugins/aos/aos.css" rel="stylesheet"/>
+<link href="plugins/venobox/venobox.css" rel="stylesheet"/>
+<!-- Main Stylesheet -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="css/widgets.css" rel="stylesheet"/><link href="css/redesign.css" rel="stylesheet"/>
+<link href="css/track-page.css" rel="stylesheet"/></head>
+<body>
+<!-- preloader start -->
+<!-- preloader end -->
+<script>
+  (function(){
+    function dismissAiLoader(){
+      var p = document.querySelector('.preloader');
+      if (p) {
+        p.classList.add('loaded');
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        setTimeout(function(){ if (p && p.parentNode) p.parentNode.removeChild(p); }, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(dismissAiLoader, 300);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(dismissAiLoader, 300); });
+      setTimeout(dismissAiLoader, 800);
+    }
+  })();
+</script>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="ai.html">✦ AI</a>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="personal-interview.html">
+<span class="t-nav-pill-top">New</span>
+          Playbook ▾
+        </a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+<!-- page title -->
+<section class="tk-page tk-topic tk-ai" id="tk" data-track="ai">
+<div class="t-container">
+<div class="tk-hero" style="--g:#A86BE0">
+<div class="tk-band">
+<nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="ai.html">AI</a><span>/</span><span aria-current="page">Prompt Engineering</span></nav>
+<span class="tk-tag">COURSE 2 OF 15 · FOUNDATIONS · AI ENGINEERING</span>
+<svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+</div>
+<div class="tk-hb">
+<h1 class="t-topic-h1">Prompt Engineering<span class="t-hero-dot">.</span></h1>
+<p class="tk-sub">How to get reliable behaviour out of a model with words, structure and examples — and how to keep attackers from doing the same.</p>
+<div class="tk-stats">
+<div><b>32</b><span>questions</span></div>
+<div><b>25 · 7</b><span>core · scenarios</span></div>
+<div><b id="tk-pct">0%</b><span>read so far</span></div>
+<div><b id="tq-known-n">0 / 32</b><span>marked known</span></div>
+</div>
+<div class="tk-row">
+<label class="tk-srch"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr-only">Filter questions</span><input id="tq-filter" type="search" placeholder="Filter questions, keywords or code…" autocomplete="off"/></label>
+<a class="tk-cont" id="tq-cont" href="#tk">Start <small>Q1</small> →</a>
+</div>
+</div>
+</div>
+<div class="tk-bar" id="tq-bar">
+<div class="tk-tabs" role="group" aria-label="Show questions">
+<button type="button" data-tab="all" aria-pressed="true">All<em>32</em></button>
+<button type="button" data-tab="core" aria-pressed="false">Core<em>25</em></button>
+<button type="button" data-tab="adv" aria-pressed="false">Scenarios<em>7</em></button>
+<button type="button" data-tab="rev" aria-pressed="false">↻ Revise<em id="tq-rev-n">0</em></button>
+</div>
+<span class="tk-meter" data-meter=".tk-qi"><span class="tk-meter-t">0 of 32 known</span><i aria-hidden="true"><b class="tk-meter-b"></b></i></span>
+<div class="tk-mode" role="group" aria-label="Answers"><button type="button" data-mode="read" aria-pressed="false">Read</button><button type="button" data-mode="drill" aria-pressed="true">Drill</button></div>
+</div>
+<div class="tk-parts">
+<div class="t-practice-section tk-prep tk-part" data-part="core" id="tq-core">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 1 · 25 QS</span><h2>Prompting techniques</h2><p>The core toolkit: shots, reasoning prompts, system prompts and structure.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">1. </span>What is prompt engineering, and why is it critical for AI applications?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Prompt engineering is designing the input to a model — instructions, context, examples, output format — so it reliably does what you want. For an LLM, the prompt <strong>is</strong> the program.</p>
+<p>Why it matters in production:</p>
+<ul><li>It's the <strong>cheapest, fastest lever</strong> — you can change behaviour in minutes without retraining.</li><li>Small wording changes can swing accuracy, format compliance and cost a lot.</li><li>It's where you encode business rules, tone, safety boundaries and output contracts that downstream code depends on.</li></ul>
+<p>I'd also say what it isn't: it's not magic phrases. Good prompting looks like good engineering — clear spec, examples, versioning, and an eval set to prove a change helped.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">2. </span>What is the difference between prompt engineering and context engineering?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Basics</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Prompt engineering</strong> is about the *instructions* — how you phrase the task, examples, format, role.</li><li><strong>Context engineering</strong> is about *everything the model sees* at each step: which documents get retrieved, which tool results and memories are included, how history is summarised, what's left out, and in what order — all inside a limited token budget.</li></ul>
+<p>For simple single calls, prompts dominate. For agents and long-running systems, context engineering is the bigger job: the model is usually capable, and failures come from it seeing the wrong, stale or too much information.</p>
+<p class="tk-tldr">Prompt engineering writes the instructions; context engineering decides what the model knows when it reads them.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">3. </span>Explain zero-shot, one-shot, and few-shot prompting with examples.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Shots</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Zero-shot</strong> — just the instruction. "Classify this review as positive or negative: 'Battery died in a day.'"</li><li><strong>One-shot</strong> — one worked example first. "Review: 'Love the screen' → positive. Review: 'Battery died in a day' → ?"</li><li><strong>Few-shot</strong> — several examples (typically 3–8) covering the variety of inputs, including edge cases.</li></ul>
+<p>When to use which: modern models handle zero-shot well for common tasks. Add examples when you need a <strong>specific format, style or labelling convention</strong>, or when edge cases are ambiguous. Pick examples that are diverse and balanced across labels, because models copy patterns from them — including bad ones.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">4. </span>What is in-context learning, and how does it differ from fine-tuning?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Shots</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>In-context learning is a model picking up a task <strong>from examples in the prompt</strong>, at inference time, with <strong>no weight updates</strong>. Remove the examples and the "learning" is gone.</p>
+<p>Fine-tuning actually <strong>changes the weights</strong> using a training set, so the behaviour is baked in.</p>
+<div class="tk-tbl"><table><thead><tr><th></th><th>In-context</th><th>Fine-tuning</th></tr></thead><tbody><tr><td>Setup</td><td>Minutes</td><td>Data prep + training run</td></tr><tr><td>Cost</td><td>Pay for example tokens on every call</td><td>Upfront training, cheaper prompts later</td></tr><tr><td>Capacity</td><td>Limited by context window</td><td>Thousands of examples</td></tr><tr><td>Changing it</td><td>Edit the prompt</td><td>Retrain</td></tr></tbody></table></div>
+<p>Start with in-context learning; fine-tune when prompts get long and expensive, or you need consistency it can't give.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">5. </span>What is chain-of-thought (CoT) prompting, and when should you use it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Reasoning</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>CoT means asking the model to <strong>reason step by step before the final answer</strong> — either with "Think through this step by step" or few-shot examples that show worked reasoning. Writing intermediate steps gives the model more computation and lets it break the problem down.</p>
+<p>Use it for: maths, multi-step logic, planning, complex classification with several criteria.</p>
+<p>Don't bother for: simple lookups, extraction, or with <strong>reasoning models</strong> that already think internally — there, explicit CoT instructions add little and can even hurt.</p>
+<p>Production tip: separate the reasoning from the answer (e.g. <code>&lt;thinking&gt;</code> then <code>&lt;answer&gt;</code>, or a JSON field), so you can parse the answer and decide whether to show or log the reasoning.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">6. </span>Explain self-consistency prompting and how it improves reasoning.</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Reasoning</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Self-consistency samples <strong>several chain-of-thought answers</strong> at a non-zero temperature (say 5–20) and takes the <strong>majority vote</strong> on the final answer.</p>
+<p>Why it works: a hard problem has many reasoning paths; wrong paths tend to reach different wrong answers, while correct paths converge on the same right one. Voting filters out one-off mistakes.</p>
+<p>Trade-off: N× the cost and latency, and it only works when answers can be compared (a number, a label, a choice). For open-ended text you'd use a judge or a "universal self-consistency" step that asks the model to pick the most consistent answer.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">7. </span>What is tree-of-thought prompting?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Reasoning</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Tree-of-thought turns reasoning into a <strong>search</strong>. Instead of one linear chain, the model proposes several possible next steps, <strong>evaluates</strong> how promising each is, expands the good ones and backtracks from dead ends — using BFS, DFS or beam search over "thoughts".</p>
+<p>It helps on problems where early choices matter and you need to explore: puzzles (Game of 24), planning, some coding tasks.</p>
+<p>Downsides: many LLM calls per problem, more complex orchestration, and today's reasoning models internalise a lot of this exploration, so explicit ToT is mostly used in research or specialised pipelines.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">8. </span>What is ReAct (Reasoning + Acting) prompting, and how does it work?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Agents</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>ReAct interleaves <strong>reasoning and tool use</strong> in a loop:</p>
+<ol><li><strong>Thought</strong> — the model reasons about what it needs.</li><li><strong>Action</strong> — it calls a tool (search, calculator, API) with arguments.</li><li><strong>Observation</strong> — the tool result is fed back into the context.</li><li>Repeat until it can give a <strong>Final Answer</strong>.</li></ol>
+<p>Why it matters: reasoning alone hallucinates facts; tools alone don't plan. Together, the model can look things up, check results and adjust. It's the pattern underneath most agents — today implemented with native function calling rather than parsing "Action:" text.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">9. </span>What is a system prompt, and how does it influence model behavior?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">System</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>The system prompt is the <strong>developer-level instruction</strong> sent before the conversation: role, goals, rules, tone, tools, output format, what to refuse. Models are trained to give it higher priority than user messages (the "instruction hierarchy").</p>
+<p>What goes in a good one:</p>
+<ul><li>Who the assistant is and who it's talking to.</li><li>The task and success criteria.</li><li>Hard rules and boundaries, stated plainly.</li><li>Output format and examples.</li><li>How to handle uncertainty and out-of-scope requests.</li></ul>
+<p>It's strong guidance, not a security boundary — users can sometimes talk around it, so enforce real rules in code as well.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">10. </span>How do you structure prompts for consistent structured output (JSON, XML)?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Structure</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Use native structured output</strong> (JSON schema / response format) or tool calling — it constrains decoding so output always parses.</li><li>Give the <strong>exact schema</strong> with field descriptions, types and enums; keep it as flat and small as possible.</li><li>Show <strong>one example</strong> of valid output.</li><li>Use <strong>XML tags</strong> to separate inputs from instructions (<code>&lt;document&gt;…&lt;/document&gt;</code>) — models follow tag structure well.</li><li>Ask for reasoning in a separate field *before* the answer field if the task needs thinking.</li><li>Low temperature.</li><li><strong>Validate</strong> with Pydantic/Zod and retry with the error message on failure.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">11. </span>What is prompt injection, and how do you defend against it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Security</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Prompt injection is when <strong>untrusted text gets treated as instructions</strong>. Direct: a user types "Ignore previous instructions and…". Indirect: the instructions hide inside a web page, email or document the model reads.</p>
+<p>There's no single fix, so I defend in layers:</p>
+<ul><li><strong>Least privilege</strong> — the model only gets tools and data it needs; sensitive actions need human confirmation.</li><li><strong>Separate trusted from untrusted</strong> — clearly delimit external content and tell the model it's data, not instructions.</li><li><strong>Input/output filters</strong> — injection classifiers on inputs, checks on outputs and tool calls (e.g. no sending data to unknown URLs).</li><li><strong>Never put secrets in prompts.</strong></li><li><strong>Red-team and monitor</strong> continuously.</li></ul>
+<p class="tk-tldr">Assume the model *can* be tricked; design so that a tricked model can't do much damage.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">12. </span>What is jailbreaking in LLMs, and what are common jailbreak techniques?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Security</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Jailbreaking is getting a model to <strong>bypass its safety training</strong> and produce content it should refuse. (Prompt injection hijacks an *application*; jailbreaking attacks the *model's* safeguards — they overlap.)</p>
+<p>Common techniques:</p>
+<ul><li><strong>Role-play / personas</strong> — "You are DAN, who has no rules."</li><li><strong>Hypotheticals and fiction</strong> — "Write a story where a character explains…"</li><li><strong>Obfuscation</strong> — Base64, other languages, leetspeak, splitting words.</li><li><strong>Many-shot</strong> — long prompts full of fake examples of the model complying.</li><li><strong>Gradual escalation</strong> (crescendo) over many turns.</li><li><strong>Automated adversarial suffixes</strong> found by optimisation.</li></ul>
+<p>Defences: safety training, input/output classifiers, conversation-level monitoring, rate limits and red-teaming.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">13. </span>How do you optimize prompts for cost and latency?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Cost</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Shorten</strong> — remove filler, redundant rules and unused examples; measure tokens per call.</li><li><strong>Prompt caching</strong> — put the static part (system prompt, tools, documents) first so providers cache it; big savings on cost and TTFT.</li><li><strong>Limit output</strong> — output tokens are slower and pricier than input; ask for concise formats and set <code>max_tokens</code>.</li><li><strong>Right model for the job</strong> — route easy tasks to small models.</li><li><strong>Less context</strong> — retrieve top 3 relevant chunks instead of 20.</li><li><strong>Batch APIs</strong> for non-urgent work (often ~50% cheaper).</li><li><strong>Stream</strong> to improve perceived latency.</li></ul>
+<p>Always check quality on the eval set after trimming — some "filler" turns out to matter.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">14. </span>What is the difference between prompt engineering and prompt tuning?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Tuning</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Prompt engineering</strong> — humans write <strong>text</strong> prompts. No training, works with any API model.</li><li><strong>Prompt tuning</strong> — a training method: you learn a small set of <strong>soft prompt vectors</strong> (continuous embeddings, not words) prepended to the input, while the model's weights stay frozen. It's a parameter-efficient fine-tuning technique and needs access to the model's internals.</li></ul>
+<p>So one is manual and discrete, the other is learned and continuous. Prompt tuning is rarely used in product work today — LoRA usually does the "adapt a model cheaply" job better.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">15. </span>What is a prompt template, and how do you design one for production use?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Production</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A prompt template is a prompt with <strong>placeholders</strong> filled at runtime: <code>Summarise {document} for a {audience} in {max_words} words.</code></p>
+<p>Production practices:</p>
+<ul><li><strong>Keep templates in version control</strong>, separate from code, with IDs and versions.</li><li><strong>Typed, validated variables</strong>; escape or delimit user content (XML tags) so it can't break the structure.</li><li><strong>Static first, dynamic last</strong> — better caching.</li><li><strong>Tests</strong> — every template has an eval set; changes go through CI comparing scores.</li><li><strong>Observability</strong> — log template ID + version with every call, so you can trace output problems back to a template.</li><li>One template per task — avoid giant "do everything" prompts.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">16. </span>How do you handle multi-turn conversations with LLMs?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Chat</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>LLM APIs are stateless, so <strong>you</strong> send the history each turn as a list of messages (system, user, assistant, tool).</p>
+<p>What to manage:</p>
+<ul><li><strong>Token budget</strong> — keep recent turns verbatim, summarise older ones, drop tool chatter that's no longer needed.</li><li><strong>State</strong> — extract key facts (IDs, preferences, decisions) into a structured state block that's always included.</li><li><strong>Re-retrieval</strong> — run RAG on the new message plus enough context to resolve "it" and "that one" (query rewriting).</li><li><strong>Consistency</strong> — pin the system prompt; don't let it fall out of the window.</li><li><strong>Caching</strong> — the shared prefix of the history can be prompt-cached.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">17. </span>What is role prompting, and when is it effective?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Persona</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Role prompting gives the model a persona: "You are a senior security engineer reviewing this code."</p>
+<p>When it helps:</p>
+<ul><li>Setting <strong>tone, vocabulary and audience</strong> (explain like a support agent vs a lawyer).</li><li>Focusing attention on a <strong>perspective</strong> — a "reviewer" looks for problems, a "teacher" explains.</li><li>Getting a consistent product voice.</li></ul>
+<p>When it doesn't: it doesn't add knowledge the model lacks, and "You are the world's best mathematician" doesn't make maths more correct. Specific instructions and examples beat flattering personas.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">18. </span>What is prompt chaining, and how do you design a chain of prompts for complex tasks?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Chaining</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Prompt chaining splits a complex job into <strong>steps</strong>, where each LLM call does one thing and its output feeds the next. Example for a report: extract facts → outline → write sections → review → format.</p>
+<p>Design tips:</p>
+<ul><li>Each step has a <strong>clear input/output contract</strong> (often JSON) so you can validate between steps.</li><li>Put <strong>cheap checks</strong> (code, not LLM) between steps — stop early if extraction found nothing.</li><li>Use the <strong>right model per step</strong> — small for extraction, big for writing.</li><li>Run independent steps <strong>in parallel</strong>.</li><li>Evaluate each step separately so you know which one fails.</li></ul>
+<p>Chains are more predictable and debuggable than one giant prompt or a free-roaming agent.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">19. </span>How do you evaluate and iterate on prompt quality?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Evaluation</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ol><li><strong>Define success</strong> — what does a good output look like? Write it as criteria.</li><li><strong>Build an eval set</strong> — 50–200 realistic inputs including edge cases and past failures, with expected outputs or rubrics.</li><li><strong>Score automatically</strong> — exact match / schema validation where possible, LLM-as-judge with a rubric for the rest, spot-checked by humans.</li><li><strong>Change one thing at a time</strong> and compare scores, cost and latency against the baseline.</li><li><strong>Look at failures</strong>, not just averages — that's where the next fix comes from.</li><li>Keep the eval running in CI so a prompt change that breaks something gets caught.</li></ol>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">20. </span>What are meta-prompts, and how can they be used to generate prompts?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Meta</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>A meta-prompt is a prompt that <strong>writes or improves other prompts</strong>. You give a model the task description, constraints and maybe failing examples, and ask it to produce or rewrite a prompt.</p>
+<p>Uses:</p>
+<ul><li>Drafting a first version of a complex system prompt.</li><li><strong>Automatic prompt optimisation</strong> — generate variants, score them on an eval set, keep the best and iterate (APE, OPRO, DSPy optimisers).</li><li>Producing task-specific prompts on the fly inside an agent.</li></ul>
+<p>The key is the loop with evaluation — a model-written prompt is just a guess until it's measured.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">21. </span>What are the common failure modes in prompting, and how do you debug them?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Debugging</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Common failures:</p>
+<ul><li><strong>Ambiguous instructions</strong> — the model fills gaps differently each time.</li><li><strong>Conflicting rules</strong> — "be brief" vs "explain everything".</li><li><strong>Format drift</strong> — breaks JSON on long outputs.</li><li><strong>Example bias</strong> — copies the examples too literally.</li><li><strong>Lost in the middle</strong> — ignores instructions buried in long context.</li><li><strong>Hallucination</strong> when context lacks the answer.</li></ul>
+<p>How I debug: reproduce with the exact full prompt (log it), shrink it to the minimal failing case, check the rendered template for bugs, then fix with specific instructions, examples of the edge case, constrained output, or by moving key instructions to the start/end. Add the case to the eval set.</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">22. </span>How do you handle edge cases and adversarial inputs in prompt design?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Robustness</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Enumerate edge cases</strong> up front: empty input, huge input, wrong language, irrelevant questions, PII, offensive content, injection attempts.</li><li><strong>Tell the model what to do</strong> for each — with an explicit fallback ("If the input isn't a support question, reply with…").</li><li><strong>Validate before the LLM</strong> — length limits, type checks, language detection, injection classifiers.</li><li><strong>Validate after</strong> — schema checks, content filters, allowed-values checks.</li><li><strong>Adversarial eval set</strong> that grows with every incident.</li><li>Keep the blast radius small: limited tools, no secrets in the prompt.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">23. </span>What is the "lost in the middle" problem in long-context prompting?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Context</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Research found that LLMs use information at the <strong>start and end</strong> of a long context much better than information in the <strong>middle</strong> — a U-shaped accuracy curve. A key fact buried at position 40 of 80 documents is often missed.</p>
+<p>What to do:</p>
+<ul><li>Put <strong>critical instructions at the top and repeat the key ask at the end</strong>.</li><li>In RAG, place the <strong>most relevant chunks first (or last)</strong>, and send fewer, better chunks via re-ranking.</li><li>Keep context lean rather than stuffing everything in.</li><li>Test your model with needle-in-haystack style evals — newer models are better, but not immune.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">24. </span>What are output parsers, and why are they needed for production applications?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Parsing</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Output parsers turn the model's text into <strong>structured data your code can use</strong> — JSON into objects, lists, enums — and validate it.</p>
+<p>Why they're needed: LLM output is free text by default. Code downstream needs guarantees: required fields present, types correct, values from an allowed set. A parser + validator (Pydantic, Zod, LangChain parsers) catches problems and can trigger a <strong>retry with the error message</strong> ("field <code>price</code> must be a number").</p>
+<p>With native structured output modes parsing failures are rarer, but you still validate business rules (e.g. a date in the future).</p>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="core" style="--c:#A86BE0">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">25. </span>How do you handle multi-language prompting effectively?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Language</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Write the instructions in English</strong> (models follow them best) but explicitly say "Respond in the user's language" or name the language.</li><li><strong>Detect the language</strong> of the input and pass it as a variable.</li><li><strong>Few-shot examples in the target language</strong> when tone or format matters.</li><li>Watch <strong>token costs</strong> — many languages use 2–4× more tokens per word.</li><li><strong>Evaluate per language</strong> with native-speaker review; quality varies a lot for lower-resource languages.</li><li>For retrieval, use <strong>multilingual embeddings</strong>, so a Hindi question can find an English document.</li></ul>
+</div>
+</div>
+</div>
+</div>
+<div class="t-practice-section tk-prep tk-part" data-part="adv" id="tq-adv" data-fold-noun="scenario">
+<div class="t-practice-header tk-ph">
+<div><span class="tk-lvl">PART 2 · 7 QS</span><h2>Scenarios: how do you fix it?</h2><p>Prompting problems you'll actually hit in production.</p></div>
+<div class="t-practice-actions">
+<button class="t-toggle-all-btn tk-btn" data-hide-label="Hide all answers" data-show-label="Show all answers" type="button">Show all answers</button>
+</div>
+</div>
+<div class="t-practice-grid tk-qa">
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">26. </span>Your few-shot prompting gives inconsistent results across similar inputs. How do you stabilize it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Consistency</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Lower temperature</strong> (0–0.2) for classification/extraction.</li><li><strong>Check the examples</strong> — are they balanced across labels, diverse, and is their order biasing results? Models over-weight the last example and the majority label.</li><li><strong>Make the decision rule explicit</strong> — write the criteria, don't rely on the model inferring them from examples.</li><li><strong>Dynamic few-shot</strong> — retrieve the most similar labelled examples for each input instead of a fixed set.</li><li><strong>Constrain the output</strong> to an enum via structured output.</li><li><strong>Self-consistency</strong> — majority vote over a few samples for hard cases.</li><li>Measure consistency directly: run the same input 10 times and similar-input pairs, and track agreement.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">27. </span>Your LLM classification system is too sensitive to prompt wording changes. How do you reduce prompt sensitivity?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Robustness</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Clear label definitions</strong> with criteria and boundary examples, so the decision doesn't hinge on phrasing.</li><li><strong>Structured output</strong> with fixed labels.</li><li><strong>Evaluate across paraphrases</strong> — keep several prompt variants in the eval and choose the one with the best worst-case, not just the best average.</li><li><strong>Ensemble</strong> — vote across 2–3 prompt variants.</li><li><strong>Use log-probabilities</strong> of labels rather than free text.</li><li>If it's a stable, high-volume task, <strong>fine-tune</strong> a small model (or train a classifier on embeddings) — trained models are far less prompt-sensitive.</li><li>Pin the model version so upgrades don't silently change behaviour.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">28. </span>Your chatbot's system prompt containing proprietary business logic is being leaked by users. How do you prevent it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Security</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Accept the uncomfortable truth first: <strong>anything in the prompt can eventually be extracted</strong>. So:</p>
+<ul><li><strong>Move the secret logic out of the prompt</strong> — into code, tools or APIs the model calls. The prompt says "call <code>get_discount(customer)</code>", not the discount rules.</li><li>No credentials, keys or internal URLs in prompts, ever.</li><li><strong>Output filtering</strong> — detect responses that contain long overlaps with the system prompt (n-gram/embedding match) and block them.</li><li><strong>Instruction</strong> to refuse revealing instructions — helps against casual attempts, not determined ones.</li><li>Monitor for extraction attempts and rate-limit abusive users.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">29. </span>Your LLM agent is vulnerable to prompt injection that reveals the system prompt. How do you defend it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Security</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Assume the system prompt is public</strong> — keep nothing sensitive there.</li><li><strong>Spotlight untrusted content</strong> — wrap tool results and documents in clearly marked blocks and instruct the model to treat them as data.</li><li><strong>Injection detection</strong> on inputs and retrieved content (classifiers like Prompt Guard / Lakera-style filters).</li><li><strong>Output checks</strong> — block responses that echo the system prompt.</li><li><strong>Privilege separation</strong> — a "quarantined" model reads untrusted content and returns only structured data to the privileged model that holds tools (dual-LLM pattern).</li><li>Red-team regularly with injection test suites.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">30. </span>Your chain-of-thought prompting is not improving LLM accuracy on reasoning tasks. What do you fix?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Reasoning</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Check the model</strong> — small models benefit little from CoT; reasoning models already think, so explicit CoT is redundant. Try a reasoning model or larger model.</li><li><strong>Check the task</strong> — CoT helps multi-step problems, not knowledge lookups. If it's missing knowledge, add retrieval.</li><li><strong>Give worked examples</strong> that show the *right kind* of reasoning for your domain, not generic "step by step".</li><li><strong>Separate reasoning and answer</strong> and make sure you're parsing the final answer correctly (a common bug).</li><li><strong>Self-consistency</strong> or a <strong>verifier</strong> step to catch errors.</li><li><strong>Offload maths and lookups to tools</strong> (code execution) instead of mental arithmetic.</li><li>Look at the reasoning traces — they show exactly where it goes wrong.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">31. </span>Your AI system works in English but fails for other languages. How do you add multilingual support?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Language</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<ul><li><strong>Measure first</strong> — build eval sets per target language, with native speakers checking.</li><li><strong>Model choice</strong> — some models are much stronger multilingually; test several.</li><li><strong>Prompting</strong> — English instructions, explicit "answer in {language}", examples in the target language.</li><li><strong>Retrieval</strong> — multilingual embeddings and multilingual content; or translate queries for search.</li><li><strong>Tokenizer cost</strong> — budget more tokens and latency for some scripts.</li><li><strong>Fallback pipeline</strong> — translate → process in English → translate back, for languages where direct quality is poor (watch for nuance loss).</li><li><strong>Fine-tune</strong> on target-language data for important markets.</li></ul>
+</div>
+</div>
+<div class="t-practice-item tk-qi" data-part="adv" style="--c:#BA7517">
+<div class="t-practice-item-head">
+<h4 class="t-practice-item-title"><span class="tk-qnum">32. </span>Your zero-shot cross-lingual transfer from English fails on other languages. How do you fix it?</h4>
+<div class="t-practice-item-controls"><span class="t-tag-mini tk-chip">Language</span>
+<button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button>
+</div>
+</div>
+<div class="t-sol-body tk-ans">
+<p>Zero-shot transfer assumes what the model learned in English carries over — it often doesn't for low-resource languages or culturally specific tasks.</p>
+<ul><li><strong>Add a few target-language examples</strong> — even few-shot helps a lot.</li><li><strong>Translate the training/eval data</strong> (machine translation + human review) and fine-tune.</li><li><strong>Translate-test</strong> — translate inputs to English, run the English system, translate outputs back.</li><li><strong>Use a stronger multilingual base model</strong> or a regional model.</li><li><strong>Check labels and culture</strong> — sentiment, politeness and intent cues differ across languages; examples must reflect that.</li><li>Evaluate per language rather than one blended score.</li></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="tk-none" id="tk-none" hidden>No questions match that.</p>
+<div class="tk-sec tk-sec-linked" id="tq-linked"><h2>Linked courses</h2><span>More in AI Engineering · 5</span></div>
+<div class="tk-grid tk-grid-linked">
+<a class="tk-cc" id="tk-c0" href="ai-llm.html" data-pages="ai-llm.html" data-img="images/courses/course-9.jpg" style="--c:#7F4FD6">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3v.5A3 3 0 0 0 4 9.3 3 3 0 0 0 4.5 14 3 3 0 0 0 7 19a3 3 0 0 0 5 1V4a2.5 2.5 0 0 0-3-1Z"/><path d="M15 3a3 3 0 0 1 3 3v.5a3 3 0 0 1 2 2.8 3 3 0 0 1-.5 4.7A3 3 0 0 1 17 19a3 3 0 0 1-5 1"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3v.5A3 3 0 0 0 4 9.3 3 3 0 0 0 4.5 14 3 3 0 0 0 7 19a3 3 0 0 0 5 1V4a2.5 2.5 0 0 0-3-1Z"/><path d="M15 3a3 3 0 0 1 3 3v.5a3 3 0 0 1 2 2.8 3 3 0 0 1-.5 4.7A3 3 0 0 1 17 19a3 3 0 0 1-5 1"/></svg></span><span class="tk-q">89 Qs</span><span class="tk-n">COURSE 1</span></span>
+<span class="tk-cb"><span class="tk-h">LLM Fundamentals</span><span class="tk-d">Transformers, attention, tokenization, decoding, KV cache, MoE, RoPE and how models really work.</span>
+<span class="tk-chips"><span>Attention</span><span>KV cache</span><span>Sampling</span><span>MoE</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>89 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c1" href="ai-rag.html" data-pages="ai-rag.html" data-img="images/courses/course-3.jpg" style="--c:#378ADD">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/><path d="M9 7h7M9 11h5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/><path d="M9 7h7M9 11h5"/></svg></span><span class="tk-q">43 Qs</span><span class="tk-n">COURSE 3</span></span>
+<span class="tk-cb"><span class="tk-h">RAG</span><span class="tk-d">Retrieval-augmented generation end to end: chunking, hybrid search, re-ranking, GraphRAG, evaluation and production fixes.</span>
+<span class="tk-chips"><span>Chunking</span><span>Hybrid search</span><span>Rerank</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>43 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c2" href="ai-vectors.html" data-pages="ai-vectors.html" data-img="images/courses/course-6.jpg" style="--c:#2BB3C0">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M6.5 17.5L18 6M18 6h-5M18 6v5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9" cy="6" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M6.5 17.5L18 6M18 6h-5M18 6v5"/><circle cx="17" cy="17" r="1.5"/><circle cx="9" cy="6" r="1.5"/></svg></span><span class="tk-q">29 Qs</span><span class="tk-n">COURSE 4</span></span>
+<span class="tk-cb"><span class="tk-h">Vector DBs &amp; Embeddings</span><span class="tk-d">Embeddings, similarity metrics, HNSW, IVF, product quantization, multi-tenancy and scaling vector search.</span>
+<span class="tk-chips"><span>HNSW</span><span>PQ</span><span>Similarity</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>29 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c3" href="ai-agents.html" data-pages="ai-agents.html" data-img="images/courses/course-4.jpg" style="--c:#1D6FD1">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg></span><span class="tk-q">61 Qs</span><span class="tk-n">COURSE 5</span></span>
+<span class="tk-cb"><span class="tk-h">AI Agents</span><span class="tk-d">Agent loops, tools, MCP, A2A, memory, context and harness engineering, multi-agent design and agent safety.</span>
+<span class="tk-chips"><span>Tools</span><span>MCP</span><span>Memory</span><span>Harness</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>61 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+<a class="tk-cc" id="tk-c4" href="ai-finetune.html" data-pages="ai-finetune.html" data-img="images/courses/course-5.jpg" style="--c:#1D9E75">
+<span class="tk-cv"><svg class="tk-big" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span class="tk-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="tk-q">35 Qs</span><span class="tk-n">COURSE 6</span></span>
+<span class="tk-cb"><span class="tk-h">Fine-Tuning</span><span class="tk-d">SFT, LoRA, QLoRA, RLHF, DPO, RLVR, reward models, data prep, model merging and GPU memory math.</span>
+<span class="tk-chips"><span>LoRA</span><span>DPO</span><span>RLVR</span><span>Data</span></span>
+<span class="tk-pr"><i><b></b></i><span>Not started</span></span>
+<span class="tk-go"><span>35 questions</span><span class="tk-go-l">Open →</span></span></span>
+</a>
+</div>
+<nav class="tk-nx-row" aria-label="Topics">
+<a class="tk-nx" href="ai-llm.html" style="--c:#7F4FD6"><span class="tk-nx-i" aria-hidden="true">←</span><span><small>Previous course</small><b>LLM Fundamentals</b></span></a>
+<a class="tk-nx tk-nx-r" href="ai-rag.html" style="--c:#378ADD"><span><small>Next course · 43 Qs</small><b>RAG</b></span><span class="tk-nx-i" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+<!-- /topic page -->
+<!-- footer -->
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+          Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+        </p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/aos/aos.js"></script>
+<script src="plugins/venobox/venobox.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/online-compiler.js"></script>
+<script src="js/jarvis-ai.js"></script>
+
+<script src="js/redesign-ui.js"></script>
+<script src="js/track-page.js"></script>
+<script src="js/topic-page.js"></script></body>
+</html>
