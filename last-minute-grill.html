@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en">
+<head><link href="images/app-icon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="images/favicon-32x32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="images/favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon" sizes="180x180"/>
+<meta charset="utf-8"/>
+<title>Last Minute Grill - Tech Lead Interview Revision - Learn</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="Last minute interview grill: intro script, system design, DB choice, X vs Y, annotations, past interview questions with answers, and must-write code." name="description"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="Prashant jha" name="author"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="plugins/themify-icons/themify-icons.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/widgets.css" rel="stylesheet"/>
+<link href="css/redesign.css" rel="stylesheet"/>
+<style>
+  /* ---------- Last Minute Grill page ---------- */
+  .lmg-toolbar { position: sticky; top: 64px; z-index: 50; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 10px 12px; margin-bottom: 24px; border: 1px solid var(--t-border); border-radius: 14px;
+    background: var(--t-bg-elevated); backdrop-filter: blur(8px); }
+  .lmg-toolbar input { flex: 1 1 240px; min-width: 200px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--t-border);
+    background: transparent; color: var(--t-text); font-size: 0.9rem; }
+  .lmg-btn { padding: 7px 13px; border-radius: 10px; border: 1px solid var(--t-border); background: transparent; color: var(--t-text);
+    font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+  .lmg-btn:hover, .lmg-btn.on { background: var(--t-accent-soft); border-color: var(--t-accent); }
+  .lmg-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+  .lmg-section { margin-bottom: 40px; scroll-margin-top: 140px; }
+  .lmg-section > h2 { font-weight: 800; font-size: 1.45rem; margin-bottom: 4px; }
+  .lmg-section > .lmg-sub { color: var(--t-text-muted); margin-bottom: 16px; font-size: 0.92rem; }
+  .lmg-card { border: 1px solid var(--t-border); border-radius: 14px; padding: 18px 20px; background: var(--t-bg-elevated); margin-bottom: 16px; }
+  .lmg-card p { line-height: 1.7; margin-bottom: 10px; }
+  .lmg-card ol, .lmg-card ul { margin: 0; padding-left: 20px; line-height: 1.8; }
+  .lmg-watch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .lmg-watch span { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    background: rgba(245, 158, 11, 0.14); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.35); }
+  .lmg-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .lmg-table th, .lmg-table td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--t-border); }
+  .lmg-table th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--t-text-muted); }
+  .lmg-table td:first-child { font-weight: 700; white-space: nowrap; }
+  .lmg-table-wrap { overflow-x: auto; }
+  .lmg-tag { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;
+    background: var(--t-accent-soft); color: var(--t-text-muted); }
+  .lmg-tag.weak { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+  .t-practice-item.weak { border-left: 3px solid #ef4444; }
+  .t-practice-item.lmg-flash { outline: 2px solid var(--t-accent); outline-offset: 2px; }
+  body.lmg-weak-only .t-practice-item:not(.weak) { display: none !important; }
+  .lmg-trap { border-left: 3px solid #f59e0b; }
+  .lmg-code-title { font-weight: 800; margin: 18px 0 6px; }
+  .lmg-say { font-size: 0.9rem; color: var(--t-text-muted); margin-top: 6px; }
+  .lmg-count { font-size: 0.8rem; color: var(--t-text-muted); margin-left: auto; }
+</style>
+</head>
+<body>
+<!-- header -->
+<div id="t-progress-bar"></div>
+<header class="t-header">
+<div class="t-nav-wrap">
+<a class="t-brand" href="index.html">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<ul class="t-nav-links" id="t-nav-links">
+<li class="t-nav-item"><a class="t-nav-link" href="index.html">Home</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="backend.html">Tracks ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="backend.html"><span class="t-dropdown-title">Backend Engineering <span class="t-tag-mini">Java</span></span><span class="t-dropdown-sub">Core Java, Spring Boot, Microservices, Kafka</span></a>
+<a class="t-dropdown-link" href="frontend.html"><span class="t-dropdown-title">Frontend Engineering</span><span class="t-dropdown-sub">Angular, React.js, TypeScript &amp; UI</span></a>
+<a class="t-dropdown-link" href="cloud.html"><span class="t-dropdown-title">Cloud &amp; DevOps</span><span class="t-dropdown-sub">AWS, GCP, Docker &amp; Containers</span></a>
+<a class="t-dropdown-link" href="database.html"><span class="t-dropdown-title">Databases &amp; Search</span><span class="t-dropdown-sub">SQL, PostgreSQL, MongoDB, Elasticsearch</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="ai.html">✦ AI</a></li>
+<li class="t-nav-item">
+<a class="t-nav-link" href="programmin.html">Programs ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="ArrayPrograms.html"><span class="t-dropdown-title">Array Programs</span><span class="t-dropdown-sub">Two Pointers &amp; Sliding Window</span></a>
+<a class="t-dropdown-link" href="Stringprograms.html"><span class="t-dropdown-title">String Programs</span><span class="t-dropdown-sub">Anagrams, Palindromes &amp; Trie</span></a>
+<a class="t-dropdown-link" href="numberprograms.html"><span class="t-dropdown-title">Number Programs</span><span class="t-dropdown-sub">Bitwise, Primes &amp; Math Logic</span></a>
+<a class="t-dropdown-link" href="java8programs.html"><span class="t-dropdown-title">Java 8 Programs <span class="t-tag-mini">Hot</span></span><span class="t-dropdown-sub">Streams, Lambdas &amp; GroupingBy</span></a>
+<a class="t-dropdown-link" href="topicwiseprogram.html"><span class="t-dropdown-title">Topicwise DSA</span><span class="t-dropdown-sub">Trees, Graphs, DP &amp; LeetCode</span></a>
+<a class="t-dropdown-link" href="sqlqueries.html"><span class="t-dropdown-title">SQL Interview Queries <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">56 Must-Know SQL Queries (Classic SQL)</span></a>
+</div>
+</li>
+<li class="t-nav-item">
+<a class="t-nav-link active" href="personal-interview.html">Playbook ▾</a>
+<div class="t-dropdown-menu">
+<a class="t-dropdown-link" href="personal-interview.html"><span class="t-dropdown-title">Personal Interview</span><span class="t-dropdown-sub">60-Q Senior Playbook</span></a>
+<a class="t-dropdown-link" href="last-minute-grill.html"><span class="t-dropdown-title">Last Minute Grill <span class="t-tag-mini">New</span></span><span class="t-dropdown-sub">Revise 30 minutes before the call</span></a>
+</div>
+</li>
+<li class="t-nav-item"><a class="t-nav-link" href="about.html">About</a></li>
+<li class="t-nav-item"><a class="t-nav-link" href="compiler.html">Compiler</a></li>
+</ul>
+<div class="t-nav-actions">
+<button class="t-cmd-btn" id="t-cmd-open" title="Quick Search (Ctrl+K)" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span class="t-cmd-label">Search...</span>
+<span class="t-kbd">⌘K</span>
+</button>
+<button aria-label="Toggle theme" class="t-icon-btn" id="t-theme-toggle" type="button"></button>
+<button aria-label="Toggle navigation" class="t-icon-btn t-mobile-toggle" id="t-mobile-toggle" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+</div>
+</div>
+</header>
+<div aria-label="Quick topic search" aria-modal="true" class="t-cmd-backdrop" id="t-cmd-backdrop" role="dialog">
+<div class="t-cmd-dialog">
+<div class="t-cmd-input-wrap">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" style="color:var(--t-text-dim)" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autocomplete="off" class="t-cmd-input" id="t-cmd-input" placeholder="Jump to any topic (e.g. Spring Boot, Kafka, Arrays, Playbook)..." type="text"/>
+<span class="t-kbd">ESC</span>
+</div>
+<div class="t-cmd-results" id="t-cmd-results"></div>
+</div>
+</div>
+<!-- /header -->
+
+<section class="t-topic-hero">
+<div class="t-container">
+<div class="t-topic-hero-card">
+<div class="t-breadcrumb">
+<a href="index.html">Home</a><span>/</span><a href="personal-interview.html">Playbook</a><span>/</span><span>Last Minute Grill</span>
+</div>
+<h1 class="t-topic-h1">Last Minute Grill<span class="t-hero-dot">.</span></h1>
+<p class="t-topic-sub">Everything to revise in the last 30 minutes: intro, design framework, DB choice, X vs Y, annotations, every past interview question with its answer, and the code to write live.</p>
+</div>
+</div>
+</section>
+
+<section class="section-sm">
+<div class="container">
+
+<!-- sticky toolbar -->
+<div class="lmg-toolbar">
+<input id="lmg-filter" placeholder="Filter questions, e.g. Kafka, 401, Saga, Wipro..." type="search"/>
+<button class="lmg-btn" id="lmg-weak" type="button">⚠ Weak only</button>
+<button class="lmg-btn" id="lmg-random" type="button">🎲 Grill me</button>
+<button class="lmg-btn" id="lmg-all" type="button">Show all answers</button>
+<span class="lmg-count" id="lmg-count"></span>
+</div>
+
+<div class="lmg-jump" id="lmg-jump"></div>
+
+<!-- 1. INTRO -->
+<div class="lmg-section" id="intro" data-label="Intro">
+<h2>1. Intro (about 2 minutes)</h2>
+<p class="lmg-sub">Tech Lead, AI platform. Lead with results.</p>
+<div class="lmg-card">
+<p>"Hi, I'm Prashant, a Senior Software Engineer at Lowe's India with 8+ years in Java, Spring Boot and microservices.</p>
+<p>I lead a team of 8 on the Estate Management Platform, which serves <strong>1,621 stores</strong> through 30+ REST APIs on Kafka, Redis, Elasticsearch and Kubernetes. I'm a hands-on IC: I write and review code, own the design, and mentor the team.</p>
+<p>Three things that match this role.</p>
+<p><strong>AI in production.</strong> Vulnerability fixes were taking about 20% of the team's capacity. I built an internal AI platform that uses RAG for our coding standards and an MCP client to pull context from Confluence. It proposes the fixes, runs Maven build and dependency checks, and keeps a human in the loop: a developer commits and a senior approves. That cut the effort to an <strong>estimated 5%</strong>. I also built my own developer IDE on the Devin CLI, with a store-info MCP and a built-in Kafka and MQTT viewer.</p>
+<p><strong>Scalable systems.</strong> Our multi-store lookup API had a p99 of about 600 to 800 milliseconds. I designed a cache-aside layer on a Redis Cluster, with Elasticsearch as the fallback, and p99 dropped to 170 to 180 milliseconds. A k6 run across 10 APIs held a <strong>p99 of 95 milliseconds</strong> with zero failures.</p>
+<p><strong>End-to-end ownership.</strong> At IBM I designed LOCI, an internal CI/CD platform on Argo CD and Argo Workflows, which cut deploys from 4–5 minutes to 40–50 seconds.</p>
+<p style="margin-bottom:0">What excites me here is building the core systems behind an AI platform: owning the architecture, keeping AI workflows reliable and observable, and leading the team that builds them."</p>
+<div class="lmg-watch">
+<span>Say 1,621</span><span>p99 95 ms</span><span>estimated 5%</span><span>~2 minutes</span><span>Cloud: "preparing for AWS Developer Associate" — never "certified"</span>
+</div>
+</div>
+</div>
+
+<!-- 2. DESIGN FRAMEWORK -->
+<div class="lmg-section" id="framework" data-label="Design framework">
+<h2>2. Framework for any design question</h2>
+<p class="lmg-sub">Say it in this order.</p>
+<div class="lmg-card">
+<ol>
+<li><strong>Requirements:</strong> functional, plus scale (users, requests per second, data size), latency and consistency needs</li>
+<li><strong>API:</strong> the 3 or 4 main endpoints</li>
+<li><strong>Components:</strong> client → load balancer → stateless services → cache → queue → database → storage</li>
+<li><strong>Data model and database choice</strong>, with the reason for it</li>
+<li><strong>Scaling:</strong> replicas, sharding, caching, async work</li>
+<li><strong>Failures:</strong> timeouts, retries, circuit breaker, dead letter topic, idempotency</li>
+<li><strong>Observability:</strong> metrics, logs, tracing, alerts</li>
+</ol>
+</div>
+</div>
+
+<!-- 3. DB CHOICE -->
+<div class="lmg-section" id="db" data-label="DB choice">
+<h2>3. Database choice: one-line reasons</h2>
+<p class="lmg-sub">Choose by access pattern and scale, not "SQL vs NoSQL" in general. NoSQL isn't simply "read-heavy".</p>
+<div class="lmg-card lmg-table-wrap"><table class="lmg-table" id="lmg-db-table"></table></div>
+</div>
+
+<!-- 4. MESSAGING + SCALE -->
+<div class="lmg-section" id="messaging" data-label="Messaging HLD">
+<h2>4. Messaging system (WhatsApp-style) in 30 seconds</h2>
+<div class="lmg-card">
+<ul>
+<li>WebSocket connections to stateless chat servers behind a load balancer</li>
+<li>Redis maps each user to the server they're connected to (presence)</li>
+<li>Kafka, partitioned by conversation ID, keeps order within a chat</li>
+<li>Cassandra stores messages, keyed by conversation ID plus timestamp</li>
+<li>S3 + CDN for media, using pre-signed upload URLs</li>
+<li>Offline users: store the message and send a push notification (FCM/APNs); acks for sent, delivered and read</li>
+<li>End-to-end encryption on the devices</li>
+</ul>
+</div>
+<div id="grill-messaging"></div>
+</div>
+
+<div class="lmg-section" id="scale" data-label="Scalability">
+<h2>5. Scalability levers to name</h2>
+<div class="lmg-card">
+<ul>
+<li><strong>Horizontal scaling:</strong> stateless services with Kubernetes HPA</li>
+<li><strong>Caching:</strong> cache-aside with a TTL (your Redis story)</li>
+<li><strong>Database:</strong> read replicas, sharding by user or conversation ID, indexes, connection pooling</li>
+<li><strong>Async:</strong> move heavy work to Kafka</li>
+<li><strong>Protection:</strong> rate limiting, backpressure, bulkheads</li>
+</ul>
+</div>
+</div>
+
+<!-- 6. X vs Y -->
+<div class="lmg-section" id="vs" data-label="X vs Y">
+<h2>6. "X vs Y" rapid fire</h2>
+<p class="lmg-sub">Answer out loud first, then reveal.</p>
+<div id="grill-vs"></div>
+</div>
+
+<!-- 7. ANNOTATIONS -->
+<div class="lmg-section" id="annotations" data-label="Annotations">
+<h2>7. Spring annotations</h2>
+<p class="lmg-sub">What each one does in one line.</p>
+<div id="lmg-annot"></div>
+<div class="lmg-card lmg-trap">
+<strong>The @Transactional trap (asked a lot):</strong> it doesn't work when one method calls another in the same class. Spring uses a proxy, so the self-call bypasses it. It also rolls back only on unchecked exceptions by default; use <code>rollbackFor = Exception.class</code> to roll back on checked ones too.
+</div>
+<div id="grill-annot-vs"></div>
+</div>
+
+<!-- 8. PAST INTERVIEW QUESTIONS -->
+<div class="lmg-section" id="past" data-label="Past interview Qs">
+<h2>8. Every question from past interviews, with answers</h2>
+<p class="lmg-sub">ZoomInfo · NineLeap · Prodpt · KPMG · Wipro R1/R2 · Sage Intacct · N-able · Outcomes. <span class="lmg-tag weak">⚠ weak</span> = missed or weak last time.</p>
+<div id="grill-past"></div>
+</div>
+
+<!-- 9. CODE -->
+<div class="lmg-section" id="code" data-label="Code to write">
+<h2>9. Code you may write live</h2>
+<p class="lmg-sub">Immutable class, singleton, and the coding problems asked before.</p>
+<div id="lmg-code"></div>
+</div>
+
+<!-- 10. QUESTIONS TO ASK -->
+<div class="lmg-section" id="ask" data-label="Questions to ask">
+<h2>10. Questions you ask them (pick 2)</h2>
+<div class="lmg-card">
+<ul>
+<li>"What are the biggest technical challenges in the AI platform right now?"</li>
+<li>"How do you take LLM features from prototype to production: evaluation, guardrails and cost?"</li>
+<li>"What would success look like in this role after the first 90 days?"</li>
+<li>"How is the team structured, and how much of the role is IC work versus leading?"</li>
+</ul>
+<div class="lmg-watch"><span>Never say "no questions"</span></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer class="t-footer">
+<div class="t-container">
+<div class="t-footer-grid">
+<div>
+<a class="t-brand" href="index.html" style="margin-bottom:12px;">
+<img alt="Learn logo" onerror="this.src='images/logo.png'" src="images/app-icon.svg"/>
+<span>Learn</span>
+</a>
+<p style="font-size:0.88rem;color:var(--t-text-muted);max-width:300px;margin:10px 0 0;">
+Minimalist engineering interview &amp; architecture preparation hub covering Java, Spring Boot, Microservices, Cloud, Databases, DSA, and GenAI.
+</p>
+</div>
+<div>
+<h4>Core Tracks</h4>
+<ul>
+<li><a href="backend.html">Backend Engineering</a></li>
+<li><a href="frontend.html">Frontend Architecture</a></li>
+<li><a href="cloud.html">Cloud &amp; DevOps</a></li>
+<li><a href="database.html">Databases &amp; Search</a></li>
+<li><a href="ai.html">Generative AI &amp; LLMs</a></li>
+</ul>
+</div>
+<div>
+<h4>Coding &amp; Deep Dives</h4>
+<ul>
+<li><a href="corejava.html">Core Java</a></li>
+<li><a href="springboot.html">Spring Boot</a></li>
+<li><a href="microservice.html">Microservices</a></li>
+<li><a href="kafka.html">Apache Kafka</a></li>
+<li><a href="programmin.html">Interview Programs</a></li>
+</ul>
+</div>
+<div>
+<h4>Playbook &amp; Profile</h4>
+<ul>
+<li><a href="personal-interview.html">Personal Interview (60 Qs)</a></li>
+<li><a href="last-minute-grill.html">Last Minute Grill</a></li>
+<li><a href="about.html">About Prashant Kumar Jha</a></li>
+</ul>
+</div>
+</div>
+<div class="t-footer-bottom">
+<span>© 2026 Learn Interview Hub</span>
+<span>Built for Senior Full-Stack &amp; Backend Engineers</span>
+</div>
+</div>
+</footer>
+
+<!-- ================= DATA ================= -->
+<script>
+/* Each grill item: [question, answerHtml, tags]  — tags: "weak" and/or company names, comma-separated */
+var LMG = {};
+
+LMG.db = [
+  ["Transactions, relations, strong consistency", "PostgreSQL", "ACID, joins, JSONB when the schema is flexible"],
+  ["Very high write volume, time-ordered data (chat)", "Cassandra", "Fast writes, partitioned by key, scales horizontally"],
+  ["Flexible documents", "MongoDB", "No fixed schema, easy to evolve"],
+  ["Hot reads, sessions, presence", "Redis", "In memory, sub-millisecond"],
+  ["Search and filtering", "Elasticsearch", "Full-text search and aggregations"],
+  ["Images, video, files", "S3 + CDN", "Cheap and huge; keep only the URL in the database"],
+  ["AI embeddings", "pgvector or a vector DB", "Similarity search for RAG"]
+];
+
+LMG.groups = {
+  "grill-messaging": [{
+    title: "Design grill: the follow-ups", sub: "The \"why not X?\" questions after the design.", items: [
+      ["Why Kafka and not RabbitMQ?", "Kafka gives ordering per partition, replay and very high throughput. RabbitMQ suits complex routing and per-message acks at lower volume."],
+      ["How do you keep message order?", "Partition by conversation ID."],
+      ["What if a chat server dies?", "The client reconnects to another server, Redis presence is updated, and undelivered messages are redelivered from storage."],
+      ["How do you avoid duplicate messages?", "A client message ID, with idempotent writes."],
+      ["How do you shard?", "By conversation ID or user ID with consistent hashing, so related data stays together."],
+      ["Can PostgreSQL hold GBs of media?", "No. Media goes in S3 (+ CDN); the database keeps only the URL.", "weak,Outcomes"]
+    ]
+  }],
+
+  "grill-vs": [
+    { title: "Databases and design", items: [
+      ["SQL vs NoSQL", "SQL: fixed schema, joins, ACID, strong consistency (payments, orders). NoSQL: flexible schema, scales out horizontally, high write volume (chat, events, catalogues). Choose by access pattern and scale."],
+      ["Vertical vs horizontal scaling", "Vertical means a bigger machine: simple, but has a ceiling. Horizontal means more machines: needs stateless services and sharding."],
+      ["Cache-aside vs write-through", "Cache-aside: read the cache; on a miss load from the DB and fill the cache (yours). Write-through: write to cache and DB together, so the cache is always fresh but writes are slower."],
+      ["Kafka vs RabbitMQ", "Kafka: an ordered log per partition, replay, very high throughput. RabbitMQ: a queue with flexible routing and per-message acks, at lower volume."],
+      ["REST vs gRPC", "REST: JSON over HTTP, simple, browser friendly. gRPC: Protobuf over HTTP/2, faster, strongly typed, streaming; good between services."],
+      ["Monolith vs microservices", "Monolith: simple to build and deploy, scales as one unit. Microservices: independent deploys and scaling, at the cost of network calls, distributed data and ops overhead."],
+      ["Sync vs async communication", "Sync (REST): immediate answer, tight coupling. Async (Kafka): decoupled and resilient, eventually consistent."],
+      ["Optimistic vs pessimistic locking", "Optimistic: a version column checked on update; good when conflicts are rare. Pessimistic: lock the row first; good when conflicts are frequent."],
+      ["CAP", "During a network partition, choose consistency or availability. Banking picks consistency; chat picks availability."],
+      ["PUT vs PATCH", "PUT replaces the whole resource. PATCH updates only some fields."],
+      ["401 vs 403", "401: not authenticated (who are you?). 403: authenticated but not allowed.", "weak"],
+      ["RAG vs fine-tuning", "RAG fetches fresh documents at query time: cheap and easy to update. Fine-tuning changes the model's behaviour, but it's costly and the knowledge goes stale."]
+    ]},
+    { title: "Core Java", items: [
+      ["HashMap vs ConcurrentHashMap", "HashMap isn't thread safe and allows one null key. ConcurrentHashMap is thread safe, allows no nulls, has lock-free reads, and locks only the bucket a write touches."],
+      ["HashMap vs Hashtable", "Hashtable is legacy, every method synchronized (slow), no nulls. Use ConcurrentHashMap instead."],
+      ["HashMap vs LinkedHashMap vs TreeMap", "HashMap: no order. LinkedHashMap: insertion order. TreeMap: keys sorted, O(log n)."],
+      ["HashSet vs LinkedHashSet vs TreeSet", "The same three orders: none, insertion, sorted."],
+      ["ArrayList vs LinkedList", "ArrayList: fast random access, O(1) get. LinkedList: fast insert/delete at the ends, but O(n) get. Use ArrayList by default."],
+      ["== vs equals()", "== checks the same object (reference). equals() compares content. Always override hashCode together with equals.", "weak"],
+      ["String vs StringBuilder vs StringBuffer", "String is immutable. StringBuilder is mutable and fast, not thread safe. StringBuffer is mutable and synchronized (slower)."],
+      ["Comparable vs Comparator", "Comparable: natural order inside the class (compareTo). Comparator: a separate custom order (compare); you can have many."],
+      ["Abstract class vs interface", "Extend one abstract class, implement many interfaces. Since Java 8 interfaces have default and static methods. The difference left is state: only an abstract class has fields and constructors."],
+      ["Overloading vs overriding", "Overloading: same class, different parameters, compile time. Overriding: child class, same signature, runtime.", "weak"],
+      ["Checked vs unchecked exceptions", "Checked: the compiler forces you to handle them (IOException). Unchecked: extend RuntimeException, not enforced (NullPointerException).", "weak"],
+      ["final vs finally vs finalize", "final: can't change, override or extend. finally: always runs after try. finalize: deprecated GC hook; don't use it."],
+      ["map vs flatMap", "map: one to one. flatMap: one to many, then flattened.", "weak"],
+      ["Process vs thread", "A process has its own memory. Threads share their process's memory: lighter, but need synchronization."],
+      ["Platform vs virtual threads (Java 21)", "Platform threads map to OS threads and are heavy. Virtual threads are JVM-managed and cheap: millions of them for blocking I/O."]
+    ]},
+    { title: "Spring", items: [
+      ["@Controller vs @RestController", "@RestController is @Controller plus @ResponseBody, so it returns JSON, not views."],
+      ["@Component vs @Bean", "@Component goes on your own class, found by component scan. @Bean goes on a method in a @Configuration class, for third-party objects."],
+      ["@Component vs @Service vs @Repository", "All three are beans. @Service marks business logic. @Repository marks data access and translates database exceptions."],
+      ["Constructor vs field injection", "Constructor: dependencies can be final, are required and easy to test (preferred). Field injection with @Autowired is shorter but hides dependencies."],
+      ["RestTemplate vs WebClient vs Feign", "RestTemplate: blocking, maintenance mode. WebClient: non-blocking. Feign: a declarative interface for calls."]
+    ]}
+  ],
+
+  "grill-annot-vs": [{
+    title: "Annotation \"vs\" pairs they ask", items: [
+      ["@Component vs @Bean", "Your own class with scanning, vs a method in a config class for third-party objects."],
+      ["@Controller vs @RestController", "Views vs JSON."],
+      ["@PathVariable vs @RequestParam", "A path segment (/stores/{id}) vs a query parameter (?zone=EST)."],
+      ["@Value vs @ConfigurationProperties", "One value vs a typed group of properties."],
+      ["@Cacheable vs @CachePut", "Skip the method if the value is cached, vs always run the method and update the cache."],
+      ["@SpringBootTest vs @WebMvcTest", "The full context vs only the web layer, which is faster."],
+      ["@Mock vs @MockBean", "Plain Mockito vs replacing a bean in the Spring context (now @MockitoBean)."]
+    ]
+  }],
+
+  "grill-past": [
+    { title: "Intro and projects", sub: "Asked everywhere.", items: [
+      ["Introduce yourself / walk me through your background", "Use the intro above: 8+ years, team of 8, 1,621 stores, AI platform (20% → est. 5%), Redis (p99 600–800 → 170–180 ms; k6 p99 95 ms), LOCI (4–5 min → 40–50 s).", "All"],
+      ["This is an IC role. Are you comfortable with that?", "\"Yes. I code every day as well as lead.\"", "ZoomInfo"],
+      ["Why was that API slow? What does it return?", "Store details (time zone, latitude and longitude) for the multi-store lookup, read from Elasticsearch on every call.", "Prodpt"],
+      ["Are you assuming those numbers?", "\"The 600–800 ms before figure is an estimate from Grafana. The after numbers are measured: 170–180 ms, and the k6 p99 of 95 ms.\"", "weak,Prodpt"],
+      ["How does the Redis layer work? Stale or duplicate data?", "Cache-aside on a Redis Cluster with ES fallback. Staleness: a TTL, a nightly per-store refresh, and a refresh endpoint for on-demand updates.", "Prodpt"],
+      ["How many VUs, RPS, pods? Cloud or on-prem?", "50 VUs, 5 minutes, 10 APIs, 27,286 requests, about 91 req/s, 4 pods, 0 failures.", "Prodpt"],
+      ["Kafka: how many events per second? Walk me through an event flow.", "Give the real figure only if you know it. Otherwise: \"I don't have the exact number to hand.\" Flow: store number as key → one partition per store → consumer → retry with backoff → DLT.", "Prodpt"],
+      ["Your part in the project? Is it a retail website?", "You designed the store-local encrypted secrets copy (AES-256 with Vault/KMS and role-based access), plus the Redis caching and the AI vulnerability-fix platform.", "Outcomes"],
+      ["Where do requirements come from?", "\"The PMO brings them in. I shape the design and push back with data, like I did with the dry run for the AI platform.\"", "Outcomes"],
+      ["Do you do HLD or coding?", "\"Both: I write the HLD and present it, then code and review.\"", "Outcomes"],
+      ["LOCI: pipeline or platform? What does it add beyond CI/CD?", "A platform: branch rules (feature branches only build), image-only builds, deploy to on-prem/GCP/AWS, email and Teams notifications, and cost saved versus paid Jenkins.", "Outcomes"],
+      ["A recent production issue and your approach", "\"Bad lat/long data in one store broke the full cache refresh. I rolled back, switched to a per-store refresh with a manual refresh API, and now one bad store can't break the cache.\" Or: the Spring Boot upgrade that broke Elasticsearch, rolled back, then migrated to the fixed version.", "N-able,Wipro R2"],
+      ["Team size and your role", "17 overall; you lead 8.", "N-able"]
+    ]},
+    { title: "APIs and security", items: [
+      ["Authentication vs authorization?", "Who you are vs what you're allowed to do.", "ZoomInfo"],
+      ["Status code when authentication fails / authorization fails? When do you get 429?", "401 not authenticated · 403 authenticated but not allowed · 429 too many requests (rate limited).", "weak,ZoomInfo"],
+      ["What is an API gateway, and why use one?", "A single entry point that handles routing, authentication, rate limiting and logging.", "ZoomInfo"],
+      ["Design the API for a to-do app. Do you delete completely?", "GET /todos, GET /todos/{id}, POST (201), PATCH (200), DELETE (204). Soft delete with a deleted flag, not a hard delete.", "ZoomInfo"],
+      ["REST API design: HTTP methods and status codes", "Nouns not verbs, /v1 versioning, pagination, and the right codes: 200, 201, 204, 400, 401, 403, 404, 409, 500.", "Wipro R1"],
+      ["OAuth 2.0 in Spring Boot: which grant types?", "Resource server with Okta/Keycloak, JWT validated, @PreAuthorize on roles. Client credentials for service-to-service, authorization code with PKCE for users, refresh tokens to renew.", "weak,Wipro R1"],
+      ["CORS error: how do you fix it?", "Allow the frontend's origin on the backend with @CrossOrigin or a global CORS config. It's configuration, not an exception.", "weak,Wipro R2"],
+      ["Refreshing a React page gives 404", "Client-side routes exist only in the browser. Configure the server to fall back to index.html for unknown paths (e.g. Nginx try_files $uri /index.html), or use HashRouter.", "weak,Wipro R2"],
+      ["How do you protect sensitive (patient) data?", "HTTPS in transit; AES-256 at rest with keys in KMS; OAuth2/JWT with roles; data masked in logs; audit logs."]
+    ]},
+    { title: "Core Java", items: [
+      ["Explain public static void main(String[] args)", "public so the JVM can call it, static so no object is needed, void because it returns nothing, args holds the command-line arguments.", "Prodpt"],
+      ["If main is void, how does the program return a result?", "Print it, write it to a file or database, or use System.exit(code) for an exit status.", "weak,Prodpt"],
+      ["Four OOP pillars", "Encapsulation, abstraction, inheritance, polymorphism.", "weak,N-able"],
+      ["What is an abstract class?", "Can't be instantiated; has abstract and normal methods, fields and constructors. You extend one class but implement many interfaces; Java 8 added default and static methods to interfaces.", "KPMG"],
+      ["HashMap vs ConcurrentHashMap", "Not thread safe with one null key, vs thread safe with no nulls, lock-free reads and a lock only on the bucket being written.", "KPMG"],
+      ["ConcurrentHashMap internals", "An array of buckets; reads use volatile with no lock; a write to an empty bucket uses CAS; a write to a busy bucket locks only that bucket's first node; a bucket with more than 8 entries becomes a tree.", "weak,Wipro R2"],
+      ["CompletableFuture", "supplyAsync to start, thenCombine to merge, exceptionally for a fallback, join to wait. Runs calls in parallel.", "weak,Wipro R2"],
+      ["How does garbage collection work?", "Frees objects that can't be reached from GC roots. Generational: Eden → survivor → old generation. G1 is the default; ZGC for low pauses.", "weak,Wipro R2"],
+      ["How to create an immutable class", "Final class, private final fields, no setters, set in the constructor, copy mutable fields in and out. (Code in section 9.)", "weak,Wipro R2"],
+      ["Factory pattern. Write a singleton.", "Factory: one method returns the right implementation of an interface, so callers never use new. Singleton: private constructor, private static instance, public getInstance(). (Code in section 9.)", "weak,Wipro R2"],
+      ["Add a Company only if it's new (then with streams)", "Override equals and hashCode, then if (!list.contains(c)) list.add(c). With streams: noneMatch / anyMatch. For a large list, use a Set.", "weak,Wipro R2"]
+    ]},
+    { title: "Spring", items: [
+      ["What is dependency injection? Types? Loose vs tight coupling?", "The container creates beans and injects them: loose coupling (depend on interfaces, swap implementations) and easy mocking. Tight coupling = calling new on concrete classes. Types: constructor (preferred), setter, field.", "weak,KPMG,N-able,Wipro R2"],
+      ["Spring Boot annotations you've used", "@SpringBootApplication, @RestController, @GetMapping/@PostMapping, @Service, @Repository, @Configuration/@Bean, @Value, @Cacheable, @KafkaListener, @Transactional.", "N-able"],
+      ["@ControllerAdvice vs exception handling", "@ExceptionHandler alone covers one controller; @RestControllerAdvice is global, with one JSON error shape.", "Wipro R2"],
+      ["Spring Boot Actuator", "/actuator/health, /metrics, /prometheus — used by Kubernetes probes and Grafana.", "weak,Wipro R2"],
+      ["@Autowired into a static field?", "No. Spring injects into instances, not classes.", "weak,Wipro R2"],
+      ["Call another microservice: write the code", "RestTemplate, WebClient or Feign, with the base URL from yml, plus a timeout and a circuit breaker.", "Wipro R2"],
+      ["Spring Cache usage", "@Cacheable with a TTL for small, read-heavy store data. Move to Redis when it must be shared across pods.", "N-able"],
+      ["Quarkus vs Spring Boot", "Quarkus: fast startup and low memory (native images, serverless). Spring Boot: bigger ecosystem and team familiarity. Default to Spring Boot.", "weak,Wipro R1,Wipro R2"]
+    ]},
+    { title: "Microservices, Kafka, resilience", items: [
+      ["Kafka ordering; retries, dead letter topics, idempotency", "Store number is the key, so a store's events go to one partition and stay in order. Retry with backoff, then a DLT; the consumer skips event IDs it has already seen.", "Wipro R1"],
+      ["Transactions across microservices", "Saga: each service does its own step and emits an event; on failure the earlier steps run compensating actions. Use the outbox pattern; consumers are idempotent.", "weak,Wipro R1"],
+      ["A slow downstream service: how do you handle it?", "Timeout, retry with backoff (only for safe calls), a Resilience4j circuit breaker, a fallback (cached data), then investigate with Grafana and tracing.", "weak,N-able"],
+      ["One microservice is down: protect the app", "Circuit breaker with a fallback, bulkheads, async through Kafka, and multiple replicas with health checks.", "Wipro R2"],
+      ["A REST API takes 10 seconds: troubleshoot", "Find where the time goes with tracing; fix the slow query (EXPLAIN, index, N+1), the slow downstream call (timeout, cache) or the data volume (paginate); verify with k6.", "Wipro R2"],
+      ["Double submit creates duplicates: fix it", "An idempotency key in Redis with a TTL, plus a unique constraint in the database.", "weak,Wipro R2"],
+      ["5,000 concurrent requests: scale it", "Stateless pods with HPA, Redis cache, connection pool tuning, read replicas, Kafka for heavy work, rate limiting, virtual threads; prove it with k6.", "weak,Wipro R2"],
+      ["How did you split the system into microservices? Challenges?", "By business capability: central secrets/config (Nimbus), customer-facing store APIs, async events over Kafka, store-side over MQTT.", "Sage,Wipro R1"],
+      ["Should you build a Docker image per branch?", "No. Feature branches only build and test; images come from master or release.", "Sage"],
+      ["CI/CD stages; Maven/Git in pipelines", "Checkout → Maven build → unit tests → Sonar and Snyk → Docker image → push to registry → deploy dev/stage/prod → notify.", "Wipro R1,N-able"],
+      ["Testing approach; JaCoCo 46% → 80%", "JUnit and Mockito, Cucumber BDD at the controller level; coverage rose from 46% to 80% after moving the tests up from the handler. Failing tests first for edge-case logic.", "Wipro R1"]
+    ]},
+    { title: "MQTT, AI, cloud, tools", items: [
+      ["MQTT: what did you do with it? Payload?", "Lightweight pub-sub for stores on unreliable networks; per-store topics; Kafka between backend services. Payload is JSON.", "N-able"],
+      ["AI agents and MCP: what did you build?", "AI vulnerability-fix platform (RAG for coding standards, Confluence MCP client, human in the loop) and your own IDE (Devin CLI, store-info MCP, Kafka/MQTT UI).", "weak,N-able"],
+      ["Database for RAG? Chunking strategy?", "Say only what's true. If unsure: \"split by section, a few hundred tokens with overlap, embeddings stored with metadata\" (pgvector or a vector DB).", "weak,N-able"],
+      ["Elasticsearch: for what purpose exactly?", "Store-details lookup for the multi-store APIs; Redis cache-aside in front, ES as the fallback.", "NineLeap"],
+      ["Cloud services used? Certification?", "\"S3 at HCLTech and short IBM exposure. Most of my delivery has been on Kubernetes. I'm preparing for AWS Developer Associate.\" Never say certified.", "weak,NineLeap,Outcomes"],
+      ["Your IDE, and how you use AI in it", "IntelliJ, plus the Devin CLI (your own IDE with store-info MCP).", "N-able"],
+      ["Monitoring tools", "Grafana for metrics, Kibana for logs, Prometheus alerts, tracing.", "Outcomes"]
+    ]},
+    { title: "Design and SQL", items: [
+      ["HLD: WhatsApp-style messaging for millions of users", "WebSockets → Redis presence → Kafka partitioned by conversation → Cassandra for messages → S3 + CDN for media → push notifications → end-to-end encryption.", "weak,Outcomes"],
+      ["Latency after release: causes from the database side?", "Missing index, N+1 queries, locks, connection pool exhaustion, no pagination.", "Outcomes"],
+      ["PostgreSQL vs MySQL", "Richer features (JSONB, complex queries) vs simpler and fast for read-heavy apps.", "Wipro R1"],
+      ["How do you speed up slow SQL queries?", "EXPLAIN, indexes, no SELECT *, fix N+1, paginate.", "KPMG"],
+      ["Employees with ID 3, 5, 7, then only ID 3", "WHERE EMP_ID IN (3, 5, 7); for one ID, WHERE EMP_ID = 3.", "weak,N-able"],
+      ["Student count per department, including empty ones, sorted", "FROM DEPARTMENT d LEFT JOIN STUDENT s ON s.DEPT_ID = d.ID GROUP BY d.NAME ORDER BY count DESC, with COUNT(s.ID) (not COUNT(*), which counts empty departments as 1).", "Sage"],
+      ["Joins", "INNER keeps matches; LEFT keeps all of the left table; RIGHT keeps all of the right; FULL keeps both.", "weak,N-able"]
+    ]}
+  ]
+};
+
+LMG.annotations = [
+  ["Core and config", [
+    ["@SpringBootApplication", "@Configuration + @EnableAutoConfiguration + @ComponentScan"],
+    ["@Configuration / @Bean", "A class that defines beans / a method whose return value becomes a bean"],
+    ["@Component / @Service / @Repository", "Bean (generic / business logic / data access with exception translation)"],
+    ["@Autowired", "Injects a bean (constructor injection preferred)"],
+    ["@Qualifier(\"name\") / @Primary", "Pick one of several beans of a type / the default candidate"],
+    ["@Value(\"${key}\")", "Injects one property from application.yml"],
+    ["@ConfigurationProperties(prefix = \"app\")", "Binds a group of properties into a class"],
+    ["@Profile(\"dev\")", "Bean loads only in that profile"],
+    ["@Lazy / @Scope(\"prototype\")", "Create on first use / new instance each time (default singleton)"],
+    ["@PostConstruct / @PreDestroy", "After the bean is created / before it's destroyed"],
+    ["@ConditionalOnProperty", "Loads a bean only if a property is set (auto-config)"]
+  ]],
+  ["Web / REST", [
+    ["@RestController", "@Controller + @ResponseBody, returns JSON"],
+    ["@RequestMapping(\"/api\")", "Base path for a controller"],
+    ["@GetMapping … @DeleteMapping", "Map HTTP methods"],
+    ["@PathVariable / @RequestParam", "/stores/{id} / ?zone=EST"],
+    ["@RequestBody / @RequestHeader", "JSON body to object / a header (e.g. idempotency key)"],
+    ["@ResponseStatus(HttpStatus.CREATED)", "Sets the status code"],
+    ["@RestControllerAdvice + @ExceptionHandler", "Global error handling with one JSON error shape"],
+    ["@CrossOrigin", "Allows CORS for a controller or method"]
+  ]],
+  ["Validation", [
+    ["@Valid / @Validated", "Trigger validation on a body or parameter"],
+    ["@NotNull @NotBlank @Size @Min @Max @Email @Pattern", "Field rules; failure → 400 through ControllerAdvice"]
+  ]],
+  ["Data / JPA", [
+    ["@Entity / @Table", "Map a class to a table"],
+    ["@Id + @GeneratedValue / @Column", "Primary key and generation / column name, nullable, length"],
+    ["@OneToMany / @ManyToOne / @ManyToMany", "Relationships (watch LAZY loading and N+1)"],
+    ["@Version", "Optimistic locking"],
+    ["@Query", "Custom JPQL or native query"],
+    ["@Transactional", "One transaction; rolls back on runtime exceptions"]
+  ]],
+  ["Caching, async, scheduling, messaging", [
+    ["@EnableCaching + @Cacheable / @CachePut / @CacheEvict", "Read from / update / remove from the cache"],
+    ["@EnableAsync + @Async", "Run a method on another thread"],
+    ["@EnableScheduling + @Scheduled(cron = \"...\")", "Timed job (your nightly cache refresh)"],
+    ["@KafkaListener(topics = \"...\")", "Kafka consumer"],
+    ["@RetryableTopic", "Kafka retries with a dead letter topic"]
+  ]],
+  ["Security, testing, Lombok", [
+    ["@EnableWebSecurity", "Security configuration"],
+    ["@EnableMethodSecurity + @PreAuthorize(\"hasRole('ADMIN')\")", "Role checks on a method"],
+    ["@SpringBootTest / @WebMvcTest / @DataJpaTest", "Full context / controller layer / JPA layer with in-memory DB"],
+    ["@MockBean (now @MockitoBean) / @Mock + @InjectMocks", "Mock a Spring bean / plain Mockito"],
+    ["@Data / @Builder", "Getters, setters, toString, equals, hashCode / builder pattern"],
+    ["@RequiredArgsConstructor / @Slf4j", "Constructor for final fields (clean DI) / a log field"]
+  ]]
+];
+
+LMG.code = [
+  { title: "Immutable class", tags: "weak,Wipro R2",
+    say: "Say: \"Final class, private final fields, no setters, set everything in the constructor, and copy mutable fields in and out. It's thread safe without locks. String and records are examples.\"",
+    code: `import java.util.*;
+
+final class Patient {                                   // 1. final class
+    private final String name;                          // 2. private final fields
+    private final List<String> medicines;
+
+    Patient(String name, List<String> medicines) {      // 3. set in the constructor
+        this.name = name;
+        this.medicines = new ArrayList<>(medicines);    // 4. copy in
+    }
+
+    public String getName() { return name; }            // 5. getters only, no setters
+
+    public List<String> getMedicines() {
+        return new ArrayList<>(medicines);              // 6. copy out
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> meds = new ArrayList<>(Arrays.asList("A", "B"));
+        Patient p = new Patient("Ravi", meds);
+        meds.add("C");
+        p.getMedicines().add("D");
+        System.out.println(p.getMedicines());   // [A, B]: unchanged
+    }
+}` },
+  { title: "Singleton — simplest (eager)", tags: "weak,Wipro R2",
+    say: "Explain: only one object exists · private constructor · private static final instance · public static getInstance() · thread safe because the JVM creates it once at class load · trade-off: created even if unused · in Spring every bean is a singleton by default.",
+    code: `class Config {
+    private static final Config INSTANCE = new Config();   // created once, when the class loads
+
+    private Config() { }                                    // nobody else can call new
+
+    public static Config getInstance() {
+        return INSTANCE;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(Config.getInstance() == Config.getInstance());   // true
+    }
+}` },
+  { title: "Singleton — lazy, thread safe (double-checked locking)",
+    say: "Say: \"volatile stops other threads from seeing a half-built object. The simplest safe version is enum Config { INSTANCE; }, which also resists reflection and serialization.\"",
+    code: `class Config {
+    private static volatile Config instance;      // 1. one static instance
+
+    private Config() { }                          // 2. private constructor
+
+    public static Config getInstance() {          // 3. global access
+        if (instance == null) {                   // first check, no lock
+            synchronized (Config.class) {
+                if (instance == null) {           // second check, inside the lock
+                    instance = new Config();
+                }
+            }
+        }
+        return instance;
+    }
+}` },
+  { title: "First non-repeated character / all non-repeating characters (Java 8)", tags: "KPMG,Wipro R1",
+    say: "LinkedHashMap keeps first-seen order, so the first entry with count 1 is the answer.",
+    code: `String s = "swiss";
+Map<Character, Long> freq = s.chars()
+        .mapToObj(c -> (char) c)
+        .collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()));
+
+Character first = freq.entrySet().stream()
+        .filter(e -> e.getValue() == 1)
+        .map(Map.Entry::getKey)
+        .findFirst().orElse(null);                 // w
+
+List<Character> allUnique = freq.entrySet().stream()
+        .filter(e -> e.getValue() == 1)
+        .map(Map.Entry::getKey)
+        .collect(Collectors.toList());             // [w]` },
+  { title: "Duplicate elements in an array", tags: "KPMG",
+    say: "Set.add returns false when the element is already there.",
+    code: `int[] arr = {4, 2, 7, 2, 4, 9, 4};
+Set<Integer> seen = new HashSet<>();
+List<Integer> dups = Arrays.stream(arr)
+        .filter(n -> !seen.add(n))
+        .distinct()
+        .boxed()
+        .collect(Collectors.toList());             // [2, 4]` },
+  { title: "Unique elements of a list in first-seen order", tags: "Wipro R1",
+    code: `List<Integer> list = Arrays.asList(3, 1, 3, 2, 1);
+List<Integer> unique = list.stream().distinct().collect(Collectors.toList());   // [3, 1, 2]
+// or: new ArrayList<>(new LinkedHashSet<>(list));` },
+  { title: "Char frequency map — and why the order changed", tags: "weak,N-able",
+    say: "HashMap has no order, so output order looks random. Use LinkedHashMap for insertion order or TreeMap for sorted keys.",
+    code: `String s = "banana";
+Map<Character, Integer> freq = new LinkedHashMap<>();       // HashMap → no order
+for (char c : s.toCharArray()) {
+    freq.merge(c, 1, Integer::sum);
+}
+System.out.println(freq);                                   // {b=1, a=3, n=2}` },
+  { title: "Closest Numbers (HackerRank)", tags: "Sage",
+    say: "Sort, find the smallest adjacent difference, then print every adjacent pair with that difference. O(n log n).",
+    code: `static List<Integer> closestNumbers(List<Integer> arr) {
+    List<Integer> a = new ArrayList<>(arr);
+    Collections.sort(a);
+    int min = Integer.MAX_VALUE;
+    for (int i = 1; i < a.size(); i++) min = Math.min(min, a.get(i) - a.get(i - 1));
+
+    List<Integer> result = new ArrayList<>();
+    for (int i = 1; i < a.size(); i++) {
+        if (a.get(i) - a.get(i - 1) == min) {
+            result.add(a.get(i - 1));
+            result.add(a.get(i));
+        }
+    }
+    return result;
+}` }
+];
+</script>
+
+<!-- ================= RENDER ================= -->
+<script>
+(function () {
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function tagsHtml(tags) {
+    if (!tags) return "";
+    return tags.split(",").map(function (t) {
+      t = t.trim();
+      return t === "weak" ? '<span class="lmg-tag weak">⚠ weak</span>' : '<span class="lmg-tag">' + t + "</span>";
+    }).join("");
+  }
+
+  // Q/A grill groups (uses the site's .t-practice-* components + show/hide handlers)
+  Object.keys(LMG.groups).forEach(function (mountId) {
+    var mount = document.getElementById(mountId);
+    var n = 0;
+    LMG.groups[mountId].forEach(function (group) {
+      var sec = el("div", "t-practice-section t-prep-qa-section");
+      sec.style.marginBottom = "18px";
+      var head = el("div", "t-practice-header");
+      head.innerHTML =
+        '<div><h3 style="margin:0 0 4px;font-weight:800;">' + group.title + "</h3>" +
+        (group.sub ? '<p style="margin:0;font-size:0.9rem;">' + group.sub + "</p>" : "") + "</div>" +
+        '<div class="t-practice-actions"><button class="t-toggle-all-btn" data-hide-label="Hide All" data-show-label="Show All" type="button">Show All</button>' +
+        '<span class="t-practice-badge">' + group.items.length + " Qs</span></div>";
+      sec.appendChild(head);
+      var grid = el("div", "t-practice-grid");
+      group.items.forEach(function (it) {
+        n++;
+        var tags = it[2] || "";
+        var item = el("div", "t-practice-item" + (tags.indexOf("weak") > -1 ? " weak" : ""));
+        item.innerHTML =
+          '<div class="t-practice-item-head">' +
+          '<h4 class="t-practice-item-title">' + n + ". " + it[0] + "</h4>" +
+          '<div class="t-practice-item-controls"><button class="t-sol-toggle-btn" data-hide-label="Hide Answer" data-show-label="Show Answer" type="button">Show Answer</button></div>' +
+          "</div>" +
+          (tags ? '<div style="margin-top:6px">' + tagsHtml(tags) + "</div>" : "") +
+          '<div class="t-sol-body"><p style="margin:0;line-height:1.65;">' + it[1] + "</p></div>";
+        grid.appendChild(item);
+      });
+      sec.appendChild(grid);
+      mount.appendChild(sec);
+    });
+  });
+
+  // DB table
+  var db = document.getElementById("lmg-db-table");
+  db.innerHTML = "<thead><tr><th>Need</th><th>Pick</th><th>Why</th></tr></thead>";
+  var tb = el("tbody");
+  LMG.db.forEach(function (r) {
+    var tr = el("tr", "lmg-row");
+    tr.innerHTML = '<td style="font-weight:500;white-space:normal">' + r[0] + "</td><td><strong>" + r[1] + "</strong></td><td>" + r[2] + "</td>";
+    tb.appendChild(tr);
+  });
+  db.appendChild(tb);
+
+  // Annotation tables
+  var an = document.getElementById("lmg-annot");
+  LMG.annotations.forEach(function (g) {
+    var card = el("div", "lmg-card lmg-table-wrap");
+    card.appendChild(el("h4", null, g[0])).style.fontWeight = "800";
+    var t = el("table", "lmg-table");
+    t.innerHTML = "<thead><tr><th>Annotation</th><th>What it does</th></tr></thead>";
+    var body = el("tbody");
+    g[1].forEach(function (r) {
+      var tr = el("tr", "lmg-row");
+      var a = el("td"); a.textContent = r[0]; a.style.fontFamily = "'JetBrains Mono', monospace"; a.style.fontSize = "0.82rem";
+      var b = el("td"); b.textContent = r[1];
+      tr.appendChild(a); tr.appendChild(b); body.appendChild(tr);
+    });
+    t.appendChild(body);
+    card.appendChild(t);
+    an.appendChild(card);
+  });
+
+  // Code blocks (textContent, so generics like List<String> are safe)
+  var cm = document.getElementById("lmg-code");
+  LMG.code.forEach(function (c) {
+    var card = el("div", "lmg-card");
+    card.appendChild(el("div", "lmg-code-title", c.title + " " + tagsHtml(c.tags)));
+    var wrap = el("div", "t-pre-wrap");
+    var pre = el("pre"); var code = el("code", "language-java");
+    code.textContent = c.code;
+    pre.appendChild(code); wrap.appendChild(pre); card.appendChild(wrap);
+    if (c.say) card.appendChild(el("div", "lmg-say", c.say));
+    cm.appendChild(card);
+  });
+
+  // Jump chips
+  var jump = document.getElementById("lmg-jump");
+  document.querySelectorAll(".lmg-section").forEach(function (s) {
+    var a = el("a", "t-chip", s.getAttribute("data-label"));
+    a.href = "#" + s.id;
+    jump.appendChild(a);
+  });
+
+  // Toolbar: filter, weak only, random grill, show all
+  var items = Array.prototype.slice.call(document.querySelectorAll(".t-practice-item"));
+  var rows = Array.prototype.slice.call(document.querySelectorAll(".lmg-row"));
+  var count = document.getElementById("lmg-count");
+  function updateCount() {
+    var visible = items.filter(function (i) { return i.offsetParent !== null; }).length;
+    count.textContent = visible + " / " + items.length + " questions";
+  }
+
+  document.getElementById("lmg-filter").addEventListener("input", function (e) {
+    var q = e.target.value.trim().toLowerCase();
+    items.concat(rows).forEach(function (n) {
+      n.style.display = !q || n.textContent.toLowerCase().indexOf(q) > -1 ? "" : "none";
+    });
+    updateCount();
+  });
+
+  document.getElementById("lmg-weak").addEventListener("click", function () {
+    var on = document.body.classList.toggle("lmg-weak-only");
+    this.classList.toggle("on", on);
+    updateCount();
+  });
+
+  document.getElementById("lmg-all").addEventListener("click", function () {
+    var bodies = document.querySelectorAll(".t-sol-body");
+    var anyClosed = Array.prototype.some.call(bodies, function (b) { return !b.classList.contains("open"); });
+    bodies.forEach(function (b) {
+      b.classList.toggle("open", anyClosed);
+      var btn = b.closest(".t-practice-item").querySelector(".t-sol-toggle-btn");
+      btn.textContent = anyClosed ? "Hide Answer" : "Show Answer";
+    });
+    this.textContent = anyClosed ? "Hide all answers" : "Show all answers";
+  });
+
+  document.getElementById("lmg-random").addEventListener("click", function () {
+    var pool = items.filter(function (i) { return i.offsetParent !== null; });
+    if (!pool.length) return;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    var body = pick.querySelector(".t-sol-body");
+    body.classList.remove("open");
+    pick.querySelector(".t-sol-toggle-btn").textContent = "Show Answer";
+    items.forEach(function (i) { i.classList.remove("lmg-flash"); });
+    pick.classList.add("lmg-flash");
+    pick.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  updateCount();
+})();
+</script>
+
+<script src="plugins/jQuery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/redesign-ui.js"></script>
+</body>
+</html>

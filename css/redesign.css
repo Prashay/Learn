@@ -932,9 +932,12 @@ body .text-white {
 
 body .btn-primary,
 body .t-btn-primary,
-body .t-practice-badge,
-body .t-tag-mini {
+body .t-practice-badge {
   color: var(--t-accent-text) !important;
+}
+
+body .t-tag-mini {
+  color: var(--t-badge-text) !important;
 }
 
 body .card,
