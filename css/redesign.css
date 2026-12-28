@@ -507,6 +507,10 @@ html[data-theme="dark"] .t-hero-kicker {
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: var(--t-shadow-md);
 }
+html[data-theme="light"] .t-code-window {
+  background: #ffffff;
+  border-color: var(--t-border);
+}
 
 .t-code-header {
   display: flex;
@@ -677,6 +681,26 @@ html[data-theme="dark"] .t-sec-eyebrow { color: var(--t-accent); }
   color: var(--t-text); font-size: 0.88rem; outline: none;
 }
 .t-page-filter-input:focus { border-color: var(--t-text); }
+
+/* Show / Hide Advanced toggle (added by redesign-ui.js) */
+.t-adv-toggle-bar { margin-top: 12px; }
+.t-adv-toggle-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  background: var(--t-bg-elevated); color: var(--t-text);
+  border: 1px solid var(--t-border-strong);
+  font-size: 0.84rem; font-weight: 600;
+}
+.t-adv-toggle-btn::before { content: "★"; font-size: 0.8em; opacity: 0.8; }
+@media (hover: hover) { .t-adv-toggle-btn:hover { border-color: var(--t-text); } }
+.t-adv-toggle-btn.is-hidden { background: var(--t-accent-soft); border-color: var(--t-accent); }
+body.t-hide-advanced .t-adv-block { display: none !important; }
+.t-adv-placeholder { display: none !important; }
+body.t-hide-advanced .t-adv-placeholder {
+  display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 14px 18px; border: 1px dashed var(--t-border-strong); border-radius: 14px;
+  color: var(--t-text-muted); font-size: 0.9rem;
+}
 
 section.section-sm,
 section.section,
@@ -901,7 +925,8 @@ body section th,
 body section dt,
 body section dd,
 body section label,
-body section span:not(.t-kw):not(.t-tp):not(.t-fn):not(.t-cm):not(.t-hero-dot):not(.t-practice-badge):not(.t-module-badge):not(.t-tag-mini):not(.t-kbd),
+/* :where() keeps this catch-all at the lowest specificity, so component rules (badges, pills, numbers) can win */
+body section span:where(:not(.t-kw):not(.t-tp):not(.t-fn):not(.t-cm):not(.t-hero-dot):not(.t-practice-badge):not(.t-module-badge):not(.t-tag-mini):not(.t-kbd):not(.badge)),
 body .card,
 body .course-card,
 body .accordion .card,
@@ -938,6 +963,65 @@ body .t-practice-badge {
 
 body .t-tag-mini {
   color: var(--t-badge-text) !important;
+}
+
+/* Labels inside buttons take the button's own color (e.g. "Run Code") */
+body section button span,
+body section .btn span {
+  color: inherit !important;
+}
+
+/* Bootstrap badges: readable text on their solid colors in both themes */
+body .badge.badge-primary,
+body .badge.badge-success,
+body .badge.badge-danger,
+body .badge.badge-secondary,
+body .badge.badge-dark,
+body .badge.badge-info {
+  color: #ffffff !important;
+}
+body .badge.badge-warning {
+  color: #1f2937 !important;
+}
+/* the site themes .badge-light's background, so its text follows the theme */
+body .badge.badge-light {
+  color: var(--t-text) !important;
+}
+
+/* Code runner widget: header and buttons stay dark, so keep their labels light */
+.interactive-compiler-widget .compiler-terminal-header .term-title,
+.interactive-compiler-widget .compiler-icon-btn .theme-text {
+  color: inherit !important;
+}
+
+/* About page: amber period pill keeps its own amber text */
+body .timeline-period-badge:not([style*="color"]) {
+  color: #b45309 !important;
+}
+html[data-theme="dark"] body .timeline-period-badge:not([style*="color"]) {
+  color: #fbbf24 !important;
+}
+/* pills that set their own colors inline (e.g. "Current Role") keep them */
+body .timeline-period-badge[style*="color"] {
+  color: #047857 !important;
+}
+
+/* Bootstrap's fixed gray is too dim on dark; follow the theme's muted text */
+body .text-secondary {
+  color: var(--t-text-muted) !important;
+}
+
+/* Light-only boxes on the playbook page: follow the theme instead */
+body .checklist-container,
+body .subcat-filter-row,
+body .avoid-say-grid {
+  background: var(--t-bg-elevated) !important;
+  border-color: var(--t-border) !important;
+}
+body .btn.btn-light {
+  background: var(--t-bg-elevated) !important;
+  color: var(--t-text) !important;
+  border: 1px solid var(--t-border-strong) !important;
 }
 
 body .card,

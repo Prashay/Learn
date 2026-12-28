@@ -5,11 +5,11 @@
 <!-- Basic Page Needs
 	================================================== -->
 <meta charset="utf-8"/>
-<title>Learn</title>
+<title>Java 8+ Theory &amp; Functional Programming - Learn</title>
 <!-- Mobile Specific Metas
 	================================================== -->
 <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
-<meta content="Construction Html5 Template" name="description"/>
+<meta content="Lambdas, Stream API, Optional, functional interfaces, and default methods." name="description"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
 <meta content="Prashant jha" name="author"/>
 <meta content="Techno" name="generator"/>
@@ -303,24 +303,24 @@
 <p>Optional classes are public final classes that is used to deal with null pointer exception in
             java8</p>
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Optional;
-                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> OptionalClasses <span style="font-weight:bold;color:#D3171B">{</span>
-                    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
-                        String[] str = <span style="font-weight:bold;color:#7B0052;">new</span> String[10];
-                        Optional op = Optional.ofNullable(str[5]);
-                        <span style="font-weight:bold;color:#7B0052;">if</span> (op.isPresent()) <span style="font-weight:bold;color:#D3171B">{</span>
-                            String st = str[5].toString();
-                            System.out.println(st);
-                        <span style="font-weight:bold;color:#D3171B">}</span> <span style="font-weight:bold;color:#7B0052;">else</span> <span style="font-weight:bold;color:#D3171B">{</span>
-                            System.out.println(“No string”);
-                        <span style="font-weight:bold;color:#D3171B">}</span>
-                    <span style="font-weight:bold;color:#D3171B">}</span>
-                <span style="font-weight:bold;color:#D3171B">}</span></pre>
+<span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> OptionalClasses <span style="font-weight:bold;color:#D3171B">{</span>
+    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+        String[] str = <span style="font-weight:bold;color:#7B0052;">new</span> String[10];
+        Optional op = Optional.ofNullable(str[5]);
+        <span style="font-weight:bold;color:#7B0052;">if</span> (op.isPresent()) <span style="font-weight:bold;color:#D3171B">{</span>
+            String st = str[5].toString();
+            System.out.println(st);
+        <span style="font-weight:bold;color:#D3171B">}</span> <span style="font-weight:bold;color:#7B0052;">else</span> <span style="font-weight:bold;color:#D3171B">{</span>
+            System.out.println(“No string”);
+        <span style="font-weight:bold;color:#D3171B">}</span>
+    <span style="font-weight:bold;color:#D3171B">}</span>
+<span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
 <div class="col-12 mb-4">
 <h3>Define Date and time API</h3>
 <div class="col-12 px-0">
 <div class="row">
-<div class="col-md-6">
+<div class="col-12">
 <ul class="list-styled">
 <li>Date and time api in java 8 is synchronized and thread safe .</li>
 <li>Previous version we need to pass java.util and java.sql required for its use but in java 8 <br/>
@@ -332,42 +332,42 @@
 </div>
 </div>
 </div>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;">For current date we can use it
-            LocalDate d = localDate.now();
-            System.out.println(dt);</pre>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;">For current date and time we can use it
-                Localdateandtime dt = Localdateandtime.now();
-                System.out.println(dt);</pre>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;">For current date and time we can use it
-                    Localtime t = Localtime.now();
-                    System.out.println(t);</pre>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;">// Current date
+LocalDate d = LocalDate.now();
+System.out.println(d);</pre>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;">// Current date and time
+LocalDateTime dt = LocalDateTime.now();
+System.out.println(dt);</pre>
+<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;">// Current time
+LocalTime t = LocalTime.now();
+System.out.println(t);</pre>
 </div>
 <div class="col-12 mb-4">
 <h3>Different function of Date and Time api</h3>
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.time.LocalDate;
-            <span style="font-weight:bold;color:#7B0052;">import</span> java.time.LocalDateTime;
-            <span style="font-weight:bold;color:#7B0052;">import</span> java.time.LocalTime;
-            <span style="font-weight:bold;color:#7B0052;">import</span> java.time.ZoneId;
-            <span style="font-weight:bold;color:#7B0052;">import</span> java.time.ZonedDateTime;
-            <span style="font-weight:bold;color:#7B0052;">import</span> java.util.Set;
-            
-            
-            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> DateANdTime <span style="font-weight:bold;color:#D3171B">{</span>
-                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
-                    LocalDate date = LocalDate.now();
-                    System.out.println(date);
-                    LocalTime time = LocalTime.now();
-                    System.out.println(time);
-                    LocalDateTime current = LocalDateTime.now();
-                    System.out.println(current);
-                    ZonedDateTime xx = ZonedDateTime.now();
-                    System.out.println(xx);
-                    Set &lt; String &gt; zone = ZoneId.getAvailableZoneIds();
-                    System.out.println(zone + <span style="color:#2A00FF">" \n"</span>);
-                    ZonedDateTime xxc = ZonedDateTime.now(ZoneId.of(<span style="color:#2A00FF">"America/New_York"</span>));
-                    System.out.println(xxc);
-                <span style="font-weight:bold;color:#D3171B">}</span>
-            <span style="font-weight:bold;color:#D3171B">}</span></pre>
+<span style="font-weight:bold;color:#7B0052;">import</span> java.time.LocalDateTime;
+<span style="font-weight:bold;color:#7B0052;">import</span> java.time.LocalTime;
+<span style="font-weight:bold;color:#7B0052;">import</span> java.time.ZoneId;
+<span style="font-weight:bold;color:#7B0052;">import</span> java.time.ZonedDateTime;
+<span style="font-weight:bold;color:#7B0052;">import</span> java.util.Set;
+
+
+<span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> DateANdTime <span style="font-weight:bold;color:#D3171B">{</span>
+    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+        LocalDate date = LocalDate.now();
+        System.out.println(date);
+        LocalTime time = LocalTime.now();
+        System.out.println(time);
+        LocalDateTime current = LocalDateTime.now();
+        System.out.println(current);
+        ZonedDateTime xx = ZonedDateTime.now();
+        System.out.println(xx);
+        Set &lt; String &gt; zone = ZoneId.getAvailableZoneIds();
+        System.out.println(zone + <span style="color:#2A00FF">" \n"</span>);
+        ZonedDateTime xxc = ZonedDateTime.now(ZoneId.of(<span style="color:#2A00FF">"America/New_York"</span>));
+        System.out.println(xxc);
+    <span style="font-weight:bold;color:#D3171B">}</span>
+<span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
 <div class="col-12 mb-4">
 <h3>Steam Api</h3>
@@ -577,103 +577,103 @@
 </div>
 <h6>StringJoiner Example : Joining the strings with delimiter</h6>
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.StringJoiner;
- 
-            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoiner 
-            <span style="font-weight:bold;color:#D3171B">{</span>
-                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
-                <span style="font-weight:bold;color:#D3171B">{</span>
-                    StringJoiner stringJoiner = <span style="font-weight:bold;color:#7B0052;">new</span> StringJoiner(<span style="color:#2A00FF">" | "</span>);
-                     
-                    stringJoiner.add(<span style="color:#2A00FF">"Facebook"</span>);
-                     
-                    stringJoiner.add(<span style="color:#2A00FF">"Twitter"</span>);
-                     
-                    stringJoiner.add(<span style="color:#2A00FF">"YouTube"</span>);
-                     
-                    stringJoiner.add(<span style="color:#2A00FF">"WhatsApp"</span>);
-                     
-                    stringJoiner.add(<span style="color:#2A00FF">"LinkedIn"</span>);
-                     
-                    System.out.println(stringJoiner);
-                <span style="font-weight:bold;color:#D3171B">}</span>
-            <span style="font-weight:bold;color:#D3171B">}</span>
-            Output :
-            
-            Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
+
+<span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoiner 
+<span style="font-weight:bold;color:#D3171B">{</span>
+    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
+    <span style="font-weight:bold;color:#D3171B">{</span>
+        StringJoiner stringJoiner = <span style="font-weight:bold;color:#7B0052;">new</span> StringJoiner(<span style="color:#2A00FF">" | "</span>);
+
+        stringJoiner.add(<span style="color:#2A00FF">"Facebook"</span>);
+
+        stringJoiner.add(<span style="color:#2A00FF">"Twitter"</span>);
+
+        stringJoiner.add(<span style="color:#2A00FF">"YouTube"</span>);
+
+        stringJoiner.add(<span style="color:#2A00FF">"WhatsApp"</span>);
+
+        stringJoiner.add(<span style="color:#2A00FF">"LinkedIn"</span>);
+
+        System.out.println(stringJoiner);
+    <span style="font-weight:bold;color:#D3171B">}</span>
+<span style="font-weight:bold;color:#D3171B">}</span>
+Output :
+
+Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
 <h6>StringJoiner Example : Joining the strings with delimiter, prefix and suffix</h6>
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.StringJoiner;
- 
-                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoiner 
-                <span style="font-weight:bold;color:#D3171B">{</span>
-                    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
-                    <span style="font-weight:bold;color:#D3171B">{</span>
-                        StringJoiner stringJoiner = <span style="font-weight:bold;color:#7B0052;">new</span> StringJoiner(<span style="color:#2A00FF">", "</span>, <span style="color:#2A00FF">"["</span>, <span style="color:#2A00FF">"]"</span>);
-                         
-                        stringJoiner.add(<span style="color:#2A00FF">"Facebook"</span>);
-                         
-                        stringJoiner.add(<span style="color:#2A00FF">"Twitter"</span>);
-                         
-                        stringJoiner.add(<span style="color:#2A00FF">"YouTube"</span>);
-                         
-                        stringJoiner.add(<span style="color:#2A00FF">"WhatsApp"</span>);
-                         
-                        stringJoiner.add(<span style="color:#2A00FF">"LinkedIn"</span>);
-                         
-                        System.out.println(stringJoiner);
-                    <span style="font-weight:bold;color:#D3171B">}</span>
-                <span style="font-weight:bold;color:#D3171B">}</span>
-                
-                Output :
-                
-                [Facebook, Twitter, YouTube, WhatsApp, LinkedIn]</pre>
+
+<span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoiner 
+<span style="font-weight:bold;color:#D3171B">{</span>
+    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
+    <span style="font-weight:bold;color:#D3171B">{</span>
+        StringJoiner stringJoiner = <span style="font-weight:bold;color:#7B0052;">new</span> StringJoiner(<span style="color:#2A00FF">", "</span>, <span style="color:#2A00FF">"["</span>, <span style="color:#2A00FF">"]"</span>);
+
+        stringJoiner.add(<span style="color:#2A00FF">"Facebook"</span>);
+
+        stringJoiner.add(<span style="color:#2A00FF">"Twitter"</span>);
+
+        stringJoiner.add(<span style="color:#2A00FF">"YouTube"</span>);
+
+        stringJoiner.add(<span style="color:#2A00FF">"WhatsApp"</span>);
+
+        stringJoiner.add(<span style="color:#2A00FF">"LinkedIn"</span>);
+
+        System.out.println(stringJoiner);
+    <span style="font-weight:bold;color:#D3171B">}</span>
+<span style="font-weight:bold;color:#D3171B">}</span>
+
+Output :
+
+[Facebook, Twitter, YouTube, WhatsApp, LinkedIn]</pre>
 <h6>String.join() Method Example : Joining the strings</h6>
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoinMethod 
-                    <span style="font-weight:bold;color:#D3171B">{</span>
-                        <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
-                        <span style="font-weight:bold;color:#D3171B">{</span>
-                            String joinedString = String.join(<span style="color:#2A00FF">" | "</span>, <span style="color:#2A00FF">"Facebook"</span>, <span style="color:#2A00FF">"Twitter"</span>, <span style="color:#2A00FF">"YouTube"</span>, <span style="color:#2A00FF">"WhatsApp"</span>, <span style="color:#2A00FF">"LinkedIn"</span>);
-                             
-                            System.out.println(joinedString);
-                        <span style="font-weight:bold;color:#D3171B">}</span>
-                    <span style="font-weight:bold;color:#D3171B">}</span>
-                    
-                    Output :
-                    
-                    Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
+<span style="font-weight:bold;color:#D3171B">{</span>
+    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
+    <span style="font-weight:bold;color:#D3171B">{</span>
+        String joinedString = String.join(<span style="color:#2A00FF">" | "</span>, <span style="color:#2A00FF">"Facebook"</span>, <span style="color:#2A00FF">"Twitter"</span>, <span style="color:#2A00FF">"YouTube"</span>, <span style="color:#2A00FF">"WhatsApp"</span>, <span style="color:#2A00FF">"LinkedIn"</span>);
+
+        System.out.println(joinedString);
+    <span style="font-weight:bold;color:#D3171B">}</span>
+<span style="font-weight:bold;color:#D3171B">}</span>
+
+Output :
+
+Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
 <h6>String.join() Method Example : Joining an array of strings</h6>
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoinMethod 
-                        <span style="font-weight:bold;color:#D3171B">{</span>
-                            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
-                            <span style="font-weight:bold;color:#D3171B">{</span>
-                                String[] strArray = <span style="font-weight:bold;color:#7B0052;">new</span> String[] <span style="font-weight:bold;color:#D3171B">{</span><span style="color:#2A00FF">"Facebook"</span>, <span style="color:#2A00FF">"Twitter"</span>, <span style="color:#2A00FF">"YouTube"</span>, <span style="color:#2A00FF">"WhatsApp"</span>, <span style="color:#2A00FF">"LinkedIn"</span><span style="font-weight:bold;color:#D3171B">}</span>;
-                                 
-                                String joinedString = String.join(<span style="color:#2A00FF">" | "</span>, strArray);
-                                 
-                                System.out.println(joinedString);
-                            <span style="font-weight:bold;color:#D3171B">}</span>
-                        <span style="font-weight:bold;color:#D3171B">}</span>
-                        
-                        Output :
-                        
-                        Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
+<span style="font-weight:bold;color:#D3171B">{</span>
+    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
+    <span style="font-weight:bold;color:#D3171B">{</span>
+        String[] strArray = <span style="font-weight:bold;color:#7B0052;">new</span> String[] <span style="font-weight:bold;color:#D3171B">{</span><span style="color:#2A00FF">"Facebook"</span>, <span style="color:#2A00FF">"Twitter"</span>, <span style="color:#2A00FF">"YouTube"</span>, <span style="color:#2A00FF">"WhatsApp"</span>, <span style="color:#2A00FF">"LinkedIn"</span><span style="font-weight:bold;color:#D3171B">}</span>;
+
+        String joinedString = String.join(<span style="color:#2A00FF">" | "</span>, strArray);
+
+        System.out.println(joinedString);
+    <span style="font-weight:bold;color:#D3171B">}</span>
+<span style="font-weight:bold;color:#D3171B">}</span>
+
+Output :
+
+Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
 <h6>String.join() Method Example : Joining list of strings</h6>
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Arrays;
-                            <span style="font-weight:bold;color:#7B0052;">import</span> java.util.List;
-                             
-                            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoinMethod 
-                            <span style="font-weight:bold;color:#D3171B">{</span>
-                                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
-                                <span style="font-weight:bold;color:#D3171B">{</span>
-                                    List&lt;String&gt; listOfStrings = Arrays.asList(<span style="color:#2A00FF">"Facebook"</span>, <span style="color:#2A00FF">"Twitter"</span>, <span style="color:#2A00FF">"YouTube"</span>, <span style="color:#2A00FF">"WhatsApp"</span>, <span style="color:#2A00FF">"LinkedIn"</span>);
-                                     
-                                    String joinedString = String.join(<span style="color:#2A00FF">" | "</span>, listOfStrings);
-                                     
-                                    System.out.println(joinedString);
-                                <span style="font-weight:bold;color:#D3171B">}</span>
-                            <span style="font-weight:bold;color:#D3171B">}</span>
-                            
-                            output:
-                            Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
+<span style="font-weight:bold;color:#7B0052;">import</span> java.util.List;
+
+<span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoinMethod 
+<span style="font-weight:bold;color:#D3171B">{</span>
+    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
+    <span style="font-weight:bold;color:#D3171B">{</span>
+        List&lt;String&gt; listOfStrings = Arrays.asList(<span style="color:#2A00FF">"Facebook"</span>, <span style="color:#2A00FF">"Twitter"</span>, <span style="color:#2A00FF">"YouTube"</span>, <span style="color:#2A00FF">"WhatsApp"</span>, <span style="color:#2A00FF">"LinkedIn"</span>);
+
+        String joinedString = String.join(<span style="color:#2A00FF">" | "</span>, listOfStrings);
+
+        System.out.println(joinedString);
+    <span style="font-weight:bold;color:#D3171B">}</span>
+<span style="font-weight:bold;color:#D3171B">}</span>
+
+output:
+Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
 </div>
 <div class="col-12 mb-4">
 <h3>What is Method Reference</h3>
@@ -717,19 +717,19 @@
 </div>
 <pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.function.Function;
 
-                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8MethodReferences <span style="font-weight:bold;color:#D3171B">{</span>
-                    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
-                        <span style="color:#3F7F5F">//Calling parseInt() method using lambda
-                </span>
-                        Function &lt; String, Integer &gt; lambdaFunction = (String s) - &gt; Integer.parseInt(s);
-                        System.out.println(lambdaFunction.apply(<span style="color:#2A00FF">"12"</span>));
-                
-                        <span style="color:#3F7F5F">//Calling parseInt() method using method reference
-                </span>
-                        Function &lt; String, Integer &gt; referenceFunction = Integer::parseInt;
-                        System.out.println(referenceFunction.apply(<span style="color:#2A00FF">"12"</span>));
-                    <span style="font-weight:bold;color:#D3171B">}</span>
-                <span style="font-weight:bold;color:#D3171B">}</span></pre>
+<span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8MethodReferences <span style="font-weight:bold;color:#D3171B">{</span>
+    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
+        <span style="color:#3F7F5F">//Calling parseInt() method using lambda
+</span>
+        Function &lt; String, Integer &gt; lambdaFunction = (String s) - &gt; Integer.parseInt(s);
+        System.out.println(lambdaFunction.apply(<span style="color:#2A00FF">"12"</span>));
+
+        <span style="color:#3F7F5F">//Calling parseInt() method using method reference
+</span>
+        Function &lt; String, Integer &gt; referenceFunction = Integer::parseInt;
+        System.out.println(referenceFunction.apply(<span style="color:#2A00FF">"12"</span>));
+    <span style="font-weight:bold;color:#D3171B">}</span>
+<span style="font-weight:bold;color:#D3171B">}</span></pre>
 </div>
 <!-- ========================================================================== -->
 <!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->
@@ -778,10 +778,10 @@
     ));</pre>
 <p class="mt-2"><strong>Multi-Level Grouping:</strong> Grouping employees by department and calculating the highest salary in each department using downstream reduction:</p>
 <pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 12px; font-size: 13px; overflow: auto;">Map&lt;Department, Optional&lt;Employee&gt;&gt; topEarners = employees.stream()
-    .collect(Collectors.groupingBy(
-        Employee::department,
-        Collectors.maxBy(Comparator.comparing(Employee::salary))
-    ));</pre>
+.collect(Collectors.groupingBy(
+    Employee::department,
+    Collectors.maxBy(Comparator.comparing(Employee::salary))
+));</pre>
 </div>
 </div>
 <div class="col-12 mb-4">
@@ -801,9 +801,64 @@
 <tbody>
 <tr>
 <td><strong>Generated Class Files</strong></td>
-<td>Generates a separate disk class file (<code>MyClass</code></td></tr></tbody></table></div>
+<td>Generates a separate disk class file (<code>MyClass$1.class</code>) for every occurrence</td>
+<td><strong>Zero extra class files generated on disk</strong></td>
+</tr>
+<tr>
+<td><strong>Bytecode Instruction</strong></td>
+<td>Compiles to <code>new MyClass$1()</code> + <code>invokespecial</code></td>
+<td>Compiles to an <strong><code>invokedynamic</code> (indy)</strong> instruction</td>
+</tr>
+<tr>
+<td><strong>Memory Allocation</strong></td>
+<td>Allocates a new object on heap on every invocation unless manually cached</td>
+<td>Translates to a private method via <code>LambdaMetafactory</code>; non-capturing lambdas are cached as singletons!</td>
+</tr>
+<tr>
+<td><strong><code>this</code> Scope</strong></td>
+<td>Refers to the inner class instance</td>
+<td>Refers to the enclosing outer class instance</td>
+</tr>
+</tbody>
+</table>
 </div>
-</div></div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Clean Code • Anti-Patterns</span>
+<h3 class="text-dark font-weight-bold mb-3">5. <code>java.util.Optional</code>: Production Best Practices &amp; High-Frequency Anti-Patterns.</h3>
+<ul class="list-styled pl-4">
+<li><strong>Intended Purpose:</strong> <code>Optional</code> was designed strictly as a <strong>method return type</strong> to indicate that a result might be absent without returning <code>null</code>.</li>
+<li><strong>Anti-Pattern 1: <code>Optional</code> as Field or Parameter:</strong> <code>Optional</code> is NOT <code>Serializable</code>. Using it as a class field breaks serialization frameworks (Jackson, Java serialization) and adds an extra 16-24 byte pointer overhead on the heap.</li>
+<li><strong>Anti-Pattern 2: <code>Optional.get()</code> without <code>isPresent()</code>:</strong> Defeats the purpose of <code>Optional</code> and throws <code>NoSuchElementException</code>. Use <code>orElseThrow()</code> with descriptive custom exceptions or <code>map().orElse()</code>.</li>
+<li><strong>Anti-Pattern 3: <code>orElse()</code> vs <code>orElseGet()</code>:</strong> <code>orElse(expensiveCalculation())</code> executes the fallback method <em>every time</em>, even if the Optional contains a value! Always use <code>orElseGet(() -&gt; expensiveCalculation())</code> to defer evaluation lazily.</li>
+</ul>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card advance-card">
+<span class="advance-tag">Asynchronous Composition • Futures</span>
+<h3 class="text-dark font-weight-bold mb-3">6. Complex <code>CompletableFuture</code> Orchestration: Chaining, Timeouts, and Error Recovery.</h3>
+<p>Senior engineers construct non-blocking asynchronous pipelines using monadic composition:</p>
+<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;">CompletableFuture&lt;OrderSummary&gt; pipeline = CompletableFuture
+.supplyAsync(() -&gt; orderClient.getOrder(orderId), customExecutor)
+.thenCompose(order -&gt; 
+    CompletableFuture.supplyAsync(() -&gt; inventoryClient.reserve(order))
+        .thenCombine(
+            CompletableFuture.supplyAsync(() -&gt; paymentClient.charge(order)),
+            (inv, pay) -&gt; new OrderSummary(order, inv, pay)
+        )
+)
+.orTimeout(3, TimeUnit.SECONDS) // Java 9+ timeout support!
+.exceptionallyCompose(ex -&gt; {
+    log.error("Pipeline failed: {}", ex.getMessage());
+    return CompletableFuture.completedFuture(OrderSummary.failed(orderId));
+});</pre>
+<p class="mt-2"><strong>Key Insight:</strong> <code>thenApply</code> is for synchronous value transformation (<code>T → U</code>), while <code>thenCompose</code> is monadic flatMap (<code>T → CompletableFuture&lt;U&gt;</code>), preventing nested <code>CompletableFuture&lt;CompletableFuture&lt;T&gt;&gt;</code> types.</p>
+</div>
+</div>
+</div>
 <div class="t-practice-section t-prep-qa-section">
 <div class="t-practice-header">
 <div>
@@ -938,60 +993,6 @@
 </div>
 </div>
 </div></section>
-<!-- /section -->.class) for every occurrence
-<td><strong>Zero extra class files generated on disk</strong></td>
-<tr>
-<td><strong>Bytecode Instruction</strong></td>
-<td>Compiles to <code>new MyClass
-
-
-<!-- /section -->()</code> + <code>invokespecial</code></td>
-<td>Compiles to an <strong><code>invokedynamic</code> (indy)</strong> instruction</td>
-</tr>
-<tr>
-<td><strong>Memory Allocation</strong></td>
-<td>Allocates a new object on heap on every invocation unless manually cached</td>
-<td>Translates to a private method via <code>LambdaMetafactory</code>; non-capturing lambdas are cached as singletons!</td>
-</tr>
-<tr>
-<td><strong><code>this</code> Scope</strong></td>
-<td>Refers to the inner class instance</td>
-<td>Refers to the enclosing outer class instance</td>
-</tr>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Clean Code • Anti-Patterns</span>
-<h3 class="text-dark font-weight-bold mb-3">5. <code>java.util.Optional</code>: Production Best Practices &amp; High-Frequency Anti-Patterns.</h3>
-<ul class="list-styled pl-4">
-<li><strong>Intended Purpose:</strong> <code>Optional</code> was designed strictly as a <strong>method return type</strong> to indicate that a result might be absent without returning <code>null</code>.</li>
-<li><strong>Anti-Pattern 1: <code>Optional</code> as Field or Parameter:</strong> <code>Optional</code> is NOT <code>Serializable</code>. Using it as a class field breaks serialization frameworks (Jackson, Java serialization) and adds an extra 16-24 byte pointer overhead on the heap.</li>
-<li><strong>Anti-Pattern 2: <code>Optional.get()</code> without <code>isPresent()</code>:</strong> Defeats the purpose of <code>Optional</code> and throws <code>NoSuchElementException</code>. Use <code>orElseThrow()</code> with descriptive custom exceptions or <code>map().orElse()</code>.</li>
-<li><strong>Anti-Pattern 3: <code>orElse()</code> vs <code>orElseGet()</code>:</strong> <code>orElse(expensiveCalculation())</code> executes the fallback method <em>every time</em>, even if the Optional contains a value! Always use <code>orElseGet(() -&gt; expensiveCalculation())</code> to defer evaluation lazily.</li>
-</ul>
-</div>
-</div>
-<div class="col-12 mb-4">
-<div class="interview-section-card advance-card">
-<span class="advance-tag">Asynchronous Composition • Futures</span>
-<h3 class="text-dark font-weight-bold mb-3">6. Complex <code>CompletableFuture</code> Orchestration: Chaining, Timeouts, and Error Recovery.</h3>
-<p>Senior engineers construct non-blocking asynchronous pipelines using monadic composition:</p>
-<pre style="background: #1e293b; color: #f8fafc; border-radius: 8px; padding: 14px; font-size: 13px; overflow: auto;">CompletableFuture&lt;OrderSummary&gt; pipeline = CompletableFuture
-    .supplyAsync(() -&gt; orderClient.getOrder(orderId), customExecutor)
-    .thenCompose(order -&gt; 
-        CompletableFuture.supplyAsync(() -&gt; inventoryClient.reserve(order))
-            .thenCombine(
-                CompletableFuture.supplyAsync(() -&gt; paymentClient.charge(order)),
-                (inv, pay) -&gt; new OrderSummary(order, inv, pay)
-            )
-    )
-    .orTimeout(3, TimeUnit.SECONDS) // Java 9+ timeout support!
-    .exceptionallyCompose(ex -&gt; {
-        log.error("Pipeline failed: {}", ex.getMessage());
-        return CompletableFuture.completedFuture(OrderSummary.failed(orderId));
-    });</pre>
-<p class="mt-2"><strong>Key Insight:</strong> <code>thenApply</code> is for synchronous value transformation ($T \to U$), while <code>thenCompose</code> is monadic flatMap ($T \to \text{CompletableFuture}\langle U\rangle$), preventing nested <code>CompletableFuture&lt;CompletableFuture&lt;T&gt;&gt;</code> types.</p>
-</div>
-</div>
 <!-- /section -->
 <!-- related course -->
 <section class="section pt-0">

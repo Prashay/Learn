@@ -5,11 +5,11 @@
 <!-- Basic Page Needs
 	================================================== -->
 <meta charset="utf-8"/>
-<title>Learn</title>
+<title>Microservices Architecture Interview Questions - Learn</title>
 <!-- Mobile Specific Metas
 	================================================== -->
 <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
-<meta content="Construction Html5 Template" name="description"/>
+<meta content="Service discovery, circuit breakers, Saga pattern, API gateways, and distributed tracing." name="description"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
 <meta content="Prashant jha" name="author"/>
 <meta content="Techno" name="generator"/>
@@ -159,7 +159,7 @@
 <!-- course info -->
 <div class="row align-items-center mb-5">
 <div class="col-xl-3 order-1 col-sm-6 mb-4 mb-xl-0">
-<h2>Java8</h2>
+<h2>Microservices</h2>
 </div>
 <div class="col-xl-6 order-sm-3 order-xl-2 col-12 order-2">
 <ul class="list-inline text-xl-center">
@@ -167,8 +167,8 @@
 <div class="d-flex align-items-center">
 <i class="ti-book text-primary icon-md mr-2"></i>
 <div class="text-left">
-<h6 class="mb-0">COURSES</h6>
-<p class="mb-0">03 Month</p>
+<h6 class="mb-0">TRACK</h6>
+<p class="mb-0">Distributed Systems</p>
 </div>
 </div>
 </li>
@@ -176,8 +176,8 @@
 <div class="d-flex align-items-center">
 <i class="ti-alarm-clock text-primary icon-md mr-2"></i>
 <div class="text-left">
-<h6 class="mb-0">DURATION</h6>
-<p class="mb-0">01 Hours</p>
+<h6 class="mb-0">TARGET</h6>
+<p class="mb-0">Developer • Lead 2026</p>
 </div>
 </div>
 </li>
@@ -198,538 +198,198 @@
 <div class="border-bottom border-primary mb-4" style="opacity: 0.25;"></div>
 </div>
 <div class="col-12 mb-4">
-<h3>New features of Java 8?</h3>
-<h6>Following are new introduces features of java8</h6>
-<div class="col-12 px-0">
-<div class="row">
-<div class="col-md-6">
-<ul class="list-styled">
-<li>Functional interface</li>
-<li>Lembda expression</li>
-<li>Optional classes</li>
-<li>Date and Time Api</li>
-<li>Stream Api</li>
-<li>String Joiner</li>
-<li>Method referencing</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="col-12 mb-4">
-<h3>Functional interface</h3>
-<p>Functional interface is single abstract method interface having only one abstract value but multiple default and static method.<br/>
-               it use lembda expression for implimentation which reduce the length of code and create expression based structure.</p>
-<p>@FunctionalInterface annotation is used in order to strict follow but it is not necessary for application 
-                <br/>Some predefined functional interface are present before only are – <br/>
-<b>Runnable, ActionListener, Comparable .</b><br/>Newly introduced functional interfaces are –<br/>
-<b>predicate ,consumer and supplier, function</b>
-</p>
-</div>
-<div class="col-12 mb-4">
-<h3>Difference between Predicate and function </h3>
-<div class="modern-compare-wrap">
-<table class="modern-compare-table">
-<thead>
-<tr>
-<th>Predicate</th>
-<th>function </th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>it takes 2 parameters one input type
-                        argument and other return type</td>
-<td>it take only one value of input type
-                        argument</td>
-</tr>
-<tr>
-<td>it can return any type value</td>
-<td>it returns Boolean output</td>
-</tr>
-<tr>
-<td>it has abstract method apply()</td>
-<td>it has abstract method test()</td>
-</tr>
-<tr>
-<td>it is used for implementation of
-                            condition check</td>
-<td>it is used for transformation and return value</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="col-12 mb-4">
-<h3>Difference between Static and Default </h3>
-<div class="modern-compare-wrap">
-<table class="modern-compare-table">
-<thead>
-<tr>
-<th>Static method</th>
-<th>Default method </th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Static method can invoke only on  interface class not on class.</td>
-<td>It can be invoked on interface as well as class</td>
-</tr>
-<tr>
-<td>Interface and implementing class , both can have static method with<br/> the same
-                        name without overriding each other</td>
-<td>We can override the default method in
-                        implementing class</td>
-</tr>
-<tr>
-<td>It can be used as a utility method</td>
-<td>It can be used to provide common <br/>functionality in all implementing classes</td>
-</tr>
-<tr>
-<td>public interface Test{ <br/>
-                            static void display() {<br/>  
-                            System.out.println(“In static method “);<br/>}<br/>}</td>
-<td>public interface Test{ <br/>
-                            default void show() { <br/>
-                                System.out.println(“In default method")<br/>
-                            }<br/>} </td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="col-12 mb-4">
-<h3>what is Optional Class in java?</h3>
-<p>Optional classes are public final classes that is used to deal with null pointer exception in
-            java8</p>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Optional;
-                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> OptionalClasses <span style="font-weight:bold;color:#D3171B">{</span>
-                    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
-                        String[] str = <span style="font-weight:bold;color:#7B0052;">new</span> String[10];
-                        Optional op = Optional.ofNullable(str[5]);
-                        <span style="font-weight:bold;color:#7B0052;">if</span> (op.isPresent()) <span style="font-weight:bold;color:#D3171B">{</span>
-                            String st = str[5].toString();
-                            System.out.println(st);
-                        <span style="font-weight:bold;color:#D3171B">}</span> <span style="font-weight:bold;color:#7B0052;">else</span> <span style="font-weight:bold;color:#D3171B">{</span>
-                            System.out.println(“No string”);
-                        <span style="font-weight:bold;color:#D3171B">}</span>
-                    <span style="font-weight:bold;color:#D3171B">}</span>
-                <span style="font-weight:bold;color:#D3171B">}</span></pre>
-</div>
-<div class="col-12 mb-4">
-<h3>Define Date and time API</h3>
-<div class="col-12 px-0">
-<div class="row">
-<div class="col-md-6">
-<ul class="list-styled">
-<li>Date and time api in java 8 is synchronized and thread safe .</li>
-<li>Previous version we need to pass java.util and java.sql required for its use but in java 8 <br/>
-                     we have java.time package itself for this feature.</li>
-<li>Timezone feature was added in java 8 which help time details according to time zones</li>
-<li>Localdate, Localtime,Localdateandtime api are added along with now () method for system date and time</li>
-<li>Faster performance in comparison to old version.</li>
-</ul>
-</div>
-</div>
-</div>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;">For current date we can use it
-            LocalDate d = localDate.now();
-            System.out.println(dt);</pre>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;">For current date and time we can use it
-                Localdateandtime dt = Localdateandtime.now();
-                System.out.println(dt);</pre>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;">For current date and time we can use it
-                    Localtime t = Localtime.now();
-                    System.out.println(t);</pre>
-</div>
-<div class="col-12 mb-4">
-<h3>Different function of Date and Time api</h3>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.time.LocalDate;
-            <span style="font-weight:bold;color:#7B0052;">import</span> java.time.LocalDateTime;
-            <span style="font-weight:bold;color:#7B0052;">import</span> java.time.LocalTime;
-            <span style="font-weight:bold;color:#7B0052;">import</span> java.time.ZoneId;
-            <span style="font-weight:bold;color:#7B0052;">import</span> java.time.ZonedDateTime;
-            <span style="font-weight:bold;color:#7B0052;">import</span> java.util.Set;
-            
-            
-            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> DateANdTime <span style="font-weight:bold;color:#D3171B">{</span>
-                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
-                    LocalDate date = LocalDate.now();
-                    System.out.println(date);
-                    LocalTime time = LocalTime.now();
-                    System.out.println(time);
-                    LocalDateTime current = LocalDateTime.now();
-                    System.out.println(current);
-                    ZonedDateTime xx = ZonedDateTime.now();
-                    System.out.println(xx);
-                    Set &lt; String &gt; zone = ZoneId.getAvailableZoneIds();
-                    System.out.println(zone + <span style="color:#2A00FF">" \n"</span>);
-                    ZonedDateTime xxc = ZonedDateTime.now(ZoneId.of(<span style="color:#2A00FF">"America/New_York"</span>));
-                    System.out.println(xxc);
-                <span style="font-weight:bold;color:#D3171B">}</span>
-            <span style="font-weight:bold;color:#D3171B">}</span></pre>
-</div>
-<div class="col-12 mb-4">
-<h3>Steam Api</h3>
-<p>Stream represents a sequence of objects from a source such as a collection,<br/>
-             which supports aggregate operations.
-            <br/>They were designed to make collection processing simple and concise</p>
-</div>
-<div class="col-12 mb-4">
-<h3>Difference between Intermediate and Terminal </h3>
-<div class="modern-compare-wrap">
-<table class="modern-compare-table">
-<thead>
-<tr>
-<th>Intermediate</th>
-<th>Terminal</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Intermediate operations return a stream</td>
-<td>Terminal operations return non-stream values<br/> like primitive or object or
-                    collection </td>
-</tr>
-<tr>
-<td>Chained together to form a pipeline of
-                    operations</td>
-<td>Terminal operations can not be chained together</td>
-</tr>
-<tr>
-<td>Lezy by nature</td>
-<td>Execute as soon as created</td>
-</tr>
-<tr>
-<td>They don’t produce end result.</td>
-<td>They produce end result.</td>
-</tr>
-<tr>
-<td>
-<ul class="list-styled">
-<li>map()</li>
-<li>filter()</li>
-<li>distinct()</li>
-<li>sorted()</li>
-<li>limit()</li>
-<li>skip()</li>
-</ul>
-</td>
-<td>
-<ul class="list-styled">
-<li>forEach()</li>
-<li>toArray()</li>
-<li>reduce()</li>
-<li>collect()</li>
-<li>min()</li>
-<li>max()</li>
-<li>count()</li>
-<li>anyMatch()</li>
-<li>allMatch()</li>
-<li> noneMatch()</li>
-<li>findFirst()</li>
-<li>findAny()</li>
-</ul>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="col-12 mb-4">
-<h3>Difference between map vs Flatmap</h3>
-<div class="modern-compare-wrap">
-<table class="modern-compare-table">
-<thead>
-<tr>
-<th>Map</th>
-<th>Flatmap</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>processes stream<br/> of values.</td>
-<td>processes stream<br/> of stream of values.</td>
-</tr>
-<tr>
-<td>It does only mapping.</td>
-<td>It performs mapping<br/> as well<br/> as flattening.</td>
-</tr>
-<tr>
-<td>used for finite value of data.</td>
-<td>used for infinite value of data.</td>
-</tr>
-<tr>
-<td>It’s mapper function <br/>produces single value <br/>for each input value.</td>
-<td>It’s mapper function <br/>produces multiple values<br/> for each input value.</td>
-</tr>
-<tr>
-<td>It is a <br/>One-To-One mapping.</td>
-<td>It is a <br/>One-To-Many mapping</td>
-</tr>
-<tr>
-<td>Data Transformation<br/> : From Stream to Stream</td>
-<td>Data Transformation<br/> : From Stream of Stream<br/> to Stream</td>
-</tr>
-<tr>
-<td>List (String)<br/> namesOfInstitutes<br/>
-                      = instituteList.stream()<br/> .map(Institute::<br/>
-                      getName).collect<br/>(Collectors .toList());</td>
-<td>Set(String) <br/>locationsOfInstitutes<br/>
-                        = instituteList.stream()<br/>
-                        .flatMap(institute -&gt;<br/> institute.getLocations()<br/>.stream()).
-                        collect<br/>(Collectors.toSet());</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="col-12 mb-4">
-<h3>Difference between Collection and Steam</h3>
-<div class="modern-compare-wrap">
-<table class="modern-compare-table">
-<thead>
-<tr>
-<th>Collection</th>
-<th>Stream</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Part of JDK 1.2</td>
-<td>Part of JDK 1.8</td>
-</tr>
-<tr>
-<td>Used to store different type of object in a single entity.</td>
-<td>Streams are mainly used to perform
-                      operations on data.</td>
-</tr>
-<tr>
-<td>used for finite value of data.</td>
-<td>used for infinite value of data.</td>
-</tr>
-<tr>
-<td>add or remove elements from
-                      collections</td>
-<td>can’t add or remove elements from streams</td>
-</tr>
-<tr>
-<td>Collections can be traversed multiple times</td>
-<td>Streams are traversable only once.</td>
-</tr>
-<tr>
-<td>Collections are eagerly constructed.</td>
-<td>Streams are lazily constructed.</td>
-</tr>
-<tr>
-<td>Example :-<b>List, Set, Map</b></td>
-<td>Example : –<b>filtering, mapping</b> </td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="col-12 mb-4">
-<h3>Difference between Iterator vs Splitor</h3>
-<div class="modern-compare-wrap">
-<table class="modern-compare-table">
-<thead>
-<tr>
-<th>Iterator</th>
-<th>Splitor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>iterator is part of JDK 1.2</td>
-<td>splitor is part of JDK1.8</td>
-</tr>
-<tr>
-<td>iterator part of collection Api</td>
-<td>Splitor is part of steam Api</td>
-</tr>
-<tr>
-<td>Only Sequential order</td>
-<td>Both Parallel and Sequential order</td>
-</tr>
-<tr>
-<td>it is pure Iterator</td>
-<td>it is unpure Iterator</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="col-12 mb-4">
-<h3>StringJoiner in Java8</h3>
-<p>Joining the strings or concatenating the strings is the frequent <br/>
-             operation while programming any kind of applications.</p>
-<div class="col-12 px-0">
-<div class="row">
-<div class="col-md-6">
-<ul class="list-styled">
-<li>java.util.StringJoiner class</li>
-<li>String.join() method</li>
-<li>Collectors.joining() method</li>
-</ul>
-</div>
-</div>
-</div>
-<h6>StringJoiner Example : Joining the strings with delimiter</h6>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.StringJoiner;
- 
-            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoiner 
-            <span style="font-weight:bold;color:#D3171B">{</span>
-                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
-                <span style="font-weight:bold;color:#D3171B">{</span>
-                    StringJoiner stringJoiner = <span style="font-weight:bold;color:#7B0052;">new</span> StringJoiner(<span style="color:#2A00FF">" | "</span>);
-                     
-                    stringJoiner.add(<span style="color:#2A00FF">"Facebook"</span>);
-                     
-                    stringJoiner.add(<span style="color:#2A00FF">"Twitter"</span>);
-                     
-                    stringJoiner.add(<span style="color:#2A00FF">"YouTube"</span>);
-                     
-                    stringJoiner.add(<span style="color:#2A00FF">"WhatsApp"</span>);
-                     
-                    stringJoiner.add(<span style="color:#2A00FF">"LinkedIn"</span>);
-                     
-                    System.out.println(stringJoiner);
-                <span style="font-weight:bold;color:#D3171B">}</span>
-            <span style="font-weight:bold;color:#D3171B">}</span>
-            Output :
-            
-            Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
-<h6>StringJoiner Example : Joining the strings with delimiter, prefix and suffix</h6>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.StringJoiner;
- 
-                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoiner 
-                <span style="font-weight:bold;color:#D3171B">{</span>
-                    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
-                    <span style="font-weight:bold;color:#D3171B">{</span>
-                        StringJoiner stringJoiner = <span style="font-weight:bold;color:#7B0052;">new</span> StringJoiner(<span style="color:#2A00FF">", "</span>, <span style="color:#2A00FF">"["</span>, <span style="color:#2A00FF">"]"</span>);
-                         
-                        stringJoiner.add(<span style="color:#2A00FF">"Facebook"</span>);
-                         
-                        stringJoiner.add(<span style="color:#2A00FF">"Twitter"</span>);
-                         
-                        stringJoiner.add(<span style="color:#2A00FF">"YouTube"</span>);
-                         
-                        stringJoiner.add(<span style="color:#2A00FF">"WhatsApp"</span>);
-                         
-                        stringJoiner.add(<span style="color:#2A00FF">"LinkedIn"</span>);
-                         
-                        System.out.println(stringJoiner);
-                    <span style="font-weight:bold;color:#D3171B">}</span>
-                <span style="font-weight:bold;color:#D3171B">}</span>
-                
-                Output :
-                
-                [Facebook, Twitter, YouTube, WhatsApp, LinkedIn]</pre>
-<h6>String.join() Method Example : Joining the strings</h6>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoinMethod 
-                    <span style="font-weight:bold;color:#D3171B">{</span>
-                        <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
-                        <span style="font-weight:bold;color:#D3171B">{</span>
-                            String joinedString = String.join(<span style="color:#2A00FF">" | "</span>, <span style="color:#2A00FF">"Facebook"</span>, <span style="color:#2A00FF">"Twitter"</span>, <span style="color:#2A00FF">"YouTube"</span>, <span style="color:#2A00FF">"WhatsApp"</span>, <span style="color:#2A00FF">"LinkedIn"</span>);
-                             
-                            System.out.println(joinedString);
-                        <span style="font-weight:bold;color:#D3171B">}</span>
-                    <span style="font-weight:bold;color:#D3171B">}</span>
-                    
-                    Output :
-                    
-                    Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
-<h6>String.join() Method Example : Joining an array of strings</h6>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoinMethod 
-                        <span style="font-weight:bold;color:#D3171B">{</span>
-                            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
-                            <span style="font-weight:bold;color:#D3171B">{</span>
-                                String[] strArray = <span style="font-weight:bold;color:#7B0052;">new</span> String[] <span style="font-weight:bold;color:#D3171B">{</span><span style="color:#2A00FF">"Facebook"</span>, <span style="color:#2A00FF">"Twitter"</span>, <span style="color:#2A00FF">"YouTube"</span>, <span style="color:#2A00FF">"WhatsApp"</span>, <span style="color:#2A00FF">"LinkedIn"</span><span style="font-weight:bold;color:#D3171B">}</span>;
-                                 
-                                String joinedString = String.join(<span style="color:#2A00FF">" | "</span>, strArray);
-                                 
-                                System.out.println(joinedString);
-                            <span style="font-weight:bold;color:#D3171B">}</span>
-                        <span style="font-weight:bold;color:#D3171B">}</span>
-                        
-                        Output :
-                        
-                        Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
-<h6>String.join() Method Example : Joining list of strings</h6>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px;  overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.Arrays;
-                            <span style="font-weight:bold;color:#7B0052;">import</span> java.util.List;
-                             
-                            <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8StringJoinMethod 
-                            <span style="font-weight:bold;color:#D3171B">{</span>
-                                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) 
-                                <span style="font-weight:bold;color:#D3171B">{</span>
-                                    List&lt;String&gt; listOfStrings = Arrays.asList(<span style="color:#2A00FF">"Facebook"</span>, <span style="color:#2A00FF">"Twitter"</span>, <span style="color:#2A00FF">"YouTube"</span>, <span style="color:#2A00FF">"WhatsApp"</span>, <span style="color:#2A00FF">"LinkedIn"</span>);
-                                     
-                                    String joinedString = String.join(<span style="color:#2A00FF">" | "</span>, listOfStrings);
-                                     
-                                    System.out.println(joinedString);
-                                <span style="font-weight:bold;color:#D3171B">}</span>
-                            <span style="font-weight:bold;color:#D3171B">}</span>
-                            
-                            output:
-                            Facebook | Twitter | YouTube | WhatsApp | LinkedIn</pre>
-</div>
-<div class="col-12 mb-4">
-<h3>What is Method Reference</h3>
-<p>Method reference used to refer to the method of functional interface.<br/>
-                 It can be used to replace Lambda Expression while referring to a method.</p>
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Architecture Basics</span>
+<h3 class="text-dark font-weight-bold mb-3">1. What is a microservice? Monolith vs Microservices.</h3>
+<div class="answer-content">
+<p>A <strong>microservice</strong> is a small, independently deployable service that owns one business capability and its own data, and talks to other services over the network (REST, gRPC or events).</p>
 <div class="poly">
 <table>
-<thead>
-<tr>
-<th>Lembda Expression</th>
-<th>Equivalent Method Reference</th>
-</tr>
-</thead>
+<thead><tr><th>Aspect</th><th>Monolith</th><th>Microservices</th></tr></thead>
 <tbody>
-<tr>
-<td>(String s)-&gt;integer.parseInt</td>
-<td>integer::parseInt</td>
-</tr>
-<tr>
-<td>(String s)-&gt;s.toLowerCase</td>
-<td>String::toLowerCase</td>
-</tr>
-<tr>
-<td>(int i)-&gt;System.out.println(i)</td>
-<td>System.out::println</td>
-</tr>
-<tr>
-<td>(Student s)-&gt;s.getName();</td>
-<td>Student::getName</td>
-</tr>
-<tr>
-<td>()-&gt;s.getName()</td>
-<td>s::getName</td>
-</tr>
-<tr>
-<td>()-&gt;new Student()</td>
-<td>Student::name</td>
-</tr>
+<tr><td><strong>Deploy</strong></td><td>One unit; any change redeploys everything</td><td>Each service deploys on its own</td></tr>
+<tr><td><strong>Scaling</strong></td><td>Scale the whole application</td><td>Scale only the hot service</td></tr>
+<tr><td><strong>Data</strong></td><td>One shared database, easy joins and ACID</td><td>Database per service, eventual consistency</td></tr>
+<tr><td><strong>Failure</strong></td><td>One bug can take everything down</td><td>Failures are isolated (with timeouts and circuit breakers)</td></tr>
+<tr><td><strong>Cost</strong></td><td>Simple to build, test and run</td><td>Network calls, distributed data, more ops (CI/CD, monitoring)</td></tr>
 </tbody>
 </table>
 </div>
-<pre style="text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; overflow: auto;"><span style="font-weight:bold;color:#7B0052;">import</span> java.util.function.Function;
+<p class="mt-2"><strong>Say:</strong> "Start with a modular monolith when the team and domain are small; split into microservices when teams, release speed or scaling needs demand it."</p>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Service Design</span>
+<h3 class="text-dark font-weight-bold mb-3">2. How do you decide service boundaries (how to split a system)?</h3>
+<div class="answer-content">
+<ul>
+<li><strong>By business capability:</strong> Orders, Payments, Inventory, Notifications, not by technical layer (no "DAO service").</li>
+<li><strong>Domain-Driven Design:</strong> one <em>bounded context</em> per service, with its own model and language.</li>
+<li><strong>Database per service:</strong> no other service reads your tables; share data only through APIs or events.</li>
+<li><strong>High cohesion, loose coupling:</strong> things that change together stay together; avoid chatty calls between services.</li>
+<li><strong>Team ownership:</strong> one team owns a service end to end (code, deploy, on-call).</li>
+</ul>
+<p><strong>Red flag:</strong> if two services must always be deployed together, or one change touches many services, the boundary is wrong (a "distributed monolith").</p>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Communication</span>
+<h3 class="text-dark font-weight-bold mb-3">3. Synchronous vs Asynchronous communication between services.</h3>
+<div class="answer-content">
+<div class="poly">
+<table>
+<thead><tr><th>Aspect</th><th>Synchronous (REST / gRPC)</th><th>Asynchronous (Kafka / RabbitMQ)</th></tr></thead>
+<tbody>
+<tr><td><strong>Coupling</strong></td><td>Caller waits; both must be up</td><td>Producer and consumer are decoupled in time</td></tr>
+<tr><td><strong>Response</strong></td><td>Immediate answer</td><td>Eventually processed</td></tr>
+<tr><td><strong>Failure</strong></td><td>Cascading failures without timeouts / circuit breakers</td><td>Messages wait in the broker; retries and dead letter topics</td></tr>
+<tr><td><strong>Use for</strong></td><td>Queries and user-facing reads (get price, get profile)</td><td>Events and long work (OrderPlaced → payment, email, stock)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mt-2"><strong>REST vs gRPC:</strong> REST is JSON over HTTP, simple and browser friendly; gRPC is Protobuf over HTTP/2, faster and strongly typed, good for service-to-service calls.</p>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Service Discovery</span>
+<h3 class="text-dark font-weight-bold mb-3">4. What is Service Discovery? Client-side vs Server-side.</h3>
+<div class="answer-content">
+<p>Instances come and go (autoscaling, restarts), so their IPs change. Service discovery keeps a live registry of healthy instances.</p>
+<ul>
+<li><strong>Client-side discovery:</strong> the caller asks a registry (e.g. <strong>Eureka</strong>) for instances and load-balances itself (Spring Cloud LoadBalancer).</li>
+<li><strong>Server-side discovery:</strong> the caller hits a stable name; the platform routes it. In <strong>Kubernetes</strong>, a <code>Service</code> gives a DNS name (<code>http://order-service:8080</code>) and kube-proxy balances across healthy pods.</li>
+</ul>
+<p><strong>Say:</strong> "On Kubernetes I rely on Service DNS plus readiness probes, so no Eureka is needed."</p>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Edge Layer</span>
+<h3 class="text-dark font-weight-bold mb-3">5. What does an API Gateway do?</h3>
+<div class="answer-content">
+<p>A single entry point in front of all services. It handles cross-cutting concerns so each service doesn't have to:</p>
+<ul>
+<li>Routing (<code>/orders/**</code> → order-service), versioning</li>
+<li>Authentication (validate JWT), rate limiting (429), CORS</li>
+<li>Request logging, correlation IDs, response aggregation</li>
+</ul>
+<pre><code class="language-yaml"># Spring Cloud Gateway (application.yml)
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: orders
+          uri: http://order-service:8080
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - StripPrefix=1</code></pre>
+<p class="mt-2"><strong>Gateway vs Load balancer:</strong> a load balancer only spreads traffic; a gateway understands requests (paths, tokens, limits).</p>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Resilience</span>
+<h3 class="text-dark font-weight-bold mb-3">6. A downstream service is slow or down. How do you protect your service?</h3>
+<div class="answer-content">
+<ul>
+<li><strong>Timeout:</strong> never wait forever (connect + read timeouts).</li>
+<li><strong>Retry with backoff:</strong> only for safe (idempotent) calls, a few attempts.</li>
+<li><strong>Circuit breaker:</strong> after repeated failures, stop calling for a while and fail fast (CLOSED → OPEN → HALF_OPEN).</li>
+<li><strong>Fallback:</strong> return cached or default data.</li>
+<li><strong>Bulkhead:</strong> separate thread pools so one slow dependency can't use up all threads.</li>
+</ul>
+<pre><code class="language-java">@Service
+public class PriceClient {
 
-                <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">class</span> Java8MethodReferences <span style="font-weight:bold;color:#D3171B">{</span>
-                    <span style="font-weight:bold;color:#7B0052;">public</span> <span style="font-weight:bold;color:#7B0052;">static</span> <span style="font-weight:bold;color:#7B0052;">void</span> main(String[] args) <span style="font-weight:bold;color:#D3171B">{</span>
-                        <span style="color:#3F7F5F">//Calling parseInt() method using lambda
-                </span>
-                        Function &lt; String, Integer &gt; lambdaFunction = (String s) - &gt; Integer.parseInt(s);
-                        System.out.println(lambdaFunction.apply(<span style="color:#2A00FF">"12"</span>));
-                
-                        <span style="color:#3F7F5F">//Calling parseInt() method using method reference
-                </span>
-                        Function &lt; String, Integer &gt; referenceFunction = Integer::parseInt;
-                        System.out.println(referenceFunction.apply(<span style="color:#2A00FF">"12"</span>));
-                    <span style="font-weight:bold;color:#D3171B">}</span>
-                <span style="font-weight:bold;color:#D3171B">}</span></pre>
+    private final RestClient restClient;
+
+    public PriceClient(RestClient.Builder builder) {
+        this.restClient = builder.baseUrl("http://price-service:8080").build();
+    }
+
+    @CircuitBreaker(name = "price", fallbackMethod = "cachedPrice")
+    @Retry(name = "price")
+    public Price getPrice(String sku) {
+        return restClient.get().uri("/prices/{sku}", sku).retrieve().body(Price.class);
+    }
+
+    private Price cachedPrice(String sku, Throwable ex) {
+        return Price.fromCache(sku);   // degrade gracefully
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Configuration</span>
+<h3 class="text-dark font-weight-bold mb-3">7. How do you manage configuration and secrets across many services?</h3>
+<div class="answer-content">
+<ul>
+<li><strong>Externalize config:</strong> same image for every environment; values come from outside (12-factor).</li>
+<li><strong>Spring Cloud Config</strong> (Git-backed) or <strong>Kubernetes ConfigMaps</strong> for normal settings, with Spring profiles per environment.</li>
+<li><strong>Secrets</strong> (DB passwords, API keys) in <strong>Vault</strong>, AWS Secrets Manager or Kubernetes Secrets, never in Git.</li>
+<li><strong>Refresh without restart:</strong> <code>@RefreshScope</code> or a rolling restart on config change.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Observability</span>
+<h3 class="text-dark font-weight-bold mb-3">8. How do you debug a request that crosses five services?</h3>
+<div class="answer-content">
+<ul>
+<li><strong>Distributed tracing:</strong> every request gets a trace ID passed in headers (W3C <code>traceparent</code>); each service adds a span. Micrometer Tracing / OpenTelemetry → Zipkin, Jaeger or Tempo.</li>
+<li><strong>Centralized logs:</strong> JSON logs with the trace ID in every line, shipped to ELK / Kibana or Loki, so one search shows the whole request.</li>
+<li><strong>Metrics:</strong> Spring Boot Actuator + Micrometer → Prometheus → Grafana (latency p95/p99, error rate, throughput).</li>
+<li><strong>Health checks:</strong> <code>/actuator/health</code> for Kubernetes liveness and readiness probes.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Inter-Service Calls</span>
+<h3 class="text-dark font-weight-bold mb-3">9. How do you call another microservice in Spring Boot? RestTemplate vs WebClient vs Feign.</h3>
+<div class="answer-content">
+<ul>
+<li><strong>RestTemplate:</strong> blocking, in maintenance mode. Use <strong>RestClient</strong> (Spring 6.1+) for new blocking code.</li>
+<li><strong>WebClient:</strong> non-blocking and reactive, good for many parallel calls.</li>
+<li><strong>OpenFeign:</strong> declarative interface; Spring generates the HTTP client.</li>
+</ul>
+<pre><code class="language-java">@FeignClient(name = "inventory-service", url = "${clients.inventory.url}")
+public interface InventoryClient {
+
+    @GetMapping("/inventory/{sku}")
+    StockResponse getStock(@PathVariable("sku") String sku);
+}</code></pre>
+<p class="mt-2">Always set a timeout, keep the base URL in config, and wrap the call with a circuit breaker.</p>
+</div>
+</div>
+</div>
+<div class="col-12 mb-4">
+<div class="interview-section-card">
+<span class="badge badge-primary mb-2 py-1 px-2" style="font-size: 11px;"><i class="ti-bookmark mr-1"></i> Data</span>
+<h3 class="text-dark font-weight-bold mb-3">10. Why "Database per Service", and how do services stay consistent?</h3>
+<div class="answer-content">
+<p>Each service owns its data so it can change its schema and scale independently. A shared database couples every service to every schema change.</p>
+<ul>
+<li>No cross-service joins: call the owning service's API, or keep a local read copy fed by events.</li>
+<li>No distributed ACID transactions: use the <strong>Saga</strong> pattern with compensating actions (see Part 2).</li>
+<li>Publish events reliably with the <strong>Transactional Outbox</strong> pattern; make consumers <strong>idempotent</strong>.</li>
+</ul>
+</div>
+</div>
 </div>
 <!-- ========================================================================== -->
 <!-- SECTION 2: ADVANCED & TECH LEAD (2026 EDITION) -->

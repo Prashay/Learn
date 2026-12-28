@@ -275,3 +275,73 @@
     });
   });
 })();
+
+
+/* Show / Hide the "PART 2: ADVANCED" section on topic pages (choice remembered across pages) */
+(function () {
+  const KEY = "techno_hide_advanced_v1";
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // An advanced section = the column holding a "PART …: ADVANCED" badge,
+    // plus every following column in the same row until the next part badge.
+    const blocks = [];
+    document.querySelectorAll(".level-badge.advance").forEach(function (badge) {
+      if (!/advanced/i.test(badge.textContent)) return;   // e.g. Spring Boot "PART 3: CODING PROGRAMS" stays
+      const start = badge.closest("[class*='col-']");
+      if (!start) return;
+      let el = start;
+      while (el) {
+        if (el !== start && el.querySelector(".level-badge")) break;
+        blocks.push(el);
+        el = el.nextElementSibling;
+      }
+    });
+    if (!blocks.length) return;
+    blocks.forEach(function (b) { b.classList.add("t-adv-block"); });
+
+    const count = blocks.reduce(function (n, b) { return n + b.querySelectorAll(".advance-card").length; }, 0);
+    const label = count ? " (" + count + ")" : "";
+
+    // Top button, inside the page's hero card
+    const bar = document.createElement("div");
+    bar.className = "t-adv-toggle-bar";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "t-adv-toggle-btn";
+    bar.appendChild(btn);
+    const hero = document.querySelector(".t-topic-hero-card");
+    const filterBar = hero && hero.querySelector(".t-page-filter-bar");
+    if (filterBar) filterBar.insertAdjacentElement("afterend", bar);
+    else if (hero) hero.appendChild(bar);
+    else return;
+
+    // Small placeholder where the section was, so it's clear something is hidden
+    const placeholder = document.createElement("div");
+    placeholder.className = "col-12 mb-4 t-adv-placeholder";
+    placeholder.innerHTML = '<span>Advanced section hidden</span>';
+    const showHere = document.createElement("button");
+    showHere.type = "button";
+    showHere.className = "t-adv-toggle-btn";
+    showHere.textContent = "Show Advanced" + label;
+    placeholder.appendChild(showHere);
+    blocks[0].insertAdjacentElement("beforebegin", placeholder);
+
+    function apply(hidden) {
+      document.body.classList.toggle("t-hide-advanced", hidden);
+      btn.textContent = (hidden ? "Show Advanced" : "Hide Advanced") + label;
+      btn.setAttribute("aria-pressed", hidden ? "true" : "false");
+      btn.classList.toggle("is-hidden", hidden);
+    }
+    function set(hidden) {
+      localStorage.setItem(KEY, hidden ? "1" : "0");
+      apply(hidden);
+    }
+
+    apply(localStorage.getItem(KEY) === "1");
+    btn.addEventListener("click", function () {
+      set(!document.body.classList.contains("t-hide-advanced"));
+      btn.blur();
+    });
+    showHere.addEventListener("click", function () { set(false); });
+  });
+})();
